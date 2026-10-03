@@ -1,5 +1,18 @@
-# The derivative explained as a cartoon
+# stem-cartoon-studio
 
-A 30-second 16:9 original Manim film showing a computed secant approaching the analytic tangent of a position curve. Delta is a reusable vector character in `../../src/characters/delta.py`; function-road geometry is in `../../src/components/function_road.py`.
+Manim cartoon studio for STEM explanations. Read `AGENTS.md` and `RIGOROUS_STEM_VIDEO_SYSTEM.md` before production work.
 
-Render source: `manim -qh --fps 30 scene.py DerivativeCartoon`. The final H.264/AAC file is `../../renders/derivative_explained_cartoon_1080p.mp4`. See `FINAL-QA-REPORT.md` for checks.
+## Layout
+
+- `src/characters/` reusable characters (`DeltaCharacter`)
+- `src/components/` reusable animation components (`FunctionRoad`)
+- `projects/<name>/` one folder per video: `scene.py`, script, storyboard, QA notes, `audio/`
+- `renders/` finished masters
+
+## Preview
+
+```sh
+pip install -r requirements.txt   # also needs Cairo, Pango, LaTeX and FFmpeg
+cd projects/derivative_30s
+manim -ql --fps 30 scene.py DerivativeCartoon
+```
