@@ -1,0 +1,97 @@
+# One timestamp per line, mm:ss.mmm|label. Repeat this exact set on the muxed upload master.
+# Generated from src/chapter.py BOUNDS and the word timings; see proof/QA-REPORT-v1.md.
+00:00.000|opening frame: calculator and the rule with its red not-equal
+00:22.267|S02Stakes cut - 0.4 s
+00:22.633|S02Stakes cut: last frame of the previous chapter
+00:22.667|S02Stakes cut: first frame
+00:23.067|S02Stakes cut + 0.4 s
+00:42.667|S03SmallAngle cut - 0.4 s
+00:43.033|S03SmallAngle cut: last frame of the previous chapter
+00:43.067|S03SmallAngle cut: first frame
+00:43.467|S03SmallAngle cut + 0.4 s
+00:49.633|S04Circle cut - 0.4 s
+00:50.000|S04Circle cut: last frame of the previous chapter
+00:50.033|S04Circle cut: first frame
+00:50.433|S04Circle cut + 0.4 s
+01:31.167|S05Coincide cut - 0.4 s
+01:31.533|S05Coincide cut: last frame of the previous chapter
+01:31.567|S05Coincide cut: first frame
+01:31.967|S05Coincide cut + 0.4 s
+01:52.200|S06Velocity cut - 0.4 s
+01:52.567|S06Velocity cut: last frame of the previous chapter
+01:52.600|S06Velocity cut: first frame
+01:53.000|S06Velocity cut + 0.4 s
+02:35.033|S07Test cut - 0.4 s
+02:35.400|S07Test cut: last frame of the previous chapter
+02:35.433|S07Test cut: first frame
+02:35.833|S07Test cut + 0.4 s
+02:53.800|S08Degrees cut - 0.4 s
+02:54.167|S08Degrees cut: last frame of the previous chapter
+02:54.200|S08Degrees cut: first frame
+02:54.600|S08Degrees cut + 0.4 s
+03:20.433|S09PileUp cut - 0.4 s
+03:20.800|S09PileUp cut: last frame of the previous chapter
+03:20.833|S09PileUp cut: first frame
+03:21.233|S09PileUp cut + 0.4 s
+03:33.467|S10Pendulum cut - 0.4 s
+03:33.833|S10Pendulum cut: last frame of the previous chapter
+03:33.867|S10Pendulum cut: first frame
+03:34.267|S10Pendulum cut + 0.4 s
+04:11.767|S11Synthesis cut - 0.4 s
+04:12.133|S11Synthesis cut: last frame of the previous chapter
+04:12.167|S11Synthesis cut: first frame
+04:12.567|S11Synthesis cut + 0.4 s
+04:49.333|S12Passenger cut - 0.4 s
+04:49.700|S12Passenger cut: last frame of the previous chapter
+04:49.733|S12Passenger cut: first frame
+04:50.133|S12Passenger cut + 0.4 s
+00:20.180|hook result onset
+00:22.500|hook resolved: both results, bars, divide by 57.3
+01:17.570|zoom inset opens 0%
+01:17.670|zoom inset opens 25%
+01:17.770|zoom inset opens 50%
+01:17.870|zoom inset opens 75%
+01:17.970|zoom inset opens 100%
+01:24.510|guide arrow grows up the inset rim 0%
+01:24.685|guide arrow grows up the inset rim 25%
+01:24.860|guide arrow grows up the inset rim 50%
+01:25.035|guide arrow grows up the inset rim 75%
+01:25.210|guide arrow grows up the inset rim 100%
+01:28.500|inset resolved: x133 tag, height 0.0099998
+01:30.500|inset resolved: height beside distance 0.01
+02:14.320|radius triangle quarter turn 0%
+02:14.695|radius triangle quarter turn 25%
+02:15.070|radius triangle quarter turn 50%
+02:15.445|radius triangle quarter turn 75%
+02:15.820|radius triangle quarter turn 100%
+02:29.620|check at 0 deg: rate 1, cos 0 = 1
+02:35.120|check at 90 deg: rate 0
+02:47.480|walker descends to 180 deg 0%
+02:47.680|walker descends to 180 deg 25%
+02:47.880|walker descends to 180 deg 50%
+02:48.080|walker descends to 180 deg 75%
+02:48.280|walker descends to 180 deg 100%
+02:53.900|180 deg resolved: v-up dashes on the arrow, cos 180 = -1 check
+03:07.000|degree chain resolved (approximately-equal 1/57.3 radius)
+03:13.200|calculator recall (approximately-equal)
+03:32.600|pile-up resolved: both chains, 9.3e-8, flat wave
+03:46.280|pendulum at +10 deg extreme
+03:57.300|false claim sin 10 = 10
+04:18.210|bent radius wraps the rim 0%
+04:18.360|bent radius wraps the rim 25%
+04:18.510|bent radius wraps the rim 50%
+04:18.660|bent radius wraps the rim 75%
+04:18.810|bent radius wraps the rim 100%
+04:48.000|summary rows resolved (1 deg approximately 1/57.3 radius)
+04:49.300|row D replaced by passenger = pi/180
+05:06.750|e^(i theta) label clearance during the walk
+05:08.150|e^(i theta) label clearance during the walk
+05:08.350|e^(i theta) label clearance during the walk
+05:08.600|e^(i theta) label clearance during the walk
+05:09.900|e^(i theta) label clearance during the walk
+05:10.700|e^(i theta) label clearance during the walk
+05:10.900|e^(i theta) label clearance during the walk
+05:11.100|e^(i theta) label clearance during the walk
+05:12.000|e^(i theta) label clearance during the walk
+05:12.750|top: e^(i theta) = i
+05:14.400|final frame: i^i

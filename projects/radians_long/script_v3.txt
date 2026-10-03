@@ -1,0 +1,33 @@
+Your calculator has one setting that quietly breaks a rule every calculus student memorises.
+
+Grab it. Radian mode. Sine of zero point zero one. You get back almost exactly what you typed. Now switch to degrees and type the same thing. Before you press equals, guess: same answer?
+
+Fifty-seven times smaller.
+
+That fifty-seven is why the slope of sine is cosine in one mode and not the other. In a 2025 study, seven out of ten university students didn't know that. Physics formulas for anything that swings or spins quietly depend on it. And once you see where the fifty-seven comes from, you'll never need to memorise the rule again.
+
+In radian mode, the sine of a small angle is the angle itself. Why would a unit of angle care?
+
+Draw a circle with radius one. Degrees cut one full turn into three hundred sixty equal slices. Three sixty is a choice; any number would have worked. A radian is not a choice. Walk along the edge of this circle. The distance you walk is the angle. Walk a distance equal to the radius, and that is one radian, about fifty-seven point three degrees. A full turn is two pi, about six point two eight. Now walk just zero point zero one. Your height above the start is the sine. For a step that small, the rim is almost a straight line going up. Height gained: zero point zero one. Distance walked: zero point zero one.
+
+That is why the sine of a small radian angle equals the angle. Both are lengths, and they nearly coincide. In degrees, zero point zero one is not a length on this picture at all. It is a count of slices. But the calculus rule is about every angle, not just tiny ones. Why is the slope of sine exactly cosine everywhere?
+
+Keep walking, one unit of distance every second. A radian is a distance, so the angle grows at one radian per second, and you move at speed one. Your velocity points along the rim, at right angles to the radius. Sine is your height, so the slope of sine is how fast your height changes: the upward part of your velocity. Turn the radius triangle a quarter turn, and it becomes the velocity triangle. The radius's sideways part, cosine, becomes the velocity's upward part. So your height changes at cosine. Check it. At the start, you move straight up: rate one, and cosine of zero is one. At the top, you move sideways: rate zero, and cosine of ninety degrees is zero.
+
+The slope of sine is cosine because the angle is the distance you walked, and you walk at speed one.
+
+Quick test. At one hundred eighty degrees, what is the slope of sine? Picture the walker.
+
+Moving straight down, at speed one: the slope is minus one. And cosine of one eighty is minus one.
+
+Now count in degrees. Each degree walks only one three-hundred-sixtieth of the way around: two pi over three sixty, about zero point zero one seven four five of a unit, which is one fifty-seventh. So per degree, your height changes at cosine divided by fifty-seven. There is the fifty-seven from the start. Degrees do not make calculus wrong. They make every rule carry a passenger: pi over one eighty.
+
+And passengers pile up. In radians, take the slope of sine four times, and you land back on sine exactly. In degrees, you land back on sine shrunk to less than one ten-millionth of its size.
+
+That is not just bookkeeping. Physics rides on radians. A pendulum's period, two pi times the square root of L over g, comes from replacing the sine of the swing angle with the angle itself. A ten degree swing is zero point one seven four five radians, and its sine is zero point one seven three six, half a percent apart. In degrees, the same step would claim the sine of ten is ten. I used degrees for years without once asking what the number thirty actually measured. Degrees are still the right tool for maps, buildings and set squares, where angles stay put. Radians win the moment angles start changing.
+
+Put all of it on one circle, and it clicks. A circle of radius one. Bend the radius around the rim: that length is one radian. Every radian angle is a distance along the rim, so walking at speed one turns the angle at one radian per second. That single fact gives both results. For tiny steps, height equals distance, so sine of x is about x. For every step, height changes at the sideways reach, so the slope of sine is cosine. Degree ticks cut the same rim into three hundred sixty pieces, each one fifty-seventh of a radius long. That is the passenger.
+
+A radian is the only angle unit where the angle is the distance itself, so it is the only one where the passenger is one.
+
+So calculus does not prefer radians out of taste. Derivatives measure change per step, and only a radian step is a real distance. That is also why e to the i theta walks the unit circle at exactly speed one, the idea behind our i to the i video.
