@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:03,000
+Shrink the gap to zero. Will this line spin, vanish, or settle?
+
+2
+00:00:03,000 --> 00:00:06,200
+This road is Delta's position over time.
+
+3
+00:00:06,200 --> 00:00:10,000
+Two moments apart, rise over run is 0.39: her average velocity.
+
+4
+00:00:10,000 --> 00:00:12,000
+Now close the gap.
+
+5
+00:00:12,000 --> 00:00:19,500
+Rise and run both head to zero, but their ratio doesn't blow up. 0.29. 0.26. 0.25.
+
+6
+00:00:19,500 --> 00:00:23,000
+It settles. That line is the tangent.
+
+7
+00:00:24,200 --> 00:00:28,500
+Zero over zero isn't a number. But this limit is: the derivative.
+
+8
+00:00:28,500 --> 00:00:31,700
+Her velocity, right now.
