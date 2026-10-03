@@ -1,0 +1,7 @@
+# One timestamp per line. Optional label follows a vertical bar.
+# Include pre-transition, mid-transition, resolved, and limiting/extreme states.
+# For equations, include every semantic token onset and the resolved hold.
+# For physical analogies, include zero/start, changing, end/full, and subtraction
+# or comparison states.
+# Repeat this exact timestamp set on the muxed upload master.
+00:00.000|opening resolved state

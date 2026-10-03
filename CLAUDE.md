@@ -1,0 +1,3 @@
+# Claude cloud project
+
+Read AGENTS.md before working. This repository contains the contents of stem-cartoon-studio at its root. Use projects/derivative_30s/scene.py, src/, and renders/ directly; do not prepend stem-cartoon-studio/. Read RIGOROUS_STEM_VIDEO_SYSTEM.md and MATH_VIDEO_STUDIO guidance for video work. Original macOS tools and absolute local paths are unavailable in the Linux cloud environment. Preserve audio/narration.aiff and voice continuity rather than attempting macOS say. Install rendering dependencies when needed, render a preview before a master, and report exact commands and any failed gates honestly. Keep existing renders intact; put new artifacts in separate versioned paths. Do not merge or publish without user review.

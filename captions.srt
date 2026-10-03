@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,100
+How fast is Delta moving at this exact instant?
+
+2
+00:00:03,100 --> 00:00:05,800
+This curve tracks her position over time.
+
+3
+00:00:05,800 --> 00:00:09,500
+Between two moments, the slope gives her average velocity.
+
+4
+00:00:09,500 --> 00:00:12,100
+But one instant has no time gap to measure.
+
+5
+00:00:12,100 --> 00:00:14,300
+Watch the second point move closer.
+
+6
+00:00:14,300 --> 00:00:17,000
+The gap shrinks, and the secant rotates.
+
+7
+00:00:17,000 --> 00:00:20,500
+As the gap approaches zero, the line settles into a tangent.
+
+8
+00:00:20,500 --> 00:00:23,100
+Its slope is the derivative: change right now.
+
+9
+00:00:23,100 --> 00:00:25,200
+For position, that change is velocity.

@@ -1,0 +1,43 @@
+# Retention playbook for new math videos
+
+Read this before scripting every new NeutronandNumbers video, then complete the project's `analysis/RETENTION-PLAN.md` before detailed visual scoring or rendering. For evidence and limitations, see the [benchmark audit](../retention-audit-2026-09-26/RETENTION-AUDIT.md) and the [channel's highest-view video case study](../retention-audit-2026-09-26/BEST-VIDEO-CASE-STUDY.md). This is a production hypothesis set, **not** a guarantee of retention, a fixed re-hook clock, or a substitute for YouTube Studio data.
+
+## Governing test
+
+At each opening transition, ask: **Does the viewer still know what question is open, what object or quantity is being followed, and what visible result would answer it?** The first visible result should be a checkable local proof, not the formal name of the tool that will eventually prove it.
+
+The channel's integral outlier shows a productive representation change: a tank fills at 2 L/min for 3 min, then a graph rectangle represents the **same 6 L**. The matrix opening shows the risk of a representation change without an immediate bridge: a spatial transformation gives way to scouts and bottles before the first spatial consequence is resolved. Preserve the **mathematical invariant** across handoffs; literal reuse of the same pixels is not required.
+
+## Opening contract for normal-length videos
+
+Plan the eight beats—Hook → Promise → Minimum Setup → First Micro-Payoff → Complication/Re-hook → Main Payoff → Conceptual Reinterpretation → Next-Video Bridge—but allow beats to overlap, recur, or change order when a visible proof supports it. Record every divergence and why it helps this particular explanation. High-view benchmark videos frequently preview payoff before setup or omit an early micro-payoff; public views cannot tell us which opening retained viewers.
+
+Before production, make a 0:00–0:45 table in `analysis/RETENTION-PLAN.md` showing, for each 3–10-second interval: title/thumbnail promise, open viewer question, visible object or measured quantity, action, exact evidence delivered, and setup cost. Include the first micro-payoff time and the next question it creates. Mark each handoff from physical object → graph → equation or analogy → mechanism with a **handoff invariant**: the shared quantity, units, value, geometry or causal relationship, and the exact moment it becomes visible in the destination representation.
+
+Apply these checks:
+
+1. **Title-to-frame match:** the first substantive frame must visibly concern the title's mathematical object or a plainly connected measured example. A muted first-12-second review should expose the unresolved question. A numerical time target is an experiment, not a universal rule.
+2. **Checkable micro-payoff:** show one small result that a viewer can verify before general notation or a long analogy. For the integral outlier this was 2 L/min × 3 min = 6 L, then the same 6 L as a rectangle. A verbal answer or formula name alone does not qualify.
+3. **Setup budget:** count every new noun, symbol, unit, cast member, axis and rule before the first micro-payoff. Remove or postpone anything not needed for that result. Test the next three normal-length videos with no more than eight seconds of pre-payoff setup before 0:30 where the subject allows; document exceptions.
+4. **Continuity over decoration:** color coding and motion must clarify *which two states are compared*. If a viewer needs to infer the legend, add one local label or redundant shape cue despite the minimal-text convention.
+5. **Honest contrarian claim:** compare the hook sentence with the final proof. Challenge an incomplete belief without contradicting a true statement used later. “Area is the picture of accumulation, with units set by the axes” is safer than “integrals are not really about area.”
+6. **Earned re-hook:** after each local answer, alter one constraint of the same object and make a new falsifiable prediction. Do not insert a generic animation or question on a fixed clock.
+7. **Payoff breathing room:** list the dependency steps in the hardest claim, especially the ending. Allocate a distinct visual action and reading hold for each. If the final result needs more steps than the remaining time supports, simplify the thesis or move the result to a later video.
+
+## Pre-render cold-read gate
+
+Show the opening silently at phone size to a person unfamiliar with the script, or run a structured self-review when no tester is available. Ask what the video will prove, which quantity survives each representation handoff, and what the first demonstrated result was. A title card, visual activity, or polished movement does not pass if these cannot be answered. Inspect frames at 0, 5, 10, 15, 20, 25, 30, 37 and 45 seconds, plus every semantic transition.
+
+## Post-publication learning loop
+
+In `POSTMORTEM.md`, record R15, R30, R60, AVD and average percentage viewed from YouTube Studio when available, plus the full curve's largest dips/spikes, traffic source mix, new/returning split, video length, title/thumbnail, and observation window. Compare like-length videos and like traffic segments. Evaluate conditional survival R30/R15 and R60/R30 to locate the weak interval. Note which planned handoff or re-hook coincided with each change, while separating correlation from cause. Public views and comments can suggest hypotheses but cannot replace private retention data. If Studio data are missing, mark the conclusion **unverified** and keep the planned test alive.
+
+## Initial three-video experiment
+
+The [audit](../retention-audit-2026-09-26/RETENTION-AUDIT.md) defines three sequential hypotheses: title-object/result by 0:08–0:12; setup capped at eight seconds and first proof by 0:25; and a same-object harder test by 0:28–0:55. Their 5-point conditional-retention and 10% AVD targets are editorial decision thresholds, not forecast effect sizes. Use matched traffic and length baselines, and revise after the first Studio curves are available. Shorts should apply the same causal continuity test over their own duration; do not force 30-second thresholds onto a shorter film.
+
+## Uphill-race production lesson — 2026-09-28
+
+[Uphill race](../uphill_race/analysis/RETENTION-PLAN.md) implements a same-endpoint bet, a first measured result at 10.3 seconds, and a harder competing path with its result at 26.7 seconds. The formal time ledger begins at 36.8 seconds. These are **implemented experiments, not audience-validated wins**; update the linked postmortem with Studio measurements before promoting them to proven channel preferences.
+
+For future supplied narration, independently check every spoken numerical result against the model before scoring visuals; preserve the original audio and document any reversible repair. For reused visual scenes, audit inherited labels at the caller's first and final semantic states: a clean child scene can overlap a new parent label. Require one visible owner per label zone and include actual late synthesis frames in the final-master contact review. Cap exported captions at the next phrase onset so ASR overlaps do not become double subtitles. Static stock inserts should receive restrained camera motion or a meaningful reconstruction handoff; verify actual frame differences and distinguish slow teaching motion from broad freeze-detector thresholds.

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "keep_recent": 3,
+  "videos": [
+    {
+      "project": "pi-314-return-short",
+      "approved_version": "kinetic-charcoal-etching-v3-2026-10-01",
+      "identity": "kinetic-charcoal-etching",
+      "substrate": "charcoal-etching",
+      "light_mode": "dark",
+      "dominant_hues": [
+        "warm-cream",
+        "charcoal",
+        "muted-teal",
+        "copper"
+      ],
+      "typography": [
+        "Helvetica Neue",
+        "STIX Two Math"
+      ],
+      "background": "static-charcoal; soft local text alpha dimming",
+      "motion_grammar": [
+        "full-bleed-lattice-sweep",
+        "monotonic-accumulation",
+        "radial-reveal",
+        "extreme-endpoint-approach",
+        "periodic-return"
+      ],
+      "focus_device": "same-initial-and-current-endpoint-at320x",
+      "composition": "full-canvas-geometry-with-local-text-dimming",
+      "approved_master": "pi-314-return-short/output/upload-master-v3.mp4",
+      "approval_source": "user-requested rebuild; technical checks passed; creative acceptance pending; v2 rejected"
+    },
+    {
+      "identity": "parchment-phase-instrument",
+      "substrate": "light indigo parchment",
+      "palette": {
+        "paper": "#F0E9DA",
+        "ink": "#202238",
+        "first": "#355C9A",
+        "second": "#87501E",
+        "result": "#42613B"
+      },
+      "typography": [
+        "Baskerville",
+        "Helvetica Neue",
+        "STIX Two Math"
+      ],
+      "motion_grammar": [
+        "construct",
+        "rotate",
+        "measure-sector",
+        "factor-ratio",
+        "accelerate",
+        "retrace"
+      ],
+      "focus_device": "joint-local sector and initial-angle comparison; same endpoint macro",
+      "composition": "centered live instrument with one lower numerical work zone",
+      "background": "static parchment; no decorative motion",
+      "status": "exact-master technical validation passed; user creative acceptance pending",
+      "last_three_differences": [
+        "light substrate versus all3dark/mixed",
+        "dark ink/indigo/ochre rather than luminous/cream",
+        "Baskerville numeric headline versus Avenir/Helvetica dominant headlines",
+        "measured-sector construction rather than field montage/fullbleed sweep"
+      ],
+      "project": "pi-314-benchmark-short",
+      "approved_master": "pi-314-benchmark-short/output/upload-master.mp4",
+      "approval_source": "AUTO production authorized; technical checks passed; user editorial acceptance pending"
+    },
+    {
+      "project": "kakeya_needle_problem_long",
+      "approved_version": "documentary-overlap-repair-2026-10-02",
+      "identity": "needle-specimen-and-photographic-history",
+      "substrate": "approved true-black mathematical reels with warm/cool charcoal documentary inserts",
+      "dominant_hues": ["steel-blue", "copper", "white-ink", "retained blackboard semantic palette"],
+      "typography": ["Avenir Next", "Baskerville", "Manim MathTex"],
+      "background": "subordinate specimen lighting and archive parallax; retained true-black geometry",
+      "motion_grammar": ["exact needle half-turn", "shaft glint", "archive parallax", "exclusive-owner traveling matte", "word-triggered semantic replacement"],
+      "focus_device": "needle specularity and independently owned narration-triggered layers",
+      "composition": "physical specimen and photographic history alternating with protected proof/reading lanes",
+      "last_three_differences": ["composition", "focus", "transition grammar", "documentary typography"],
+      "approved_master": "kakeya_needle_problem_long/output/Kakeya.mp4",
+      "reviewed_sha256": "8d4e0602da4c4373bceed529a0616d50366d52a0dd9ea6dadf6e824aa16e6180",
+      "approval_source": "user authorized reference-informed edit and preservation of black mathematical sections; exact-master technical QA passed; user creative acceptance pending"
+    }
+  ]
+}

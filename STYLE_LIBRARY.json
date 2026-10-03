@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "selection_rules": {
+    "max_saturated_accents_per_normal_frame": 2,
+    "background_contrast_percent_range": [5, 12],
+    "background_loop_seconds_range": [8, 20],
+    "mask_motion_beneath_dense_text": true,
+    "small_text_uses_ink_role": true,
+    "red_reserved_for_invalid": true,
+    "minimum_fingerprint_dimensions_changed": 3
+  },
+  "backgrounds": [
+    {
+      "id": "vellum-drafting-parallax",
+      "best_for": ["geometry", "proof", "construction"],
+      "motion": "Faint grid layers drift at different speeds while compass traces respond only to construction beats.",
+      "avoid": "Do not place moving grid intersections beneath labels."
+    },
+    {
+      "id": "topographic-flow",
+      "best_for": ["calculus", "differential-equations", "optimization"],
+      "motion": "Low-contrast contours advect from the same scalar or vector parameter as the foreground model.",
+      "avoid": "Do not use unrelated wave noise."
+    },
+    {
+      "id": "translucent-depth-planes",
+      "best_for": ["three-dimensional-geometry", "volume", "vectors"],
+      "motion": "Soft sectional planes and shadows move with the active slice or camera depth.",
+      "avoid": "Do not simulate 3D with opaque stacked rectangles."
+    },
+    {
+      "id": "phase-and-caustic-field",
+      "best_for": ["trigonometry", "waves", "complex-numbers"],
+      "motion": "Slow phase lines and restrained optical caustics remain synchronized to the active angle or phase.",
+      "avoid": "Do not let highlights cross equations."
+    },
+    {
+      "id": "modular-tile-field",
+      "best_for": ["number-theory", "combinatorics", "discrete-math"],
+      "motion": "A sparse tile lattice cycles through residues, factors, or parity classes.",
+      "avoid": "Do not become a decorative checkerboard."
+    },
+    {
+      "id": "probability-density-drift",
+      "best_for": ["probability", "statistics", "random-processes"],
+      "motion": "Particles are sampled from the visible distribution and aggregate into the foreground statistic.",
+      "avoid": "Random particles must encode the stated distribution."
+    },
+    {
+      "id": "elastic-contour-membrane",
+      "best_for": ["topology", "continuity", "limits"],
+      "motion": "Boundary contours deform continuously and preserve the invariant discussed in narration.",
+      "avoid": "No arbitrary liquid morphs between unrelated objects."
+    },
+    {
+      "id": "charcoal-residue",
+      "best_for": ["algebra", "derivations", "classroom-proof"],
+      "motion": "Very faint erased strokes and chalk dust respond locally as equation tokens move.",
+      "avoid": "Do not add constant floating dust over the focal equation."
+    }
+  ],
+  "palettes": [
+    {
+      "id": "mineral-editorial",
+      "mode": "light",
+      "roles": {"background": "#E7E0D4", "ink": "#1C2425", "context": "#4D5654", "primary": "#9A3F2B", "secondary": "#2A5861", "active": "#246F6A", "measure": "#7D571F", "question": "#765A78", "invalid": "#923B46"}
+    },
+    {
+      "id": "deep-plum-studio",
+      "mode": "dark",
+      "roles": {"background": "#17131F", "ink": "#F2E8D5", "context": "#AAA0A8", "primary": "#E77C62", "secondary": "#69A7A0", "active": "#75B8A5", "measure": "#D6B56C", "question": "#B7A2D8", "invalid": "#F06F78"}
+    },
+    {
+      "id": "forest-laboratory",
+      "mode": "dark",
+      "roles": {"background": "#10211B", "ink": "#ECE6D8", "context": "#9DA9A0", "primary": "#C97950", "secondary": "#62B6A3", "active": "#8AC6A8", "measure": "#E0B44C", "question": "#A88AC7", "invalid": "#E26767"}
+    },
+    {
+      "id": "indigo-parchment",
+      "mode": "light",
+      "roles": {"background": "#F0E9DA", "ink": "#202238", "context": "#626476", "primary": "#355C9A", "secondary": "#B64B3C", "active": "#6F7C42", "measure": "#8A642D", "question": "#725D89", "invalid": "#A7353C"}
+    },
+    {
+      "id": "charcoal-chalk",
+      "mode": "dark",
+      "roles": {"background": "#20211F", "ink": "#F3EEE4", "context": "#AAA9A1", "primary": "#C66D4E", "secondary": "#7EA6A1", "active": "#93B77D", "measure": "#D0AA4A", "question": "#B7A0B5", "invalid": "#E06A70"}
+    },
+    {
+      "id": "arctic-science",
+      "mode": "light",
+      "roles": {"background": "#E9F0EE", "ink": "#172B33", "context": "#526871", "primary": "#246D78", "secondary": "#B85C3E", "active": "#527F68", "measure": "#8A682F", "question": "#745E8A", "invalid": "#A43D4A"}
+    },
+    {
+      "id": "midnight-copper",
+      "mode": "dark",
+      "roles": {"background": "#12191D", "ink": "#EFE8DD", "context": "#9BA3A5", "primary": "#C87951", "secondary": "#6B9AA0", "active": "#88AF8B", "measure": "#D5AD62", "question": "#A88BB0", "invalid": "#E06B73"}
+    }
+  ]
+}
