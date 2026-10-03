@@ -10,7 +10,7 @@ rendered, and nothing has been published.
 
 | Item | Where |
 |---|---|
-| Proof (480p30, H.264 + AAC) | `/mnt/project-files/radians_long/renders/radians_preview_v1_480p.mp4`, SHA-256 `218375533e7b2d3c92518e1125374c842900ca41aaa725b0ffa618af716e0160` (render outputs are not committed) |
+| Proof (480p30, H.264 + AAC) | `/mnt/project-files/radians_long/renders/radians_preview_v1_480p.mp4`, SHA-256 `218375533e7b2d3c92518e1125374c842900ca41aaa725b0ffa618af716e0160` as assembled; the stored copy also carries a content-credentials box, so identify it by its stream MD5s in `proof/QA-REPORT-v1.md` (render outputs are not committed) |
 | Script (4,766 characters, 17 paragraphs) | `script_v3.txt` |
 | Voiceover as delivered | `public/audio/voiceover_elevenlabs_adam_v1.mp3` |
 | Word timings | `analysis/voiceover_v1_word_timings.json` |

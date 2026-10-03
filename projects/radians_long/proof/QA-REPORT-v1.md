@@ -1,8 +1,12 @@
 # Proof QA report, v1 (Gate 9)
 
 Proof: `/mnt/project-files/radians_long/renders/radians_preview_v1_480p.mp4`
-SHA-256 `218375533e7b2d3c92518e1125374c842900ca41aaa725b0ffa618af716e0160`, 18,444,169 bytes.
-An approval applies to this exact file.
+As assembled: SHA-256 `218375533e7b2d3c92518e1125374c842900ca41aaa725b0ffa618af716e0160`, 18,444,169 bytes. The copy in the project files is
+18,450,044 bytes (SHA-256 `68a22f3508c46e6ab8d13ec32ba380c881ffbe6a6ce44ffe147a08d28bcbc224`) because the file store adds a
+5,875-byte C2PA content-credentials box; its picture and sound are bit-identical
+(decoded video MD5 `6d2faa89cc2c88fd28e5efadc046c820`, audio packets MD5 `5b52868d3fdbfff3928b446638bab258`,
+both from `ffmpeg -i FILM -map 0:v -f md5 -` and `ffmpeg -i FILM -map 0:a -c:a copy -f md5 -`).
+An approval applies to those two streams.
 
 ## Container
 
