@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Large intermediates (regenerate with projects/derivative_x3_cube/tools/make_audio.py)
+projects/*/audio/*.wav
+*.log
+projects/*/proof/*.mp4
+projects/*/output/

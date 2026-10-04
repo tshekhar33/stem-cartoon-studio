@@ -1,0 +1,151 @@
+1
+00:00:00,250 --> 00:00:04,115
+A cube, two units on each side. Volume: eight.
+
+2
+00:00:04,165 --> 00:00:09,405
+Push its far faces out by one hundredth. How much volume does that add?
+
+3
+00:00:10,355 --> 00:00:14,205
+The new volume is eight point one two oh six oh one.
+
+4
+00:00:14,305 --> 00:00:18,190
+And point one two of that gain sits in just three thin slabs.
+
+5
+00:00:18,340 --> 00:00:24,525
+Three faces, not six. That is why the derivative of x cubed is three x squared.
+
+6
+00:00:25,075 --> 00:00:28,785
+Each slab is two by two, and one hundredth thick.
+
+7
+00:00:29,035 --> 00:00:34,335
+Four times point oh one: point oh four. Three slabs: point one two.
+
+8
+00:00:34,735 --> 00:00:42,075
+I memorized this rule in Class eleven, and never once asked why it was a three.
+
+9
+00:00:42,425 --> 00:00:50,415
+But the cube really gained point one two oh six oh one. Point oh oh oh six oh one is missing.
+
+10
+00:00:51,065 --> 00:00:53,065
+Zoom in on the corner.
+
+11
+00:00:53,365 --> 00:00:59,570
+Where two slabs meet, there is a thin rod: two by point oh one by point oh one.
+
+12
+00:00:59,820 --> 00:01:02,395
+Three rods: point oh oh oh six.
+
+13
+00:01:02,695 --> 00:01:07,815
+Where all three meet, a speck: one hundredth cubed. One millionth.
+
+14
+00:01:08,115 --> 00:01:15,050
+Slabs, rods, speck. Add them up, and the missing volume is exactly accounted for.
+
+15
+00:01:16,100 --> 00:01:19,810
+Now shrink the nudge, and divide the gain by it.
+
+16
+00:01:20,060 --> 00:01:23,240
+A hundredth: twelve point oh six oh one.
+
+17
+00:01:23,490 --> 00:01:27,310
+A thousandth: twelve point oh oh six oh oh one.
+
+18
+00:01:27,610 --> 00:01:35,875
+Shrink the nudge ten times, and the slabs shrink ten times. The rods, a hundred. The speck, a thousand.
+
+19
+00:01:36,325 --> 00:01:44,065
+What survives is twelve: three times two squared, the area of the three slabs, per unit of nudge.
+
+20
+00:01:44,315 --> 00:01:48,770
+That number is the derivative of x cubed at two.
+
+21
+00:01:49,620 --> 00:01:52,730
+Objection: a cube has six faces.
+
+22
+00:01:52,980 --> 00:01:58,540
+Grow it from the center instead, and six faces each move half as far.
+
+23
+00:01:58,840 --> 00:02:03,825
+Six slabs, point oh oh five thick. Same point one two. Same twelve.
+
+24
+00:02:04,575 --> 00:02:07,360
+Now let the side be x, not two.
+
+25
+00:02:07,660 --> 00:02:13,365
+Each slab is x by x by dx. Three of them: three x squared dx.
+
+26
+00:02:13,665 --> 00:02:22,040
+Each rod is x by dx by dx. Three of them: three x dx squared. The speck: dx cubed.
+
+27
+00:02:22,390 --> 00:02:29,925
+Divide by dx. The rods and the speck still wear a dx, so as it shrinks, they vanish.
+
+28
+00:02:30,575 --> 00:02:38,390
+Only three x squared survives. The derivative of x cubed is the area of three faces.
+
+29
+00:02:39,140 --> 00:02:41,425
+Plot volume against the side.
+
+30
+00:02:41,725 --> 00:02:46,325
+At two, the curve climbs twelve for every one step across.
+
+31
+00:02:46,625 --> 00:02:48,640
+Same twelve. Same three slabs.
+
+32
+00:02:49,290 --> 00:02:56,940
+At three: three times nine, twenty-seven. The slope follows the slabs, wherever the cube grows.
+
+33
+00:02:57,690 --> 00:03:03,320
+Does this work for x to the fourth? You cannot draw it, but you can count.
+
+34
+00:03:03,620 --> 00:03:14,265
+x cubed is x times x times x. Hand the nudge to one factor, and the other two stay. Three choices, each leaving x squared.
+
+35
+00:03:14,565 --> 00:03:19,740
+x to the fourth: four choices, each leaving x cubed. Four x cubed.
+
+36
+00:03:20,040 --> 00:03:26,675
+Any whole power n: n choices, each leaving x to the n minus one.
+
+37
+00:03:26,925 --> 00:03:33,140
+Counting works for whole numbers. Roots and fractions need another argument.
+
+38
+00:03:33,890 --> 00:03:39,755
+Next: two different lengths grow at once. Which one adds more area?

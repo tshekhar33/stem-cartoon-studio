@@ -73,16 +73,66 @@
       "approved_version": "documentary-overlap-repair-2026-10-02",
       "identity": "needle-specimen-and-photographic-history",
       "substrate": "approved true-black mathematical reels with warm/cool charcoal documentary inserts",
-      "dominant_hues": ["steel-blue", "copper", "white-ink", "retained blackboard semantic palette"],
-      "typography": ["Avenir Next", "Baskerville", "Manim MathTex"],
+      "dominant_hues": [
+        "steel-blue",
+        "copper",
+        "white-ink",
+        "retained blackboard semantic palette"
+      ],
+      "typography": [
+        "Avenir Next",
+        "Baskerville",
+        "Manim MathTex"
+      ],
       "background": "subordinate specimen lighting and archive parallax; retained true-black geometry",
-      "motion_grammar": ["exact needle half-turn", "shaft glint", "archive parallax", "exclusive-owner traveling matte", "word-triggered semantic replacement"],
+      "motion_grammar": [
+        "exact needle half-turn",
+        "shaft glint",
+        "archive parallax",
+        "exclusive-owner traveling matte",
+        "word-triggered semantic replacement"
+      ],
       "focus_device": "needle specularity and independently owned narration-triggered layers",
       "composition": "physical specimen and photographic history alternating with protected proof/reading lanes",
-      "last_three_differences": ["composition", "focus", "transition grammar", "documentary typography"],
+      "last_three_differences": [
+        "composition",
+        "focus",
+        "transition grammar",
+        "documentary typography"
+      ],
       "approved_master": "kakeya_needle_problem_long/output/Kakeya.mp4",
       "reviewed_sha256": "8d4e0602da4c4373bceed529a0616d50366d52a0dd9ea6dadf6e824aa16e6180",
       "approval_source": "user authorized reference-informed edit and preservation of black mathematical sections; exact-master technical QA passed; user creative acceptance pending"
+    },
+    {
+      "project": "derivative_x3_cube",
+      "approved_version": "nudge-studio-v1-2026-10-04",
+      "identity": "nudge-studio",
+      "substrate": "lit-3d-stage-perspective-grid",
+      "light_mode": "dark",
+      "dominant_hues": [
+        "bone-lilac",
+        "aubergine",
+        "chartreuse"
+      ],
+      "typography": [
+        "Inter Display",
+        "STIX General",
+        "IBM Plex Mono"
+      ],
+      "background": "aubergine void; perspective 1-unit floor grid; periodic specular light sweep; camera parallax",
+      "motion_grammar": [
+        "macro-dolly",
+        "3d-peel-unfold",
+        "number-roll",
+        "copy-fly-into-ledger",
+        "trim-path-draw-on",
+        "travelling-chip"
+      ],
+      "focus_device": "spotlight-isolation (non-focus to 14-35%) + accent bloom",
+      "composition": "one 3D object with a persistent ledger beside it",
+      "approved_master": "pending: renders/derivative_x3_cube_v1/ (not yet rendered at this commit)",
+      "approval_source": "first build, work in progress; master not yet validated (see projects/derivative_x3_cube/FINAL-QA-REPORT.md when present); creative acceptance pending user review"
     }
   ]
 }
