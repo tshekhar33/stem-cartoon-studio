@@ -88,3 +88,8 @@ The master is reproducible from this repository (command in `README.md`, about 5
 - Narrated proof audits (`proof/audit_vo_v1*`): black 0, freeze 0, low-motion runs 0, cue response 39/48; bounds audit 8 findings, all transitional single samples or by-design lockups. One real glitch fixed before the master (3-box/4-dot handoff).
 - Captions: `captions.srt` regenerated from measured timing (43 cues, no overlaps).
 - Still open: human watch at phone size; retention unverified until published.
+
+### Build v2 correction — A/V sync (2026-10-04)
+
+The first narrated delivery was out of sync by up to ~7 s from sentence a3 onward: the pause-based sentence matcher (`tools/align_narration.py`) assigned one phrase to the wrong sentence and every later cue inherited the shift. Replaced by word-level forced alignment (`tools/force_align.py`, pocketsphinx with its bundled en-us model, offline): all 490 words measured; every sentence onset coincides with a detected pause. Proof re-audited (`proof/audit_vo_v2*`: black 0, freeze 0, low-motion 0, cue response 40/48, bounds findings unchanged in kind).
+Corrected master (git-ignored): 6233 frames, 207.767 s, 0 subtitle streams, decode clean, -16.0 LUFS, -2.2 dBTP, SHA-256 `87655fac2792fb6f22cf311c7b0d27333863af776c6d0c53cd9c4d0aefd2c5a6`. Upload copies: `x3_cube_final_1080p_crf24.mp4` (27.2 MB, `6bd571a1…c5a6`… see `sha256sum`), `x3_cube_final_1080p_crf22.mp4`. Earlier v2 copies with the drift are superseded (same paths, overwritten).
