@@ -197,7 +197,7 @@ class A6Overlays:
             if fillk > 0.01:
                 fp = skia.Paint(AntiAlias=True, Color=sk(ACC)); fp.setAlphaf(show * fillk); ctx.c.drawCircle(dpx, 720.0, 11 * fillk, fp)
                 gp = skia.Paint(AntiAlias=True, Color=sk(ACC)); gp.setAlphaf(0.8 * show * fillk); ctx.g.drawCircle(dpx, 720.0, 13 * fillk, gp)
-        if C("choices") - 0.2 <= t < t4 - 0.2:
+        if C("choices") - 0.2 <= t < t4 - 0.3:
             self.tokrow(ctx, [dict(text="3", key=K, size=104, t0=C("choices"), rgb=ACC, glow=0.5),
                               dict(text="×", key=K, size=80, t0=C("choices") + 0.12, rgb=GHOST),
                               dict(text="x", key="math_i", size=104, t0=C("choices") + 0.22, rgb=ACC, glow=0.5, gb=10),

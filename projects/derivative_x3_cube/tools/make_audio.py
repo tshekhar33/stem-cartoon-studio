@@ -255,3 +255,23 @@ if "--guide" in sys.argv:
     pl, pr = finalize((bl * duck * 0.8 + sl * (1 - 0.25 * env)) * fo + voice * 0.85, (br * duck * 0.8 + sr * (1 - 0.25 * env)) * fo + voice * 0.85, 0.9)
     write_wav(AUD / "proof_mix.wav", pl, pr)
     print("guide voice + proof mix written")
+
+# ---------------------------------------------------------------- real narration (upload master)
+if "--voice" in sys.argv:
+    vpath = sys.argv[sys.argv.index("--voice") + 1]
+    with wave.open(vpath) as w:
+        assert w.getframerate() == SR and w.getnchannels() == 1, "voice must be 48 kHz mono WAV"
+        v = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+    voice = np.zeros(N, np.float32); voice[:min(N, len(v))] = v[:N]
+    # duck from the voice's own RMS envelope (10 ms windows, 120 ms attack/release smoothing)
+    win = int(0.01 * SR); nw = N // win
+    rms = np.sqrt(np.mean(voice[:nw * win].reshape(nw, win) ** 2, axis=1) + 1e-12)
+    act = np.clip((20 * np.log10(rms) + 48.0) / 18.0, 0, 1)            # 0 below -48 dBFS, 1 above -30 dBFS
+    k = 12; act = np.convolve(act, np.ones(k) / k, "same")
+    env = np.repeat(act, win); env = np.pad(env, (0, N - len(env)))
+    bed_g = 1.0 - 0.58 * env        # about -7.5 dB under speech
+    sfx_g = 1.0 - 0.28 * env        # about -2.9 dB under speech
+    vl = voice * 1.0
+    pl, pr = finalize((bl * bed_g * 0.8 + sl * sfx_g) * fo + vl, (br * bed_g * 0.8 + sr * sfx_g) * fo + vl, 0.95)
+    write_wav(AUD / "final_mix.wav", pl, pr)
+    print("narration mix written: audio/final_mix.wav")
