@@ -6,7 +6,7 @@ scipy 1.17.1, Pillow 12.3.0.
 
 | File | Facts |
 |---|---|
-| Master `radians_short_master_v1_1080x1920.mp4` | 18,124,679 bytes, SHA-256 `583c230a68a48490e06bce705ff5079198001845c506bb2cab06548ba005198d` |
+| Master `radians_short_master_v1_1080x1920.mp4` | as encoded: 18,124,679 bytes, SHA-256 `583c230a68a48490e06bce705ff5079198001845c506bb2cab06548ba005198d`. The copy in `/mnt/project-files/radians_long/short/` gains a content-credentials `uuid` box after `ftyp` (18,130,554 bytes); its streams are identical: video MD5 `5621a055e34992f67354702f2a0908b8`, audio MD5 `9bd4f427b9032c427ff40a3b2336f314` (`ffmpeg -i FILE -map 0:v -c copy -f md5 -`, same with `0:a`), and `moov` still precedes `mdat` |
 | Preview `preview_v2.mp4` (540×960, scratch only) | 6,784,988 bytes, SHA-256 `dbd881540614e9eb23e3778bafc8992252dfa53b0cce84bd76d55bb1544d6d46` |
 | Soundtrack `mix_master.m4a` | SHA-256 `782d01eefdbfaa2bdfb3b4fef9a9c3be759e970dd4eb965ac0eaba7694ca03c4` |
 

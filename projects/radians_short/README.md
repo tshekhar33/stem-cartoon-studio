@@ -10,7 +10,7 @@ both (`proof/QA-REPORT-v1.md`). Waiting for the owner's review. Nothing has been
 
 | Item | Where |
 |---|---|
-| Upload master (1080×1920, 60 fps, H.264 + AAC) | `/mnt/project-files/radians_long/short/radians_short_master_v1_1080x1920.mp4`, SHA-256 `583c230a68a48490e06bce705ff5079198001845c506bb2cab06548ba005198d` (render outputs are not committed) |
+| Upload master (1080×1920, 60 fps, H.264 + AAC) | `/mnt/project-files/radians_long/short/radians_short_master_v1_1080x1920.mp4`; the stored copy carries an extra content-credentials box, so identify it by its stream MD5s in `proof/QA-REPORT-v1.md` (render outputs are not committed) |
 | Title, description, cover, Related video steps | `packaging/PACKAGING-SHORT.md` |
 | Captions (English, 14 cues) | `packaging/radians_short_captions_en.srt` |
 | Voice | ten phrases of the owner's recording `../radians_long/public/audio/voiceover_elevenlabs_adam_v1.mp3`, never modified; the edit is `src/short_timeline.py` |
