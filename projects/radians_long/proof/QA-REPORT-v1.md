@@ -124,3 +124,13 @@ again") is only a pulse on the rule; "Degrees do not make calculus wrong" relies
 - End-screen tail: add 5–20 s of picture after the last word for the i^i link, or keep 0.5 s.
 - Gate 10 after approval: render at 1920×1080, repeat the automated checks and this audit list
   on the muxed master, make captions and a cover.
+
+## Upload master (Gate 10), 2026-10-04
+
+Approved by the owner from the proof above. Rendered with `RES=1920,1080 JOBS=4 tools/render_chapters.sh`, then
+`tools/assemble_preview.py` and `tools/qa_preview.py` (raw output in `qa_master_output_v1.txt`).
+File: `/mnt/project-files/radians_long/renders/radians_master_v1_1080p.mp4`, 1920×1080, 30 fps, 314.533 s,
+SHA-256 `a0e56b6d4d0fba2886b0c699feeb427908598e601aefab71911522ff35cd7770` as assembled; decoded video bbbfeabddefafe6e1e726d031b302b44, audio packets 5b52868d3fdbfff3928b446638bab258.
+Results: 9,436 frames = clock; no freezes, no black frames, no decode errors; 11 of 11 cuts ok on both metrics;
+the same six 2.5–3.4 s still stretches as the proof; −15.9 LUFS, −2.0 dBTP. Contact sheet matches the proof.
+Not yet done: captions, cover, end-screen tail (owner's choice pending), the full 95-timestamp audit at 1080p.
