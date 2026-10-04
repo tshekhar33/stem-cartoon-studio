@@ -27,7 +27,7 @@ No external sources are needed: every claim is elementary algebra. The narration
 2. **The picture works for whole-number powers only.** Roots and fractions need another argument; sentence f5 states it.
 3. **"The derivative of x cubed is the area of three faces"** is shown for the corner-anchored cube (d/dx of side). The film does not claim a surface-area identity for other parametrisations.
 4. **Drawing scale.** Acts 0–3 draw slab thickness 0.01 to true scale (about 2 px at 1080p), so a magnifier lens and a macro zoom carry the visibility. Act 4 uses symbolic dx drawn thicker and carries a "not to scale" tag.
-5. **Titles/labels are factual claims.** "3 NOT 6" (cover variant A) is only valid with the corner-anchored model; the cover therefore shows the anchor corner.
+5. **Titles/labels are factual claims.** "3 NOT 6" (cover variant A) is only valid with the corner-anchored model. The rendered cover A shows the three pushed faces lit but does **not** draw the anchor corner (an earlier draft of this note said it did). The film itself establishes the anchor in the first seconds (h2: "push its far faces out") and sentences o1–o3 qualify it; if the cover is used on its own, treat "3 NOT 6" as a hook that the video then qualifies, and decide whether that is acceptable for the title/thumbnail promise.
 
 ## Honest limit stated in the film
 

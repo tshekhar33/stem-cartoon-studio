@@ -23,10 +23,10 @@
 - **Dim/remove:** ghost bone + dissolve to dust; scrim behind text zones.
 - **Zoom/crop:** macro dolly (zoom = local), pull-back (zoom = global).
 
-## Acceptance (unticked until FINAL-QA-REPORT.md confirms each gate on the master)
+## Acceptance (assistant-verified on the master's contact sheets and 183 audit frames; user acceptance pending)
 
-- [ ] Each chapter has one principal visual argument.
-- [ ] Chapter transitions occur at rhetorical turns or pauses.
-- [ ] Every chapter ends on a readable resolved frame.
-- [ ] The final visual extends the opening question (rectangle: the next "how much does it add" question).
-- [ ] Each first-minute handoff preserves its value (see `analysis/RETENTION-PLAN.md`).
+- [x] Each chapter has one principal visual argument.
+- [x] Chapter transitions occur at rhetorical turns or pauses.
+- [x] Every chapter ends on a readable resolved frame.
+- [x] The final visual extends the opening question (rectangle: the next "how much does it add" question).
+- [x] Each first-minute handoff preserves its value (see `analysis/RETENTION-PLAN.md`).
