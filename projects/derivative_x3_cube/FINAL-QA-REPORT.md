@@ -78,3 +78,13 @@ The master is reproducible from this repository (command in `README.md`, about 5
 6. **Custom engine, not Manim.** The repo's `src/`, `projects/` and `renders/` directories were absent from the checkout, so the engine was built here; macOS tools and absolute local paths were not used.
 7. **The master is 819 MB** and not in git. It exists only in the session container unless it is delivered separately or re-rendered from the repository.
 8. **True-scale thin slabs** (0.01 on a 2-unit cube is about 2 px at 1080p) are carried by a magnifier and a macro dolly, and fade honestly when sub-pixel; Act 4 is symbolic and tagged "NOT TO SCALE".
+
+## Build v2 — narrated (ElevenLabs "Adam" recording, 2026-10-04)
+
+- Narration: `audio/narration_elevenlabs_v1.mp3` (198.6 s, git-ignored); padded 0.3 s and aligned with `tools/align_narration.py` (sentences and in-sentence pauses measured; word onsets inside a phrase estimated by syllables — no speech model was available because model downloads are blocked by the environment's network policy).
+- Mix: `tools/make_audio.py --voice`, bed ducked ~7.5 dB and SFX ~2.9 dB from the voice envelope; two-pass loudnorm.
+- Master (git-ignored, 753 MB): `renders/derivative_x3_cube_v2/x3_cube_upload_master_v2.mp4`, 1920×1080, 30 fps, 6229 frames, 207.633 s, 0 subtitle streams, full decode clean, **−16.1 LUFS, −1.8 dBTP**. SHA-256 `69e850091cb5e3a58c84f735ceb74038d459386ba8db64ae88ba84786bd5a024`.
+- Upload copies (in git): `x3_cube_final_1080p_crf24.mp4` (27.6 MB, SHA-256 `64c798f4…b2709`), `x3_cube_final_1080p_crf22.mp4` (58.5 MB, SHA-256 `8d9077df…56282`). Freeze/black check on the CRF 24 copy: 0 events.
+- Narrated proof audits (`proof/audit_vo_v1*`): black 0, freeze 0, low-motion runs 0, cue response 39/48; bounds audit 8 findings, all transitional single samples or by-design lockups. One real glitch fixed before the master (3-box/4-dot handoff).
+- Captions: `captions.srt` regenerated from measured timing (43 cues, no overlaps).
+- Still open: human watch at phone size; retention unverified until published.

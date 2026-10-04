@@ -11,3 +11,4 @@ projects/*/output/
 # archival 1080p CRF17 masters (~800 MB, grain-heavy): regenerate with the README command; SHA-256 recorded in FINAL-QA-REPORT.md
 renders/*/x3_cube_upload_master_*.mp4
 projects/*/audio/*.mp3
+renders/*/x3_cube_upload_master_*.mp4
