@@ -115,7 +115,7 @@ class A6Overlays:
                               dict(text="4", key=K, size=100, t0=C("x4") + 0.2, dy=-84, gb=4),
                               dict(text="?", key="disp_xb", size=170, t0=C("x4") + 0.6, rgb=GHOST, gb=50)], 960.0, 590.0, t, align="c", a_mul=a1, rid="f1.x4")
             self.label(ctx, "FOUR DIMENSIONS · NO PICTURE", 960, 880, t, w("f1", "cannot") - 0.1, alpha=0.6 * a1, size=24, align="c", rid="f1.tag")
-        show = window(t, w("f2", "x", 1) - 0.3, C("nfac") + 0.2, 0.3, 0.5) * env
+        show = window(t, w("f2", "x", 0) - 0.15, C("nfac") + 0.2, 0.3, 0.5) * env
         if show > 0.01:
             self.a6_boxes(ctx, t, show, w)
         if t >= C("nfac") - 0.3 and t < C("rect") - 0.4:
@@ -159,11 +159,11 @@ class A6Overlays:
         left = x0 - BW / 2
         sw = prog(t, t4 - 0.1, 0.3, smooth)
         for txt, sup, a_p in (("x", "3", 1.0 - sw), ("x", "4", sw)):
-            tstart = w("f2", "cubed") if sup == "3" else t4 + 0.05
+            ts = (w("f2", "x", 0), w("f2", "cubed"), w("f2", "is")) if sup == "3" else (t4 + 0.05, t4 + 0.10, t4 + 0.23)
             if a_p > 0.01:
-                self.tokrow(ctx, [dict(text=txt, key="math_i", size=96, t0=tstart, rgb=BONE),
-                                  dict(text=sup, key=K, size=58, t0=tstart + 0.05, dy=-46, gb=3),
-                                  dict(text="=", key=K, size=84, t0=tstart + 0.18, rgb=GHOST, gb=22)], left - 150, ROW_Y + 30, t,
+                self.tokrow(ctx, [dict(text=txt, key="math_i", size=96, t0=ts[0], rgb=BONE),
+                                  dict(text=sup, key=K, size=58, t0=ts[1], dy=-46, gb=3),
+                                  dict(text="=", key=K, size=84, t0=ts[2], rgb=GHOST, gb=22)], left - 150, ROW_Y + 30, t,
                            align="r", a_mul=show * a_p, rid="f2.prefix" if sup == "3" else "f3.prefix")
         for k in range(n):
             cx = x0 + k * (BW + OPW)
@@ -192,7 +192,7 @@ class A6Overlays:
         for k in range(cnt):
             fillk = 1.0 if done[k] else (clamp(prog_sel * 3) if sel == k else 0.0)
             dpx = 960.0 + (k - (cnt - 1) / 2) * 44
-            op = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2.4, Color=sk(BONE)); op.setAlphaf(0.7 * show)
+            op = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2.4, Color=sk(BONE)); op.setAlphaf(0.7 * show * clamp((t - reveal[0] + 0.1) * 2.5))
             ctx.c.drawCircle(dpx, 720.0, 11, op)
             if fillk > 0.01:
                 fp = skia.Paint(AntiAlias=True, Color=sk(ACC)); fp.setAlphaf(show * fillk); ctx.c.drawCircle(dpx, 720.0, 11 * fillk, fp)
