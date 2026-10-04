@@ -192,17 +192,35 @@ class A6Overlays:
         a = env * window(t, C("nfac") - 0.3, C("rect") - 0.45, 0.5, 0.5)
         if a <= 0.01: return
         xs = [960 - 3 * (BW * 0.55 + 30) + k * (BW * 0.55 + 30) for k in range(7)]
+        # f5 counting pass: 1, 2, 3, ..., n-1, n tick under the boxes (whole numbers), then the row dims at "Roots"
+        tc0 = S("f5") + 0.05
+        cnt_t = {0: tc0, 1: tc0 + 0.5, 2: tc0 + 1.0, 4: tc0 + 1.7, 5: tc0 + 2.0, 6: tc0 + 2.0}
+        cnt_lab = {0: "1", 1: "2", 2: "3", 4: "n−1", 5: "n"}
+        dim_row = 1.0 - 0.62 * prog(t, w("f5", "roots") - 0.1, 0.6, smooth)
         for k, xx in enumerate(xs):
             if k == 3:
-                draw_text(ctx, "…", xx, ROW_Y + 30, K, 90, GHOST, alpha=a, align="c", reg=False)
+                draw_text(ctx, "…", xx, ROW_Y + 30, K, 90, GHOST, alpha=a * dim_row, align="c", reg=False)
             else:
-                self.box(ctx, xx, ROW_Y, BW * 0.55, BH * 0.55, "x", t, alpha=a * min(1.0, out_back(clamp((t - C("nfac") - 0.1 * k) / 0.4))), size=52,
-                         breathe=0.2 * pulse(t + 0.31 * k, 2.0))
+                kk = 5 if k == 6 else k
+                tk = cnt_t.get(kk)
+                hl_c = 0.0
+                if tk is not None:
+                    hl_c = math.exp(-((t - tk - 0.12) / 0.22) ** 2) * (1.0 - prog(t, w("f5", "roots") - 0.1, 0.4, smooth))
+                self.box(ctx, xx, ROW_Y, BW * 0.55, BH * 0.55, "x", t, alpha=a * dim_row * min(1.0, out_back(clamp((t - C("nfac") - 0.1 * k) / 0.4))), size=52,
+                         hl=0.9 * hl_c, breathe=0.2 * pulse(t + 0.31 * k, 2.0) * (1.0 - hl_c))
+                if k in (0, 1, 2, 4, 6):
+                    lk = {0: "1", 1: "2", 2: "3", 4: "n−1", 6: "n"}[k]
+                    tt_ = cnt_t[kk if k != 6 else 5]
+                    pn = out_back(clamp((t - tt_) / 0.35)) * (1.0 - prog(t, w("f5", "roots") - 0.1, 0.4, smooth))
+                    if pn > 0.01 and a > 0.2:
+                        draw_text(ctx, lk, xx, ROW_Y + BH * 0.55 / 2 + 62 - (1 - pn) * 16, "mono_sb", 34, ACC, alpha=a * min(1.0, pn * 1.6), align="c", glow=0.4, reg=False)
         pb = prog(t, w("f4", "n", 0) + 0.2, 0.5, out_cubic)
         if pb > 0.01:
             bp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.0, StrokeCap=skia.Paint.kRound_Cap, Color=sk(BONE)); bp.setAlphaf(0.8 * a)
             p = skia.Path(); p.moveTo(xs[0] - 50, ROW_Y - 70); p.lineTo(xs[0] - 50, ROW_Y - 90)
-            p.lineTo(xs[0] - 50 + (xs[-1] - xs[0] + 100) * pb, ROW_Y - 90); ctx.c.drawPath(p, bp)
+            p.lineTo(xs[0] - 50 + (xs[-1] - xs[0] + 100) * pb, ROW_Y - 90)
+            if pb > 0.97: p.lineTo(xs[-1] + 50, ROW_Y - 70)
+            ctx.c.drawPath(p, bp)
             draw_text(ctx, "n  boxes", 960, ROW_Y - 116, "mono_sb", 28, BONE, alpha=a * pb, align="c", tracking=3, rid="f4.n")
         tt = w("f4", "choices")
         self.tokrow(ctx, [dict(text="n", key="math_i", size=112, t0=tt, rgb=ACC, glow=0.5 + 0.2 * pulse(t, 1.8)),
@@ -214,10 +232,17 @@ class A6Overlays:
         a5 = env * window(t, S("f5"), C("rect") - 0.5, 0.4, 0.5)
         if a5 > 0.01:
             self.label(ctx, "WHOLE n ONLY", 960, 820, t, S("f5") + 0.1, alpha=0.8 * a5 * (0.8 + 0.2 * pulse(t, 1.6)), size=30, align="c", rgb=ACC, rid="f5.tag")
+            # the limit: a dashed boundary draws on beneath the ghost examples while they drift (the claim stops here)
+            pl = prog(t, w("f5", "roots"), 2.6, in_out_cubic)
+            if pl > 0.01:
+                dp_ = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.0, StrokeCap=skia.Paint.kRound_Cap, Color=sk(GHOST),
+                                 PathEffect=skia.DashPathEffect.Make([14, 10], -t * 40.0))
+                dp_.setAlphaf(0.75 * a5)
+                q = skia.Path(); q.moveTo(960 - 330 * pl, 946); q.lineTo(960 + 330 * pl, 946); ctx.c.drawPath(q, dp_)
             self.tokrow(ctx, [dict(text="√x", key="math_r", size=64, t0=w("f5", "roots"), rgb=GHOST),
-                              dict(text="·", key=K, size=64, t0=w("f5", "roots") + 0.2, rgb=GHOST),
+                              dict(text=",", key=K, size=64, t0=w("f5", "roots") + 0.2, rgb=GHOST, gb=10),
                               dict(text="x", key="math_i", size=64, t0=w("f5", "fractions"), rgb=GHOST, gb=10),
-                              dict(text="π", key="math_r", size=40, t0=w("f5", "fractions"), rgb=GHOST, dy=-30, gb=3),
+                              dict(text="2/3", key="math_r", size=40, t0=w("f5", "fractions"), rgb=GHOST, dy=-30, gb=3),
                               dict(text="?", key="disp_xb", size=64, t0=w("f5", "another") + 0.2, rgb=GHOST, gb=30)], 960.0, 900.0, t, align="c", a_mul=a5, rid="f5.ghost")
 
     # the bridge: a rectangle whose two sides are nudged; calm right-hand zone for the end screen

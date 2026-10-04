@@ -39,9 +39,9 @@ class A3Overlays:
     def a3_table(self, ctx, t, env):
         comp = prog(t, C("tenth") - 0.5, 0.6, in_out_cubic)
         x1, x2 = 1420.0, 1470.0
-        hy = lerp(222.0, 208.0, comp)
+        hy = lerp(222.0, 196.0, comp)
         sz = lerp(58.0, 44.0, comp)
-        rows_y = [lerp(318.0, 268.0, comp), lerp(408.0, 330.0, comp), lerp(498.0, 392.0, comp)]
+        rows_y = [lerp(318.0, 264.0, comp), lerp(408.0, 338.0, comp), lerp(498.0, 412.0, comp)]
         dim = 1.0 - 0.45 * prog(t, C("tenth") - 0.3, 0.5, smooth) + 0.45 * prog(t, C("twelve") - 0.1, 0.5, smooth)
         self.label(ctx, "NUDGE", x1, hy, t, S("c1"), alpha=0.62 * env * dim, size=22, align="r", rid="table.h1")
         self.label(ctx, "GAIN ÷ NUDGE", x2, hy, t, S("c1") + 0.1, alpha=0.62 * env * dim, size=22, align="l", rid="table.h2")
@@ -58,7 +58,7 @@ class A3Overlays:
         # final row: nudge -> 0 gives 12
         p4 = out_expo(clamp((t - C("twelve")) / 0.55))
         if p4 > 0:
-            y4 = 458.0
+            y4 = 494.0
             a4 = env * min(1.0, p4 * 1.6)
             draw_text(ctx, "→ 0", x1, y4 + (1 - p4) * 28, K, 46, ACC, alpha=a4, align="r", blur=(1 - p4) * 4, rid="table.final.nudge")
             draw_text(ctx, "12", x2, y4 + (1 - p4) * 28, K, 64, ACC, alpha=a4, glow=0.8, blur=(1 - p4) * 4, rid="table.final")

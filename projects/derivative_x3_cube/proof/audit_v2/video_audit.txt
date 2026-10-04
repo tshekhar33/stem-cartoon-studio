@@ -1,0 +1,30 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '228.366667', 'nb_frames': '6851'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 4
+  lavfi.freezedetect.freeze_start: 191.967
+  lavfi.freezedetect.freeze_duration: 2.43333
+  lavfi.freezedetect.freeze_start: 203.6
+  lavfi.freezedetect.freeze_duration: 2.66667
+  lavfi.freezedetect.freeze_start: 206.267
+  lavfi.freezedetect.freeze_duration: 4.3
+  lavfi.freezedetect.freeze_start: 211.033
+  lavfi.freezedetect.freeze_duration: 2
+frames decoded 6851; motion density mean 0.288 median 0.131 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.033): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 15 of 48
+  vol         2.94s  pre 0.09  post 0.09
+  hund        6.16s  pre 0.12  post 0.13
+  count      11.77s  pre 0.12  post 0.14
+  not6       19.29s  pre 0.13  post 0.14
+  miss       47.13s  pre 0.12  post 0.11
+  speckh     94.08s  pre 0.20  post 0.12
+  same12    123.07s  pre 0.23  post 0.10
+  t1        130.50s  pre 0.11  post 0.13
+  div       142.39s  pre 0.21  post 0.12
+  gone      148.88s  pre 0.13  post 0.12
+  same      167.56s  pre 0.17  post 0.11
+  at3       169.29s  pre 0.11  post 0.07
+  three_fac  183.62s  pre 0.30  post 0.02
+  four_fac  194.56s  pre 0.08  post 0.06
+  nfac      200.04s  pre 0.30  post 0.14

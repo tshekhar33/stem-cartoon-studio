@@ -49,11 +49,23 @@ class Film(Common, HookOverlays, A1Overlays, A2Overlays, A3Overlays, A4Overlays,
     def _cache_bw(self):
         self._bw = self._blur_windows(); return self._bw
 
+    # ------------------------------------------------------------------ impact punches (the editor's "hit" on the sentence that lands)
+    PUNCH_CUES = ("not6", "miss", "speckh", "same12", "t1", "div", "gone", "same", "at3", "three_fac", "four_fac", "nfac")
+
+    def punch(self, t):
+        """0..1: 40 ms attack, ~0.2 s decay after each landing cue. Drives a 2.2% camera punch-in, bloom swell and a chroma burst."""
+        v = 0.0
+        for k in self.PUNCH_CUES:
+            dt = t - C(k)
+            if 0.0 <= dt < 1.4: v += clamp(dt / 0.04) * math.exp(-dt / 0.2)
+        return min(1.0, v)
+
     def bloom(self, t):
-        return (1.0, 1.0)
+        p = self.punch(t)
+        return (1.0 + 0.9 * p, 1.0 + 1.3 * p)
 
     def post_params(self, t):
-        return dict(grain=0.018, chroma=0.9)
+        return dict(grain=0.018, chroma=0.9 + 2.0 * self.punch(t))
 
     # ------------------------------------------------------------------ director's timeline
     def _tracks(self):
@@ -143,7 +155,7 @@ class Film(Common, HookOverlays, A1Overlays, A2Overlays, A3Overlays, A4Overlays,
         breath = 1.4 * math.sin(2 * math.pi * t / 6.0)
         tg = self.cam_target(t)
         return Camera(target=tuple(float(x) for x in tg), az=float(self.cam_az(t)) + breath, el=float(self.cam_el(t)),
-                      dist=float(self.cam_dist(t)), focal=FOCAL,
+                      dist=float(self.cam_dist(t)) * (1.0 - 0.022 * self.punch(t)), focal=FOCAL,
                       center=(float(self.cam_cx(t)), float(self.cam_cy(t))))
 
     # ------------------------------------------------------------------ world objects

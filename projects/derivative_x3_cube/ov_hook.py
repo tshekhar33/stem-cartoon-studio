@@ -70,18 +70,18 @@ class HookOverlays:
 
     def draw_three_six(self, ctx, t):
         t3 = C.start("h5") + 0.05; t6 = C.word_time("h5", "six") - 0.05
-        a = window(t, t3, C.word_time("h5", "derivative") - 0.08, 0.01, 0.28)
+        a = window(t, t3, C.word_time("h5", "derivative") - 0.34, 0.01, 0.28)
         if a < 0.01: return
         p3 = out_expo(clamp((t - t3) / 0.35))
-        draw_text(ctx, "3", 96, 648 + (1 - p3) * 70, "disp_xb", 168, ACC, alpha=a * p3, glow=0.6, rid="count.3")
-        self.label(ctx, "FACES", 100, 706, t, t3 + 0.1, alpha=0.70 * a, rid="count.label")
+        draw_text(ctx, "3", 96, 668 + (1 - p3) * 70, "disp_xb", 168, ACC, alpha=a * p3, glow=0.6, rid="count.3")
+        self.label(ctx, "FACES", 100, 726, t, t3 + 0.1, alpha=0.70 * a, rid="count.label")
         p6 = out_expo(clamp((t - t6) / 0.35))
         if p6 > 0:
-            draw_text(ctx, "6", 330, 648 + (1 - p6) * 70, "disp_xb", 168, GHOST, alpha=0.55 * a * p6, rid="count.6")
+            draw_text(ctx, "6", 330, 668 + (1 - p6) * 70, "disp_xb", 168, GHOST, alpha=0.55 * a * p6, rid="count.6")
             ps = prog(t, t6 + 0.18, 0.28, out_cubic)
             if ps > 0:
                 sp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=7, StrokeCap=skia.Paint.kRound_Cap, Color=sk(BONE))
-                sp.setAlphaf(0.95 * a); path = skia.Path(); path.moveTo(318, 668); path.lineTo(318 + 98 * ps, 668 - 112 * ps)
+                sp.setAlphaf(0.95 * a); path = skia.Path(); path.moveTo(318, 688); path.lineTo(318 + 98 * ps, 688 - 112 * ps)
                 ctx.c.drawPath(path, sp)
 
     # ---- title equation  d/dx x^3 = 3x^2, built from the slabs' light
