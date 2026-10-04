@@ -131,8 +131,8 @@
       ],
       "focus_device": "spotlight-isolation (non-focus to 14-35%) + accent bloom",
       "composition": "one 3D object with a persistent ledger beside it",
-      "approved_master": "pending: renders/derivative_x3_cube_v1/ (not yet rendered at this commit)",
-      "approval_source": "first build, work in progress; master not yet validated (see projects/derivative_x3_cube/FINAL-QA-REPORT.md when present); creative acceptance pending user review"
+      "approved_master": "renders/derivative_x3_cube_v1/x3_cube_upload_master_v1.mp4 (archival, git-ignored); review copy renders/derivative_x3_cube_v1/x3_cube_review_1080p_crf22_v1.mp4",
+      "approval_source": "first build; technical gates in projects/derivative_x3_cube/FINAL-QA-REPORT.md; narration not recorded (sound-design-only master); creative acceptance pending user review"
     }
   ]
 }
