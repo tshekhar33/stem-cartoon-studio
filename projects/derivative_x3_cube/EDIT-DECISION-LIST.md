@@ -9,7 +9,7 @@
 | 1:50–2:04 | A3b objection | grown from the centre, six faces move half as far: same 0.12, same 12 | translucent cube, six slabs, outward arrows | total volume | x-ray cube | `SAME 12` | glass saturation over the cube |
 | 2:05–2:38 | A4 any cube | slabs, rods, speck peel off; the algebra grows from them; only 3x² survives | exploded 3D view; one persistent ledger (`ΔV = …` → `ΔV/dx = …`); survivor flies into the title | 3x² as the three faces' area | cube + plates, not-to-scale tag | reassembled cube with x² on three faces; title glows | framing of exploded assembly; token crowding |
 | 2:39–2:57 | A5 graph | volume against side: slope at 2 is 12; at 3 is 27; slope follows the slabs | V = x³ trim-path, extended tangent, rise/run, slope = slabs counters | 12 and 27 | cube lower-left, graph panel wipes in | `27 = 27` | cube growth vs readout lane |
-| 2:58–3:33 | A6 counting | which factor takes the nudge? x³ → 3x², x⁴ → 4x³, any whole n → n·xⁿ⁻¹; honest limit | boxes with a travelling dx chip, braces, tally dots | the count of choices | empty stage | `n · xⁿ⁻¹`, whole-n tag | chip vs operator overlap |
+| 2:58–3:33 | A6 counting | which factor takes the nudge? x³ → 3x², x⁴ → 4x³, any whole n → n·xⁿ⁻¹; honest limit | boxes with a travelling dx chip, braces, tally dots, a 1-2-3…n counting pass, a dashed "whole n" boundary under ghost examples | the count of choices | empty stage | `n · xⁿ⁻¹`, whole-n tag | chip vs operator overlap |
 | 3:34–3:48 | Bridge + end screen | two lengths grow at once: which adds more area? | rectangle u × v with du, dv strips pulsing; right zone calm | which strip adds more | boxes merge | rectangle breathing through the 9 s end hold | end-screen zone must stay empty |
 
 ## Transition grammar
@@ -18,6 +18,8 @@
 - **Transform:** dimension label "2" → "x" in place; slab → exploded plate (same body, 3D translate); boxes → rectangle (scale-in).
 - **Move/path:** copy-fly of labels into ledger tokens (non-intersecting arcs); survivor `3x²` flies into the title equation.
 - **Indicate:** accent glow, inner edge glow, spotlight isolation (others to 14–35%).
+- **Impact:** twelve landing sentences get a 2.2% camera punch-in, bloom swell and a chroma burst (40 ms attack, ~0.2 s decay).
+- **Hold motion (spec rule 18):** resolved Act 6 holds carry a specular band sweeping across the boxes (clipped to their outlines; closed 1.9–2.0 s cycle).
 - **Dim/remove:** ghost bone + dissolve to dust; scrim behind text zones.
 - **Zoom/crop:** macro dolly (zoom = local), pull-back (zoom = global).
 

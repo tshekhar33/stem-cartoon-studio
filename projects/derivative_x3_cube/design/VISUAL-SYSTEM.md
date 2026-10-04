@@ -59,6 +59,7 @@ No text on rounded cards or pills. Open typography only; enclosing shapes appear
 | LEDGER | equations | x 1130–1824, y 220–760 | calculations and derivation | one persistent equation lineage | atomic swap to GRAPH |
 | GRAPH | plot | x 1020–1824, y 150–800 | V(x), tangent, slope triangle | axes, curve, point, tangent | retires fully before the counting boxes |
 | CALLOUT | local | ≤ 230 px from target | dimension labels | mono labels with leaders | retire with their owner |
+| COUNT STAGE | boxes | x 480–1440, y 300–960 (Act 6 only; stage is empty of geometry) | `x³ =` prefix, factor boxes, dx chip, braces, tally dots, n·xⁿ⁻¹, whole-n tag | centred rows at y 450 / 720 / 820 / 900; no inherited geometry | retires before the rectangle bridge (left-centre) |
 | END RESERVE | none | x 1130–1824, y 160–840 | YouTube end screen | empty | — |
 
 ## Figure–explanation contract
@@ -78,7 +79,7 @@ No text on rounded cards or pills. Open typography only; enclosing shapes appear
 
 ## Motion on holds
 
-Every hold longer than 0.75 s carries a closed, non-destructive cycle that never moves the reading target: ±2.5° camera orbit breathing (6 s), emissive pulse (1.6 s), "?" breathing, a specular band that crosses the cube every 7 s. No composition is identical for more than 1.4 s.
+Every hold longer than 0.75 s carries a closed, non-destructive cycle that never moves the reading target: ±2.5° camera orbit breathing (6 s), emissive pulse (1.6 s), "?" breathing, a specular band that crosses the cube every 7 s. In Act 6 (no cube) the same idea runs on the factor boxes: a band sweeps across them, clipped to their outlines, every 1.9–2.0 s. Twelve landing sentences also take a 2.2% camera punch-in with bloom swell and a chroma burst. No composition is identical for more than 1.4 s (checked with freezedetect on the delivered file).
 
 ## Perceptual checks
 
