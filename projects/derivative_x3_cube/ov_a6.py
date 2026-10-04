@@ -34,6 +34,23 @@ class A6Overlays:
         if label: draw_text(ctx, label, cx, cy + size * 0.30, "math_i", size, lerpc(BONE, ACC_LIT, hl), alpha=alpha, align="c", glow=0.5 * hl, reg=False)
         if rid and alpha > 0.35: ctx.reg(rid, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, "box")
 
+    def box_sweep(self, ctx, t, rects, a, period=1.9, phase=0.0):
+        """closed motion cycle on a resolved hold: a soft specular band sweeps across the boxes, clipped to their outlines (reading targets stay put)."""
+        if a <= 0.01 or not rects: return
+        xl = min(r[0] for r in rects); xr = max(r[0] + r[2] for r in rects)
+        yt = min(r[1] for r in rects); yb = max(r[1] + r[3] for r in rects)
+        u = ((t + phase) % period) / period
+        span = (xr - xl) + 320.0
+        cx = xl - 160.0 + span * in_out_cubic(clamp(u * 1.25))
+        for surf, amp in ((ctx.c, 0.24), (ctx.g, 0.26)):
+            surf.save()
+            clip = skia.Path()
+            for (x, y, w_, h_) in rects: clip.addRoundRect(skia.Rect.MakeXYWH(x, y, w_, h_), 16, 16)
+            surf.clipPath(clip, doAntiAlias=True)
+            sh = skia.GradientShader.MakeLinear([(cx - 90, yb), (cx + 90, yt)], [sk(BONE, 0.0), sk(BONE, amp * a), sk(BONE, 0.0)], [0.0, 0.5, 1.0])
+            surf.drawRect(skia.Rect.MakeLTRB(xl - 4, yt - 4, xr + 4, yb + 4), skia.Paint(Shader=sh))
+            surf.restore()
+
     def brace(self, ctx, x0, x1, y, a, label, rgb=ACC):
         if a <= 0.01: return
         bp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.0, StrokeCap=skia.Paint.kRound_Cap, Color=sk(rgb)); bp.setAlphaf(0.9 * a)
@@ -159,6 +176,10 @@ class A6Overlays:
                 po = clamp((t - times_op[k]) / 0.3)
                 draw_text(ctx, "×", cx + (BW + OPW) / 2, ROW_Y + 22, K, 64, GHOST, alpha=show * po * min(1.0, max(0.0, pin)), align="c", reg=False)
         self.chip(ctx, t, keys, show)
+        if sel < 0:
+            rects = [(x0 + k * (BW + OPW) - BW / 2, ROW_Y - BH / 2, BW, BH) for k in range(n)
+                     if t >= reveal[k] + 0.5 and (k < 3 or n4 > 0.9)]
+            self.box_sweep(ctx, t, rects, show, period=1.9)
         if sel >= 0:
             others = [k for k in range(n) if k != sel]
             lab_a = show * clamp(prog_sel * 6)
@@ -214,6 +235,8 @@ class A6Overlays:
                     pn = out_back(clamp((t - tt_) / 0.35)) * (1.0 - prog(t, w("f5", "roots") - 0.1, 0.4, smooth))
                     if pn > 0.01 and a > 0.2:
                         draw_text(ctx, lk, xx, ROW_Y + BH * 0.55 / 2 + 62 - (1 - pn) * 16, "mono_sb", 34, ACC, alpha=a * min(1.0, pn * 1.6), align="c", glow=0.4, reg=False)
+        rects = [(xx - BW * 0.55 / 2, ROW_Y - BH * 0.55 / 2, BW * 0.55, BH * 0.55) for k, xx in enumerate(xs) if k != 3]
+        self.box_sweep(ctx, t, rects, a * max(dim_row, 0.9) * clamp((t - C("nfac") - 0.9) * 2.0), period=2.0, phase=0.5)
         pb = prog(t, w("f4", "n", 0) + 0.2, 0.5, out_cubic)
         if pb > 0.01:
             bp = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.0, StrokeCap=skia.Paint.kRound_Cap, Color=sk(BONE)); bp.setAlphaf(0.8 * a)
