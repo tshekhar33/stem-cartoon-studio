@@ -10,7 +10,7 @@ from film_base import *
 from mograph.camera import Camera
 
 VAR = os.environ.get("COVER", "A")
-T_REF = {"A": 20.7, "B": 130.4, "C": 20.7}[VAR]
+T_REF = {"A": C("not6") + 1.4, "B": S("d2") + 2.5, "C": C("not6") + 1.4}[VAR]   # cue-relative, survives re-timing
 
 
 class Film(MainFilm):
