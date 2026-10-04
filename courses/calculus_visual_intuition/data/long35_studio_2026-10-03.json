@@ -1,0 +1,247 @@
+[
+ {
+  "video": "This Visualization Makes Calculus Click",
+  "ctr": 6.0,
+  "apv": 47.8,
+  "impr": 2786431,
+  "lane": "calc"
+ },
+ {
+  "video": "Why This Visual Calculus Clicks More Than ANY Lecture",
+  "ctr": 5.3,
+  "apv": 32.8,
+  "impr": 409079,
+  "lane": "calc"
+ },
+ {
+  "video": "Insane 3-Second Trick to Instantly Square ANY Number",
+  "ctr": 2.6,
+  "apv": 28.3,
+  "impr": 561944,
+  "lane": "trick"
+ },
+ {
+  "video": "How Some Random Shapes Changed Ancient Math",
+  "ctr": 0.6,
+  "apv": 32.6,
+  "impr": 51805,
+  "lane": "other"
+ },
+ {
+  "video": "Square ANY Number in 3 Seconds",
+  "ctr": 5.1,
+  "apv": 23.2,
+  "impr": 41664,
+  "lane": "trick"
+ },
+ {
+  "video": "Why Integrals Are More Than Just Area...",
+  "ctr": 5.3,
+  "apv": 44.5,
+  "impr": 36174,
+  "lane": "calc"
+ },
+ {
+  "video": "Cube Root ANY Number in 3 Seconds",
+  "ctr": 3.7,
+  "apv": 28.1,
+  "impr": 34743,
+  "lane": "trick"
+ },
+ {
+  "video": "Why Integrals Are More Than Just Area?",
+  "ctr": 3.9,
+  "apv": 29.7,
+  "impr": 32404,
+  "lane": "calc"
+ },
+ {
+  "video": "This is how they outsmart you in calculations",
+  "ctr": 3.0,
+  "apv": 20.4,
+  "impr": 31344,
+  "lane": "trick"
+ },
+ {
+  "video": "This Can’t be Real",
+  "ctr": 3.0,
+  "apv": 40.6,
+  "impr": 30852,
+  "lane": "unclear"
+ },
+ {
+  "video": "The Function Is Actually a Machinery",
+  "ctr": 5.4,
+  "apv": 33.5,
+  "impr": 29268,
+  "lane": "calc"
+ },
+ {
+  "video": "Why The Slope and Area Connected",
+  "ctr": 4.4,
+  "apv": 34.9,
+  "impr": 21750,
+  "lane": "calc"
+ },
+ {
+  "video": "All Calculus Concepts Unwrapped",
+  "ctr": 2.6,
+  "apv": 28.4,
+  "impr": 21213,
+  "lane": "calc"
+ },
+ {
+  "video": "This One Theorem Connects All of Calculus",
+  "ctr": 4.4,
+  "apv": 53.0,
+  "impr": 18537,
+  "lane": "calc"
+ },
+ {
+  "video": "Why Isn’t a Cone Exactly 1/2 of a Cylinder",
+  "ctr": 3.0,
+  "apv": 30.6,
+  "impr": 17506,
+  "lane": "calc"
+ },
+ {
+  "video": "You Can Rebuild All of Trig From This One Circle",
+  "ctr": 3.6,
+  "apv": 41.8,
+  "impr": 17092,
+  "lane": "other"
+ },
+ {
+  "video": "Cube Any 2-Digit Number Instantly",
+  "ctr": 3.7,
+  "apv": 24.8,
+  "impr": 14843,
+  "lane": "trick"
+ },
+ {
+  "video": "0.999 Is Not Less Than 1",
+  "ctr": 2.6,
+  "apv": 42.3,
+  "impr": 13919,
+  "lane": "calc"
+ },
+ {
+  "video": "99% don’t Know this Multiplication Trick",
+  "ctr": 4.2,
+  "apv": 23.5,
+  "impr": 13900,
+  "lane": "trick"
+ },
+ {
+  "video": "How Can You Measure Speed at One Exact Instant",
+  "ctr": 3.1,
+  "apv": 40.8,
+  "impr": 13899,
+  "lane": "calc"
+ },
+ {
+  "video": "You Understand Limits Until This Broken Graph Appears",
+  "ctr": 1.5,
+  "apv": 25.1,
+  "impr": 11951,
+  "lane": "calc"
+ },
+ {
+  "video": "Do Not Consider Circle as Circle",
+  "ctr": 3.2,
+  "apv": 38.8,
+  "impr": 10184,
+  "lane": "calc"
+ },
+ {
+  "video": "Why Your Calculus Teacher Lied About 1^inf",
+  "ctr": 2.4,
+  "apv": 24.1,
+  "impr": 9793,
+  "lane": "calc"
+ },
+ {
+  "video": "This One Algebra Error Destroys the Entire Derivative",
+  "ctr": 4.8,
+  "apv": 32.0,
+  "impr": 9745,
+  "lane": "calc"
+ },
+ {
+  "video": "Why Everyone Talking About This Vortex",
+  "ctr": 2.9,
+  "apv": 31.7,
+  "impr": 9589,
+  "lane": "other"
+ },
+ {
+  "video": "But WHY Even Log Needed",
+  "ctr": 5.1,
+  "apv": 49.6,
+  "impr": 9513,
+  "lane": "calc"
+ },
+ {
+  "video": "Indian Railways General Rules Chapter-1",
+  "ctr": 6.6,
+  "apv": 33.1,
+  "impr": 8575,
+  "lane": "other"
+ },
+ {
+  "video": "How a Matrix Decides Where Space Moves",
+  "ctr": 5.8,
+  "apv": 29.4,
+  "impr": 7736,
+  "lane": "other"
+ },
+ {
+  "video": "Stop Solving Math the Normal Way",
+  "ctr": 2.1,
+  "apv": 35.5,
+  "impr": 7653,
+  "lane": "trick"
+ },
+ {
+  "video": "Where Does the n! in Taylor Series Come From",
+  "ctr": 2.6,
+  "apv": 21.8,
+  "impr": 7490,
+  "lane": "calc"
+ },
+ {
+  "video": "The Last Millimeter of Maxwell’s Equations",
+  "ctr": 2.4,
+  "apv": 28.3,
+  "impr": 6648,
+  "lane": "other"
+ },
+ {
+  "video": "This Hidden Identity Solves Radicals",
+  "ctr": 2.8,
+  "apv": 41.9,
+  "impr": 6167,
+  "lane": "trick"
+ },
+ {
+  "video": "This Ruler Can Multiply Without Multiplying",
+  "ctr": 4.1,
+  "apv": 32.1,
+  "impr": 5437,
+  "lane": "trick"
+ },
+ {
+  "video": "Square Root ANY Number in 3 Second",
+  "ctr": 4.8,
+  "apv": 24.7,
+  "impr": 5278,
+  "lane": "trick"
+ },
+ {
+  "video": "This Will Blow Your Mind Visual Math",
+  "ctr": 2.7,
+  "apv": 51.1,
+  "impr": 5068,
+  "lane": "unclear"
+ }
+]

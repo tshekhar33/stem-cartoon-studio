@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Lint video titles (and title/thumbnail word overlap) against the Channel Growth Playbook gates.
+
+Rules checked (CHANNEL_GROWTH_PLAYBOOK.md, section 3, and the Growth Plan doc):
+  - long-video title is 40-60 characters (shorter is a WARN: the playbook's own examples are shorter)
+  - no emoji, hashtags, "99%", teacher-blame phrases, or banned script phrases
+  - no shouting capitals (any all-caps word of 3+ letters)
+  - the title must not repeat words that appear on the thumbnail
+Not checkable here: invented/misspelled words, "read aloud once", and whether the video proves the claim.
+Those remain manual gates.
+
+Usage: python3 title_lint.py            # lints the built-in candidate list
+"""
+import re
+import sys
+
+BANNED = [
+    "have you ever wondered", "let's dive in", "today we'll explore", "boom", "poof",
+    "watch closely", "mind-blowing", "insane", "literally", "this changes everything",
+    "but here's the thing", "teachers lied", "teacher lied", "no one told you",
+    "never teach", "tap below", "satisfying", "flummox", "99%",
+]
+STOP = {"the", "a", "an", "of", "to", "is", "are", "in", "on", "and", "or", "it", "its", "with", "for", "not", "than", "as", "at", "by", "how", "why", "what"}
+EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF]")
+
+
+def words(s):
+    """Alphabetic words of 3+ letters (digits and bare symbols are ignored on purpose)."""
+    return {w for w in re.findall(r"[A-Za-z]{3,}", s.lower()) if w not in STOP}
+
+
+def lint(title, thumb=""):
+    notes, level = [], "PASS"
+
+    def bump(l, msg):
+        nonlocal level
+        notes.append(msg)
+        if l == "FAIL" or (l == "WARN" and level == "PASS"):
+            level = l
+
+    n = len(title)
+    if n > 60:
+        bump("FAIL", f"{n} chars (>60)")
+    elif n < 40:
+        bump("WARN", f"{n} chars (<40)")
+    if EMOJI.search(title):
+        bump("FAIL", "emoji")
+    if "#" in title:
+        bump("FAIL", "hashtag")
+    low = title.lower()
+    for b in BANNED:
+        if b in low:
+            bump("FAIL", f'banned phrase "{b}"')
+    for w in re.findall(r"[A-Za-z]{3,}", title):
+        if w.isupper():
+            bump("FAIL", f'shouting capitals "{w}"')
+    overlap = words(title) & words(thumb)
+    if overlap:
+        bump("FAIL", "title repeats thumbnail words: " + ", ".join(sorted(overlap)))
+    if len(re.findall(r"[A-Za-z0-9½²³^/′']+", thumb)) > 3:
+        bump("FAIL", "thumbnail has more than 3 words/tokens")
+    return level, n, "; ".join(notes) or "ok"
+
+
+# (id, title, thumbnail text on the image; "" = no text)
+CANDIDATES = [
+    # --- course episodes proposed in COURSE-PLAN-v1.md
+    ("A1 x^3 (plan #7)", "Why the Derivative of x³ Is 3x²", ""),
+    ("A2 product rule", "The Product Rule's Wrong Answer Is the Piece We Throw Away", "u′v′"),
+    ("A3 chain rule", "Why the Chain Rule Multiplies Instead of Adds", ""),
+    ("A4 origin of e", "Why Infinite Compounding Doesn't Mean Infinite Money", "2.718"),
+    ("A5 ladder", "Why a Sliding Ladder's Top Falls Faster and Faster", "0.4 → 250"),
+    ("B1 0/0 (plan #6)", "Why 0/0 Can Be Any Number", "2  0  100"),
+    ("C1 half a t squared", "Why Falling Distance Grows With the Square of Time", "½ ?"),
+    ("C2 Taylor I", "How Do You Compute sin(x) With Only Plus and Times?", ""),
+    ("D1 stretch", "What a Derivative Does to the Number Line", ""),
+    # --- already in the Growth Plan's next-10 list (for comparison)
+    ("plan #1 IBP", "Integration by Parts Is One Rectangle", ""),
+    ("plan #2 i^i", "Why i^i Is a Real Number", "i^i = 0.2079"),
+    ("plan #3 1/x", "Why 1/x Breaks the Power Rule", ""),
+    ("plan #8 log", "What a Logarithm Actually Counts", "3"),
+    # --- published titles that the Growth Plan flags (current, as shown there)
+    ("old: speed at instant", "How Can You Measure Speed at One Exact Instant", ""),
+    ("old: hit", "This Visualization Makes Calculus Click \U0001F631", ""),
+    ("old: visual calculus", "Why This Visual Calculus Clicks More Than ANY Lecture Ever Did", ""),
+]
+
+if __name__ == "__main__":
+    w = max(len(c[0]) for c in CANDIDATES)
+    bad = 0
+    for cid, title, thumb in CANDIDATES:
+        level, n, msg = lint(title, thumb)
+        bad += level == "FAIL"
+        print(f"{level:4s} | {cid:{w}s} | {n:2d} | {title} | thumb='{thumb}' | {msg}")
+    print(f"\n{bad} FAIL, rest PASS/WARN. WARN <40 chars is advisory (see plan section 7, open question 3).")
+    sys.exit(0)
