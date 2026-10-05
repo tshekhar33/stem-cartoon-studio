@@ -1,0 +1,122 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 67.289,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Zero point nine nine nine, repeating forever, is exactly one.",
+      "start": 0.0,
+      "end": 3.708
+    },
+    {
+      "id": "h2",
+      "text": "Not almost one. Exactly one.",
+      "start": 3.958,
+      "end": 5.867
+    },
+    {
+      "id": "l1",
+      "text": "Most people bet it's a tiny bit smaller. I did too.",
+      "start": 6.317,
+      "end": 9.304
+    },
+    {
+      "id": "l2",
+      "text": "But one zoom settles it.",
+      "start": 9.604,
+      "end": 10.914
+    },
+    {
+      "id": "b1a",
+      "text": "If two numbers are different, there's a gap between them. So let's measure the gap.",
+      "start": 11.414,
+      "end": 15.406
+    },
+    {
+      "id": "b1b",
+      "text": "Zero point nine misses one by a tenth.",
+      "start": 15.706,
+      "end": 18.088
+    },
+    {
+      "id": "b1c",
+      "text": "Zero point nine nine, by a hundredth.",
+      "start": 18.338,
+      "end": 20.491
+    },
+    {
+      "id": "b1d",
+      "text": "Every new nine makes the gap ten times smaller.",
+      "start": 20.741,
+      "end": 23.162
+    },
+    {
+      "id": "b1e",
+      "text": "With nines that never stop, the gap is smaller than any number you can name. The only gap that small is zero.",
+      "start": 23.512,
+      "end": 29.798
+    },
+    {
+      "id": "r1",
+      "text": "Still think there's room in there? Try to squeeze a number in.",
+      "start": 30.698,
+      "end": 33.437
+    },
+    {
+      "id": "b2a",
+      "text": "Anything between them must start with zero point nine.",
+      "start": 33.837,
+      "end": 36.534
+    },
+    {
+      "id": "b2b",
+      "text": "The next digit has to be nine. And the next.",
+      "start": 36.784,
+      "end": 39.228
+    },
+    {
+      "id": "b2c",
+      "text": "Every digit is forced. You just wrote zero point nine repeating again.",
+      "start": 39.478,
+      "end": 43.399
+    },
+    {
+      "id": "r2",
+      "text": "And you can check this in three seconds.",
+      "start": 44.299,
+      "end": 46.113
+    },
+    {
+      "id": "b3a",
+      "text": "One third is zero point three, repeating.",
+      "start": 46.513,
+      "end": 48.774
+    },
+    {
+      "id": "b3b",
+      "text": "Multiply both sides by three.",
+      "start": 49.074,
+      "end": 50.807
+    },
+    {
+      "id": "b3c",
+      "text": "Three thirds is one. Three times zero point three repeating is zero point nine repeating.",
+      "start": 51.107,
+      "end": 56.552
+    },
+    {
+      "id": "c1",
+      "text": "So in the real numbers, it isn't creeping toward one. It's one, written a different way.",
+      "start": 57.452,
+      "end": 61.987
+    },
+    {
+      "id": "cta",
+      "text": "Follow. Next, the same zoom shows what a derivative really is.",
+      "start": 62.487,
+      "end": 66.089
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:03,958
+0.999…, repeating forever, is exactly one.
+
+2
+00:00:03,958 --> 00:00:06,117
+Not almost one. Exactly one.
+
+3
+00:00:06,317 --> 00:00:09,554
+Most people bet it's a tiny bit smaller. I did too.
+
+4
+00:00:09,604 --> 00:00:11,164
+But one zoom settles it.
+
+5
+00:00:11,414 --> 00:00:15,656
+If two numbers are different, there's a gap between them. So let's measure the gap.
+
+6
+00:00:15,706 --> 00:00:18,338
+0.9 misses one by a tenth.
+
+7
+00:00:18,338 --> 00:00:20,741
+0.99, by a hundredth.
+
+8
+00:00:20,741 --> 00:00:23,412
+Every new nine makes the gap ten times smaller.
+
+9
+00:00:23,512 --> 00:00:30,048
+With nines that never stop, the gap is smaller than any number you can name. The only gap that small is zero.
+
+10
+00:00:30,698 --> 00:00:33,687
+Still think there's room in there? Try to squeeze a number in.
+
+11
+00:00:33,837 --> 00:00:36,784
+Anything between them must start with 0.9.
+
+12
+00:00:36,784 --> 00:00:39,478
+The next digit has to be nine. And the next.
+
+13
+00:00:39,478 --> 00:00:43,649
+Every digit is forced. You just wrote 0.999… again.
+
+14
+00:00:44,299 --> 00:00:46,363
+And you can check this in three seconds.
+
+15
+00:00:46,513 --> 00:00:49,024
+One third (⅓) is 0.333…, repeating.
+
+16
+00:00:49,074 --> 00:00:51,057
+Multiply both sides by three.
+
+17
+00:00:51,107 --> 00:00:56,802
+Three thirds is one. Three times 0.333… is 0.999….
+
+18
+00:00:57,452 --> 00:01:02,237
+So in the real numbers, it isn't creeping toward one. It's one, written a different way.
+
+19
+00:01:02,487 --> 00:01:06,689
+Follow. Next, the same zoom shows what a derivative really is.
