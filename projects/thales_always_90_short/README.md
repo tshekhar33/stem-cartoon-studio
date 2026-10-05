@@ -2,7 +2,7 @@
 
 - **Format:** 59.8 s, 1080×1920, 30 fps.
 - **Style:** same studio style as the 0.999… Short.
-- **Voice:** Kokoro `am_michael` (male). Generated with `tools/make_narration.py --voice am_michael`.
+- **Voice:** Kokoro `af_heart` (v2, the 0.999… voice; v1 used `am_michael`). Generated with `tools/make_narration.py --voice am_michael`.
 - **Narration:** the script lives in the `LINES` list of `tools/make_narration.py`.
   Per-line timings are written to `audio/timeline.json`.
 - **Geometry:** everything is driven by θ = ∠POB. α = θ/2 and β = 90° − θ/2 are computed,
