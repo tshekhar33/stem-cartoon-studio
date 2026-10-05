@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:04,780
+Put this point anywhere on the circle. The angle is always ninety degrees.
+
+2
+00:00:04,780 --> 00:00:07,877
+Not roughly. Exactly. Every single time.
+
+3
+00:00:08,077 --> 00:00:12,742
+Most people memorize this. I only believed it after one extra line.
+
+4
+00:00:12,792 --> 00:00:13,860
+Here it is.
+
+5
+00:00:14,060 --> 00:00:15,931
+Connect the center to the point.
+
+6
+00:00:15,981 --> 00:00:21,204
+Every radius has the same length. So now we have two isosceles triangles.
+
+7
+00:00:21,254 --> 00:00:26,552
+Isosceles means two equal angles. Alpha and alpha. Beta and beta.
+
+8
+00:00:27,002 --> 00:00:29,189
+Now look at the whole big triangle.
+
+9
+00:00:29,289 --> 00:00:33,406
+Its angles are alpha, plus beta, plus alpha, plus beta.
+
+10
+00:00:33,456 --> 00:00:38,920
+Every triangle adds to one eighty. So two alpha plus two beta is one eighty.
+
+11
+00:00:38,970 --> 00:00:42,836
+Halve it. Alpha plus beta is ninety. And that is the corner.
+
+12
+00:00:43,386 --> 00:00:44,857
+Now drag the point.
+
+13
+00:00:44,957 --> 00:00:48,929
+Alpha grows, beta shrinks, but their sum never leaves ninety.
+
+14
+00:00:49,179 --> 00:00:53,591
+The only exception is the two ends, where there's no triangle at all.
+
+15
+00:00:53,841 --> 00:00:58,927
+Follow. Next, why every triangle adds to one eighty in the first place.
