@@ -52,11 +52,16 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--voices", required=True)
     ap.add_argument("--voice", default="am_michael")
-    ap.add_argument("--speed", type=float, default=1.05)
+    ap.add_argument("--speed", type=float, default=1.08)
+    ap.add_argument("--out", default=None, help="write narration+timeline here instead of audio/")
     args = ap.parse_args()
 
+    global AUDIO
+    if args.out: AUDIO = Path(args.out)
     kokoro = Kokoro(args.model, args.voices)
-    AUDIO.mkdir(exist_ok=True)
+    AUDIO.mkdir(parents=True, exist_ok=True)
+    if "+" in args.voice:  # blend: "am_fenrir+am_michael"
+        a, b = args.voice.split("+"); args.voice = (kokoro.get_voice_style(a) + kokoro.get_voice_style(b)) / 2
     chunks, timeline, t = [], [], LEAD_IN
     sr_out = None
     if LEAD_IN:
@@ -72,7 +77,7 @@ def main():
         t += dur + pause
     audio = np.concatenate(chunks)
     sf.write(AUDIO / "narration.wav", audio, sr_out)
-    meta = {"voice": args.voice, "speed": args.speed, "sample_rate": sr_out,
+    meta = {"voice": args.voice if isinstance(args.voice, str) else "blend", "speed": args.speed, "sample_rate": sr_out,
             "duration": round(len(audio) / sr_out, 3), "lines": timeline}
     (AUDIO / "timeline.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps({"duration": meta["duration"], "lines": len(timeline)}))

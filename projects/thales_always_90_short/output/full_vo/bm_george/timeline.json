@@ -1,0 +1,98 @@
+{
+  "voice": "bm_george",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 61.336,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Put this point anywhere on the circle. The angle is always ninety degrees.",
+      "start": 0.0,
+      "end": 4.674
+    },
+    {
+      "id": "h2",
+      "text": "Not roughly. Exactly. Every single time.",
+      "start": 4.924,
+      "end": 7.899
+    },
+    {
+      "id": "l1",
+      "text": "Most people memorize this. I only believed it after one extra line.",
+      "start": 8.349,
+      "end": 12.749
+    },
+    {
+      "id": "l2",
+      "text": "Here it is.",
+      "start": 13.049,
+      "end": 13.98
+    },
+    {
+      "id": "b1a",
+      "text": "Connect the center to the point.",
+      "start": 14.43,
+      "end": 16.407
+    },
+    {
+      "id": "b1b",
+      "text": "Every radius has the same length. So now we have two isosceles triangles.",
+      "start": 16.707,
+      "end": 21.813
+    },
+    {
+      "id": "b1c",
+      "text": "Isosceles means two equal angles. Alpha and alpha. Beta and beta.",
+      "start": 22.113,
+      "end": 27.212
+    },
+    {
+      "id": "r1",
+      "text": "Now look at the whole big triangle.",
+      "start": 27.912,
+      "end": 30.21
+    },
+    {
+      "id": "b2a",
+      "text": "Its angles are alpha, plus beta, plus alpha, plus beta.",
+      "start": 30.56,
+      "end": 34.352
+    },
+    {
+      "id": "b2b",
+      "text": "Every triangle adds to one eighty. So two alpha plus two beta is one eighty.",
+      "start": 34.652,
+      "end": 39.849
+    },
+    {
+      "id": "b2c",
+      "text": "Halve it. Alpha plus beta is ninety. And that is the corner.",
+      "start": 40.149,
+      "end": 44.043
+    },
+    {
+      "id": "r2",
+      "text": "Now drag the point.",
+      "start": 44.843,
+      "end": 46.287
+    },
+    {
+      "id": "b3",
+      "text": "Alpha grows, beta shrinks, but their sum never leaves ninety.",
+      "start": 46.637,
+      "end": 50.526
+    },
+    {
+      "id": "c1",
+      "text": "The only exception is the two ends, where there's no triangle at all.",
+      "start": 51.026,
+      "end": 55.185
+    },
+    {
+      "id": "cta",
+      "text": "Follow. Next, why every triangle adds to one eighty in the first place.",
+      "start": 55.685,
+      "end": 60.136
+    }
+  ]
+}
