@@ -1,0 +1,86 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 37.267,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "You pick a door. The host opens another one. Goat.",
+      "start": 0.0,
+      "end": 2.82
+    },
+    {
+      "id": "h2",
+      "text": "Should you switch? Most people say it doesn't matter.",
+      "start": 3.17,
+      "end": 5.621
+    },
+    {
+      "id": "l1",
+      "text": "They're wrong. Switching wins two out of three times.",
+      "start": 5.921,
+      "end": 8.53
+    },
+    {
+      "id": "b1a",
+      "text": "Your first pick wins one time in three.",
+      "start": 9.03,
+      "end": 10.996
+    },
+    {
+      "id": "b1b",
+      "text": "So the other two doors hold two thirds, together.",
+      "start": 11.246,
+      "end": 13.704
+    },
+    {
+      "id": "r1",
+      "text": "Now watch the host.",
+      "start": 14.104,
+      "end": 15.163
+    },
+    {
+      "id": "b2a",
+      "text": "He knows where the car is. He always opens a goat.",
+      "start": 15.463,
+      "end": 18.259
+    },
+    {
+      "id": "b2b",
+      "text": "That two thirds doesn't vanish. It slides onto the last door.",
+      "start": 18.509,
+      "end": 21.92
+    },
+    {
+      "id": "r2",
+      "text": "Still not sure? Make it a hundred doors.",
+      "start": 22.42,
+      "end": 24.539
+    },
+    {
+      "id": "b3a",
+      "text": "You pick one. He opens ninety-eight goats.",
+      "start": 24.839,
+      "end": 27.156
+    },
+    {
+      "id": "b3b",
+      "text": "Would you really stay?",
+      "start": 27.506,
+      "end": 28.472
+    },
+    {
+      "id": "c1",
+      "text": "I ran a thousand games. Staying won about one in three. Switching, two in three.",
+      "start": 29.072,
+      "end": 33.653
+    },
+    {
+      "id": "cta",
+      "text": "Follow for more math your gut gets wrong.",
+      "start": 34.153,
+      "end": 36.267
+    }
+  ]
+}

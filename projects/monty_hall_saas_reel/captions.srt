@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,070
+You pick a door. The host opens another one. Goat.
+
+2
+00:00:03,170 --> 00:00:05,871
+Should you switch? Most people say it doesn't matter.
+
+3
+00:00:05,921 --> 00:00:08,780
+They're wrong. Switching wins two out of three times.
+
+4
+00:00:09,030 --> 00:00:11,246
+Your first pick wins one time in three.
+
+5
+00:00:11,246 --> 00:00:13,954
+So the other two doors hold two thirds, together.
+
+6
+00:00:14,104 --> 00:00:15,413
+Now watch the host.
+
+7
+00:00:15,463 --> 00:00:18,509
+He knows where the car is. He always opens a goat.
+
+8
+00:00:18,509 --> 00:00:22,170
+That two thirds doesn't vanish. It slides onto the last door.
+
+9
+00:00:22,420 --> 00:00:24,789
+Still not sure? Make it a hundred doors.
+
+10
+00:00:24,839 --> 00:00:27,406
+You pick one. He opens ninety-eight goats.
+
+11
+00:00:27,506 --> 00:00:28,722
+Would you really stay?
+
+12
+00:00:29,072 --> 00:00:33,903
+I ran a thousand games. Staying won about one in three. Switching, two in three.
+
+13
+00:00:34,153 --> 00:00:36,867
+Follow for more math your gut gets wrong.
