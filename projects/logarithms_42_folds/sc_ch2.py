@@ -120,6 +120,7 @@ class Ch2Mixin:
                             rgb=INK, w=3.0, arrow=True, a=p1)
                 eyebrow(c, "log", 1090, rows_y[k] - 58, al, size=18)
                 stamp_text(c, str(k + 1), 1230, rows_y[k], "ch_b", 96, VERM, t, t_log[k], p1)
+            eyebrow(c, "log", 1230, 200, p1 * clamp((t - w("d2", "logs")) / 0.3), size=26, rgb=VERM)
             if t > t_z:
                 eyebrow(c, "the log counts the zeros", 1000, 840, p1 * clamp((t - t_z) / 0.3), size=28, rgb=VERM)
         # ================= phase 2: the log tape; in between; digits minus one (133.6-149.4)
@@ -203,7 +204,7 @@ class Ch2Mixin:
                     xx = ax0 + k * (ax1 - ax0) / 10
                     if xx <= lerp(ax0, ax1, dr): c.drawLine(xx, ay - 10, xx, ay + 10, paint(INK, lin_a * 0.7, stroke=2))
                 text(c, "0", ax0, ay + 52, "ch_b", 36, INK, lin_a * dr, "c")
-                text(c, "384,400 km", ax1, ay + 52, "ch_b", 36, INK, lin_a * dr, "c")
+                text(c, "384,400 km", ax1 + 40, ay + 52, "ch_b", 36, INK, lin_a * dr, "r")
                 eyebrow(c, "ordinary scale", 960, 520, lin_a * dr, size=26)
                 # magnifier on the sheet at 0
                 mg = lin_a * clamp((t - w("d6", "sheet") + 0.1) / 0.35)
@@ -254,6 +255,10 @@ class Ch2Mixin:
                     elif kind == "tower": draw_tower(c, xx, base, 250, INK, oa)
                     elif kind == "plane": draw_plane(c, xx, base - 130, 130, INK, oa)
                     else: draw_station(c, xx, base - 170, 130, INK, oa)
+                if t > w("d7", "sheet") - 0.1:
+                    pencil_ellipse(c, ax0, base - 32, 40, 52, clamp((t - w("d7", "sheet") + 0.1) / 0.35), seed=70, a=p3)
+                if t > w("d7", "moon") - 0.1:
+                    pencil_ellipse(c, ax1, base - 90, 110, 110, clamp((t - w("d7", "moon") + 0.1) / 0.35), seed=71, a=p3)
                 sh_a = p3 * clamp((t - C("logscale") - 0.4) / 0.3)
                 sheet = rrect(ax0 - 12, base - 56, 24, 50, 3)
                 paper_shape(c, sheet, SHEET, sh_a, 0.2); c.drawPath(sheet, paint(VERM, sh_a, stroke=2.4))

@@ -189,7 +189,7 @@ class Ch4Mixin:
             text(c, "M6", x6 + 2 * unit, yb + 50, "ch_b", 36, INK, en, "c")
             eyebrow(c, "energy", lerp(1500, 260, mv), lerp(400, 500, mv), en * (1 - mv), size=24, align="l")
             if t > w("s2", "energy") - 0.1:
-                stamp_text(c, "×32 energy", lerp(1580, 560, mv) + 0 * mv, lerp(480, 560, mv), "ch_b", 48, VERM, t, w("s2", "energy"), en * (1 - mv), align="l")
+                stamp_text(c, "×32 energy", lerp(1500, 560, mv), lerp(480, 560, mv), "ch_b", 48, VERM, t, w("s2", "energy"), en * (1 - mv), align="l")
             # s3: M7 is 32 x M6 = 1,024 x M5
             if t > w("s3", "seven") - 0.1:
                 x7 = 720.0
@@ -274,7 +274,7 @@ class Ch4Mixin:
         tag(c, "acidity", 960, 0, t, S("s6") - 0.2, length=46, size=26, rgb=VERM)
         aa = window(t, S("s6") - 1.5, S("s7") + 0.2, 0.2, 0.5)
         if aa <= 0.01: return
-        x0, L, y = 240.0, 1440.0, 600.0
+        x0, L, y = 240.0, 1440.0, 560.0
         X = lambda ph: x0 + ph * L / 14
         hi = set()
         if t > w("s6", "two") - 0.05: hi.add(2)
@@ -309,8 +309,8 @@ class Ch4Mixin:
                 text(c, "×10", xx, y + 220, "ch_b", 32, TEAL, aa * clamp((t - tk) / 0.15), "c")
                 count_token(c, k + 1, xx, y + 270, t, tk, aa, r=21)
             if t > w("s6", "hundred") - 0.1:
-                stamp_text(c, "× 100,000", X(4.5), y + 370, "ch_b", 72, VERM, t, w("s6", "hundred"), aa, shadow_a=0.2)
-                rich(c, [("more hydrogen ions (H", "ch_i", 36, INK), ("+", "ch_b", 26, INK), (")", "ch_i", 36, INK)], X(4.5), y + 420,
+                stamp_text(c, "× 100,000", X(4.5), y + 350, "ch_b", 72, VERM, t, w("s6", "hundred"), aa, shadow_a=0.2)
+                rich(c, [("more hydrogen ions (H", "ch_i", 36, INK), ("+", "ch_b", 26, INK), (")", "ch_i", 36, INK)], X(4.5), y + 396,
                      aa * clamp((t - w("s6", "hydrogen")) / 0.3), align="c")
             pencil_path(c, [(X(2), y + 186), (X(4.5), y + 170), (X(7), y + 186)], clamp((t - w("s6", "apart")) / 0.4), rgb=VERM, w=3, a=aa)
 
@@ -377,14 +377,14 @@ class Ch4Mixin:
         # s10: pitch: octaves double the frequency, yet sound like equal steps
         pa = window(t, S("s10") - 0.3, S("n1") + 0.6, 0.35, 0.3)
         if pa > 0.01:
-            kx, kw, ky = 640.0, 52.0, 760.0
+            kx, kw, ky = 640.0, 52.0, 690.0
             notes = [(0, w("s10", "octave"), "131 Hz"), (7, w("s10", "doubles"), "262 Hz"), (14, w("s10", "frequency"), "523 Hz")]
             lit = {}
             for idx, tn, lab in notes:
                 lit[idx] = math.exp(-max(0.0, t - tn) * 1.5) if t > tn else 0.0
             keyboard(c, kx, ky, 21, kw, pa, lit)
             for idx, nm in ((0, "C3"), (7, "C4"), (14, "C5")):
-                text(c, nm, kx + idx * kw + kw / 2, ky + 250, "pc_sb", 28, INK, pa * 0.9, "c")
+                text(c, nm, kx + idx * kw + kw / 2, ky + 246, "pc_sb", 28, INK, pa * 0.9, "c")
             # linear frequency line: the gaps double
             fx0, fy = 640.0, 330.0
             FX = lambda f: fx0 + f * 1.9

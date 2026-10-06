@@ -133,6 +133,40 @@
       "composition": "one 3D object with a persistent ledger beside it",
       "approved_master": "renders/derivative_x3_cube_v1/x3_cube_upload_master_v1.mp4 (archival, git-ignored); review copy renders/derivative_x3_cube_v1/x3_cube_review_1080p_crf22_v1.mp4",
       "approval_source": "first build; technical gates in projects/derivative_x3_cube/FINAL-QA-REPORT.md; narration not recorded (sound-design-only master); creative acceptance pending user review"
+    },
+    {
+      "project": "logarithms_42_folds",
+      "approved_version": "paper-world-v1-2026-10-06",
+      "identity": "paper-world",
+      "substrate": "warm paper stage with fibre texture; one desk world, pages panned horizontally between acts",
+      "light_mode": "light (hook ascent goes to night sky and back)",
+      "dominant_hues": [
+        "warm paper",
+        "ink navy",
+        "teal (base)",
+        "vermilion (count)"
+      ],
+      "typography": [
+        "Bitstream Charter",
+        "IBM Plex Sans Condensed",
+        "STIX General"
+      ],
+      "background": "paper stage, slow light sweep, rostrum-style camera float; sky gradient only in the hook ascent",
+      "motion_grammar": [
+        "fold-flip",
+        "card-fly-from-source",
+        "ink-write-on",
+        "stamp-drop",
+        "hanging-tag-swing",
+        "pencil-ellipse-and-leader",
+        "crease-ruler-unroll",
+        "count-tokens",
+        "page-pan"
+      ],
+      "focus_device": "role-colour lift with dimming of the other terms; vermilion pencil marks",
+      "composition": "two original paper characters (Pleat, Bit) handle the props beside one diagram per beat",
+      "approved_master": "pending (renders/logarithms_42_folds_v1/)",
+      "approval_source": "first build; ElevenLabs narration (user supplied), forced-aligned; END lines z1-z3 not yet recorded; creative acceptance pending user review"
     }
   ]
 }

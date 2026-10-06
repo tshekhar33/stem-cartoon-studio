@@ -47,13 +47,16 @@ class Film(HookMixin, Ch1Mixin, Ch2Mixin, Ch3Mixin, Ch4Mixin, Ch5Mixin, EndMixin
     def draw(self, ctx, t):
         import pw as _pw
         _pw.REG["list"] = ctx.bounds
-        draw_stage(ctx, t)
+        draw_stage(ctx, t, float_=True)
+        dx, dy, s = drift(t)
+        ctx.c.save(); ctx.c.translate(W / 2 + dx, H / 2 + dy); ctx.c.scale(s, s); ctx.c.translate(-W / 2, -H / 2)
         for act, off in self.pages(t):
             fn = getattr(self, "draw_" + act, None)
             ctx.c.save(); ctx.c.translate(off, 0)
             if fn: fn(ctx, t)
             else: self.draw_placeholder(ctx, t, act)
             ctx.c.restore()
+        ctx.c.restore()
 
     def draw_placeholder(self, ctx, t, act):
         c = ctx.c

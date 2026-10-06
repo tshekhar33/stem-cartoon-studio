@@ -73,7 +73,7 @@ class EndMixin:
                 c.drawPath(p, paint(col, ca, stroke=lerp(3.4, 5.0, to_e)))
                 if melt < 0.5:
                     for k in range(nf + 1):
-                        stamp_text(c, str(2 ** k), GX0 + (k + 0.5) * 220, GY(2 ** k) - 16, "ch_b", 34, INK, t, (folds[k - 1] + 0.3) if k else w("z2", "fold"), ca * (1 - melt * 2))
+                        stamp_text(c, str(2 ** k), min(1770.0, GX0 + (k + 0.5) * 220), GY(2 ** k) - 16, "ch_b", 34, INK, t, (folds[k - 1] + 0.3) if k else w("z2", "fold"), ca * (1 - melt * 2))
                 if t > w("z2", "jumps") - 0.1 and melt < 0.3:
                     pencil_ellipse(c, GX0 + 2 * 220, GY(3), 30, 90, clamp((t - w("z2", "jumps") + 0.1) / 0.4), seed=61, a=ca * (1 - melt * 3))
                 # growing every instant, by its own size: arrows whose length follows the height

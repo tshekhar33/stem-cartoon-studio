@@ -63,9 +63,17 @@ def stage_image(w, h):
     _stage[k] = im
     return im
 
-def draw_stage(ctx, t, sweep=True):
+def drift(t):
+    """slow camera float (rostrum-style): (dx, dy, scale) in 1920x1080 units; keeps every hold alive."""
+    return (5.0 * math.sin(2 * math.pi * t / 9.3), 3.5 * math.sin(2 * math.pi * t / 7.1 + 1.0),
+            1.008 + 0.004 * math.sin(2 * math.pi * t / 11.7))
+
+def draw_stage(ctx, t, sweep=True, float_=False):
     c = ctx.c
     c.save(); c.resetMatrix()
+    if float_:
+        dx, dy, s = drift(t); k = ctx.w / 1920.0
+        c.translate(ctx.w / 2 + dx * k, ctx.h / 2 + dy * k); c.scale(s * 1.006, s * 1.006); c.translate(-ctx.w / 2, -ctx.h / 2)
     c.drawImage(stage_image(ctx.w, ctx.h), 0, 0)
     if sweep:                                           # slow light sweep: a living surface on holds
         ph = (t % 11.0) / 11.0

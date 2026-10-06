@@ -1,0 +1,74 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '432.833333', 'nb_frames': '12985'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 104
+  lavfi.freezedetect.freeze_start: 0
+  lavfi.freezedetect.freeze_duration: 2.5
+  lavfi.freezedetect.freeze_start: 2.66667
+  lavfi.freezedetect.freeze_duration: 1.83333
+  lavfi.freezedetect.freeze_start: 8.73333
+  lavfi.freezedetect.freeze_duration: 1.46667
+  lavfi.freezedetect.freeze_start: 27.8
+  lavfi.freezedetect.freeze_duration: 2
+  lavfi.freezedetect.freeze_start: 33.1333
+  lavfi.freezedetect.freeze_duration: 3.1
+  lavfi.freezedetect.freeze_start: 42.6667
+  lavfi.freezedetect.freeze_duration: 4.56667
+  lavfi.freezedetect.freeze_start: 48.0333
+  lavfi.freezedetect.freeze_duration: 1.86667
+  lavfi.freezedetect.freeze_start: 63.0667
+  lavfi.freezedetect.freeze_duration: 4
+  lavfi.freezedetect.freeze_start: 68.1
+  lavfi.freezedetect.freeze_duration: 1.53333
+  lavfi.freezedetect.freeze_start: 73.5333
+  lavfi.freezedetect.freeze_duration: 2.13333
+frames decoded 12985; motion density mean 0.220 median 0.016 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.030): 86
+   423.7s -  432.0s (8.3s)
+   408.2s -  413.0s (4.8s)
+    42.0s -   45.8s (3.8s)
+   169.2s -  172.7s (3.5s)
+   331.6s -  334.9s (3.4s)
+   262.1s -  265.3s (3.3s)
+   154.8s -  157.9s (3.1s)
+    33.2s -   36.2s (3.0s)
+   362.3s -  365.3s (3.0s)
+   345.6s -  348.5s (2.8s)
+   359.4s -  362.3s (2.8s)
+   304.0s -  306.8s (2.8s)
+   198.0s -  200.6s (2.5s)
+   253.9s -  256.3s (2.4s)
+   267.9s -  270.2s (2.4s)
+low-motion runs >= 5 s: 1
+cues with no visible activity rise within 0.23 s: 32 of 148
+  sheet       0.42s  pre 0.03  post 0.02
+  moon       11.74s  pre 0.04  post 0.04
+  howmany    42.08s  pre 0.18  post 0.02
+  power      56.85s  pre 0.02  post 0.01
+  base       73.26s  pre 0.01  post 0.01
+  layers81   90.24s  pre 0.03  post 0.01
+  log1       98.00s  pre 0.15  post 0.04
+  eighth    108.03s  pre 0.01  post 0.01
+  minus3    113.69s  pre 0.08  post 0.06
+  left      120.68s  pre 0.23  post 0.11
+  tens      125.22s  pre 0.09  post 0.09
+  logs1234  128.37s  pre 0.02  post 0.02
+  digits    141.24s  pre 0.17  post 0.05
+  page      146.29s  pre 0.16  post 0.05
+  vanish    152.11s  pre 0.01  post 0.01
+  ticks     157.12s  pre 0.00  post 0.00
+  threezeros  165.85s  pre 0.01  post 0.00
+  foldsadd  198.09s  pre 0.01  post 0.01
+  slip      218.56s  pre 0.01  post 0.01
+  addlogs   224.06s  pre 0.07  post 0.02
+  slide     234.37s  pre 0.04  post 0.01
+  x32       264.86s  pre 0.01  post 0.00
+  x1000     267.33s  pre 0.01  post 0.00
+  senses    300.22s  pre 0.00  post 0.00
+  candle1   301.61s  pre 0.01  post 0.01
+  ratio     311.03s  pre 0.18  post 0.03
+  piano     313.78s  pre 0.84  post 0.13
+  ln2       363.99s  pre 0.00  post 0.00
+  r72       374.06s  pre 0.61  post 0.04
+  nine      382.66s  pre 0.28  post 0.10
+  ex        417.84s  pre 0.11  post 0.02
+  next      420.00s  pre 0.02  post 0.01

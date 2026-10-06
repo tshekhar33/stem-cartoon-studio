@@ -1,0 +1,43 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '432.833333', 'nb_frames': '12985'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 12985; motion density mean 0.276 median 0.089 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.030): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 36 of 148
+  sheet       0.42s  pre 0.12  post 0.05
+  arith      35.92s  pre 0.04  post 0.04
+  howmany    42.08s  pre 0.26  post 0.07
+  power      56.85s  pre 0.12  post 0.07
+  ex10a      84.65s  pre 0.07  post 0.07
+  layers81   90.24s  pre 0.06  post 0.05
+  log1       98.00s  pre 0.19  post 0.08
+  minus3    113.69s  pre 0.13  post 0.09
+  tens      125.22s  pre 0.11  post 0.11
+  logs1234  128.37s  pre 0.05  post 0.04
+  zeros     131.92s  pre 0.04  post 0.04
+  digits    141.24s  pre 0.19  post 0.10
+  page      146.29s  pre 0.19  post 0.07
+  vanish    152.11s  pre 0.05  post 0.06
+  callit    164.66s  pre 0.05  post 0.05
+  threezeros  165.85s  pre 0.09  post 0.11
+  x33       180.02s  pre 0.06  post 0.06
+  threeplustwo  194.97s  pre 0.12  post 0.11
+  foldsadd  198.09s  pre 0.13  post 0.10
+  slip      218.56s  pre 0.11  post 0.10
+  slide     234.37s  pre 0.06  post 0.05
+  twothree  238.56s  pre 0.03  post 0.03
+  amp10     256.44s  pre 0.09  post 0.05
+  x32       264.86s  pre 0.08  post 0.05
+  db120     283.81s  pre 0.06  post 0.07
+  water     291.31s  pre 0.05  post 0.03
+  senses    300.22s  pre 0.04  post 0.02
+  halves    335.97s  pre 0.10  post 0.09
+  instant   344.30s  pre 0.11  post 0.12
+  eagain    350.67s  pre 0.12  post 0.13
+  r72       374.06s  pre 0.55  post 0.03
+  nine      382.66s  pre 0.33  post 0.12
+  loan      392.08s  pre 0.05  post 0.05
+  slope     415.26s  pre 0.11  post 0.12
+  ex        417.84s  pre 0.22  post 0.13
+  next      420.00s  pre 0.04  post 0.05

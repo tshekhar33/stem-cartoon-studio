@@ -203,7 +203,7 @@ class Ch1Mixin:
             else:
                 ans_fly = w("c4", "three", 1) - 0.4
                 if t < ans_fly: stamp_text(c, "3", IN_X, IN_Y, "ch_b", 150, VERM, t, w("c4", "three"), mA)
-            text(c, "folds", IN_X, IN_Y + 56, "ch_b", 40, VERM, mA * clamp((t - t3in1) / 0.3), "c")
+            text(c, "folds", IN_X, IN_Y + 78, "ch_b", 40, VERM, mA * clamp((t - t3in1) / 0.3), "c")
             if back > 0.5:
                 eyebrow(c, "runs backwards", MX, MY - 150, mA * clamp((back - 0.5) * 3) * (1 - smooth((t - S("c4")) / 0.4)), size=24, rgb=VERM)
         # ================= the equation, assembled from the machine's parts (67.2-80.4)

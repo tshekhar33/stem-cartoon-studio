@@ -172,19 +172,19 @@ class Ch5Mixin:
                 if t < tv - 0.6: continue
                 y = 200 + k * 66
                 la = led_a * clamp((t - tv + 0.6) / 0.3)
-                text(c, lab.replace("every ", ""), 90, y, "ch_i", 38, INK, la)
+                text(c, lab.replace("every ", ""), 112, y, "ch_i", 38, INK, la)
                 if t > tv - 0.05:
-                    stamp_text(c, val, 470, y, "ch_b", 42, TEAL if k == 4 else INK, t, tv, led_a, align="r")
+                    stamp_text(c, val, 490, y, "ch_b", 42, TEAL if k == 4 else INK, t, tv, led_a, align="r")
             if t > w("n6", "e", 0) - 0.1:
                 text(c, "=", CX1 + 250, VY(E) + 18, "stx_r", 64, INK, chart_a * clamp((t - w("n6", "e", 0)) / 0.2))
                 stamp_text(c, "e", CX1 + 310, VY(E) + 30, "stx_i", 120, TEAL, t, w("n6", "e", 0), chart_a, align="l", shadow_a=0.2)
             # n7: what e means
             if t > w("n7", "hundred") - 0.2:
                 na = chart_a * window(t, w("n7", "hundred") - 0.2, S("n8") + 0.3, 0.3, 0.4)
-                card(c, 640, 330, 520, 130, na, lift=0.3, r=12, fill=SHEET)
-                text(c, "100 % growth,", 900, 384, "ch_b", 44, INK, na, "c")
-                text(c, "never stops compounding", 900, 434, "ch_i", 40, TEAL, na * clamp((t - w("n7", "never")) / 0.3), "c")
-                pencil_path(c, [(1060, 460), (1180, 520), (TX(0.85), VY(math.exp(0.85)) - 10)], clamp((t - w("n7", "growth")) / 0.4), rgb=TEAL, w=3, arrow=True, a=na)
+                card(c, 620, 470, 520, 130, na, lift=0.3, r=12, fill=SHEET)
+                text(c, "100 % growth,", 880, 524, "ch_b", 44, INK, na, "c")
+                text(c, "never stops compounding", 880, 574, "ch_i", 40, TEAL, na * clamp((t - w("n7", "never")) / 0.3), "c")
+                pencil_path(c, [(1140, 520), (1190, 520), (TX(0.85), VY(math.exp(0.85)) - 10)], clamp((t - w("n7", "growth")) / 0.4), rgb=TEAL, w=3, arrow=True, a=na)
             # ================= C: ln runs it backwards; doubling time
             if t > S("n8") - 0.4:
                 ma = chart_a * window(t, S("n8") - 0.4, S("n10") - 0.05, 0.4, 0.35)
@@ -217,8 +217,8 @@ class Ch5Mixin:
                     dashed(c, CX0, VY(2), TX(l2), VY(2), VERM, ta, pr=clamp((t - w("n9", "double")) / 0.5))
                     dashed(c, TX(l2), VY(2), TX(l2), 880, VERM, ta, pr=clamp((t - w("n9", "double") - 0.5) / 0.4))
                     if t > w("n9", "zero") - 0.1:
-                        stamp_text(c, "0.693", TX(l2), 980, "ch_b", 56, VERM, t, w("n9", "three"), ta)
-                        rich(c, [("ln 2 = ", "stx_r", 46, INK), ("0.693", "ch_b", 46, VERM)], 1460, 820, ta * clamp((t - w("n9", "three")) / 0.3), align="c")
+                        stamp_text(c, "0.693", TX(l2), 960, "ch_b", 56, VERM, t, w("n9", "zero"), ta)
+                        rich(c, [("ln 2 = ", "stx_r", 46, INK), ("0.693", "ch_b", 46, VERM)], 1460, 820, ta * clamp((t - w("n9", "six")) / 0.3), align="c")
                 # n10: at r percent: 0.693 x 100 / r = 69.3 / r
                 if t > S("n10") - 0.2:
                     fa = chart_a * window(t, S("n10") - 0.2, S("n11") + 0.1, 0.3, 0.4)
@@ -241,7 +241,7 @@ class Ch5Mixin:
             roll = clamp((t - w("n11", "seventy-two") + 0.2) / 0.5)
             ya = 330.0
             c.save(); c.clipRect(skia.Rect.MakeLTRB(560, ya - 160, 960, ya + 40))
-            text(c, "69.3", 900, ya - 240 * out_back(roll), "ch_b", 150, dim(INK, 0.5), pd, "r")
+            if roll < 1: text(c, "69.3", 900, ya - 240 * out_back(roll), "ch_b", 150, dim(INK, 0.5), pd, "r")
             text(c, "72", 900, ya + 160 * (1 - out_back(roll)), "ch_b", 150, VERM, pd, "r")
             c.restore()
             rich(c, [(" / ", "stx_r", 130, INK), ("r", "stx_i", 140, TEAL)], 910, ya, pd)
@@ -284,7 +284,7 @@ class Ch5Mixin:
                     tk = w("n12", "your") + 0.16 * k
                     u = clamp((t - tk) / 0.25)
                     if u <= 0: continue
-                    cx = 600 + k * 135
+                    cx = 560 + k * 130
                     card(c, cx - 56, 560, 112, 96, na * u, lift=0.2, r=8, fill=SHEET)
                     c.drawRect(skia.Rect.MakeLTRB(cx - 56, 560, cx + 56, 584), paint(VERM, na * u))
                     text(c, f"year {k}" if k else "now", cx, 630, "ch_b", 28, INK, na * u, "c")
@@ -295,7 +295,7 @@ class Ch5Mixin:
                         c.drawOval(skia.Rect.MakeLTRB(cx - 34, cy - 8, cx + 34, cy + 8), paint(hx("#F2D65C"), na * u))
                         c.drawOval(skia.Rect.MakeLTRB(cx - 34, cy - 8, cx + 34, cy + 8), paint(INK, na * u * 0.8, stroke=1.4))
                 if t > w("n12", "doubles") - 0.05:
-                    stamp_text(c, "×2", 600 + 8 * 135 + 90, 760, "ch_b", 64, VERM, t, w("n12", "doubles") + 0.9, na, align="l")
+                    stamp_text(c, "×2", 560 + 8 * 130 + 80, 760, "ch_b", 64, VERM, t, w("n12", "doubles") + 0.9, na, align="l")
                 c.drawLine(480, 940, 1820, 940, paint(INK, na * 0.5, stroke=2))
         # ================= E: bacteria, carbon, loans; e and ln do the counting (388.4-400.3)
         pe = window(t, S("n13") - 0.3, S("z1") - 0.1, 0.35, 0.5)

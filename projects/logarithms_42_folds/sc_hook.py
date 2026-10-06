@@ -274,7 +274,7 @@ class HookMixin:
         if re_true < 2.0e5:
             re = max(re_true, EARTH_RMIN)
             draw_earth(c, CX, FLOOR + re, re, 1.0, ink)
-            if re_true < 900: eyebrow(c, "earth", CX + 150, FLOOR + 44, clamp((900 - re_true) / 400), "l", rgb=ink)
+            if re_true < 900: eyebrow(c, "earth", CX + 150, FLOOR - 34, clamp((900 - re_true) / 400), "l", rgb=ink)
         else:
             c.drawLine(0, FLOOR, W, FLOOR, paint(ink, 0.85, stroke=2.6))
         # milestones (alpha by apparent size)
@@ -334,7 +334,7 @@ class HookMixin:
         mb = max(mb_true, 150 + MOON_R)
         draw_moon(c, CX, mb - MOON_R, MOON_R, 1.0, dk, rot=t * 0.05)
         if re_true < EARTH_RMIN and dk > 0.5:
-            text(c, "SIZES NOT TO SCALE", W - 60, H - 40, "pc_m", 18, ink, 0.55 * (dk - 0.5) * 2, "r", tracking=2)
+            text(c, "SIZES NOT TO SCALE", W - 110, 96, "pc_m", 18, ink, 0.55 * (dk - 0.5) * 2, "r", tracking=2)
         # HUD: fold counter and height
         n = int(math.floor(k + 1e-6))
         if t >= C("moonhit"): n = 42

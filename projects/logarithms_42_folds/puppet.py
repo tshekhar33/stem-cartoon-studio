@@ -41,7 +41,8 @@ def draw_pleat(c, pose, t=0.0, a=1.0):
     # ground shadow
     sh = skia.Paint(AntiAlias=True, Color=sk(INK, 0.13 * a), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
     c.drawOval(skia.Rect.MakeLTRB(-46, -7, 46, 7), sh)
-    bob = 0.0; fL, fR = (-14.0, 0.0), (14.0, 0.0)
+    sd = pose.get("seed", 0.0)
+    bob = 2.2 * math.sin(t * 2.0 + sd * 3.1); fL, fR = (-14.0, 0.0), (14.0, 0.0)      # idle breathing
     if walk is not None:
         ph = walk * 2 * math.pi
         stride = 30
@@ -75,7 +76,7 @@ def draw_pleat(c, pose, t=0.0, a=1.0):
         return (hip[0] + p[0] * math.cos(ang) - p[1] * math.sin(ang), hip[1] + p[0] * math.sin(ang) + p[1] * math.cos(ang))
     SL, SR, NK = wpt(shL), wpt(shR), wpt(neck)
     # head
-    tilt = pose.get("tilt", 0.0)
+    tilt = pose.get("tilt", 0.0) + 2.0 * math.sin(t * 1.15 + sd * 2.3)
     hc = (NK[0] + 4 * face, NK[1] - HR)
     c.save(); c.translate(*hc); c.rotate(tilt * face)
     head = skia.Path(); head.addCircle(0, 0, HR)
@@ -105,7 +106,7 @@ def draw_pleat(c, pose, t=0.0, a=1.0):
     # arms (targets are absolute in the caller's space -> convert to local)
     def local(pt):
         return ((pt[0] - x) / s, (pt[1] - y) / s) if pt is not None else None
-    swing = 0.0 if walk is None else 16 * math.sin(walk * 2 * math.pi)
+    swing = (3.0 * math.sin(t * 1.7 + sd)) if walk is None else 16 * math.sin(walk * 2 * math.pi)
     for side, S0, key, rest in ((-1, SL, "hand_l", (-30 - swing * face, 6)), (1, SR, "hand_r", (30 + swing * face, 6))):
         tgt = local(pose.get(key))
         if tgt is None: tgt = (S0[0] + rest[0] * 0.55, S0[1] + ARM_A + ARM_B - 26 + rest[1])
@@ -122,7 +123,7 @@ def draw_bit(c, pose, t=0.0, a=1.0):
     c.save(); c.translate(x, y); c.scale(s, s)
     sh = skia.Paint(AntiAlias=True, Color=sk(INK, 0.13 * a), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5))
     c.drawOval(skia.Rect.MakeLTRB(-38, -6, 38, 6), sh)
-    bob = 0.0; fL, fR = (-12.0, 0.0), (12.0, 0.0)
+    bob = 2.0 * math.sin(t * 2.4 + pose.get("seed", 0.0) * 2.0); fL, fR = (-12.0, 0.0), (12.0, 0.0)
     if walk is not None:
         ph = walk * 2 * math.pi
         fL = (-8 + 16 * math.sin(ph) * face, -max(0.0, 9 * math.cos(ph)))
