@@ -274,7 +274,8 @@ def tag(c, label, x, y_top, t, t0, length=120, w=None, h=58, size=26, a=1.0, swi
     c.restore()
 
 # ------------------------------------------------------------------ crease ruler (the recurring motif)
-def crease_ruler(c, x, y, length, ticks, unroll=1.0, a=1.0, h=64, label_top=None, label_bot=None, hi=None, hi_rgb=VERM):
+def crease_ruler(c, x, y, length, ticks, unroll=1.0, a=1.0, h=64, label_top=None, label_bot=None, hi=None, hi_rgb=VERM,
+                 top_size=34, bot_size=30, inside=False):
     """Paper tape with fold creases at the tick x-offsets. ticks: list of (dx, top_label, bottom_label).
     unroll 0..1 reveals from the left. hi: set of tick indices drawn in accent."""
     if unroll <= 0 or a <= 0.004: return
@@ -285,11 +286,15 @@ def crease_ruler(c, x, y, length, ticks, unroll=1.0, a=1.0, h=64, label_top=None
         dx, top, bot = tk[0], tk[1], tk[2]
         xx = x + dx
         col = hi_rgb if (hi and i in hi) else INK
-        c.drawLine(xx, y + 3, xx, y + h - 3, paint(PAPER_SHADE, a, stroke=4.0))      # valley
-        c.drawLine(xx - 1.2, y + 3, xx - 1.2, y + h - 3, paint(INK, a * 0.35, stroke=1.0))
-        c.drawLine(xx + 1.6, y + 3, xx + 1.6, y + h - 3, paint(WHITE, a * 0.8, stroke=1.0))
-        if top: text(c, top, xx, y - 16, "ch_b", 34, col, a, "c")
-        if bot: text(c, bot, xx, y + h + 38, "stx_r", 30, VERM if (hi and i in hi) else dim(INK, 0.7), a, "c")
+        segs = [(y + 3, y + h - 3)] if not inside else [(y + 3, y + 16), (y + h - 16, y + h - 3)]
+        for y0, y1 in segs:
+            c.drawLine(xx, y0, xx, y1, paint(PAPER_SHADE, a, stroke=4.0))      # valley
+            c.drawLine(xx - 1.2, y0, xx - 1.2, y1, paint(INK, a * 0.35, stroke=1.0))
+            c.drawLine(xx + 1.6, y0, xx + 1.6, y1, paint(WHITE, a * 0.8, stroke=1.0))
+        if top:
+            if inside: text(c, top, xx, y + h / 2 + top_size * 0.36, "ch_b", top_size, col, a, "c")
+            else: text(c, top, xx, y - 16, "ch_b", top_size, col, a, "c")
+        if bot: text(c, bot, xx, y + h + bot_size * 1.25, "stx_r", bot_size, VERM if (hi and i in hi) else dim(INK, 0.7), a, "c")
     c.restore()
 
 # ------------------------------------------------------------------ side-view paper stack and fold
@@ -302,17 +307,17 @@ def stack_side(c, x, y_base, length, layers, th, fold=0.0, a=1.0, fold_axis=0.5)
         r = rrect(x0, -H, w, H, min(3.0, H / 2))
         shadow(c0, r, 0.16 * a, 2.0, 3.0, 3.5)
         c0.drawPath(r, paint(SHEET, a))
-        if th >= 2.6 and layers > 1:
+        if th >= 1.6 and layers > 1:
             for k in range(1, layers):
                 yy = -H + k * th
-                c0.drawLine(x0 + 1, yy, x0 + w - 1, yy, paint(INK, a * 0.35, stroke=0.9))
+                c0.drawLine(x0 + 1, yy, x0 + w - 1, yy, paint(INK, a * (0.5 if th >= 6 else 0.35 if th >= 2.6 else 0.22), stroke=1.6 if th >= 6 else 0.9))
         c0.drawPath(r, paint(INK, a * 0.85, stroke=1.5))
     fx = x + length * fold_axis
     c.save(); c.translate(0, y_base)
-    body(c, x, length * fold_axis)
     if fold <= 0:
-        body(c, fx, length * (1 - fold_axis))
+        body(c, x, length)
         c.restore(); return
+    body(c, x, length * fold_axis)
     # moving flap: rotates about the top of the fold line by -180 deg * ease
     ang = -180.0 * in_out_cubic(fold)
     lift = math.sin(math.pi * clamp(fold)) * 0.6
@@ -325,3 +330,97 @@ def stack_side(c, x, y_base, length, layers, th, fold=0.0, a=1.0, fold_axis=0.5)
     c.drawPath(r, paint(INK, a * 0.85, stroke=1.5))
     c.restore()
     c.restore()
+
+
+# ------------------------------------------------------------------ logarithm expressions and counting tokens
+def _ans_at(ans, t):
+    if isinstance(ans, str): return ans, None
+    cur, ts = None, None
+    for tsw, s in ans:
+        if t >= tsw: cur, ts = s, tsw
+    return cur, ts
+
+def log_layout(size, base, arg, ans):
+    """geometry of  log_base(arg) = ans  with its left edge at 0: {role: (x, w, size, key)} plus 'width'."""
+    sb = size * 0.58; sa = size * 0.92
+    finals = [ans] if isinstance(ans, str) else [s for _, s in ans]
+    aw = max(typo.width(s, "ch_b", sa) for s in finals) if finals else 0.0
+    x = 0.0; L = {}
+    L["log"] = (x, typo.width("log", "stx_r", size), size, "stx_r"); x += L["log"][1] + size * 0.03
+    if base:
+        L["base"] = (x, typo.width(base, "stx_r", sb), sb, "stx_r"); x += L["base"][1] + size * 0.06
+    L["(" ] = (x, typo.width("(", "stx_r", size), size, "stx_r"); x += L["("][1] + size * 0.02
+    L["arg"] = (x, typo.width(arg, "ch_b", sa), sa, "ch_b"); x += L["arg"][1] + size * 0.02
+    L[")"] = (x, typo.width(")", "stx_r", size), size, "stx_r"); x += L[")"][1] + size * 0.22
+    L["eq"] = (x, typo.width("=", "stx_r", size), size, "stx_r"); x += L["eq"][1] + size * 0.22
+    L["ans"] = (x, aw, sa, "ch_b"); x += aw
+    L["width"] = x
+    return L
+
+def log_expr(c, t, x, y, size, base, arg, ans, times=None, a=1.0, align="l", focus=None, arg_rgb=INK, dimf=0.28):
+    """log_base(arg) = ans in role colours (teal base, ink target, vermilion count).
+    times: dict log/base/arg/eq -> reveal time (missing = shown). ans: str, or [(t_switch, str), ...] where the
+    latest value wins and each new value stamps in. focus: 'base'|'arg'|'ans' dims the rest.
+    Returns {role: (x0, y, w, size)} in canvas space (always, even before reveal)."""
+    L = log_layout(size, base, arg, ans)
+    x0 = x if align == "l" else x - L["width"] / 2 if align == "c" else x - L["width"]
+    tm = times or {}
+    out = {k: (x0 + v[0], y, v[1], v[2]) for k, v in L.items() if k != "width"}
+    out["width"] = L["width"]
+    if a <= 0.004: return out
+    def col(role, rgb):
+        if focus is None or role == focus: return rgb
+        return dim(rgb, dimf)
+    def tt(k): return tm.get(k, -1e9)
+    # log (ink-written)
+    px, w, s, key = L["log"]
+    ink_text(c, "log", x0 + px, y, key, s, col("log", INK), clamp((t - tt("log")) / 0.4), a)
+    if base:
+        px, w, s, key = L["base"]
+        u = clamp((t - tt("base")) / 0.2)
+        text(c, base, x0 + px, y + size * 0.26, key, s, col("base", TEAL), a * u)
+    for k, role in (("(", "arg"), (")", "arg")):
+        px, w, s, key = L[k]
+        text(c, k, x0 + px, y, key, s, col(role, INK), a * clamp((t - tt("arg")) / 0.2))
+    px, w, s, key = L["arg"]
+    ink_text(c, arg, x0 + px, y, key, s, col("arg", arg_rgb), clamp((t - tt("arg")) / 0.35), a)
+    px, w, s, key = L["eq"]
+    text(c, "=", x0 + px, y, key, s, col("eq", INK), a * clamp((t - tt("eq")) / 0.2))
+    cur, tsw = _ans_at(ans, t)
+    if cur:
+        px, w, s, key = L["ans"]
+        rgb = col("ans", VERM)
+        if tsw is None: text(c, cur, x0 + px + w / 2, y, key, s, rgb, a, "c")
+        else:
+            wob = 0.0
+            if cur == "?": wob = 0.12 * math.sin(t * 7)
+            c.save(); c.translate(x0 + px + w / 2, y - s * 0.35); c.rotate(math.degrees(wob) * 0.4); c.translate(-(x0 + px + w / 2), -(y - s * 0.35))
+            stamp_text(c, cur, x0 + px + w / 2, y, key, s, rgb, t, tsw, a)
+            c.restore()
+    return out
+
+def count_token(c, n, x, y, t, t0, a=1.0, r=22, rgb=VERM):
+    """the count: a vermilion disc with a white number that pops in."""
+    u = clamp((t - t0) / 0.28)
+    if u <= 0 or a <= 0.004: return
+    s = out_back(u, 2.4)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    disc = skia.Path(); disc.addCircle(0, 0, r)
+    shadow(c, disc, 0.16 * a, 1.5, 2.5, 3)
+    c.drawPath(disc, paint(rgb, a))
+    text(c, str(n), 0, r * 0.42, "ch_b", r * 1.15, WHITE, a, "c")
+    c.restore()
+
+def fly(t, t0, t1, p0, p1, arc=-120.0):
+    """position along an arced flight from p0 (at t0) to p1 (at t1); returns ((x, y), u)."""
+    u = in_out_cubic(clamp((t - t0) / max(1e-3, t1 - t0)))
+    return (lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + arc * math.sin(math.pi * u)), u
+
+def rich(c, parts, x, y, a=1.0, align="l", gap=0.0):
+    """a run of differently styled pieces on one baseline: parts = [(text, key, size, rgb), ...]. Returns width."""
+    ws = [typo.width(p[0], p[1], p[2]) for p in parts]
+    tot = sum(ws) + gap * (len(parts) - 1)
+    x0 = x if align == "l" else x - tot / 2 if align == "c" else x - tot
+    for (s, key, size, rgb), wd in zip(parts, ws):
+        text(c, s, x0, y, key, size, rgb, a); x0 += wd + gap
+    return tot
