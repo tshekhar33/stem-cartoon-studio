@@ -12,12 +12,14 @@ from sc_ch1 import Ch1Mixin
 from sc_ch2 import Ch2Mixin
 from sc_ch3 import Ch3Mixin
 from sc_ch4 import Ch4Mixin
+from sc_ch5 import Ch5Mixin
+from sc_end import EndMixin
 
 ACTS = ["HOOK", "CH1", "CH2", "CH3", "CH4", "CH5", "END"]
 PAN = 1.15                                  # seconds per page turn
 
 
-class Film(HookMixin, Ch1Mixin, Ch2Mixin, Ch3Mixin, Ch4Mixin):
+class Film(HookMixin, Ch1Mixin, Ch2Mixin, Ch3Mixin, Ch4Mixin, Ch5Mixin, EndMixin):
     fps = 30
 
     def __init__(self, scale=1.0):
