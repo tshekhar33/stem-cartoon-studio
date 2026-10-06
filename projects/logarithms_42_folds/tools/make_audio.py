@@ -572,12 +572,12 @@ if "--voice" in sys.argv:
     marg = 20 * np.log10(pv[sp] / pb[sp])
     print(f"voice gain {20*np.log10(gv):+.1f} dB; bed {20*np.log10(gb):+.1f} dB; sfx {20*np.log10(gs):+.1f} dB")
     print(f"voice-over-background during speech: median {np.median(marg):.1f} dB, 5th percentile {np.percentile(marg, 5):.1f} dB, worst {marg.min():.1f} dB")
-    # two-pass loudnorm to -16 LUFS integrated, -1.5 dBTP
+    # two-pass loudnorm to -16 LUFS integrated, -2.4 dBTP (AAC adds ~0.8 dB of true peak)
     r1 = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(AUD / "final_mix_raw.wav"), "-af",
-                         "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+                         "loudnorm=I=-16:TP=-2.4:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     js = json.loads(r1[r1.rindex("{"):r1.rindex("}") + 1])
-    flt = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
+    flt = (f"loudnorm=I=-16:TP=-2.4:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
            f"measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(AUD / "final_mix_raw.wav"), "-af", flt, "-ar", str(SR), "-c:a", "pcm_s16le",
                     str(AUD / "final_mix.wav")], check=True)
-    print("narration mix written: audio/final_mix.wav (loudnorm -16 LUFS / -1.5 dBTP)")
+    print("narration mix written: audio/final_mix.wav (loudnorm -16 LUFS, -2.4 dBTP pre-AAC so the AAC master stays under -1.5 dBTP)")
