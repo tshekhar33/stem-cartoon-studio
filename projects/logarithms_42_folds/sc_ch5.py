@@ -271,7 +271,7 @@ class Ch5Mixin:
                     if hi: pencil_ellipse(c, x0 + 270, y - 14, 290, 36, clamp((t - w("n11", "eight") + 0.1) / 0.4), seed=50, a=ta)
                 eyebrow(c, "years to double, compounded yearly", x0 + 280, y0 + 300, ta, size=18)
             if t > w("n11", "rule") - 0.2:
-                tag(c, "the rule of 72", 960, -320 * smooth((t - (S("n13") - 0.6)) / 0.4), t, w("n11", "rule") - 0.15, length=40, size=34, rgb=VERM,
+                tag(c, "the rule of 72", 960, -320 * smooth((t - (S("n13") - 0.6)) / 0.4), t, w("n11", "rule") - 0.15, length=66, size=34, rgb=VERM,
                     key="ch_b", tracking=1, a=pd)
             # n12: nine percent: 72 / 9 = 8 years; the coin stack doubles across eight years
             if t > S("n12") - 0.2:
