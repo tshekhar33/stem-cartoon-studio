@@ -6,7 +6,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 from pocketsphinx import Decoder
 HERE = Path(__file__).resolve().parents[1]
-SPOKEN = {"x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"]}
+SPOKEN = {"x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"], "ph": ["p", "h"], "oughtred": ["ought", "red"], "millimetre": ["millimeter"], "e": ["e"], "r": ["r"], "engineers'": ["engineers"], "seismograph": ["seismic", "graph"]}
 
 def tokens(word):
     w = re.sub(r"[^a-z0-9\-']", "", word.lower())
