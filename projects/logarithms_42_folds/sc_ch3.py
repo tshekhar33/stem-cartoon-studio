@@ -274,7 +274,10 @@ class Ch3Mixin:
                 if t > w("m7", "ruin") - 0.05:
                     pr = clamp((t - w("m7", "ruin") + 0.05) / 0.3)
                     c.drawLine(lerp(700, 700, pr), y0 + 8 * lh - 16, lerp(700, 1190, pr), y0 + 8 * lh - 16, paint(VERM, ma * dimv, stroke=5))
-                    stamp_text(c, "✗", 1230, y0 + 8 * lh, "stx_r", 80, VERM, t, w("m7", "weeks"), ma * dimv)
+                    xu = out_back(clamp((t - w("m7", "weeks")) / 0.25), 2.0)
+                    if xu > 0:
+                        for sg in (-1, 1):
+                            c.drawLine(1230 - 22 * xu, y0 + 8 * lh - 40 - 22 * sg * xu, 1230 + 22 * xu, y0 + 8 * lh - 40 + 22 * sg * xu, paint(VERM, ma * dimv, stroke=7))
                 c.restore()
                 # who did this work
                 tag(c, "astronomers", 330, -600 * shift, t, w("m7", "astronomers") - 0.1, length=280, size=30, a=ma)

@@ -95,8 +95,20 @@ def card(c, x, y, w, h, alpha=1.0, lift=0.0, r=12, fill=PAPER):
     paper_shape(c, rrect(x, y, w, h, r), fill, alpha, lift)
 
 # ------------------------------------------------------------------ text helpers
+_FALLBACK = set("→←≈")
+
 def text(c, s, x, y, key, size, rgb, a=1.0, align="l", tracking=0.0):
     if a <= 0.004 or not s: return 0.0
+    if key.startswith("ch") and tracking == 0 and any(ch in _FALLBACK for ch in s):
+        runs, cur, fb = [], "", None                    # Charter lacks arrows and approx: borrow STIX for them
+        for ch in s:
+            f_ = ch in _FALLBACK
+            if fb is None or f_ == fb: cur += ch
+            else: runs.append((cur, fb)); cur = ch
+            fb = f_
+        runs.append((cur, fb))
+        parts = [(r, "stx_r" if f_ else key, size * (1.08 if f_ else 1.0), rgb) for r, f_ in runs]
+        return rich(c, parts, x, y, a, align)
     f = typo.font(key, size)
     w = typo.width(s, key, size, tracking)
     x0 = x if align == "l" else x - w / 2 if align == "c" else x - w
