@@ -13,8 +13,8 @@
 | Artifact | Where | Notes |
 |---|---|---|
 | Upload master | `renders/logarithms_42_folds_v1/log42_upload_master_v1.mp4` (270 MB; **git-ignored**, session container only) | H.264 High, 1920×1080, 30 fps, CRF 18, preset medium, bt709, yuv420p. AAC-LC 256 kb/s, 48 kHz stereo. 432.833 s, 12,985 frames. SHA-256 `54bfd95ece690657a24225ea10b8627d0f556f6e1e2176674249de23a226545d`. |
-| Review copy, 1080p | `renders/logarithms_42_folds_v1/log42_review_1080p_crf24_v1.mp4` | Same audio stream as the master. Video re-encoded at CRF 24 (slow) with light denoise. |
-| Chat copy, 720p | `renders/logarithms_42_folds_v1/log42_review_720p_v1.mp4` (28.2 MiB) | Two-pass at 440 kb/s, AAC 96 kb/s. This is the copy sent into the session (the upload limit is 30 MiB). |
+| Review copy, 1080p | `renders/logarithms_42_folds_v1/log42_review_1080p_crf24_v1.mp4` (59.2 MiB, in git) | Same audio stream as the master. Video re-encoded at CRF 24 (slow) with light denoise. Decodes clean. SHA-256 `bdcb9205d076bf77180239f6aeac147adc982a1f486978ff5c253f409580b996`. |
+| Chat copy, 720p | `renders/logarithms_42_folds_v1/log42_review_720p_v1.mp4` (28.2 MiB, in git; SHA-256 `d12ed5fdd8919013331a8625e1df7c5c1415b8d9d22f80971409cfd447eb5445`) | Two-pass at 440 kb/s, AAC 96 kb/s. This is the copy sent into the session (the upload limit is 30 MiB). |
 | Covers, 1280×720 | `renders/logarithms_42_folds_v1/covers/` | A is the lead (paper column to the Moon, "42"). B is the sheet edge-on with "42?". C is `log(Moon) = 42`. All three checked at 160 px wide. |
 | Captions | `projects/logarithms_42_folds/captions.srt` | 99 cues, built from the measured word times. Separate file; none burned in; no subtitle stream. END lines left out until they are recorded. |
 | Editable source | `projects/logarithms_42_folds/`, `src/mograph/` | The master was rendered from commit `95d1721`. Rebuild steps are in `README.md`. |
