@@ -96,6 +96,13 @@ def card(c, x, y, w, h, alpha=1.0, lift=0.0, r=12, fill=PAPER):
 
 # ------------------------------------------------------------------ text helpers
 _FALLBACK = set("→←≈")
+REG = {"list": None, "mute": 0}                 # bounds registry for the layout audit (set per frame by the film)
+
+def _reg(c, s, x0, y, w, size, a):
+    if REG["list"] is None or REG["mute"] or a < 0.35 or not s.strip(): return
+    m = c.getTotalMatrix()
+    r = m.mapRect(skia.Rect.MakeLTRB(x0, y - size * 0.74, x0 + w, y + size * 0.22))
+    REG["list"].append((s[:28], r.left(), r.top(), r.right(), r.bottom(), "text"))
 
 def text(c, s, x, y, key, size, rgb, a=1.0, align="l", tracking=0.0):
     if a <= 0.004 or not s: return 0.0
@@ -112,6 +119,7 @@ def text(c, s, x, y, key, size, rgb, a=1.0, align="l", tracking=0.0):
     f = typo.font(key, size)
     w = typo.width(s, key, size, tracking)
     x0 = x if align == "l" else x - w / 2 if align == "c" else x - w
+    _reg(c, s, x0, y, w, size, a)
     if tracking == 0:
         c.drawString(s, x0, y, f, paint(rgb, a))
     else:
@@ -144,6 +152,7 @@ def ink_text(c, s, x, y, key, size, rgb, p, a=1.0, align="l", stroke=None):
     if a <= 0.004 or p <= 0: return 0.0
     paths, wtot = glyph_paths(s, key, size)
     x0 = x if align == "l" else x - wtot / 2 if align == "c" else x - wtot
+    _reg(c, s, x0, y, wtot, size, a * min(1.0, p * 2))
     if p >= 1.0:
         c.drawString(s, x0, y, typo.font(key, size), paint(rgb, a)); return wtot
     n = max(1, len(paths)); sw = stroke or max(1.2, size * 0.035)
@@ -171,6 +180,7 @@ def stamp_text(c, s, x, y, key, size, rgb, t, t0, a=1.0, align="c", dur=0.24, sh
     al = a * min(1.0, u * 3.0)
     w = typo.width(s, key, size)
     x0 = x if align == "l" else x - w / 2 if align == "c" else x - w
+    _reg(c, s, x0, y, w, size, al)
     c.save(); c.translate(x0 + w / 2, y - size * 0.35); c.scale(sc, sc); c.translate(-w / 2, size * 0.35)
     f = typo.font(key, size)
     if shadow_a > 0:
@@ -380,6 +390,15 @@ def log_expr(c, t, x, y, size, base, arg, ans, times=None, a=1.0, align="l", foc
     out = {k: (x0 + v[0], y, v[1], v[2]) for k, v in L.items() if k != "width"}
     out["width"] = L["width"]
     if a <= 0.004: return out
+    _reg(c, f"log{base}({arg})", x0, y, L["width"], size, a)
+    REG["mute"] += 1
+    try:
+        _log_expr_draw(c, t, x0, y, size, base, arg, ans, L, tm, a, focus, arg_rgb, dimf)
+    finally:
+        REG["mute"] -= 1
+    return out
+
+def _log_expr_draw(c, t, x0, y, size, base, arg, ans, L, tm, a, focus, arg_rgb, dimf):
     def col(role, rgb):
         if focus is None or role == focus: return rgb
         return dim(rgb, dimf)
@@ -409,7 +428,6 @@ def log_expr(c, t, x, y, size, base, arg, ans, times=None, a=1.0, align="l", foc
             c.save(); c.translate(x0 + px + w / 2, y - s * 0.35); c.rotate(math.degrees(wob) * 0.4); c.translate(-(x0 + px + w / 2), -(y - s * 0.35))
             stamp_text(c, cur, x0 + px + w / 2, y, key, s, rgb, t, tsw, a)
             c.restore()
-    return out
 
 def count_token(c, n, x, y, t, t0, a=1.0, r=22, rgb=VERM):
     """the count: a vermilion disc with a white number that pops in."""
@@ -433,6 +451,9 @@ def rich(c, parts, x, y, a=1.0, align="l", gap=0.0):
     ws = [typo.width(p[0], p[1], p[2]) for p in parts]
     tot = sum(ws) + gap * (len(parts) - 1)
     x0 = x if align == "l" else x - tot / 2 if align == "c" else x - tot
+    _reg(c, "".join(p[0] for p in parts), x0, y, tot, max(p[2] for p in parts), a)
+    REG["mute"] += 1
     for (s, key, size, rgb), wd in zip(parts, ws):
         text(c, s, x0, y, key, size, rgb, a); x0 += wd + gap
+    REG["mute"] -= 1
     return tot

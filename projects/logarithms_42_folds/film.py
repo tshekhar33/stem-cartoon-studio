@@ -45,6 +45,8 @@ class Film(HookMixin, Ch1Mixin, Ch2Mixin, Ch3Mixin, Ch4Mixin, Ch5Mixin, EndMixin
         return [(cur, 0.0)]
 
     def draw(self, ctx, t):
+        import pw as _pw
+        _pw.REG["list"] = ctx.bounds
         draw_stage(ctx, t)
         for act, off in self.pages(t):
             fn = getattr(self, "draw_" + act, None)
