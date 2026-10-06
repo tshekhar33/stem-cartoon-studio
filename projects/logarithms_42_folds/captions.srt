@@ -1,0 +1,283 @@
+1
+00:00:00,300 --> 00:00:04,299
+One sheet of paper. A tenth of a millimetre thick.
+
+2
+00:00:04,399 --> 00:00:08,595
+Fold it: two layers. Again: four. Again: eight.
+
+3
+00:00:08,745 --> 00:00:11,947
+How many folds until the stack reaches the Moon?
+
+4
+00:00:12,047 --> 00:00:14,752
+A thousand? A million? Lock in your guess.
+
+5
+00:00:15,802 --> 00:00:20,374
+By fold twenty-three, it is taller than the tallest building on Earth.
+
+6
+00:00:20,424 --> 00:00:23,741
+Twenty-seven: it is above the airliners.
+
+7
+00:00:23,791 --> 00:00:26,646
+Thirty-two: it passes the Space Station.
+
+8
+00:00:26,746 --> 00:00:29,792
+And at fold forty-two, it reaches the Moon.
+
+9
+00:00:30,342 --> 00:00:36,294
+Real paper gives up after about a dozen folds. The arithmetic never does.
+
+10
+00:00:36,544 --> 00:00:42,526
+That forty-two is a logarithm, and it answers one question: how many times?
+
+11
+00:00:42,676 --> 00:00:50,730
+By the end, you will find numbers like that in your head, and see why earthquakes, your ears and your savings all count the same way.
+
+12
+00:00:51,380 --> 00:00:55,536
+Start forward. Two, times two, times two, is eight.
+
+13
+00:00:55,736 --> 00:01:00,213
+We write it two to the power three: three folds, eight layers.
+
+14
+00:01:00,463 --> 00:01:07,672
+A logarithm runs the same machine backwards. Here are eight layers. How many folds made them?
+
+15
+00:01:07,972 --> 00:01:12,090
+Three. Written: log, base two, of eight, equals three.
+
+16
+00:01:12,340 --> 00:01:23,846
+Every logarithm has three parts. The base is what you multiply by. The target is where you want to end up. The answer is how many times.
+
+17
+00:01:24,146 --> 00:01:29,291
+Log base ten of a thousand: ten, times ten, times ten. Three.
+
+18
+00:01:29,491 --> 00:01:36,737
+Log base three of eighty-one: fold the paper in thirds, four times. Eighty-one layers. Four.
+
+19
+00:01:36,937 --> 00:01:40,795
+Log base five of five: one step gets you there. One.
+
+20
+00:01:41,145 --> 00:01:43,824
+Now a strange one: the log of one.
+
+21
+00:01:44,024 --> 00:01:51,148
+How many folds turn one sheet into one sheet? None. The log of one is zero, in every base.
+
+22
+00:01:51,448 --> 00:02:00,269
+And log base two of one eighth? Do not fold. Cut. Halve the sheet three times and you are holding an eighth. Minus three.
+
+23
+00:02:00,569 --> 00:02:08,957
+So picture a ruler. One sits at zero. Each step right multiplies by the base. Each step left divides.
+
+24
+00:02:09,607 --> 00:02:12,547
+Base ten makes this almost too easy.
+
+25
+00:02:12,747 --> 00:02:20,648
+Ten, a hundred, a thousand, ten thousand. Their logs: one, two, three, four. The log counts the zeros.
+
+26
+00:02:20,898 --> 00:02:30,200
+Every other number lands in between. Five thousand: between three and four. A ten-digit number: between nine and ten.
+
+27
+00:02:30,450 --> 00:02:35,446
+The whole-number part is always the number of digits, minus one.
+
+28
+00:02:35,746 --> 00:02:41,065
+That turns the log into a ruler for things that do not fit on one page.
+
+29
+00:02:41,315 --> 00:02:47,190
+Put the Moon and this sheet on an ordinary scale, and the sheet vanishes.
+
+30
+00:02:47,440 --> 00:02:54,268
+On a log scale, each tick is ten times the last. Sheet to Moon: twelve and a half ticks.
+
+31
+00:02:54,718 --> 00:03:01,556
+Now the Moon, in your head. Ten folds give a thousand and twenty-four. Call it a thousand.
+
+32
+00:03:01,756 --> 00:03:04,438
+So every ten folds adds three zeros.
+
+33
+00:03:04,688 --> 00:03:10,197
+Twelve and a half zeros, times ten over three: about forty-two folds.
+
+34
+00:03:10,497 --> 00:03:19,201
+That is a change of base: the same distance, counted in folds instead of zeros. Multiply by about three point three.
+
+35
+00:03:19,951 --> 00:03:25,503
+Logarithms have one superpower: they turn multiplying into adding.
+
+36
+00:03:25,753 --> 00:03:29,761
+Three folds: eight layers. Two more folds: times four.
+
+37
+00:03:29,961 --> 00:03:33,604
+Thirty-two layers, from five folds. Three plus two.
+
+38
+00:03:33,854 --> 00:03:41,133
+The layers multiplied. The folds just added. The log of a product is the sum of the logs.
+
+39
+00:03:41,383 --> 00:03:44,879
+Unfold, and dividing becomes subtracting.
+
+40
+00:03:45,429 --> 00:03:52,188
+In sixteen fourteen, John Napier published this idea, after some twenty years of work.
+
+41
+00:03:52,388 --> 00:04:00,106
+Astronomers and navigators spent days multiplying long numbers by hand. One slip could ruin weeks of work.
+
+42
+00:04:00,356 --> 00:04:11,299
+With a book of logarithms, you look up two numbers, add them, and look up the answer. A day of multiplying became a minute of adding.
+
+43
+00:04:11,599 --> 00:04:16,888
+In sixteen twenty-two, William Oughtred put two log rulers side by side.
+
+44
+00:04:17,088 --> 00:04:24,547
+Slide one along the other, and adding lengths multiplies numbers. Two times three: slide, read, six.
+
+45
+00:04:24,797 --> 00:04:31,929
+The slide rule rode in engineers' pockets for three centuries. It even flew on Apollo.
+
+46
+00:04:32,679 --> 00:04:39,621
+Whenever something runs from tiny to gigantic, we measure it by counting steps of ten.
+
+47
+00:04:39,871 --> 00:04:49,352
+Earthquakes. Each step up in magnitude means ten times the swing on a seismograph, and about thirty-two times the energy.
+
+48
+00:04:49,602 --> 00:04:59,997
+So a magnitude seven is not a bit stronger than a six. It is thirty-two times the energy, and a thousand times a five.
+
+49
+00:05:00,447 --> 00:05:08,856
+Sound. The quietest sound you can hear and the loudest you can bear differ in power by a factor of a trillion.
+
+50
+00:05:09,106 --> 00:05:18,622
+Decibels count the tens. Every ten decibels is ten times the power, so a trillion fits into a hundred and twenty.
+
+51
+00:05:19,072 --> 00:05:29,624
+Acidity. Lemon juice sits near pH two, pure water at seven. Five steps apart: a hundred thousand times more hydrogen ions.
+
+52
+00:05:30,074 --> 00:05:32,791
+And your own senses count the same way.
+
+53
+00:05:32,991 --> 00:05:44,189
+One candle in a dark room, then a second: the light doubles, and you notice instantly. Add one to a hundred candles, and nothing seems to change.
+
+54
+00:05:44,439 --> 00:05:47,419
+You notice ratios, not differences.
+
+55
+00:05:47,669 --> 00:05:55,309
+Your ears do it with pitch. Each octave doubles the frequency, yet every octave sounds like the same step.
+
+56
+00:05:56,059 --> 00:06:03,626
+One logarithm gets a special name, and a strange base: two point seven one eight. The number e.
+
+57
+00:06:03,876 --> 00:06:10,562
+It comes from money. Put one dollar in a bank that pays a hundred percent a year.
+
+58
+00:06:10,762 --> 00:06:14,395
+Paid once, at the end of the year: two dollars.
+
+59
+00:06:14,545 --> 00:06:18,366
+Paid twice, fifty percent each half: two twenty-five.
+
+60
+00:06:18,516 --> 00:06:22,935
+Monthly: two sixty-one. Daily: two seventy-one.
+
+61
+00:06:23,185 --> 00:06:30,281
+Pay every instant, and it does not explode. It settles at two point seven one eight. e.
+
+62
+00:06:30,531 --> 00:06:36,699
+So e is what a hundred percent growth gives you, when it never stops compounding.
+
+63
+00:06:36,999 --> 00:06:42,761
+The natural log runs that backwards: how long must you grow to reach a target?
+
+64
+00:06:42,961 --> 00:06:45,863
+To double: zero point six nine three.
+
+65
+00:06:46,113 --> 00:06:54,557
+Grow at r percent instead, and you wait a hundred over r times longer: sixty-nine point three, over r.
+
+66
+00:06:54,807 --> 00:07:04,982
+Bankers round it to seventy-two. It divides nicely, and it is almost exact near eight percent: the rule of seventy-two.
+
+67
+00:07:05,232 --> 00:07:12,033
+Nine percent a year: seventy-two over nine. Your money doubles in about eight years.
+
+68
+00:07:12,333 --> 00:07:25,964
+Bacteria dividing, radioactive carbon fading, a loan growing: whenever change is proportional to what is already there, e and its logarithm do the counting.
+
+69
+00:07:26,714 --> 00:07:28,845
+Back to that sheet of paper.
+
+70
+00:07:29,145 --> 00:07:38,803
+Each fold doubled the stack, in jumps. Now imagine growth with no jumps at all: growing every instant, by exactly its own size.
+
+71
+00:07:39,103 --> 00:07:47,318
+Only one curve grows like that: its slope always equals its height. That is e to the x, and it is next.
