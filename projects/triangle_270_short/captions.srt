@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:02,086
+This triangle has three right angles.
+
+2
+00:00:02,086 --> 00:00:05,654
+Ninety. Ninety. Ninety. Two hundred seventy degrees.
+
+3
+00:00:05,654 --> 00:00:08,055
+So why does every textbook say one eighty?
+
+4
+00:00:08,205 --> 00:00:12,565
+On flat paper, it really is one eighty. And you can check it in ten seconds.
+
+5
+00:00:12,615 --> 00:00:14,918
+Tear the three corners off any triangle.
+
+6
+00:00:14,918 --> 00:00:18,330
+Line them up. They make a perfectly straight line. One eighty.
+
+7
+00:00:18,880 --> 00:00:21,601
+I tried a skinny one too. Same straight line.
+
+8
+00:00:21,751 --> 00:00:24,084
+But that only shows it's true. Not why.
+
+9
+00:00:24,234 --> 00:00:27,556
+Draw one line through the top corner, parallel to the base.
+
+10
+00:00:27,556 --> 00:00:31,639
+Each bottom angle has a twin up top. Same Z shape, same angle.
+
+11
+00:00:31,639 --> 00:00:35,860
+So all three angles sit on one straight line. One eighty, every time.
+
+12
+00:00:36,410 --> 00:00:38,549
+So how did the globe get two seventy?
+
+13
+00:00:38,649 --> 00:00:44,486
+On a sphere, there are no parallel lines. These two both start straight up, and they still crash at the pole.
+
+14
+00:00:44,536 --> 00:00:49,444
+That one step fails, so the angles add up to more. The bigger the triangle, the more.
+
+15
+00:00:49,694 --> 00:00:52,281
+Follow for more. Because on a globe,

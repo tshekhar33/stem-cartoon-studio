@@ -1,0 +1,98 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 51.931,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "This triangle has three right angles.",
+      "start": 0.0,
+      "end": 1.936
+    },
+    {
+      "id": "h2",
+      "text": "Ninety. Ninety. Ninety. Two hundred seventy degrees.",
+      "start": 2.086,
+      "end": 5.454
+    },
+    {
+      "id": "h3",
+      "text": "So why does every textbook say one eighty?",
+      "start": 5.654,
+      "end": 7.805
+    },
+    {
+      "id": "l1",
+      "text": "On flat paper, it really is one eighty. And you can check it in ten seconds.",
+      "start": 8.205,
+      "end": 12.315
+    },
+    {
+      "id": "b1a",
+      "text": "Tear the three corners off any triangle.",
+      "start": 12.615,
+      "end": 14.668
+    },
+    {
+      "id": "b1b",
+      "text": "Line them up. They make a perfectly straight line. One eighty.",
+      "start": 14.918,
+      "end": 18.08
+    },
+    {
+      "id": "b1c",
+      "text": "I tried a skinny one too. Same straight line.",
+      "start": 18.88,
+      "end": 21.351
+    },
+    {
+      "id": "r1",
+      "text": "But that only shows it's true. Not why.",
+      "start": 21.751,
+      "end": 23.834
+    },
+    {
+      "id": "b2a",
+      "text": "Draw one line through the top corner, parallel to the base.",
+      "start": 24.234,
+      "end": 27.306
+    },
+    {
+      "id": "b2b",
+      "text": "Each bottom angle has a twin up top. Same Z shape, same angle.",
+      "start": 27.556,
+      "end": 31.389
+    },
+    {
+      "id": "b2c",
+      "text": "So all three angles sit on one straight line. One eighty, every time.",
+      "start": 31.639,
+      "end": 35.61
+    },
+    {
+      "id": "r2",
+      "text": "So how did the globe get two seventy?",
+      "start": 36.41,
+      "end": 38.299
+    },
+    {
+      "id": "b3a",
+      "text": "On a sphere, there are no parallel lines. These two both start straight up, and they still crash at the pole.",
+      "start": 38.649,
+      "end": 44.236
+    },
+    {
+      "id": "b3b",
+      "text": "That one step fails, so the angles add up to more. The bigger the triangle, the more.",
+      "start": 44.536,
+      "end": 49.194
+    },
+    {
+      "id": "cta",
+      "text": "Follow for more. Because on a globe,",
+      "start": 49.694,
+      "end": 51.681
+    }
+  ]
+}
