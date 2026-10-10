@@ -1,5 +1,6 @@
 """Frame renderer + ffmpeg pipe.   python -m mograph.render --film path/film.py --scale 0.5 --out out.mp4
-A film module exposes class Film(scale) with: duration, fps, draw(ctx, t), blur_samples(t), bloom(t), post_params(t)."""
+A film module exposes class Film(scale) with: duration, fps, draw(ctx, t), blur_samples(t), bloom(t), post_params(t).
+Optional: frame = (w, h) logical size (default 1920x1080, e.g. (1080, 1920) for vertical Shorts)."""
 import argparse, importlib.util, json, multiprocessing as mp, os, subprocess, sys, time
 import numpy as np
 
@@ -13,7 +14,7 @@ def load_film(path, scale):
 def _init(path, scale):
     from .ctx import Ctx
     from .fx import Post
-    _G["film"] = load_film(path, scale); _G["ctx"] = Ctx(scale)
+    _G["film"] = load_film(path, scale); _G["ctx"] = Ctx(scale, *getattr(_G["film"], "frame", (1920, 1080)))
     _G["post"] = Post(_G["ctx"].w, _G["ctx"].h, scale)
 
 def render_frame(film, ctx, post, t, fidx):
@@ -54,8 +55,9 @@ def main():
         ts = [float(x) for x in a.stills.split(",")]
         jobs = [(int(round(t * fps)), t) for t in ts]
         with ctxm.Pool(min(a.workers, len(jobs)), initializer=_init, initargs=(a.film, a.scale)) as pool:
+            fw, fh = getattr(film, "frame", (1920, 1080))
             for (fi, b), t in zip(pool.imap(_job, jobs), ts):
-                w, h = int(round(1920 * a.scale)), int(round(1080 * a.scale))
+                w, h = int(round(fw * a.scale)), int(round(fh * a.scale))
                 Image.fromarray(np.frombuffer(b, np.uint8).reshape(h, w, 3)).save(f"{a.still_dir}/t{t:08.3f}.png")
         print(f"stills done {len(ts)} in {time.time()-t_start:.1f}s"); return
     if a.bounds:
@@ -68,7 +70,8 @@ def main():
         json.dump(out, open(a.bounds, "w")); print(f"bounds {len(out)} samples in {time.time()-t_start:.1f}s"); return
     t1 = a.t1 if a.t1 is not None else film.duration
     n0, n1 = int(round(a.t0 * fps)), int(round(t1 * fps))
-    w, h = int(round(1920 * a.scale)), int(round(1080 * a.scale))
+    fw, fh = getattr(film, "frame", (1920, 1080))
+    w, h = int(round(fw * a.scale)), int(round(fh * a.scale))
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"]
     if a.audio: cmd += ["-i", a.audio]
     cmd += ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", a.preset, "-crf", str(a.crf),

@@ -513,71 +513,9 @@ write_wav(AUD / "sfx.wav", *finalize(sl, sr))
 write_wav(AUD / "sound_design_mix.wav", *finalize(bl * 0.6 + sl, br * 0.6 + sr, 0.9))
 print(f"duration {DUR:.4f}s = {N} samples; frames {N_FRAMES}")
 
-# ================================================================ narration mix (voice-first ducking)
-def lufs(path):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
-    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
-
+# ================================================================ narration mix (voice-first ducking, tools/voice_mix.py)
 if "--voice" in sys.argv:
-    vpath = sys.argv[sys.argv.index("--voice") + 1]
-    with wave.open(vpath) as w_:
-        assert w_.getframerate() == SR and w_.getnchannels() == 1, "voice must be 48 kHz mono WAV"
-        v = np.frombuffer(w_.readframes(w_.getnframes()), "<i2").astype(np.float32) / 32768
-    voice = np.zeros(N, np.float32); voice[:min(N, len(v))] = v[:N]
-    VO_T, MUS_SPEECH, MUS_GAP, SFX_SPEECH, SFX_GAP = -16.0, -20.0, -12.0, -14.0, -8.0
-    g = lambda db: 10 ** (db / 20)
-    gv = g(VO_T - lufs(vpath))
-    gb = g(VO_T + MUS_GAP - lufs(AUD / "bed.wav"))
-    gs = g(VO_T + SFX_GAP - lufs(AUD / "sfx.wav"))
-    def readst(p):
-        with wave.open(str(p)) as w_: return np.frombuffer(w_.readframes(w_.getnframes()), "<i2").astype(np.float32).reshape(-1, 2) / 32768
-    bst, sst = readst(AUD / "bed.wav"), readst(AUD / "sfx.wav")
-    win = int(0.01 * SR); nw = N // win
-    rms = np.sqrt(np.mean((voice[:nw * win] * gv).reshape(nw, win) ** 2, axis=1) + 1e-12)
-    act = (20 * np.log10(rms) > -42.0).astype(np.float32)
-    idx = np.flatnonzero(act)
-    for a_, b_ in zip(idx[:-1], idx[1:]):
-        if 1 < b_ - a_ <= 45: act[a_:b_] = 1.0
-    la = 15; act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, np.float32)]))
-    env = np.zeros(nw, np.float32); e = 0.0
-    up, dn = 1 - np.exp(-1 / 12.0), 1 - np.exp(-1 / 45.0)
-    for k in range(nw):
-        e += (up if act[k] > e else dn) * (act[k] - e); env[k] = e
-    env = 0.5 - 0.5 * np.cos(np.pi * np.clip(env, 0, 1))
-    env = np.pad(np.repeat(env, win), (0, N - nw * win))
-    bed_g = g((MUS_SPEECH - MUS_GAP) * env)
-    sfx_g = g((SFX_SPEECH - SFX_GAP) * env)
-    vl = voice * gv
-    def ceiling(stem_mono, voice_mono, ceil_db, active):
-        w2 = int(0.02 * SR); n2 = N // w2
-        sdb = 10 * np.log10(np.mean(stem_mono[:n2 * w2].reshape(n2, w2) ** 2, 1) + 1e-12)
-        vpow = np.mean(voice_mono[:n2 * w2].reshape(n2, w2) ** 2, 1)
-        k = 15; vdb = 10 * np.log10(np.convolve(vpow, np.ones(k) / k, "same") + 1e-12)
-        act2 = active[:n2 * w2].reshape(n2, w2).max(1)
-        need = np.minimum(0.0, (vdb - ceil_db) - sdb) * act2
-        gr = np.zeros(n2); e2 = 0.0
-        for j in range(n2):
-            e2 += (0.86 if need[j] < e2 else 0.065) * (need[j] - e2); gr[j] = e2
-        gr = np.minimum(gr, np.convolve(need, np.ones(3) / 3, "same"))
-        return np.pad(np.repeat(10 ** (gr / 20), w2), (0, N - n2 * w2), constant_values=1.0)
-    bed_g = bed_g * ceiling(bst[:N].mean(1) * gb * bed_g, vl, 18.0, env)
-    sfx_g = sfx_g * ceiling(sst[:N].mean(1) * gs * sfx_g, vl, 12.0, env)
-    L_ = bst[:N, 0] * gb * bed_g + sst[:N, 0] * gs * sfx_g + vl
-    R_ = bst[:N, 1] * gb * bed_g + sst[:N, 1] * gs * sfx_g + vl
-    write_wav(AUD / "final_mix_raw.wav", *finalize(L_, R_, 0.95))
-    bgd = bst[:N].mean(1) * gb * bed_g + sst[:N].mean(1) * gs * sfx_g
-    w3 = int(0.3 * SR); m = N // w3
-    pv = np.sqrt(np.mean(vl[:m * w3].reshape(m, w3) ** 2, 1) + 1e-12); pb = np.sqrt(np.mean(bgd[:m * w3].reshape(m, w3) ** 2, 1) + 1e-12)
-    sp = 20 * np.log10(pv) > -36
-    marg = 20 * np.log10(pv[sp] / pb[sp])
-    print(f"voice gain {20*np.log10(gv):+.1f} dB; bed {20*np.log10(gb):+.1f} dB; sfx {20*np.log10(gs):+.1f} dB")
-    print(f"voice-over-background during speech: median {np.median(marg):.1f} dB, 5th percentile {np.percentile(marg, 5):.1f} dB, worst {marg.min():.1f} dB")
-    # two-pass loudnorm to -16 LUFS integrated, -2.4 dBTP (AAC adds ~0.8 dB of true peak)
-    r1 = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(AUD / "final_mix_raw.wav"), "-af",
-                         "loudnorm=I=-16:TP=-2.4:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-    js = json.loads(r1[r1.rindex("{"):r1.rindex("}") + 1])
-    flt = (f"loudnorm=I=-16:TP=-2.4:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
-           f"measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(AUD / "final_mix_raw.wav"), "-af", flt, "-ar", str(SR), "-c:a", "pcm_s16le",
-                    str(AUD / "final_mix.wav")], check=True)
-    print("narration mix written: audio/final_mix.wav (loudnorm -16 LUFS, -2.4 dBTP pre-AAC so the AAC master stays under -1.5 dBTP)")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from voice_mix import mix
+    mix(sys.argv[sys.argv.index("--voice") + 1], AUD / "bed.wav", AUD / "sfx.wav", AUD / "final_mix_raw.wav", AUD / "final_mix.wav",
+        n=N, target_lufs=-16.0, target_tp=-2.4)

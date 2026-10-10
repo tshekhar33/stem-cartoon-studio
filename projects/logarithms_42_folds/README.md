@@ -41,3 +41,22 @@ ffmpeg -i $P/audio/narration_elevenlabs_v1.mp3 -af "adelay=300,aresample=48000" 
 ```
 
 To record the missing END lines: generate z1–z3 with the same ElevenLabs voice and append them after `n13` with a pause of about 0.9 s. Then re-run steps 1–5. Every visual is keyed to words, so the END re-locks automatically.
+
+## Vertical Short (hook, 9:16)
+
+`short.py` is a native 1080×1920 version of the hook, not a crop. It runs 45.2 s:
+- the desk and three folds;
+- the bet;
+- the log-zoom ascent up the tall frame to the Moon at fold 42;
+- the 12-fold record;
+- the fold-away to `log₂(Moon ÷ sheet) = 42`;
+- the close on "how many times?".
+
+Burned-in word captions (current word in vermilion) sit at y ≈ 1440, above the Shorts UI. The last 0.5 s dissolves into the opening frame, so the Short loops. Audio comes from `tools/make_short_audio.py`: the hook's stems, voice silenced after h10, and the same voice-first mix (`tools/voice_mix.py`) at −14 LUFS.
+
+```bash
+.venv/bin/python $P/tools/make_short_audio.py
+.venv/bin/python -m mograph.render --film $P/short.py --scale 1.0 --audio $P/audio/short_mix.wav --out renders/logarithms_42_folds_v1/short/log42_short_v1.mp4 --crf 18
+```
+
+Output: `renders/logarithms_42_folds_v1/short/log42_short_v1.mp4`. It is 1080×1920 at 30 fps, 45.2 s and 23.7 MiB. Loudness is −14.0 LUFS with a true peak of −1.7 dBFS. Audits found 0 black frames and 0 freezes. SHA-256 `c4d26910a08003a0f5cad298980e17d1fabd9c01b9df87d52589c581f00fa0c2`.

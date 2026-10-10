@@ -5,9 +5,9 @@ import skia
 W0, H0 = 1920, 1080
 
 class Ctx:
-    def __init__(self, scale=1.0):
+    def __init__(self, scale=1.0, w0=W0, h0=H0):
         self.scale = scale
-        self.w, self.h = int(round(W0 * scale)), int(round(H0 * scale))
+        self.w, self.h = int(round(w0 * scale)), int(round(h0 * scale))
         self.surf = skia.Surface(self.w, self.h); self.c = self.surf.getCanvas()
         self.gw, self.gh = max(8, self.w // 4), max(8, self.h // 4)
         self.gsurf = skia.Surface(self.gw, self.gh); self.g = self.gsurf.getCanvas()

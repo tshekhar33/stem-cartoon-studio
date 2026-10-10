@@ -72,7 +72,7 @@ def draw_stage(ctx, t, sweep=True, float_=False):
     c = ctx.c
     c.save(); c.resetMatrix()
     if float_:
-        dx, dy, s = drift(t); k = ctx.w / 1920.0
+        dx, dy, s = drift(t); k = getattr(ctx, "scale", ctx.w / 1920.0)
         c.translate(ctx.w / 2 + dx * k, ctx.h / 2 + dy * k); c.scale(s * 1.006, s * 1.006); c.translate(-ctx.w / 2, -ctx.h / 2)
     c.drawImage(stage_image(ctx.w, ctx.h), 0, 0)
     if sweep:                                           # slow light sweep: a living surface on holds
