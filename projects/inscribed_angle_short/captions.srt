@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:04,106
+Five angles. Five spots. All exactly thirty-five degrees.
+
+2
+00:00:04,106 --> 00:00:05,929
+Drag any one. It won't budge.
+
+3
+00:00:06,079 --> 00:00:10,524
+It's the rule hiding behind Thales' ninety degrees. And one line explains it.
+
+4
+00:00:10,624 --> 00:00:13,113
+Connect the center to the point and both ends.
+
+5
+00:00:13,113 --> 00:00:19,101
+Every radius is equal, so you get two isosceles triangles. X and x. Y and y.
+
+6
+00:00:19,301 --> 00:00:20,989
+Now slide them to the center.
+
+7
+00:00:21,039 --> 00:00:24,093
+The two x's fill this angle exactly. Two x.
+
+8
+00:00:24,093 --> 00:00:26,593
+The two y's fill the other side. Two y.
+
+9
+00:00:26,643 --> 00:00:32,360
+So the center gets two x plus two y. The edge only gets x plus y. Exactly half.
+
+10
+00:00:32,510 --> 00:00:36,415
+Seventy at the center means thirty-five at every point on the edge.
+
+11
+00:00:36,865 --> 00:00:39,161
+So what if the center angle is one eighty?
+
+12
+00:00:39,211 --> 00:00:43,400
+Half of one eighty is ninety. That's Thales. It was this rule all along.
+
+13
+00:00:43,600 --> 00:00:47,799
+Drop below the chord, though, and you measure the other side. One forty-five.
+
+14
+00:00:47,999 --> 00:00:49,799
+Follow, and remember.

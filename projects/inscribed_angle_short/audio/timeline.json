@@ -1,0 +1,92 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 49.399,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Five angles. Five spots. All exactly thirty-five degrees.",
+      "start": 0.0,
+      "end": 3.856
+    },
+    {
+      "id": "h2",
+      "text": "Drag any one. It won't budge.",
+      "start": 4.106,
+      "end": 5.679
+    },
+    {
+      "id": "l1",
+      "text": "It's the rule hiding behind Thales' ninety degrees. And one line explains it.",
+      "start": 6.079,
+      "end": 10.274
+    },
+    {
+      "id": "b1a",
+      "text": "Connect the center to the point and both ends.",
+      "start": 10.624,
+      "end": 12.863
+    },
+    {
+      "id": "b1b",
+      "text": "Every radius is equal, so you get two isosceles triangles. X and x. Y and y.",
+      "start": 13.113,
+      "end": 18.851
+    },
+    {
+      "id": "r1",
+      "text": "Now slide them to the center.",
+      "start": 19.301,
+      "end": 20.739
+    },
+    {
+      "id": "b2a",
+      "text": "The two x's fill this angle exactly. Two x.",
+      "start": 21.039,
+      "end": 23.843
+    },
+    {
+      "id": "b2b",
+      "text": "The two y's fill the other side. Two y.",
+      "start": 24.093,
+      "end": 26.343
+    },
+    {
+      "id": "b2c",
+      "text": "So the center gets two x plus two y. The edge only gets x plus y. Exactly half.",
+      "start": 26.643,
+      "end": 32.11
+    },
+    {
+      "id": "b2d",
+      "text": "Seventy at the center means thirty-five at every point on the edge.",
+      "start": 32.51,
+      "end": 36.165
+    },
+    {
+      "id": "r2",
+      "text": "So what if the center angle is one eighty?",
+      "start": 36.865,
+      "end": 38.911
+    },
+    {
+      "id": "b3a",
+      "text": "Half of one eighty is ninety. That's Thales. It was this rule all along.",
+      "start": 39.211,
+      "end": 43.15
+    },
+    {
+      "id": "b3b",
+      "text": "Drop below the chord, though, and you measure the other side. One forty-five.",
+      "start": 43.6,
+      "end": 47.549
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 47.999,
+      "end": 49.199
+    }
+  ]
+}

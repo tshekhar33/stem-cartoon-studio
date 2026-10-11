@@ -41,3 +41,14 @@ The [audit](../retention-audit-2026-09-26/RETENTION-AUDIT.md) defines three sequ
 [Uphill race](../uphill_race/analysis/RETENTION-PLAN.md) implements a same-endpoint bet, a first measured result at 10.3 seconds, and a harder competing path with its result at 26.7 seconds. The formal time ledger begins at 36.8 seconds. These are **implemented experiments, not audience-validated wins**; update the linked postmortem with Studio measurements before promoting them to proven channel preferences.
 
 For future supplied narration, independently check every spoken numerical result against the model before scoring visuals; preserve the original audio and document any reversible repair. For reused visual scenes, audit inherited labels at the caller's first and final semantic states: a clean child scene can overlap a new parent label. Require one visible owner per label zone and include actual late synthesis frames in the final-master contact review. Cap exported captions at the next phrase onset so ASR overlaps do not become double subtitles. Static stock inserts should receive restrained camera motion or a meaningful reconstruction handoff; verify actual frame differences and distinguish slow teaching motion from broad freeze-detector thresholds.
+
+## Shorts hook rules: Thales data lesson, 2026-10-11
+
+Thales scored 58% stayed-to-watch but ≈83% average viewed. The swipe happened in the first 1–2 s, not in the explanation. Every Short now follows these rules:
+
+1. **Tension in the first three spoken words.** Give the claim or contradiction first ("Three right angles." / "Five angles. Five spots."); instructions come after.
+2. **Plain-words claim on frame 0.** Use big type ("5 spots. 1 angle.") and no notation such as ∠P.
+3. **The object fills the frame.** Use thick strokes and one bright accent colour, readable at thumbnail size.
+4. **Motion and a sound hit on frame 0.** No fade-in from empty.
+5. **Loop ending.** The last line runs into the first line, and the last frame matches frame 0.
+6. **Keep the body.** Proof pacing that holds ≈80% average viewed is working; don't shorten it to fix a hook problem.

@@ -1,0 +1,25 @@
+# Postmortem: Thales "Always 90°" (published v2, af_heart, 54.5 s)
+
+## YouTube Studio (reported by the channel owner, 2026-10-11)
+
+| Metric | Value | Reading |
+|---|---|---|
+| Views | 37.7K | |
+| Engaged views | 19.6K (52%) | Half of impressions were never hooked |
+| Stayed to watch (vs swiped away) | **58%** | The channel's best Shorts reach 95%. **Hook problem** |
+| Average view duration | 45 s of 54.5 s (≈83%) | Body and proof retain very well |
+| Subscribers | 187 (5.0 per 1,000 views; 9.5 per 1,000 engaged) | Above the playbook target of ≥3 |
+
+## Diagnosis (hypotheses, not proven)
+
+1. Frame 0 reads as textbook: a thin circle, small A/B labels, and `∠P = 90°` notation.
+2. The first spoken words are an instruction ("Put this point anywhere…"). The tension ("always ninety") only arrives at ~2.5 s.
+3. The diagram is small and low-contrast at phone size.
+4. There is no loop ending.
+
+## Action
+
+The hook rules were added to `RETENTION_PLAYBOOK.md` and first applied in `projects/inscribed_angle_short`. Compare stayed-to-watch for:
+
+- the triangle Short (a contradiction hook)
+- the inscribed angle Short (a plain-words claim at frame 0)
