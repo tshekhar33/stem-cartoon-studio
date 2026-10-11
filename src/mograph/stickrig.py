@@ -186,7 +186,7 @@ STYLES = {
     "brisk": dict(step=0.46, lift=0.085, win=(1.30, 0.50), bob=0.018, phase0=0.0, arm=0.52, ramp=0.36, base=WALK_D),
     "shuffle": dict(step=0.17, lift=0.035, win=(1.30, 0.50), bob=0.006, phase0=0.0, arm=0.0, ramp=0.30,
                     base=WALK_D),
-    "run": dict(step=0.62, lift=0.20, win=(1.50, 0.20), bob=0.030, phase0=0.15, arm=0.62, ramp=0.34, base=RUN_D),
+    "run": dict(step=0.62, lift=0.26, win=(1.50, 0.20), bob=0.030, phase0=0.15, arm=0.62, ramp=0.34, base=RUN_D),
 }
 
 
@@ -256,8 +256,9 @@ class Locomotion:
             if d <= d1:
                 u = (d - d0) / max(1e-6, d1 - d0)
                 if self.style == "run":
-                    pos = fr + (to - fr) * (0.5 - 0.5 * math.cos(math.pi * u ** 1.25))
-                    h = lk * self.st["lift"] * self.H * math.sin(math.pi * u ** 0.75) ** 1.2
+                    # heel kicks up toward the seat early in the swing, then the knee drives forward and down
+                    pos = fr + (to - fr) * (0.5 - 0.5 * math.cos(math.pi * u ** 0.85))
+                    h = lk * self.st["lift"] * self.H * math.sin(math.pi * u ** 0.62)
                 else:
                     pos = fr + (to - fr) * (0.5 - 0.5 * math.cos(math.pi * u))
                     h = lk * self.st["lift"] * self.H * math.sin(math.pi * u) ** 0.9

@@ -316,8 +316,8 @@ class SetSkate:
         nl.skateboard(c, 1058 + s, GY, roll=s)
         if t > self.t_push - 0.05:
             k = window(t, self.t_push - 0.05, self.t_push + 1.6, 0.15, 0.4)
-            nl.arrow(c, 900 - s, GY - 250, 900 - s - 150, GY - 250, FORCE, k, 6, 20)
-            nl.arrow(c, 1020 + s, GY - 250, 1020 + s + 150, GY - 250, FORCE, k, 6, 20)
+            nl.arrow(c, 930 - s, GY - 370, 930 - s - 150, GY - 370, FORCE, k, 6, 20)
+            nl.arrow(c, 990 + s, GY - 370, 990 + s + 150, GY - 370, FORCE, k, 6, 20)
         self.p.draw(c, t); self.n.draw(c, t)
 
 
