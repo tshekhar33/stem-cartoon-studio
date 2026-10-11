@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""script_source.py -> script.md, captions.srt, audio/timing.json (planned timing).
+
+Planned timing models a calm explainer voice (~140 wpm body, faster hook). When the locked narration exists,
+run tools/retime_from_audio.py to replace sentence boundaries with measured ones; every visual cue is keyed
+to sentence ids and [[tags]], so a re-render re-locks the film to the real voice.
+"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import script_source as S
+
+SPS = {"hook": 0.231, "body": 0.258}          # seconds per syllable (calibrated to the ElevenLabs "Adam" read of the x³ film: 148 wpm incl. pauses)
+WORD_GAP = 0.035                              # seconds between words
+PUNCT = {":": 0.22, ",": 0.11, ".": 0.30, "?": 0.0}   # internal pauses (sentence-final handled by pause_before)
+
+OVERRIDE = {"g": 1, "m": 1, "a": 1, "f": 1, "b": 1, "pip's": 1, "nova": 2, "origin": 3, "metres": 2,
+            "metre": 2, "kilometres": 4, "kilometre": 4, "millimetres": 4, "displacement": 3, "odometer": 4,
+            "vector": 2, "vectors": 2, "velocity": 4, "instantaneous": 5, "speedometer": 4, "carousel": 3,
+            "acceleration": 5, "accelerate": 4, "centripetal": 4, "tangent": 2, "parabola": 4, "fictitious": 3,
+            "non-inertial": 5, "inertial": 3, "inertia": 3, "coefficient": 4, "anti-lock": 3, "newtons": 2,
+            "newton": 2, "newton's": 2, "kilograms": 3, "voyager": 3, "seventeen": 3, "seventy-five": 4,
+            "twenty-seven": 4, "twenty-eight": 3, "eighty-five": 3, "four-hundred-metre": 6, "ten-metre": 3,
+            "five-metre": 3, "constant-acceleration": 8, "eighty-kilogram": 6, "skateboards": 3, "everything": 3,
+            "every": 2, "area": 3, "experiment": 4, "terminal": 3, "raindrop": 2, "raindrops": 2, "parachute": 3,
+            "skydiver": 3, "fridge": 1, "toolbox": 2, "realises": 3, "remembers": 3, "aboard": 2,
+            "stubbornness": 3, "fifteen": 2, "fourteen": 2, "thousand": 2, "hundred": 2, "billion": 2,
+            "squared": 1, "flashes": 2, "interfere": 3, "rotate": 2, "centre": 2, "exhaust": 2, "hooves": 1,
+            "weightless": 2, "curvature": 3, "orbit": 2, "orbits": 2, "station's": 2, "distance": 2}
+
+def syl(word):
+    w = re.sub(r"[^a-z\-]", "", word.lower())
+    if not w: return 1
+    if w in OVERRIDE: return OVERRIDE[w]
+    if "-" in w: return sum(syl(p) for p in w.split("-") if p)
+    n = len(re.findall(r"[aeiouy]+", w))
+    if w.endswith("e") and not w.endswith(("le", "ee")) and n > 1: n -= 1
+    return max(1, n)
+
+def parse(text):
+    """-> list of (word_with_punct, [tags before it])"""
+    toks, tags = [], []
+    for part in re.split(r"(\[\[[a-z0-9_]+\]\])", text):
+        m = re.fullmatch(r"\[\[([a-z0-9_]+)\]\]", part)
+        if m:
+            tags.append(m.group(1)); continue
+        for w in part.split():
+            toks.append((w, tags)); tags = []
+    if tags and toks:
+        toks[-1] = (toks[-1][0], toks[-1][1] + tags)
+    return toks
+
+def plan(extra_tail=S.TAIL_END_SCREEN):
+    t = 0.0
+    sentences, acts = [], []
+    for act_id, act_name, lines in S.ACTS:
+        act_start = None
+        for sid, text, pause, kind in lines:
+            t += pause
+            if act_start is None: act_start = t
+            toks = parse(text)
+            spp = SPS[kind]
+            words, cues = [], {}
+            cur = t
+            for w, tags in toks:
+                core = re.sub(r"[^\w\-]", "", w)
+                d = syl(core) * spp
+                for tg in tags: cues[tg] = round(cur, 3)
+                words.append({"w": w, "t0": round(cur, 3), "t1": round(cur + d, 3)})
+                cur += d + WORD_GAP
+                if w[-1] in ":,." and w[-1] in PUNCT and w != toks[-1][0]:
+                    cur += PUNCT[w[-1]]
+            end = round(cur - WORD_GAP, 3)
+            sentences.append({"id": sid, "act": act_id, "text": re.sub(r"\[\[[a-z0-9_]+\]\]", "", text),
+                              "start": round(t, 3), "end": end, "words": words, "cues": cues})
+            t = end
+        acts.append({"id": act_id, "name": act_name, "start": round(act_start, 3), "end": round(t, 3)})
+    narration_end = t
+    return {"fps": 30, "planned": True, "sentences": sentences, "acts": acts,
+            "narration_end": round(narration_end, 3), "duration": round(narration_end + extra_tail, 3)}
+
+def srt_time(x):
+    ms = int(round(x * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+def main():
+    tm = plan()
+    (ROOT / "audio").mkdir(exist_ok=True)
+    (ROOT / "audio" / "timing.planned.json").write_text(json.dumps(tm, indent=1))
+    if not (ROOT / "audio" / "timing.json").exists() or json.loads((ROOT / "audio" / "timing.json").read_text()).get("planned"):
+        (ROOT / "audio" / "timing.json").write_text(json.dumps(tm, indent=1))
+    # captions: cap each at the next sentence onset
+    out, ss = [], tm["sentences"]
+    for i, s in enumerate(ss):
+        end = min(s["end"] + 0.15, ss[i + 1]["start"] - 0.02) if i + 1 < len(ss) else s["end"] + 0.4
+        out.append(f"{i+1}\n{srt_time(s['start'])} --> {srt_time(end)}\n{s['text']}\n")
+    (ROOT / "captions.planned.srt").write_text("\n".join(out))
+    # script.md
+    md = ["# The Moon Is Falling (Newtonian mechanics) — narration script (planned timing)", "",
+          "Narrator: the ElevenLabs voice used for the logarithm film, for series continuity. See audio/ELEVENLABS-SCRIPT.md.",
+          "Numbers are written as spoken. `[tag]` marks a word-level visual trigger. Times are *planned*, not measured.", ""]
+    words_total = 0
+    for act_id, act_name, lines in S.ACTS:
+        a = next(a for a in tm["acts"] if a["id"] == act_id)
+        md += [f"## {act_id} — {act_name}  ({a['start']:.1f}–{a['end']:.1f} s)", ""]
+        for sid, text, pause, kind in lines:
+            s = next(x for x in ss if x["id"] == sid)
+            words_total += len(s["text"].split())
+            marked = re.sub(r"\[\[([a-z0-9_]+)\]\]", r"⟦\1⟧", text)
+            md.append(f"- **{sid}** `{s['start']:.2f}–{s['end']:.2f}` {marked}")
+        md.append("")
+    md += ["---", f"Words: {words_total}. Narration ends at {tm['narration_end']:.1f} s; end-screen hold to {tm['duration']:.1f} s "
+           f"({int(tm['duration']//60)}:{tm['duration']%60:04.1f}). Mean pace {words_total/(tm['narration_end']/60):.0f} wpm including pauses.", ""]
+    (ROOT / "script.md").write_text("\n".join(md))
+    print(f"sentences={len(ss)} words={words_total} narration_end={tm['narration_end']:.1f}s duration={tm['duration']:.1f}s "
+          f"pace={words_total/(tm['narration_end']/60):.0f} wpm")
+    for a in tm["acts"]:
+        print(f"  {a['id']:4s} {a['start']:6.1f} -> {a['end']:6.1f}  ({a['end']-a['start']:.1f}s)  {a['name']}")
+
+if __name__ == "__main__":
+    main()

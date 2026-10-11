@@ -1,0 +1,655 @@
+1
+00:00:00,300 --> 00:00:05,096
+A heavy book. A single sheet of paper. Drop them together.
+
+2
+00:00:05,296 --> 00:00:09,209
+The book slams down. The paper drifts, and takes its time.
+
+3
+00:00:09,359 --> 00:00:12,329
+Heavier things fall faster. That feels obvious.
+
+4
+00:00:12,579 --> 00:00:16,759
+Now lay the sheet flat on top of the book, and drop them again.
+
+5
+00:00:17,409 --> 00:00:22,968
+They land together. The paper did not get any heavier. So what changed?
+
+6
+00:00:23,718 --> 00:00:28,884
+Here is a stranger one. The Moon is falling. Right now. Toward us.
+
+7
+00:00:29,084 --> 00:00:38,037
+About one point four millimetres every second. It has been falling for four and a half billion years, and it has never landed.
+
+8
+00:00:38,487 --> 00:00:43,892
+The paper and the Moon are the same puzzle, and one set of ideas solves both.
+
+9
+00:00:44,092 --> 00:00:52,890
+By the end of this video, you will work out that one point four millimetres yourself, with nothing but a few rules about motion.
+
+10
+00:00:53,240 --> 00:00:56,737
+But first, a simpler question: where is something?
+
+11
+00:00:57,587 --> 00:01:05,009
+To say where something is, you need a starting mark. In physics, it is called the origin.
+
+12
+00:01:05,259 --> 00:01:13,417
+Lay a number line along a street. Pip's front door is zero. The bus stop is eighty metres to the right.
+
+13
+00:01:13,667 --> 00:01:20,746
+Pip walks to the stop, remembers the keys are still at home, walks back, and walks to the stop again.
+
+14
+00:01:21,096 --> 00:01:32,114
+How far did Pip go? Pip's watch logs two hundred and forty metres. That is the distance: every metre walked, in any direction, added up.
+
+15
+00:01:32,364 --> 00:01:41,802
+But Pip ended up just eighty metres from where the trip began. That is the displacement: only the start and the finish count.
+
+16
+00:01:42,102 --> 00:01:48,500
+Distance has no direction. Like a car's odometer, it only ever goes up.
+
+17
+00:01:48,700 --> 00:01:57,146
+Displacement has a direction. Along a line we use the sign: to the right is plus, to the left is minus.
+
+18
+00:01:57,346 --> 00:02:02,670
+Walk from the stop back home, and your displacement is minus eighty metres.
+
+19
+00:02:02,970 --> 00:02:10,648
+Run one full lap of a four-hundred-metre track: four hundred metres of distance, zero displacement.
+
+20
+00:02:10,948 --> 00:02:21,926
+A quantity with a size and a direction is called a vector. Draw it as an arrow: the length is the size, the head is the direction.
+
+21
+00:02:22,176 --> 00:02:28,048
+Most of mechanics is built from vectors, so it pays to keep asking: which way?
+
+22
+00:02:28,898 --> 00:02:31,507
+Next: how fast does position change?
+
+23
+00:02:31,757 --> 00:02:41,791
+A road trip: three hundred kilometres in four hours. Average speed is distance over time: seventy-five kilometres an hour.
+
+24
+00:02:42,041 --> 00:02:51,229
+But the speedometer almost never said seventy-five. Zero at the toll booth, a hundred and ten on the motorway.
+
+25
+00:02:51,479 --> 00:02:59,668
+That needle shows instantaneous speed: the average over a moment so short that nothing has time to change.
+
+26
+00:02:59,968 --> 00:03:10,635
+Physics also separates speed from velocity. Speed is just how fast. Velocity is how fast, and which way. It is a vector.
+
+27
+00:03:10,835 --> 00:03:15,433
+So average velocity uses displacement, not distance.
+
+28
+00:03:15,683 --> 00:03:33,388
+Pip's key trip took four minutes. Two hundred and forty metres in four minutes is an average speed of one metre per second. But the average velocity is only a third of a metre per second, toward the bus stop.
+
+29
+00:03:33,738 --> 00:03:45,540
+Now picture a carousel horse, turning at a steady speed. Its speed never changes. Its velocity changes every instant, because its direction does.
+
+30
+00:03:45,740 --> 00:03:48,757
+Keep that horse in mind. It comes back.
+
+31
+00:03:49,057 --> 00:03:57,281
+When velocity stays fixed, same speed and same direction, a graph of position against time is a straight line.
+
+32
+00:03:57,531 --> 00:04:06,312
+Real things rarely do that for long. They speed up, slow down, and turn. To describe that, we need one more quantity.
+
+33
+00:04:07,162 --> 00:04:11,099
+Acceleration is how fast velocity changes.
+
+34
+00:04:11,349 --> 00:04:17,078
+You can feel it. Stand on a bus as it pulls away, and you lurch backward.
+
+35
+00:04:17,278 --> 00:04:25,028
+Once it cruises at a steady speed, you can stand without holding on. When it brakes, you lurch forward.
+
+36
+00:04:25,278 --> 00:04:31,531
+Your body does not feel velocity at all. Only changes in velocity.
+
+37
+00:04:31,831 --> 00:04:40,210
+Right now, Earth is carrying you around the Sun at about thirty kilometres every second. You feel nothing.
+
+38
+00:04:40,560 --> 00:04:45,744
+Acceleration is measured in metres per second, per second.
+
+39
+00:04:45,944 --> 00:04:58,751
+A cyclist pulling away at one and a half metres per second squared is doing one and a half metres per second after one second, three after two seconds, six after four.
+
+40
+00:04:59,001 --> 00:05:05,475
+Final velocity equals starting velocity, plus acceleration times time.
+
+41
+00:05:05,775 --> 00:05:18,385
+Acceleration is a vector too. Speeding up, it points along the motion. Braking, it points against it. Turning at a steady speed, it points into the turn.
+
+42
+00:05:18,735 --> 00:05:26,270
+One more trick. Plot velocity against time, and the area under the line is the displacement.
+
+43
+00:05:26,470 --> 00:05:38,930
+Let the cyclist accelerate for six seconds. Top speed: nine metres per second. The area is a triangle, half of six times nine: twenty-seven metres.
+
+44
+00:05:39,280 --> 00:05:48,438
+Nature runs one constant-acceleration experiment everywhere, all the time. Let go of anything, and watch.
+
+45
+00:05:49,288 --> 00:05:59,825
+Near the ground, with air out of the way, everything falls with the same acceleration: nine point eight metres per second squared. We call it g.
+
+46
+00:06:00,075 --> 00:06:06,939
+Round it to ten for quick sums: every second of falling adds about ten metres per second.
+
+47
+00:06:07,239 --> 00:06:10,437
+A diver steps off a ten-metre platform.
+
+48
+00:06:10,637 --> 00:06:18,535
+The distance fallen is half of g, times time squared. So ten metres takes about one point four seconds.
+
+49
+00:06:18,785 --> 00:06:27,825
+The diver hits the water at g times that time: about fourteen metres per second. Fifty kilometres an hour.
+
+50
+00:06:28,275 --> 00:06:33,831
+Everything. That is the surprising word. Back to the book and the sheet.
+
+51
+00:06:34,081 --> 00:06:44,643
+The flat sheet has to shove a lot of air out of the way. On top of the book, the book clears the air for it, and the sheet simply falls at g.
+
+52
+00:06:44,943 --> 00:06:56,690
+Pump the air out completely, and a bowling ball and a feather hit the floor at the same instant. It has been done, in the largest vacuum chamber on Earth.
+
+53
+00:06:56,990 --> 00:07:04,302
+Why heavy things do not fall faster, Newton's second law will answer exactly. Hold on to that.
+
+54
+00:07:04,752 --> 00:07:10,301
+One more falling fact. Toss a ball straight up at fifteen metres per second.
+
+55
+00:07:10,501 --> 00:07:22,468
+It loses ten metres per second, every second. After about one and a half seconds it stops, right at the top, then falls back, gaining speed at the same rate.
+
+56
+00:07:22,718 --> 00:07:34,660
+At the very top, its velocity is zero. Its acceleration is not. It is still being pulled down at g, even in the instant it hangs still.
+
+57
+00:07:34,960 --> 00:07:41,791
+Straight up and down is one direction. Throw at an angle, and the path bends into a curve.
+
+58
+00:07:42,641 --> 00:07:49,685
+That curve is a parabola, and there is a neat way to tame it: split the motion in two.
+
+59
+00:07:49,935 --> 00:07:59,824
+Sideways, nothing pushes or pulls, so the horizontal velocity stays constant. Up and down, it is ordinary falling.
+
+60
+00:08:00,024 --> 00:08:02,378
+And the two never interfere.
+
+61
+00:08:02,678 --> 00:08:13,288
+Roll one ball off a table, and drop another from the same height at the same instant. Freeze the motion with a flash, many times a second.
+
+62
+00:08:13,538 --> 00:08:25,375
+The rolling ball covers equal distances sideways between flashes. Its height, flash by flash, matches the dropped ball exactly. They hit the floor together.
+
+63
+00:08:25,725 --> 00:08:31,194
+So: kick a ball straight off a five-metre wall at eight metres per second.
+
+64
+00:08:31,444 --> 00:08:40,734
+The fall is the same as a drop: five metres takes about one second. In that second, the ball travels eight metres out.
+
+65
+00:08:40,934 --> 00:08:44,648
+One curved problem becomes two easy ones.
+
+66
+00:08:44,998 --> 00:08:55,836
+For anything thrown, the acceleration points straight down. But there is a motion where the acceleration keeps turning: going round in a circle.
+
+67
+00:08:56,686 --> 00:09:03,377
+Back to the carousel horse. Steady speed, but a velocity that never stops turning.
+
+68
+00:09:03,627 --> 00:09:12,805
+At every moment, the velocity points along the edge of the circle: the direction it would go if nothing held it.
+
+69
+00:09:13,105 --> 00:09:21,621
+Swing a ball on a string, let go, and it does not fly outward. It flies off along that tangent line, straight ahead.
+
+70
+00:09:21,871 --> 00:09:31,463
+A changing velocity means acceleration. This one points to the centre, so it is called centripetal acceleration.
+
+71
+00:09:31,713 --> 00:09:42,738
+Its size is speed squared, divided by the radius. Go twice as fast: four times the acceleration. Tighten the circle, and it grows again.
+
+72
+00:09:43,038 --> 00:09:56,081
+Something has to supply it. For a satellite, it is gravity. For a car on a bend, it is the grip of the tyres. Hit ice, and the car carries straight on.
+
+73
+00:09:56,331 --> 00:10:05,473
+So centripetal force is not a new kind of force. It is a job, done by gravity, friction, a string, or a wall.
+
+74
+00:10:05,823 --> 00:10:09,607
+Look inside a washing machine on its spin cycle.
+
+75
+00:10:09,807 --> 00:10:23,908
+Water escapes through the holes, not because anything flings it out, but because nothing holds it in. It keeps going straight, while the drum wall pushes the clothes around the circle, inward.
+
+76
+00:10:24,208 --> 00:10:32,947
+From inside the drum, it would feel like a force throwing you outward. From outside, there is only the wall, pushing in.
+
+77
+00:10:33,197 --> 00:10:37,829
+Two viewpoints, two stories, one event. So which one is right?
+
+78
+00:10:38,679 --> 00:10:51,973
+You are on a plane, cruising at nine hundred kilometres an hour. To you, the person in the next seat is perfectly still. To someone on the ground, they are doing nine hundred.
+
+79
+00:10:52,223 --> 00:11:01,330
+A flight attendant walks toward the front at four kilometres an hour. To you: four. To the ground: nine hundred and four.
+
+80
+00:11:01,630 --> 00:11:10,525
+Both are true. Motion is always measured against something, and that something is called a frame of reference.
+
+81
+00:11:10,825 --> 00:11:25,101
+Here is the deep part. In smooth, level flight, a drink pours straight into the cup, a tossed ball drops back into your hand, and no experiment inside the cabin can tell you that you are moving.
+
+82
+00:11:25,351 --> 00:11:35,188
+A frame moving at constant velocity is called an inertial frame, and the laws of physics are the same in every one of them.
+
+83
+00:11:35,538 --> 00:11:43,591
+Now the plane touches down and brakes hard. A bottle rolls forward down the aisle. Nobody pushed it.
+
+84
+00:11:43,841 --> 00:11:54,188
+From your seat, some mystery force shoved it. From the ground, it is simple: the bottle just kept going, and the plane slowed down underneath it.
+
+85
+00:11:54,488 --> 00:12:07,745
+Frames that speed up, slow down or rotate are called non-inertial. Inside them, fictitious forces appear, like that shove on the bottle, or the outward pull in the spin drum.
+
+86
+00:12:08,045 --> 00:12:22,043
+That bottle, simply keeping its velocity, is one of the biggest ideas in physics. It is Newton's first law. And it is where we stop describing motion, and start explaining it.
+
+87
+00:12:22,893 --> 00:12:30,608
+A force is a push or a pull. Opening a door, dragging a suitcase, Earth pulling on everything.
+
+88
+00:12:30,858 --> 00:12:39,672
+Forces have a direction, so they are vectors. When several act at once, what matters is their sum: the net force.
+
+89
+00:12:39,972 --> 00:12:45,819
+Everyday experience says motion needs a force. Stop pushing, and things stop.
+
+90
+00:12:46,069 --> 00:12:56,613
+Slide a hockey puck across carpet: it stops almost at once. On a wooden floor, it goes further. On ice, it crosses the whole rink.
+
+91
+00:12:56,863 --> 00:13:03,371
+Less friction, longer slide. Take friction away completely, and it would never stop.
+
+92
+00:13:03,671 --> 00:13:16,160
+Voyager One has had no engine pushing it forward for more than forty years. It is still moving away from the Sun at about seventeen kilometres per second.
+
+93
+00:13:16,510 --> 00:13:26,266
+Newton's first law: if the net force on an object is zero, it stays at rest, or keeps moving in a straight line at a constant speed.
+
+94
+00:13:26,466 --> 00:13:29,922
+That refusal to change is called inertia.
+
+95
+00:13:30,222 --> 00:13:38,551
+It is why a tablecloth can be whipped out from under the dishes: the pull is too brief to get them moving.
+
+96
+00:13:38,851 --> 00:13:50,517
+The first law flips the question. Steady motion needs no explanation. Changes in motion do. Force does not cause motion. It causes acceleration.
+
+97
+00:13:50,767 --> 00:13:54,368
+But how much acceleration, for how much force?
+
+98
+00:13:55,218 --> 00:13:58,158
+Some objects are more stubborn than others.
+
+99
+00:13:58,408 --> 00:14:07,287
+Give a sled with one child on it a shove. Now the same shove, with three children aboard: it picks up speed a third as fast.
+
+100
+00:14:07,537 --> 00:14:12,643
+Mass is the measure of that stubbornness: the amount of inertia.
+
+101
+00:14:12,943 --> 00:14:21,104
+Newton's second law ties it together. Net force equals mass times acceleration: F equals m a.
+
+102
+00:14:21,354 --> 00:14:31,861
+Read it both ways. Double the force on the same object: double the acceleration. Same force, double the mass: half the acceleration.
+
+103
+00:14:32,111 --> 00:14:39,088
+And because both sides are vectors, the acceleration always points the way the net force points.
+
+104
+00:14:39,388 --> 00:14:48,714
+The unit of force is the newton: the force that gives one kilogram an acceleration of one metre per second squared.
+
+105
+00:14:49,064 --> 00:15:01,487
+An electric scooter and its rider: a hundred kilograms in all. The motor pushes with three hundred newtons. Air and rolling resistance push back with fifty.
+
+106
+00:15:01,737 --> 00:15:14,011
+Net force: two hundred and fifty newtons. Divide by a hundred kilograms: two and a half metres per second squared. Not three. It is the net force that counts.
+
+107
+00:15:14,361 --> 00:15:17,884
+Here is a pair people mix up: mass and weight.
+
+108
+00:15:18,084 --> 00:15:26,565
+Mass is how much inertia you have, in kilograms. It is the same on Earth, on the Moon, or floating in space.
+
+109
+00:15:26,765 --> 00:15:32,051
+Weight is the pull of gravity on you, in newtons: mass times g.
+
+110
+00:15:32,301 --> 00:15:44,760
+An eighty-kilogram astronaut weighs about seven hundred and eighty-five newtons on Earth, and about a hundred and thirty on the Moon. Still eighty kilograms.
+
+111
+00:15:45,010 --> 00:15:52,572
+So on the Moon you could lift a fridge, but kicking one would hurt just as much. Same mass, same inertia.
+
+112
+00:15:52,972 --> 00:16:05,825
+And now, the falling puzzle. Make an object twice as heavy, and gravity pulls twice as hard. But it also has twice the inertia: it is twice as hard to speed up.
+
+113
+00:16:06,075 --> 00:16:15,119
+The two effects cancel exactly. Force, m g, divided by mass, m, leaves g. The same for every object.
+
+114
+00:16:15,369 --> 00:16:21,384
+That is why the book and the sheet fall together, once the air is out of the way.
+
+115
+00:16:21,734 --> 00:16:29,201
+One piece is missing. Every force comes from another object. And that object gets pushed too.
+
+116
+00:16:30,051 --> 00:16:38,898
+Newton's third law: [[AonB]]when A pushes on B, [[BonA]]B pushes back on A, just as hard, in the opposite direction.
+
+117
+00:16:39,148 --> 00:16:43,663
+Forces always come in pairs, and both act at the same instant.
+
+118
+00:16:43,963 --> 00:16:51,207
+Pip and Nova stand face to face on skateboards. Pip pushes Nova. Both of them roll away.
+
+119
+00:16:51,457 --> 00:17:02,920
+Equal masses: equal speeds. Put a heavier friend on one board, and that board rolls away slower. The same force on each, more mass, less acceleration.
+
+120
+00:17:03,220 --> 00:17:09,095
+A swimmer pushes the pool wall backward, and the wall pushes the swimmer forward.
+
+121
+00:17:09,345 --> 00:17:16,647
+Let go of a blown-up balloon: it shoves air out of the back, and the air shoves it forward.
+
+122
+00:17:16,897 --> 00:17:24,244
+A rocket does the same in empty space. It needs nothing to push against, except its own exhaust.
+
+123
+00:17:24,644 --> 00:17:35,263
+Here is a classic puzzle. A horse pulls a cart. The cart pulls back on the horse just as hard. So the forces cancel, and nothing should move?
+
+124
+00:17:35,613 --> 00:17:47,810
+No. The two forces act on different objects. To know how the cart moves, add up only the forces on the cart: the horse's pull forward, friction backward.
+
+125
+00:17:48,060 --> 00:17:55,400
+And the horse moves forward because the ground pushes its hooves forward, harder than the cart pulls it back.
+
+126
+00:17:55,750 --> 00:18:02,574
+With three laws in hand, all that is left is to spot the forces at work in everyday life.
+
+127
+00:18:03,424 --> 00:18:12,208
+Stand still on the floor. Gravity pulls you down. You do not accelerate, so something must push up just as hard.
+
+128
+00:18:12,458 --> 00:18:20,098
+The floor pushes up. It is called the normal force, because it acts at right angles to the surface.
+
+129
+00:18:20,398 --> 00:18:31,283
+The normal force is not fixed. It adjusts. A bathroom scale does not measure gravity. It measures how hard it pushes up on you.
+
+130
+00:18:31,583 --> 00:18:42,408
+Try it: stand on a scale and drop quickly into a squat. The reading dips as you start to fall, then jumps above your weight as your legs stop you.
+
+131
+00:18:42,658 --> 00:18:47,318
+Jump off it, and while you are in the air, it reads zero.
+
+132
+00:18:47,718 --> 00:18:53,668
+Then there is friction: the force that resists one surface sliding over another.
+
+133
+00:18:53,918 --> 00:19:00,423
+Pip tries to slide a heavy toolbox. A gentle push: nothing. Harder: still nothing.
+
+134
+00:19:00,673 --> 00:19:06,074
+That is static friction. It grows to match your push, up to a limit.
+
+135
+00:19:06,324 --> 00:19:17,673
+Pass the limit, and the box breaks free. Suddenly it is easier to keep it moving, because sliding friction is weaker than the strongest static friction.
+
+136
+00:19:17,973 --> 00:19:25,571
+How strong is friction? It depends on how rough the surfaces are, and how hard they are pressed together.
+
+137
+00:19:25,821 --> 00:19:37,689
+The roughness is a number called the coefficient of friction. The pressing is the normal force. Sliding friction is the coefficient times the normal force.
+
+138
+00:19:37,939 --> 00:19:44,838
+That is why a full toolbox is harder to slide than an empty one: it presses down harder.
+
+139
+00:19:45,188 --> 00:20:02,123
+And it is why cars have anti-lock brakes. A rolling tyre grips the road with static friction. A skidding tyre slides, and sliding friction is weaker. Keep the wheels turning, and you usually stop sooner, and you can still steer.
+
+140
+00:20:02,473 --> 00:20:06,885
+Now we have all the pieces. Let us put them together.
+
+141
+00:20:07,735 --> 00:20:19,893
+Start with rain. A raindrop falling two kilometres with no air would reach the ground at about two hundred metres per second: seven hundred kilometres an hour.
+
+142
+00:20:20,143 --> 00:20:23,927
+Real raindrops land at about nine metres per second.
+
+143
+00:20:24,227 --> 00:20:37,969
+Air resistance grows as speed grows. Fall fast enough, and the drag equals the weight. The net force is zero, so by the first law the speed stops climbing. That is terminal velocity.
+
+144
+00:20:38,269 --> 00:20:55,679
+A skydiver falling belly-down tops out at about two hundred kilometres an hour. Open the parachute, the drag jumps above the weight, and the skydiver slows to a new terminal velocity of a few metres per second.
+
+145
+00:20:56,129 --> 00:21:03,476
+Now the Space Station. Astronauts float, so it is tempting to think there is no gravity up there.
+
+146
+00:21:03,726 --> 00:21:14,302
+But the station orbits only about four hundred kilometres up, where gravity is still about ninety percent as strong as on the ground.
+
+147
+00:21:14,602 --> 00:21:23,714
+Picture a lift whose cable snaps. You and the floor fall together. The floor stops pushing on your feet, and you feel weightless.
+
+148
+00:21:23,964 --> 00:21:34,466
+Remember the scale: what we feel as weight is the normal force. Take it away, and you float, while gravity pulls as hard as ever.
+
+149
+00:21:34,766 --> 00:21:39,579
+The station is that falling lift, moving sideways, very fast.
+
+150
+00:21:39,879 --> 00:21:53,063
+Throw a ball sideways and it curves down to the ground. Throw harder, and it lands further away. Throw hard enough, and the ground curves away beneath it as fast as it falls.
+
+151
+00:21:53,313 --> 00:22:04,191
+That is an orbit: falling forever, and always missing. At the station's height, it takes nearly twenty-eight thousand kilometres an hour.
+
+152
+00:22:04,441 --> 00:22:10,023
+Gravity is doing the centripetal job, like the string on the swinging ball.
+
+153
+00:22:10,573 --> 00:22:20,266
+And now, the Moon. Newton's boldest guess: the pull that drops an apple reaches all the way to the Moon, only weaker with distance.
+
+154
+00:22:20,566 --> 00:22:33,528
+The Moon is about sixty times farther from Earth's centre than you are. If gravity weakens with the square of distance, it is three thousand six hundred times weaker out there.
+
+155
+00:22:33,828 --> 00:22:45,868
+A dropped apple falls about four point nine metres in its first second. So the Moon should fall four point nine metres, not in a second, but in a whole minute.
+
+156
+00:22:46,218 --> 00:23:00,184
+Now check that against the real Moon. It circles once every twenty-seven point three days, three hundred and eighty-four thousand kilometres out. That is about one kilometre per second.
+
+157
+00:23:00,434 --> 00:23:07,486
+Speed squared over radius: about zero point zero zero two seven metres per second squared.
+
+158
+00:23:07,786 --> 00:23:15,061
+The apple's gravity, weakened three thousand six hundred times, predicts the very same number.
+
+159
+00:23:15,461 --> 00:23:22,403
+In one second at that acceleration, the Moon falls one point four millimetres toward us.
+
+160
+00:23:22,653 --> 00:23:38,960
+And in that same second it moves one kilometre sideways, just far enough for its curved path to bend down by that same one point four millimetres. It falls, and it misses. Every second, for billions of years.
+
+161
+00:23:39,410 --> 00:23:48,121
+One force, one set of laws. An apple, a space station, and the Moon. Only the sideways speed is different.
+
+162
+00:23:48,871 --> 00:23:51,881
+Back to the book and the sheet of paper.
+
+163
+00:23:52,131 --> 00:24:03,792
+Position, velocity, acceleration. Three laws. A handful of forces. That is enough to explain a falling sheet of paper, and the Moon.
+
+164
+00:24:04,142 --> 00:24:15,410
+But we skipped two of the most useful ideas in mechanics: energy, and momentum. If you want a part two, tell us in the comments.
