@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,175
+Same total. Every single spot.
+
+2
+00:00:02,175 --> 00:00:07,430
+Drag this point anywhere inside, and these three distances always add up to the same length.
+
+3
+00:00:07,530 --> 00:00:13,719
+Pull it toward one side, and the others grow to cover it. I didn't believe it either. One cut explains why.
+
+4
+00:00:13,869 --> 00:00:15,992
+Connect the point to all three corners.
+
+5
+00:00:15,992 --> 00:00:22,651
+Now the big triangle is three smaller ones. Each sits on a full side, and its height is one of our distances.
+
+6
+00:00:22,851 --> 00:00:24,344
+Now add up their areas.
+
+7
+00:00:24,394 --> 00:00:27,208
+Each piece is half the side, times its distance.
+
+8
+00:00:27,208 --> 00:00:31,282
+Together, they make the whole triangle. Half the side, times the height.
+
+9
+00:00:31,332 --> 00:00:36,359
+Same side everywhere, so it cancels. The three distances must add up to the height.
+
+10
+00:00:36,809 --> 00:00:38,061
+So where's the catch?
+
+11
+00:00:38,111 --> 00:00:41,795
+Step outside, and the total overshoots. It only works inside.
+
+12
+00:00:41,995 --> 00:00:43,795
+Follow, and remember.

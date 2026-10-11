@@ -1,0 +1,80 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 43.395,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Same total. Every single spot.",
+      "start": 0.0,
+      "end": 1.975
+    },
+    {
+      "id": "h2",
+      "text": "Drag this point anywhere inside, and these three distances always add up to the same length.",
+      "start": 2.175,
+      "end": 7.18
+    },
+    {
+      "id": "l1",
+      "text": "Pull it toward one side, and the others grow to cover it. I didn't believe it either. One cut explains why.",
+      "start": 7.53,
+      "end": 13.469
+    },
+    {
+      "id": "b1a",
+      "text": "Connect the point to all three corners.",
+      "start": 13.869,
+      "end": 15.742
+    },
+    {
+      "id": "b1b",
+      "text": "Now the big triangle is three smaller ones. Each sits on a full side, and its height is one of our distances.",
+      "start": 15.992,
+      "end": 22.401
+    },
+    {
+      "id": "r1",
+      "text": "Now add up their areas.",
+      "start": 22.851,
+      "end": 24.094
+    },
+    {
+      "id": "b2a",
+      "text": "Each piece is half the side, times its distance.",
+      "start": 24.394,
+      "end": 26.958
+    },
+    {
+      "id": "b2b",
+      "text": "Together, they make the whole triangle. Half the side, times the height.",
+      "start": 27.208,
+      "end": 31.032
+    },
+    {
+      "id": "b2c",
+      "text": "Same side everywhere, so it cancels. The three distances must add up to the height.",
+      "start": 31.332,
+      "end": 36.109
+    },
+    {
+      "id": "r2",
+      "text": "So where's the catch?",
+      "start": 36.809,
+      "end": 37.811
+    },
+    {
+      "id": "b3",
+      "text": "Step outside, and the total overshoots. It only works inside.",
+      "start": 38.111,
+      "end": 41.545
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 41.995,
+      "end": 43.195
+    }
+  ]
+}
