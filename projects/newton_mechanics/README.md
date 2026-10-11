@@ -48,6 +48,12 @@ PYTHONPATH=src .venv/bin/python -m mograph.render --film projects/newton_mechani
 PYTHONPATH=src .venv/bin/python -m mograph.render --film projects/newton_mechanics/rig_test.py --scale 1.0 --out renders/newton_mechanics_v1/rig_test_reel_v1_1080p.mp4 --crf 20
 ```
 
+**Test reel v1:** `renders/newton_mechanics_v1/rig_test_reel_v1_1080p.mp4`
+- 1920×1080, 30 fps, 59.2 s (1,776 frames), 6.6 MiB, no audio.
+- Full decode clean; 0 black frames (`blackdetect pix_th=0.03`, needed on a dark stage).
+- `freezedetect` (−55 dB, 1.4 s) flags 2 holds: the look-up at 3.2–5.4 s and the static-friction strain at 18.4–20.8 s. They hold only breathing, an emote bob and a small tremble. The film adds the rostrum camera float that removed every freeze in 42 Folds.
+- SHA-256 `df7203c28b69b48c6a6a2429d5c22d3e250bc4b9524eb3accd13a03071c8fb1e`.
+
 ## Next (after user review)
 
 1. **Approve or adjust the rig and the script.**
