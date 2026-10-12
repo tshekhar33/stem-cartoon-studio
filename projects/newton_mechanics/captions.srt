@@ -1,0 +1,480 @@
+1
+00:00:00,170 --> 00:00:05,460
+Gravity pulls the Moon toward Earth
+every second. So why doesn't it hit us?
+
+2
+00:00:06,330 --> 00:00:09,920
+Let's start smaller. Two balls,
+A and B, at the edge of a table.
+
+3
+00:00:10,270 --> 00:00:16,500
+Ball A is dropped. Ball B is flicked off
+sideways, fast. Which hits the floor first?
+
+4
+00:00:18,070 --> 00:00:23,210
+B has much further to travel, but A
+just falls straight down. A should win.
+
+5
+00:00:23,560 --> 00:00:26,130
+Here they are, slowed down ten times.
+
+6
+00:00:27,490 --> 00:00:29,790
+They land together. Every time.
+
+7
+00:00:30,128 --> 00:00:33,848
+Flick B ten times faster, and
+they still land together.
+
+8
+00:00:34,598 --> 00:00:37,808
+And that one fact is the
+whole answer to the Moon.
+
+9
+00:00:38,078 --> 00:00:43,408
+By the end, you'll use it to work out
+how far the Moon falls in one second.
+
+10
+00:00:44,198 --> 00:00:45,458
+About this much.
+
+11
+00:00:45,628 --> 00:00:47,888
+No. One point four millimetres.
+
+12
+00:00:48,078 --> 00:00:53,158
+It's done that every second for four and a
+half billion years, and it still misses.
+
+13
+00:00:54,448 --> 00:00:59,108
+Freeze both balls with a flash of
+light, ten times every second.
+
+14
+00:00:59,428 --> 00:01:00,908
+Start with ball A.
+
+15
+00:01:01,138 --> 00:01:04,748
+After the first flash, it's
+about five centimetres down.
+
+16
+00:01:04,798 --> 00:01:08,358
+Then twenty, then forty-five, then eighty.
+
+17
+00:01:09,138 --> 00:01:10,308
+Now ball B.
+
+18
+00:01:10,638 --> 00:01:13,988
+Flash for flash, it is at
+exactly the same height.
+
+19
+00:01:15,078 --> 00:01:19,488
+Sideways, B moves the same
+twenty centimetres every flash.
+
+20
+00:01:19,748 --> 00:01:22,908
+It never speeds up, and
+it never slows down.
+
+21
+00:01:23,888 --> 00:01:28,908
+So B is doing two things at
+once: falling exactly like A,
+
+22
+00:01:29,038 --> 00:01:31,778
+and sliding sideways at a steady speed.
+
+23
+00:01:32,098 --> 00:01:36,428
+Nothing pushes it sideways, so
+its sideways speed can't change.
+
+24
+00:01:36,818 --> 00:01:41,318
+That's Newton's first law: no
+force, no change in motion.
+
+25
+00:01:42,128 --> 00:01:44,828
+And the fall doesn't
+care about the sliding.
+
+26
+00:01:45,028 --> 00:01:49,358
+The sideways speed decides
+where it lands, not when.
+
+27
+00:01:50,128 --> 00:01:51,618
+Try it with numbers.
+
+28
+00:01:51,878 --> 00:01:56,608
+Kick a ball straight off a five-metre
+wall at eight metres per second.
+
+29
+00:01:56,938 --> 00:02:01,578
+Falling five metres takes about
+one second, kicked or not.
+
+30
+00:02:01,888 --> 00:02:05,008
+In that second, the ball
+travels eight metres out.
+
+31
+00:02:05,388 --> 00:02:10,358
+One curved path: two simple motions,
+stacked on top of each other.
+
+32
+00:02:11,628 --> 00:02:14,098
+But those two balls weigh the same.
+
+33
+00:02:14,228 --> 00:02:16,188
+What if B is much heavier?
+
+34
+00:02:16,318 --> 00:02:19,068
+Surely a heavier ball falls faster.
+
+35
+00:02:19,848 --> 00:02:22,338
+Drop a heavy book and a sheet of paper.
+
+36
+00:02:22,498 --> 00:02:25,508
+The book slams down. The paper drifts.
+
+37
+00:02:25,848 --> 00:02:30,058
+Now lay the sheet flat on top of
+the book, and drop them again.
+
+38
+00:02:30,318 --> 00:02:33,868
+They land together. The paper
+didn't get any heavier.
+
+39
+00:02:34,058 --> 00:02:36,908
+The book simply pushed
+the air out of its way.
+
+40
+00:02:37,242 --> 00:02:39,392
+Take the air away completely,
+
+41
+00:02:39,562 --> 00:02:43,912
+and a bowling ball and a feather
+hit the floor at the same instant.
+
+42
+00:02:44,202 --> 00:02:50,472
+It's been filmed, in the world's
+largest vacuum chamber. Here's why.
+
+43
+00:02:50,642 --> 00:02:54,722
+Gravity pulls a ball that's
+twice as heavy twice as hard.
+
+44
+00:02:55,042 --> 00:02:59,582
+But a ball that's twice as heavy is
+also twice as hard to get moving.
+
+45
+00:02:59,842 --> 00:03:02,012
+That's Newton's second law.
+
+46
+00:03:02,212 --> 00:03:05,822
+Force equals mass times acceleration.
+
+47
+00:03:06,552 --> 00:03:09,562
+Twice the pull, divided by twice the mass:
+
+48
+00:03:09,692 --> 00:03:14,262
+the twos cancel. So everything
+falls the same way:
+
+49
+00:03:14,552 --> 00:03:21,282
+about ten metres per second faster, every
+second. Heavy or light, thrown or dropped.
+
+50
+00:03:22,582 --> 00:03:25,672
+So go back to ball B, and throw harder.
+
+51
+00:03:26,032 --> 00:03:30,642
+Faster, and it lands further away.
+Faster still: further again.
+
+52
+00:03:31,392 --> 00:03:34,552
+On a flat floor, it would
+always land in the end.
+
+53
+00:03:34,762 --> 00:03:38,602
+But the Earth isn't flat.
+Over eight kilometres,
+
+54
+00:03:38,732 --> 00:03:41,902
+the ground curves down
+by about five metres.
+
+55
+00:03:42,236 --> 00:03:46,986
+And in its first second of falling,
+anything drops about five metres.
+
+56
+00:03:47,766 --> 00:03:52,286
+So imagine throwing it sideways
+at eight kilometres every second,
+
+57
+00:03:52,345 --> 00:03:54,025
+with no air in the way.
+
+58
+00:03:54,486 --> 00:03:58,866
+In one second, it falls five
+metres. In that same second,
+
+59
+00:03:58,916 --> 00:04:02,206
+the ground curves five
+metres away beneath it.
+
+60
+00:04:02,935 --> 00:04:04,956
+It's falling the whole time.
+
+61
+00:04:05,085 --> 00:04:07,846
+It just never gets any
+closer to the ground.
+
+62
+00:04:08,606 --> 00:04:11,835
+That's an orbit: falling
+forever, always missing.
+
+63
+00:04:12,796 --> 00:04:14,916
+And gravity doesn't speed it up.
+
+64
+00:04:15,145 --> 00:04:19,145
+It pulls at right angles to the
+motion, so it only turns it.
+
+65
+00:04:19,925 --> 00:04:23,645
+Above the air, the Space
+Station does exactly that.
+
+66
+00:04:23,905 --> 00:04:27,255
+It moves at nearly eight
+kilometres every second.
+
+67
+00:04:27,576 --> 00:04:29,175
+Astronauts float.
+
+68
+00:04:29,386 --> 00:04:33,956
+Not because there's no gravity up
+there. Four hundred kilometres up,
+
+69
+00:04:34,006 --> 00:04:36,925
+it's still about ninety percent as strong.
+
+70
+00:04:37,216 --> 00:04:41,955
+They float because the station and
+everyone in it are falling together.
+
+71
+00:04:42,245 --> 00:04:44,555
+Nothing is pushing on their feet.
+
+72
+00:04:45,836 --> 00:04:47,686
+Which brings us to the Moon.
+
+73
+00:04:47,916 --> 00:04:53,846
+It moves at only about one kilometre
+every second. So why doesn't it fall in?
+
+74
+00:04:54,165 --> 00:04:56,215
+Because it's much farther away.
+
+75
+00:04:56,506 --> 00:05:00,326
+About sixty times farther from
+Earth's centre than you are.
+
+76
+00:05:00,656 --> 00:05:05,026
+Newton guessed that gravity gets weaker
+with the square of the distance.
+
+77
+00:05:05,305 --> 00:05:11,836
+Sixty times farther: sixty times sixty,
+three thousand six hundred times weaker.
+
+78
+00:05:12,656 --> 00:05:17,786
+Near the ground, a ball falls about
+five metres in its first second.
+
+79
+00:05:18,035 --> 00:05:20,805
+Divide that by three thousand six hundred.
+
+80
+00:05:21,135 --> 00:05:29,736
+So in one second, gravity should pull the Moon about one point four
+millimetres below the straight line it would otherwise follow.
+
+81
+00:05:30,096 --> 00:05:31,346
+That's the prediction.
+
+82
+00:05:32,146 --> 00:05:35,065
+Now check it against the Moon's real path.
+
+83
+00:05:35,406 --> 00:05:40,245
+In one second, the Moon moves about
+one kilometre along its orbit.
+
+84
+00:05:41,026 --> 00:05:43,175
+On a circle the size of that orbit,
+
+85
+00:05:43,435 --> 00:05:49,875
+a straight line one kilometre long ends about
+one point four millimetres above the curve.
+
+86
+00:05:50,639 --> 00:05:55,439
+The fall that gravity predicts, and
+the curve the Moon really follows:
+
+87
+00:05:55,719 --> 00:05:58,529
+the same one point four millimetres.
+
+88
+00:05:59,619 --> 00:06:02,109
+And that doesn't mean
+the Moon gets closer.
+
+89
+00:06:02,479 --> 00:06:07,459
+Each second, it falls one point four
+millimetres below its straight line,
+
+90
+00:06:07,599 --> 00:06:10,719
+and its orbit curves
+away by the same amount.
+
+91
+00:06:11,019 --> 00:06:16,789
+The pull that drops the ball off the table,
+three thousand six hundred times weaker,
+
+92
+00:06:16,969 --> 00:06:20,149
+is exactly what holds
+the Moon on its path.
+
+93
+00:06:20,917 --> 00:06:25,618
+Now, an honest footnote: the
+real orbit is slightly oval,
+
+94
+00:06:25,678 --> 00:06:33,767
+and the Moon drifts about four centimetres further away
+each year. Neither changes the one point four millimetres.
+
+95
+00:06:35,137 --> 00:06:38,407
+And are orbits a separate
+chapter from falling?
+
+96
+00:06:38,587 --> 00:06:42,467
+They aren't. An orbit is a
+fall that keeps missing.
+
+97
+00:06:42,788 --> 00:06:46,217
+The ball off the table, the
+Space Station, the Moon:
+
+98
+00:06:46,267 --> 00:06:49,998
+the same fall. Only the
+sideways speed is different.
+
+99
+00:06:50,688 --> 00:06:55,087
+The Moon is falling toward us
+right now. It just keeps missing.
+
+100
+00:06:56,147 --> 00:06:58,907
+And those fall distances, five, twenty,
+
+101
+00:06:58,957 --> 00:07:02,887
+forty-five: they grow with
+the square of the time.
+
+102
+00:07:03,268 --> 00:07:06,808
+Why squared? That's an area
+under a straight line,
+
+103
+00:07:06,858 --> 00:07:09,888
+and it's exactly where calculus begins.

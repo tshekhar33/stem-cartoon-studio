@@ -3017,9 +3017,9 @@
    ],
    "cues": {
     "faster": 206.032,
-    "further": 207.292,
     "faster2": 208.572,
-    "further2": 209.482
+    "further2": 209.482,
+    "further_o2": 207.292
    }
   },
   {
@@ -3456,10 +3456,10 @@
     }
    ],
    "cues": {
-    "onesec": 234.486,
     "falls5": 236.126,
     "samesec": 237.686,
-    "groundaway": 238.916
+    "groundaway": 238.916,
+    "onesec_o7": 234.486
    }
   },
   {

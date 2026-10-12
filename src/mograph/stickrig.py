@@ -343,7 +343,7 @@ class Actor:
         self.seed = (sum(map(ord, name)) % 97) / 9.7 if seed is None else seed
         self.far_shade, self.alpha = far_shade, alpha
         self.items = []                                    # _Key list sorted by t0
-        self.looks, self.grips, self.emotes, self.offsets = [], [], [], []
+        self.looks, self.grips, self.emotes, self.offsets, self.adds = [], [], [], [], []
         self._last = dict(STAND, x=x, gy=gy, face=face)
         self._cache = (None, None)
 
@@ -387,6 +387,11 @@ class Actor:
     def offset(self, t0, t1, fn):
         """world-space root offset fn(t) -> (dx, dy) added to the pelvis (e.g. riding a moving cart)."""
         self.offsets.append((t0, t1, fn))
+        return self
+
+    def add(self, t0, t1, fn):
+        """additive channel offsets fn(t) -> {channel: delta} during [t0, t1] (head shakes, nods, wobbles)."""
+        self.adds.append((t0, t1, fn))
         return self
 
     def emote(self, t0, t1, kind):
@@ -443,6 +448,10 @@ class Actor:
             return self._cache[1]
         v = self.channels(t)
         g = dict(zip(FIELDS, v))
+        for t0, t1, fn in self.adds:
+            if t0 <= t <= t1:
+                for k_, dv in fn(t).items():
+                    g[k_] += dv
         H = self.H
         # idle breathing and strain tremble (deterministic)
         sd = self.seed

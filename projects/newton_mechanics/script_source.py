@@ -73,7 +73,7 @@ ACTS = [
     ]),
     ("ORBIT", "throw harder: the ground curves away", [
         ("o1", "[[goback]]So go back to ball B, and [[harder]]throw harder.", 0.30, "body"),
-        ("o2", "[[faster]]Faster, and it lands [[further]]further away. [[faster2]]Faster still: [[further2]]further "
+        ("o2", "[[faster]]Faster, and it lands [[further_o2]]further away. [[faster2]]Faster still: [[further2]]further "
                "again.", 0.55, "body"),
         ("o3", "[[flat]]On a flat floor, it would always land in the end.", 0.75, "body"),
         ("o4", "[[notflat]]But the Earth isn't flat. [[over8]]Over eight kilometres, [[curves]]the ground curves down "
@@ -82,7 +82,7 @@ ACTS = [
                "metres.", 0.55, "body"),
         ("o6", "[[imagine]]So imagine throwing it sideways at [[kms8]]eight kilometres every second, "
                "[[noairway]]with no air in the way.", 0.70, "body"),
-        ("o7", "[[onesec]]In one second, it falls [[falls5]]five metres. [[samesec]]In that same second, "
+        ("o7", "[[onesec_o7]]In one second, it falls [[falls5]]five metres. [[samesec]]In that same second, "
                "[[groundaway]]the ground curves five metres away beneath it.", 0.50, "body"),
         ("o8", "[[falling]]It's falling the whole time.", 0.40, "body"),
         ("o9", "[[never]]It just never gets any closer to the ground. [[orbit]]That's an orbit: [[forever]]falling "
