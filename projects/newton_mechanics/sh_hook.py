@@ -186,7 +186,7 @@ def draw_BENCH(ctx, t):
         ha = 1.0 + 1.2 * vis(t, C("straight"), T_GO1, 0.25, 0.3)
         kit.dashed(c, ptsb, kit.BALL_B, pa * min(1, 0.55 * hb), 3.0 * hb)
         kit.dashed(c, [A_HOLD, (A_HOLD[0], GY - BR)], kit.BALL_A, pa * min(1, 0.55 * ha), 3.0 * ha)
-        kit.label(c, "longer path", land_b + 40, GY - 60, t, C("further") + 0.3, 26, kit.BALL_B, align="l", a=pa)
+        kit.label(c, "longer path", land_b + 40, GY - 60, t, C("further") + 0.3, 30, kit.BALL_B, align="l", a=pa)
         kit.pill(c, "A first?", A_HOLD[0] - 70, GY + 50, t, C("awins"), 24, kit.BALL_A, a=pa)
     pip.draw(c, t)
     kit.bench(c, BX0, BX1, TOP, GY)

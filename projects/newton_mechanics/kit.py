@@ -381,3 +381,22 @@ def axes(c, x0, y0, w, h, a=1.0, xl="time", yl="speed"):
     nl.arrow(c, x0, y0 - h + 2, x0, y0 - h - 18, CHALK, 0.8 * a, 3, 14)
     text(c, xl, x0 + w, y0 + 40, "sans_m", 26, GREY, a, "r")
     text(c, yl, x0 - 14, y0 - h - 8, "sans_m", 26, GREY, a, "r")
+
+
+def brick_wall(c, x0, x1, top, bottom, a=1.0):
+    """a plain brick wall, side view."""
+    c.drawRect(skia.Rect.MakeLTRB(x0, top, x1, bottom), paint(PROP_FILL, a))
+    bh = 34.0
+    row = 0
+    y = top
+    while y < bottom - 1:
+        y2 = min(bottom, y + bh)
+        c.drawLine(x0, y2, x1, y2, paint(DIMG, 0.55 * a, 1.6))
+        off = 0 if row % 2 == 0 else 45
+        x = x0 + off
+        while x < x1:
+            c.drawLine(x, y, x, y2, paint(DIMG, 0.55 * a, 1.6))
+            x += 90
+        y = y2; row += 1
+    c.drawLine(x0, top, x1, top, paint(CHALK, 0.85 * a, 3))
+    c.drawLine(x1, top, x1, bottom, paint(CHALK, 0.6 * a, 3))

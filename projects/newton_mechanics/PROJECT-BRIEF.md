@@ -10,15 +10,17 @@
 - script and recording script, for the user to record in ElevenLabs;
 - after the narration arrives: a word-aligned build, sound design, the voice-first mix, captions, a proof, audits, the 1080p master, covers, a vertical Short and a QA report.
 
+**What happened next.** The user recorded and sent their own shorter script (7:22, voice plus a soft music bed). The film is built on that recording; the 22-minute draft stays in `script_long_draft.py`.
+
 **Gates.**
 
 | # | Gate | Status |
 |---|---|---|
 | 1 | Reference study (principles only) | Done: `research/VISUAL-REFERENCE-STUDY.md` |
-| 2 | Rig v2 and test reel | **Awaiting user approval** |
-| 3 | Script, difference audit, fact check (51/51), packaging, retention plan, art direction | **Awaiting user review** |
-| 4 | Narration recorded by the user (ElevenLabs, same voice as 42 Folds) | Waiting |
-| 5 | Build, proof, audits, master, covers, Short, QA | After gate 4 |
+| 2 | Rig v2 and test reel | Delivered (`renders/newton_mechanics_v1/rig_test_reel_v1_1080p.mp4`). The user sent the narration next, which was taken as the go-ahead. |
+| 3 | Narration | The user's recording. The transcript was reconstructed from audio (`audio/TRANSCRIPT-NOTES.md`). |
+| 4 | Fact check of the recorded narration | 26 of 26 numbers pass (`tools/verify_math.py`, `FACT-CHECK.md`) |
+| 5 | Build, proof, audits, master, covers, QA | See `FINAL-QA-REPORT.md` |
 
 **Constraints:**
 - No reference frames, drawings or script text in the repository.

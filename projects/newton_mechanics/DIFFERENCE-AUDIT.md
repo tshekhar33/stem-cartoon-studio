@@ -1,5 +1,32 @@
 # Difference audit: our film vs the reference
 
+## The film as built (the user's recorded narration, 7:22)
+
+The user recorded their own, shorter script. It is a focused version of the same hook and payoff, not a translation of the reference:
+
+| Theme | Reference (25:40) | The recorded film (7:22) |
+|---|---|---|
+| Opening puzzle | Ball vs flat paper; then the paper crumpled | Two balls at a table edge: one dropped, one flicked sideways. They land together, even ten times faster. |
+| Moon question | Why does the Moon stay up when apples fall? | "Gravity pulls the Moon toward Earth every second. So why doesn't it hit us?" Plus the promise to compute the 1.4 mm. |
+| Independence of motions | Two marbles off a table; a stone from 20 m at 15 m/s | A strobe photograph (5, 20, 45, 80 cm; equal 20 cm steps); a ball kicked off a 5 m wall at 8 m/s |
+| Heavy vs light | Hammer and feather on the Moon; F = ma explanation | A book vs a sheet, then the sheet on top of the book; bowling ball and feather in NASA's chamber; "the twos cancel" |
+| Orbits | Newton's cannon from a mountain (28,000 km/h) | Throw harder on a flat floor, then the Earth curves 5 m every 8 km. At 8 km/s the fall matches the curve, and the pull at right angles only turns the velocity. |
+| Space Station | 90 % gravity; free fall | The same physics (it must be), told through falling together and nothing pushing on their feet |
+| Moon payoff | "The Moon is falling but misses" | **Newton's Moon test**: 60 × 60 = 3,600; 4.9 m ÷ 3,600 = 1.4 mm; the orbit's own geometry gives the same 1.4 mm; plus a footnote (oval orbit, 3.8 cm a year). The reference does not do this. |
+| Ending | Recap and a request for likes | 5, 20, 45 grow as squares, the area under a straight line, "where calculus begins" |
+
+**Visuals.** Everything is original:
+- characters Pip and Nova, built with rig v2;
+- the Night Lab stage and the number-line floor;
+- chalk props and colour-coded vectors;
+- staging such as the lab bench, the strobe photograph frame, the kicked ball, the balance, the chamber, the one-second curvature step, the lens magnifiers, the chapter-card recap and the v–t triangle.
+
+No reference frame or drawing was copied.
+
+---
+
+## The original 22-minute draft (written first; not recorded)
+
 The user asked for an English film on Newtonian mechanics with **a similar hook and outline** to the reference (the median channel's "Cơ Học Newton", 25:40). It must **not** be a duplicate English version. This audit lists what we deliberately share and what we changed, and it is honest about remaining overlaps.
 
 ## Shared on purpose (the brief)

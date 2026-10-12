@@ -104,13 +104,13 @@ def draw_STROBE(ctx, t):
         g = clamp((t - (C("cm20s") + 0.18 * i)) / 0.3)
         if g > 0:
             yb = min(a_y(i), a_y(i + 1)) - 40 - 12 * i
-            kit.dim_h(c, yb, X0 + DX_B * i, X0 + DX_B * (i + 1), "20 cm", VEL, dim_side * af, -1, 22, g, 10)
+            kit.dim_h(c, yb, X0 + DX_B * i, X0 + DX_B * (i + 1), "20 cm", VEL, dim_side * af, -1, 26, g, 10)
     # constant sideways speed
     for i in range(5):
         g = clamp((t - (C("never1") + 0.15 * i)) / 0.25)
         if g > 0:
             nl.arrow(c, X0 + DX_B * i + RB + 2, a_y(i), X0 + DX_B * i + RB + 70, a_y(i), VEL, dim_side * af, 4, 14, g)
-    kit.label(c, "same speed every flash", 1080, 220 + 10, t, C("never2"), 28, VEL, a=dim_side * af)
+    kit.label(c, "same speed every flash", 1600, 330, t, C("never2"), 32, VEL, a=dim_side * af * vis(t, C("never2"), C("law1"), 0.2, 0.3))
     # projections: falling like A (on the wall) and sliding steadily (on the floor)
     pw = vis(t, C("fallinga") - 0.1, C("notcare") + 0.2, 0.3, 0.4)
     pf = vis(t, C("sliding") - 0.1, C("notcare") + 0.2, 0.3, 0.4)
@@ -121,16 +121,16 @@ def draw_STROBE(ctx, t):
         if pf > 0:
             c.drawCircle(X0 + DX_B * i, FR[3] - 22, 7, paint(kit.BALL_B, 0.9 * pf))
     if pw > 0:
-        text(c, "falling, like A", FR[2] - 40, FR[1] - 14, "sans_sb", 24, kit.BALL_B, pw, "r")
+        text(c, "falling, like A", FR[2] - 40, FR[1] - 16, "sans_sb", 30, kit.BALL_B, pw, "r")
     if pf > 0:
-        text(c, "sliding, steady", X0 + DX_B * 2, FR[3] + 40, "sans_sb", 24, kit.BALL_B, pf, "c")
+        text(c, "sliding, steady", X0 + DX_B * 2, FR[3] + 44, "sans_sb", 30, kit.BALL_B, pf, "c")
     # forces: only gravity, nothing sideways
     pg = vis(t, C("nopush") - 0.1, C("notcare"), 0.3, 0.4)
     if pg > 0:
         for i in range(5):
             nl.arrow(c, X0 + DX_B * i, a_y(i) + RB + 2, X0 + DX_B * i, a_y(i) + RB + 52, FORCE, pg, 4, 13)
         xs, ys = X0 + DX_B * 2 + 30, a_y(2) - 70
-        kit.label(c, "sideways force: 0", 1100, 300, t, C("nopush") + 0.2, 28, FORCE, a=pg)
+        kit.label(c, "sideways force: 0", 1600, 420, t, C("nopush") + 0.2, 34, FORCE, a=pg * vis(t, C("nopush"), C("law1"), 0.2, 0.3))
     # Newton's first law card (right panel)
     pl = vis(t, C("law1") - 0.1, C("notcare") - 0.1, 0.3, 0.4)
     if pl > 0:
@@ -142,7 +142,7 @@ def draw_STROBE(ctx, t):
     # where it lands, not when
     pw2 = vis(t, C("decides") - 0.1, 112.0, 0.3, 0.3)
     if pw2 > 0:
-        for k, sp in enumerate((0.5, 1.0, 1.5)):
+        for k, sp in enumerate((0.35, 0.7, 1.05)):
             g = clamp((t - (C("decides") + 0.25 * k)) / 0.8)
             pts = [(X0 + DX_B * sp * 4 * (j / 30), Y0 + (a_y(4) - Y0) * (j / 30) ** 2) for j in range(31)]
             kit.poly(c, pts, kit.BALL_B, 0.75 * pw2, 3, g)
@@ -150,7 +150,7 @@ def draw_STROBE(ctx, t):
                 lx = X0 + DX_B * sp * 4
                 kit.cross(c, lx, FLOOR_P + RB, 18, GOLD, pw2 * appear(t, C("where") + 0.15 * k, 0.2))
         if t > C("notwhen"):
-            kit.stopwatch(c, 1560, 640, 60, 0.4 * smooth(clamp((t - C("notwhen")) / 0.6)), pw2, "0.4 s for all", full=1.0)
+            kit.stopwatch(c, 1600, 600, 64, 0.4 * smooth(clamp((t - C("notwhen")) / 0.6)), pw2, "0.4 s for all", full=1.0)
     kit.flash(c, t, C("flash"), 0.35)
     pip.draw(c, t)
 
@@ -196,7 +196,7 @@ def wall_ball(t, dropped=False):
 def draw_WALL(ctx, t):
     c = ctx.c
     nl.floor_line(c, GY, labels=False)
-    nl.ledge(c, WX0, WX1, WALL_TOP, bottom=GY)
+    kit.brick_wall(c, WX0, WX1, WALL_TOP, GY)
     # trail of the first kick (stays as a dotted path)
     tau_end = clamp(t - T_KICK, 0.0, TF_W)
     k = 0.0

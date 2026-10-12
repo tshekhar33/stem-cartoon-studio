@@ -496,6 +496,8 @@ class Actor:
             if t0 - fade <= t <= t1 + fade:
                 w = smooth(clamp((t - (t0 - fade)) / fade)) * smooth(clamp((t1 + fade - t) / fade)) * kk
                 tg = target(t) if callable(target) else target
+                if tg is None:
+                    continue
                 dxh, dyh = (tg[0] - neck[0]) * fs, tg[1] - neck[1]
                 elev = math.atan2(-dyh, max(abs(dxh), 1.0))            # + = target above the eyes
                 rel = clamp(-0.55 * elev + 0.06, -0.42, 0.55)          # look up = tilt back, look down = nod
@@ -512,6 +514,8 @@ class Actor:
             if t0 - fade <= t <= t1 + fade:
                 w = smooth(clamp((t - (t0 - fade)) / fade)) * smooth(clamp((t1 + fade - t) / fade))
                 tg = target(t) if callable(target) else target
+                if tg is None:
+                    continue
                 if hand == "N":
                     handN = (lerp(handN[0], tg[0], w), lerp(handN[1], tg[1], w))
                 else:

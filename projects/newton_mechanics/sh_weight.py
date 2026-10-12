@@ -162,7 +162,7 @@ def draw_VACUUM(ctx, t):
     air = 1 - smooth(clamp((t - C("noair")) / 1.8))
     kit.chamber(c, CH[0], CH[1], CH[2], CH[3], air, t)
     c.drawLine(CH[0] + 30, CH_FLOOR, CH[0] + CH[2] - 30, CH_FLOOR, paint(CHALK, 0.6, 3))
-    kit.label(c, "air pumped out", CH[0] + CH[2] + 55, CH[1] + CH[3] - 170, t, C("noair") + 0.2, 26, GREY,
+    kit.label(c, "air pumped out", CH[0] + CH[2] + 55, CH[1] + CH[3] - 170, t, C("noair") + 0.2, 30, GREY,
               a=vis(t, C("noair"), C("filmed") + 1.0, 0.3, 0.4))
     # release clamp bar
     c.drawLine(560, 196, 1140, 196, paint(CHALK, 0.6, 5))
