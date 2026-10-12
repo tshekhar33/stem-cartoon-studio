@@ -27,7 +27,7 @@ def draw_MOONSYS(ctx, t):
     c.drawCircle(E1[0], E1[1], ER1 + 26, paint(GREY, 0.35, 1.5))
     ix, iy = E1[0] + (ER1 + 26) * math.cos(ang), E1[1] + (ER1 + 26) * math.sin(ang)
     kit.iss(c, ix, iy, 0.16, ang + math.pi / 2)
-    kit.moon(c, M1[0], M1[1], 34)
+    kit.moon(c, M1[0], M1[1] - 0.9 * (t - C("brings")), 34)
     # speeds
     sp = vis(t, C("km1") - 0.1, C("farther") + 0.3, 0.3, 0.4)
     if sp > 0:
@@ -158,7 +158,7 @@ def draw_GEOM(ctx, t):
     c.drawArc(rr, -110, 70, False, paint(GOLD if glow > 0.5 else GREY, 0.5 + 0.4 * glow, 3 + 2 * glow))
     # stepping: straight line, fall, back on the circle (exaggerated steps), from "each second"
     st = vis(t, C("each") - 0.1, C("thepull") + 0.2, 0.3, 0.4)
-    a_m = A_M
+    a_m = A_M - 0.002 * max(0.0, C("each") - t)              # the Moon drifts along its orbit until the stepping starts
     if st > 0:
         da = 0.075
         nsteps = int(clamp((t - C("each")) / 1.2, 0, 6))

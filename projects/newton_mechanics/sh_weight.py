@@ -80,10 +80,13 @@ def sheet_pos(t):
         ang = 0.45 * math.sin(tau * 4.3 + 0.6) * (1 - u ** 3)
         return (x, y, ang, 0.25 + 0.2 * math.sin(tau * 6))
     b = book_pos(t)
-    lay = smooth(clamp((t - (C("ontop") + 0.3)) / 0.5))
-    if lay <= 0:
-        return None
-    return (b[0], b[1] - 19 - 30 * (1 - lay), 0.0, 0.0)
+    # the sheet is lifted from the floor and laid flat on the book
+    h = hp.joints(T_D1, nolook=True)["handF"]
+    fx, fy = h[0] - 6 - 70 + 38 * math.sin(2.75 * 4.3), GY - 4
+    u = smooth(clamp((t - (C("ontop") + 0.15)) / 0.75))
+    tx, ty = b[0], b[1] - 19
+    x = lerp(fx, tx, u); y = lerp(fy, ty, u) - 120 * math.sin(math.pi * u)
+    return (x, y, 0.35 * math.sin(math.pi * u), 0.15 * math.sin(math.pi * u))
 
 
 def draw_HEAVY(ctx, t):
@@ -191,34 +194,34 @@ def draw_VACUUM(ctx, t):
 # FMA
 fp = Actor("pip", PIP, H=280, gy=GY, x=360)
 fp.key(0.0, R.STAND, x=360)
-fp.walk(C("butball") - 0.2, C("butball") + 0.9, 560)
+fp.walk(C("butball") - 0.2, C("butball") + 0.9, 545)
 shove = P(hNx=0.33, hNy=0.12, hFx=0.30, hFy=0.14, lean=0.30, head=0.12, fNx=0.10, fFx=-0.22, hp=0.45)
 fp.key(C("butball") + 1.15, shove, ease=R.SNAP, hold=0.15)
 fp.key(C("butball") + 1.6, R.STAND)
-fp.walk(C("butball") + 1.7, C("twicemove") - 0.25, 890)
+fp.walk(C("butball") + 1.7, C("twicemove") - 0.25, 1045)
 fp.key(C("twicemove") - 0.05, R.PUSH_SET, ease=R.SOFT, hold=0.05)
 fp.key(C("twicemove") + 0.45, R.PUSH, ease=R.SOFT, tremble=0.5, hold=0.6)
 fp.key(C("law2") + 0.1, R.STAND)
-fp.walk(C("law2") + 0.4, C("fma") - 0.1, 330)
+fp.walk(C("law2") + 0.4, C("fma") - 0.1, 300)
 fp.key(C("fma") + 0.2, R.STAND, face=1.0)
 fp.look(C("pull2"), C("butball"), (900, 600))
 
-SM = (700.0, GY - 26.0, 26.0)                    # small ball (x, y, r)
-BG = (1050.0, GY - 37.0, 37.0)                   # twice the mass
+SM = (640.0, GY - 26.0, 26.0)                    # small ball (x, y, r)
+BG = (1180.0, GY - 37.0, 37.0)                   # twice the mass
 
 
 def small_x(t):
     tp = C("butball") + 1.15
     if t < tp:
         return SM[0]
-    return SM[0] + 520 * (1 - math.exp(-(t - tp) * 1.0))
+    return SM[0] + 250 * (1 - math.exp(-(t - tp) * 1.6))
 
 
 def big_x(t):
     tp = C("twicemove") + 0.05
     if t < tp:
         return BG[0]
-    return BG[0] + 260 * (1 - math.exp(-(t - tp) * 1.0))
+    return BG[0] + 125 * (1 - math.exp(-(t - tp) * 1.6))
 
 
 def frac(c, x, y, num, den, a=1.0, size=96, rgb=CHALK, strike=0.0):

@@ -42,8 +42,10 @@ for mod in (sh_hook, sh_strobe, sh_weight, sh_orbit, sh_moon, sh_end):
 
 
 def drift(t):
-    return (4.0 * math.sin(2 * math.pi * t / 9.3), 3.0 * math.sin(2 * math.pi * t / 7.1 + 1.0),
-            1.006 + 0.004 * math.sin(2 * math.pi * t / 11.7))
+    """rostrum float: keeps every hold alive (freezedetect), never noticeable as a move."""
+    return (7.0 * math.sin(2 * math.pi * t / 8.3) + 2.0 * math.sin(2 * math.pi * t / 3.1),
+            5.0 * math.sin(2 * math.pi * t / 6.7 + 1.0) + 1.5 * math.sin(2 * math.pi * t / 2.7),
+            1.010 + 0.006 * math.sin(2 * math.pi * t / 10.9))
 
 
 class Film:
@@ -80,7 +82,7 @@ class Film:
         shots, prog = self.active(t)
         dx, dy, s = drift(t)
         c.save(); c.translate(W / 2 + dx, H / 2 + dy); c.scale(s, s); c.translate(-W / 2, -H / 2)
-        nl.dot_grid(c, cam_x=prog * W * 0.35, cam_y=0.0, a=0.9)
+        nl.dot_grid(c, cam_x=prog * W * 0.35 + 9.0 * t, cam_y=-4.0 * t, a=1.0)
         for name, kind, off in shots:
             fn = DRAW.get(name)
             c.save()

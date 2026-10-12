@@ -229,13 +229,17 @@ def earth(c, cx, cy, r, a=1.0, rot=0.0, land=True):
             an = rng.uniform(0, 2 * math.pi) + rot; rr = r * rng.uniform(0.2, 0.85)
             bx, by = cx + math.cos(an) * rr, cy + math.sin(an) * rr * 0.9
             s = r * rng.uniform(0.12, 0.30)
-            pth = skia.Path()
-            n = 9
-            for i in range(n + 1):
+            n = 12
+            pts = []
+            for i in range(n):
                 th = i / n * 2 * math.pi
                 rad = s * (0.75 + 0.35 * math.sin(3 * th + k) + 0.15 * math.cos(5 * th + 2 * k))
-                px_, py_ = bx + math.cos(th) * rad * 1.3, by + math.sin(th) * rad
-                (pth.moveTo if i == 0 else pth.lineTo)(px_, py_)
+                pts.append((bx + math.cos(th) * rad * 1.3, by + math.sin(th) * rad))
+            pth = skia.Path()                                  # smooth closed outline through segment midpoints
+            mids = [((pts[i][0] + pts[(i + 1) % n][0]) / 2, (pts[i][1] + pts[(i + 1) % n][1]) / 2) for i in range(n)]
+            pth.moveTo(*mids[-1])
+            for i in range(n):
+                pth.quadTo(pts[i][0], pts[i][1], mids[i][0], mids[i][1])
             pth.close()
             c.drawPath(pth, paint(nl.hx("#2E6B55"), 0.9 * a))
         c.restore()

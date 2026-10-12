@@ -146,7 +146,12 @@ EC2, ER2 = (960.0, 2900.0), 2250.0                 # big Earth arc for the one-s
 
 
 def draw_curve_step(c, t, a):
-    kit.earth(c, EC2[0], EC2[1], ER2, a, land=False)
+    kit.earth(c, EC2[0], EC2[1], ER2, a, rot=0.012 * t, land=True)
+    # thin drifting cloud streaks just above the surface (keeps the long hold alive)
+    for k, (dr, sp, al) in enumerate(((22.0, 14.0, 0.22), (46.0, -9.0, 0.14))):
+        pc = paint(CHALK, al * a, 3); pc.setPathEffect(skia.DashPathEffect.Make([90, 140], t * sp))
+        rr = skia.Rect.MakeXYWH(EC2[0] - ER2 - dr, EC2[1] - ER2 - dr, 2 * (ER2 + dr), 2 * (ER2 + dr))
+        c.drawArc(rr, 235, 70, False, pc)
     top = (EC2[0] - 520, EC2[1] - math.sqrt(ER2 ** 2 - 520 ** 2))
     # mountain + Pip
     mx, my = top

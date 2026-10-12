@@ -1,0 +1,102 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '442.000000', 'nb_frames': '13260'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 22
+  lavfi.freezedetect.freeze_start: 38.8
+  lavfi.freezedetect.freeze_duration: 1.7
+  lavfi.freezedetect.freeze_start: 54.3333
+  lavfi.freezedetect.freeze_duration: 1.43333
+  lavfi.freezedetect.freeze_start: 110.067
+  lavfi.freezedetect.freeze_duration: 2.3
+  lavfi.freezedetect.freeze_start: 113.633
+  lavfi.freezedetect.freeze_duration: 1.5
+  lavfi.freezedetect.freeze_start: 173.467
+  lavfi.freezedetect.freeze_duration: 1.5
+  lavfi.freezedetect.freeze_start: 202.467
+  lavfi.freezedetect.freeze_duration: 1.86667
+  lavfi.freezedetect.freeze_start: 205.6
+  lavfi.freezedetect.freeze_duration: 2.13333
+  lavfi.freezedetect.freeze_start: 216.467
+  lavfi.freezedetect.freeze_duration: 1.4
+  lavfi.freezedetect.freeze_start: 220.3
+  lavfi.freezedetect.freeze_duration: 1.4
+  lavfi.freezedetect.freeze_start: 223.933
+  lavfi.freezedetect.freeze_duration: 1.53333
+frames decoded 13260; motion density mean 0.167 median 0.058 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.030): 17
+   332.1s -  335.3s (3.2s)
+   285.8s -  288.0s (2.2s)
+   337.1s -  339.1s (2.0s)
+   416.1s -  417.8s (1.7s)
+   224.1s -  225.7s (1.5s)
+   340.6s -  342.0s (1.4s)
+   372.6s -  374.0s (1.4s)
+   351.0s -  352.2s (1.2s)
+   383.4s -  384.5s (1.2s)
+   216.3s -  217.4s (1.2s)
+   288.4s -  289.5s (1.1s)
+   290.3s -  291.4s (1.1s)
+   344.2s -  345.2s (1.1s)
+   404.4s -  405.5s (1.1s)
+    39.3s -   40.3s (1.0s)
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 60 of 188
+  moon        1.12s  pre 0.06  post 0.04
+  every       2.54s  pre 0.05  post 0.05
+  balls       7.77s  pre 0.09  post 0.08
+  table       9.08s  pre 0.09  post 0.07
+  straight   20.21s  pre 0.15  post 0.10
+  flick10    30.13s  pre 0.33  post 0.12
+  byend      38.08s  pre 0.04  post 0.03
+  thismuch   44.20s  pre 0.15  post 0.11
+  freeze     54.45s  pre 1.84  post 0.03
+  starta     59.43s  pre 0.08  post 0.07
+  first      61.14s  pre 0.03  post 0.03
+  cm45       66.02s  pre 0.09  post 0.08
+  nowb       69.14s  pre 0.07  post 0.08
+  ffl        70.64s  pre 0.11  post 0.08
+  sideways   75.08s  pre 0.05  post 0.05
+  cm20s      77.13s  pre 0.05  post 0.06
+  never1     79.75s  pre 0.09  post 0.08
+  twothings   83.89s  pre 0.11  post 0.13
+  sliding    89.15s  pre 0.07  post 0.07
+  decides   105.03s  pre 0.09  post 0.09
+  where     106.96s  pre 0.07  post 0.05
+  numbers   110.13s  pre 1.60  post 0.03
+  wall      113.28s  pre 0.09  post 0.05
+  onesec    118.63s  pre 0.10  post 0.10
+  twomotions  127.17s  pre 0.08  post 0.08
+  weigh     131.63s  pre 0.75  post 0.01
+  surely    136.32s  pre 0.11  post 0.11
+  book      139.85s  pre 0.14  post 0.07
+  drifts    144.14s  pre 0.08  post 0.09
+  ontop     146.14s  pre 0.10  post 0.08
+  dropagain  148.86s  pre 0.04  post 0.04
+  bowling   159.69s  pre 0.07  post 0.07
+  pull2     170.64s  pre 1.79  post 0.04
+  law2      179.84s  pre 0.15  post 0.11
+  twicepull  186.55s  pre 0.16  post 0.07
+  ten       194.55s  pre 0.37  post 0.10
+  goback    202.58s  pre 1.07  post 0.01
+  harder    204.51s  pre 0.08  post 0.06
+  faster    206.03s  pre 0.11  post 0.10
+  further_o2  207.29s  pre 0.07  post 0.08
+  further2  209.48s  pre 0.14  post 0.08
+  notflat   214.76s  pre 0.07  post 0.08
+  curves    218.73s  pre 0.03  post 0.04
+  m5        220.32s  pre 0.02  post 0.01
+  anything  224.47s  pre 0.03  post 0.01
+  samesec   237.69s  pre 0.08  post 0.06
+  falling   242.94s  pre 1.97  post 0.13
+  forever   249.84s  pre 0.11  post 0.11
+  notbecause  269.39s  pre 0.05  post 0.05
+  falltog   277.22s  pre 0.22  post 0.05
+  brings    285.84s  pre 0.61  post 0.01
+  sixty     296.51s  pre 0.03  post 0.02
+  square    301.66s  pre 0.06  post 0.03
+  ground5   312.66s  pre 2.07  post 0.04
+  below     326.60s  pre 0.09  post 0.09
+  check     332.15s  pre 2.14  post 0.01
+  circle    341.03s  pre 0.02  post 0.01
+  footnote  380.92s  pre 0.76  post 0.05
+  chapter   395.14s  pre 0.76  post 0.02
+  distances  416.15s  pre 1.41  post 0.00

@@ -194,8 +194,8 @@ def draw_BENCH(ctx, t):
     pa_, pb_ = ball_a(t), ball_b(t)
     kit.lettered_ball(c, pa_[0], pa_[1], BR, "A", kit.BALL_A)
     kit.lettered_ball(c, pb_[0], pb_[1], BR, "B", kit.BALL_B)
-    if C("ab") - 0.1 < t < C("which") + 1.0:
-        al = vis(t, C("ab") - 0.1, C("which") + 1.0, 0.2, 0.4)
+    if C("ab") - 0.1 < t < C("dropa") + 0.2:
+        al = vis(t, C("ab") - 0.1, C("dropa") + 0.2, 0.2, 0.3)
         kit.label(c, "A", pa_[0], pa_[1] - 44, t, C("ab"), 34, kit.BALL_A, "sans_b", a=al)
         kit.label(c, "B", pb_[0], pb_[1] - 44, t, C("ab") + 0.35, 34, kit.BALL_B, "sans_b", a=al)
     for tl in (T_LAND1, T_LAND2):

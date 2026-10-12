@@ -22,7 +22,7 @@ def hx(h):
 
 
 BG_TOP, BG_BOT, BG_FLOOR = hx("#151B30"), hx("#0D1122"), hx("#0A0D19")
-DOT = hx("#2A3356")
+DOT = hx("#313B63")
 CHALK, GREY, DIMG = hx("#ECE9E2"), hx("#8D93A6"), hx("#4A5170")
 PROP_FILL = hx("#1C2340")
 PIP, NOVA = hx("#FF9F68"), hx("#A78BFA")
