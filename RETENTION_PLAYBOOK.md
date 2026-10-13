@@ -52,3 +52,16 @@ Thales scored 58% stayed-to-watch but ≈83% average viewed. The swipe happened 
 4. **Motion and a sound hit on frame 0.** No fade-in from empty.
 5. **Loop ending.** The last line runs into the first line, and the last frame matches frame 0.
 6. **Keep the body.** Proof pacing that holds ≈80% average viewed is working; don't shorten it to fix a hook problem.
+
+### Evidence update, 2026-10-13
+
+The triangle Short's contradiction hook reached 64.5% stayed-to-watch versus Thales at 54–58%. Average viewed is ≈81–83% on both, so the body is fine.
+
+Combine the two winning ingredients:
+
+- **Topic:** a rule students already use. Thales converts at 4.8 subscribers per 1,000 views.
+- **Hook:** a contradiction ("look different → identical", "three right angles"). It should reach a **visible checkable payoff by about 2.5 s**, not just a claim.
+
+The first build to apply this is the inscribed angle v2 hook: the five angles stack into one by 2.7 s.
+
+Still unknown: what the channel's 95% Shorts do in their first second. Get their first frames from the owner.

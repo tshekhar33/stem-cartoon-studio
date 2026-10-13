@@ -78,8 +78,8 @@ class InscribedShort(Scene):
 
         aA=ValueTracker(-125.); aB=ValueTracker(-55.)
         A=lambda: pt(aA.get_value()); B=lambda: pt(aB.get_value())
-        FINAL=[195.,150.,105.,60.,15.]; CL=105.
-        th=[ValueTracker(CL) for _ in FINAL]
+        FINAL=[195.,150.,105.,60.,15.]; START=[f-40. for f in FINAL]
+        th=[ValueTracker(v) for v in START]
         op=[ValueTracker(1.) for _ in FINAL]
         lab_op=[ValueTracker(0.) for _ in FINAL]
 
@@ -98,21 +98,40 @@ class InscribedShort(Scene):
             return always_redraw(f)
         spokes=[spoke(i) for i in range(5)]; reads=[readout(i) for i in range(5)]
 
-        h0=fit(words('5 spots. 1 angle.',100)).move_to([0,HY,0])
+        h0=fit(words('They look different.',96)).move_to([0,HY,0])
         self.add(rings,circle,floor,delta,*spokes,chord,ends,*reads,h0)
 
-        # ---------------- HOOK: fan out on frame 0 ----------------
+        # ---------------- HOOK v2: contradiction + visible proof by ~2.5 s ----------------
         self.hit('stamp',0.); self.hit('whoosh',0.)
-        self.play(*[th[i].animate(rate_func=spring,run_time=.9+.07*i).set_value(FINAL[i]) for i in range(5)],run_time=1.2)
-        t35=cue('h1','thirty')
+        self.play(*[th[i].animate(rate_func=spring,run_time=.7+.05*i).set_value(FINAL[i]) for i in range(5)],run_time=.9)
+        # cut the five angles out and stack them: they overlap exactly
+        T=np.array([0.,-1.05,0.])
+        def stacker(i):
+            P=pt(FINAL[i]); Aa,Bb=pt(-125.),pt(-55.)
+            w=wedge(P,Aa,Bb,.8,CORAL,.92,4); bis=unit(unit(Aa-P)+unit(Bb-P))
+            rot=PI/2-np.arctan2(bis[1],bis[0]); start=w.copy()
+            def upd(m,a):
+                a=smooth(a); m.become(start.copy().rotate(rot*a,about_point=P).scale(1+1.5*a,about_point=P).shift((T-P)*a))
+            return w,UpdateFromAlphaFunc(w,upd)
+        pairs=[stacker(i) for i in range(5)]
+        self.at(cue('h2','identical')-.35)
+        self.hit('whoosh')
+        self.play(LaggedStart(*[a_ for _,a_ in pairs],lag_ratio=.13),
+                  Succession(FadeOut(h0,run_time=.1),FadeIn(h1v:=fit(words('Identical.',120,CORAL)).move_to([0,HY,0]),scale=1.4,run_time=.2)),run_time=.85)
+        for k in range(5): self.hit('pop',self.t-.55+.11*k)
+        stack=VGroup(*[w for w,_ in pairs])
+        x5=tex(r'\times 5',96,INK).next_to(stack,RIGHT,buff=.35)
+        self.play(FadeIn(x5,scale=1.5),stack.animate.set_stroke(YELLOW,width=8),Flash(T+UP*1.0,color=YELLOW,line_length=.35,flash_radius=1.4),run_time=.35); self.hit('stamp')
+        t35=cue('h2','Thirty')
+        self.at(t35-.1)
+        self.play(FadeOut(VGroup(stack,x5),scale=.8),run_time=.25)
         for k in range(5):
-            self.at(t35-.15+.12*k)
             self.play(lab_op[k].animate.set_value(1.),run_time=.1); self.hit('pop')
         hl=fit(VGroup(words('all',100),tex(r'35^\circ',140,CORAL)).arrange(RIGHT,buff=.35)).move_to([0,HY,0])
-        self.at(cue('h1','degrees')-.05)
-        self.play(Succession(FadeOut(h0,run_time=.1),FadeIn(hl,scale=1.4,run_time=.2)),run_time=.3); self.hit('stamp')
+        self.at(cue('h2','every')-.05)
+        self.play(Succession(FadeOut(h1v,run_time=.1),FadeIn(hl,scale=1.4,run_time=.2)),run_time=.3); self.hit('stamp')
         # drag one: readout locked
-        self.at(cue('h2')-.05)
+        self.at(cue('h3')-.05)
         self.hit('whoosh')
         self.play(th[2].animate.set_value(140.),run_time=.55,rate_func=smooth)
         self.play(th[2].animate.set_value(75.),run_time=.6,rate_func=smooth)
@@ -121,7 +140,7 @@ class InscribedShort(Scene):
         # ---------------- LOCK-IN ----------------
         h1=fit(VGroup(words('the rule behind',80),words('Thales’ 90°',96,TEAL)).arrange(DOWN,buff=.1)).move_to([0,HY,0])
         self.at(cue('l1'))
-        self.play(FadeOut(hl,shift=UP*.3),FadeIn(h1,shift=UP*.3),run_time=.35); self.hit('swipe')
+        self.play(Succession(FadeOut(hl,shift=UP*.3,run_time=.14),FadeIn(h1,shift=UP*.3,run_time=.22)),run_time=.35); self.hit('swipe')
         self.at(cue('l1','one line')-.1)
         self.play(delta.arm_to(delta.get_top()+UP*.6+RIGHT*.15),run_time=.25)
         self.play(delta.arm_rest(),run_time=.25)
@@ -133,7 +152,7 @@ class InscribedShort(Scene):
         radii=VGroup(*[Line(O,X,color=TEAL,stroke_width=9) for X in (P,Av,Bv)]); odot=Dot(O,radius=.13,color=INK)
         h2=fit(VGroup(words('one line:',80),words('the center',96,TEAL)).arrange(DOWN,buff=.1)).move_to([0,HY,0])
         self.at(cue('b1a','center')-.1)
-        self.play(FadeOut(h1,shift=UP*.3),FadeIn(h2,shift=UP*.3),FadeIn(odot,scale=2),run_time=.3); self.hit('pop')
+        self.play(Succession(FadeOut(h1,shift=UP*.3,run_time=.14),FadeIn(h2,shift=UP*.3,run_time=.22)),FadeIn(odot,scale=2),run_time=.3); self.hit('pop')
         self.play(LaggedStart(*[Create(r) for r in radii],lag_ratio=.25),run_time=.7); self.hit('swipe')
         def tick(X):
             mid=(O+X)/2; d=unit(X-O); n=np.array([-d[1],d[0],0]); return Line(mid-n*.22,mid+n*.22,color=INK,stroke_width=7)
@@ -160,7 +179,7 @@ class InscribedShort(Scene):
         dline=DashedLine(O,O+unit(O-P)*R,color=INK,stroke_width=6,dash_length=.16)
         h3=fit(VGroup(words('slide them to',80),words('the center',96,TEAL)).arrange(DOWN,buff=.1)).move_to([0,HY,0])
         self.at(cue('r1'))
-        self.play(FadeOut(h2,shift=UP*.3),FadeIn(h3,shift=UP*.3),Create(dline),run_time=.4); self.hit('swipe')
+        self.play(Succession(FadeOut(h2,shift=UP*.3,run_time=.14),FadeIn(h3,shift=UP*.3,run_time=.22)),Create(dline),run_time=.4); self.hit('swipe')
         xP2,xA2=xP.copy(),xA.copy()
         self.at(cue('b2a')-.05)
         self.hit('whoosh')
@@ -186,7 +205,7 @@ class InscribedShort(Scene):
         self.play(FadeIn(row2,shift=UP*.2),run_time=.35); self.hit('click')
         half=fit(VGroup(words('exactly',84),words('half',110,CORAL)).arrange(RIGHT,buff=.3)).move_to([0,HY,0])
         self.at(cue('b2c','Exactly half')-.1)
-        self.play(FadeOut(h3,shift=UP*.3),FadeIn(half,scale=1.4),run_time=.3); self.hit('stamp')
+        self.play(Succession(FadeOut(h3,shift=UP*.3,run_time=.14),FadeIn(half,scale=1.4,run_time=.22)),run_time=.3); self.hit('stamp')
 
         # ---------------- every point gets half of 70 ----------------
         cen=always_redraw(lambda: VGroup(wedge(O,A(),B(),.9,TEAL,.85),
@@ -198,14 +217,14 @@ class InscribedShort(Scene):
         self.hit('pop')
         h4=fit(VGroup(tex(r'70^\circ',120,TEAL),words('→',90),tex(r'35^\circ',120,CORAL)).arrange(RIGHT,buff=.35)).move_to([0,HY,0])
         self.at(cue('b2d','thirty')-.15)
-        self.play(FadeOut(half,shift=UP*.3),FadeIn(h4,shift=UP*.3),*[op[i].animate.set_value(1.) for i in range(5)],run_time=.35)
+        self.play(Succession(FadeOut(half,shift=UP*.3,run_time=.14),FadeIn(h4,shift=UP*.3,run_time=.22)),*[op[i].animate.set_value(1.) for i in range(5)],run_time=.35)
         for k in range(5):
             self.play(lab_op[k].animate.set_value(1.),run_time=.09); self.hit('pop')
 
         # ---------------- REHOOK 2 + Thales callback ----------------
         self.at(cue('r2'))
         h5=fit(VGroup(words('center =',90),tex(r'180^\circ',120,TEAL),words('?',100,CORAL)).arrange(RIGHT,buff=.3)).move_to([0,HY,0])
-        self.play(FadeOut(h4,shift=UP*.3),FadeIn(h5,shift=UP*.3),FadeOut(rows),*[op[i].animate.set_value(0) for i in (0,1,3,4)],
+        self.play(Succession(FadeOut(h4,shift=UP*.3,run_time=.14),FadeIn(h5,shift=UP*.3,run_time=.22)),FadeOut(rows),*[op[i].animate.set_value(0) for i in (0,1,3,4)],
                   *[lab_op[i].animate.set_value(0) for i in (0,1,3,4)],run_time=.35); self.hit('swipe')
         self.remove(*[spokes[i] for i in (0,1,3,4)],*[reads[i] for i in (0,1,3,4)])
         self.riser(1.4)
@@ -215,7 +234,7 @@ class InscribedShort(Scene):
         ra=RightAngle(Line(Pt,pt(180)),Line(Pt,pt(0)),length=.45,color=YELLOW,stroke_width=9,quadrant=(1,1))
         h6=fit(VGroup(words('half = 90°',96),words('= Thales',96,TEAL)).arrange(DOWN,buff=.1)).move_to([0,HY,0])
         self.at(cue('b3a','ninety')-.1)
-        self.play(FadeOut(h5,shift=UP*.3),FadeIn(h6,shift=UP*.3),Create(ra),delta.smile(),run_time=.4); self.hit('stamp')
+        self.play(Succession(FadeOut(h5,shift=UP*.3,run_time=.14),FadeIn(h6,shift=UP*.3,run_time=.22)),Create(ra),delta.smile(),run_time=.4); self.hit('stamp')
         # honest limit: the other side of the chord
         self.at(cue('b3b'))
         self.play(FadeOut(ra),aA.animate.set_value(-125.),aB.animate.set_value(-55.),th[2].animate.set_value(105.),run_time=.8,rate_func=smooth)
@@ -228,7 +247,7 @@ class InscribedShort(Scene):
         self.at(cue('b3b','below')-.1)
         self.play(FadeIn(lower),run_time=.35); self.hit('pop')
         self.at(cue('b3b','One forty')-.15)
-        self.play(FadeOut(h6,shift=UP*.3),FadeIn(h7,scale=1.3),run_time=.3); self.hit('stamp')
+        self.play(Succession(FadeOut(h6,shift=UP*.3,run_time=.14),FadeIn(h7,scale=1.3,run_time=.22)),run_time=.3); self.hit('stamp')
         self.play(qa.animate.set_value(-75.),run_time=.4,rate_func=there_and_back)
 
         # ---------------- CTA → loop to frame 0 ----------------
@@ -241,7 +260,7 @@ class InscribedShort(Scene):
         for i in range(5): op[i].set_value(1.)
         h0e=h0.copy()
         self.hit('whoosh')
-        self.play(*[th[i].animate.set_value(CL) for i in range(5)],*[lab_op[i].animate.set_value(0) for i in range(5)],
+        self.play(*[th[i].animate.set_value(START[i]) for i in range(5)],*[lab_op[i].animate.set_value(0) for i in range(5)],
                   FadeIn(h0e),run_time=max(.4,TOTAL-self.t-.02),rate_func=rush_into)
         (HERE/'audio'/'sfx_events.json').write_text(json.dumps({'events':self.sfx,'drift':self.drift,'end':self.t}))
 

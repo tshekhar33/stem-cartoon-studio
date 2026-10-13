@@ -6,6 +6,8 @@
 | Voice | Kokoro `af_heart`, speed 1.08 |
 | Sound | Synthesized SFX and music bed (`tools/sound_design.py`) |
 
+v2 (2026-10-13) replaces the hook with a contradiction and a stack payoff: "These five angles look different. They're identical." The five wedges fly together and overlap exactly by 2.7 s. Master: `../../renders/inscribed_angle_short_v2_hook_1080x1920_60fps.mp4`. v1 is kept.
+
 This is the first Short built on the new hook rules (`../../RETENTION_PLAYBOOK.md`, Thales lesson):
 
 - **Frame 0:** big plain words "5 spots. 1 angle.", five coral angles fanning out from one spot, and a sound hit.

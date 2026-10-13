@@ -20,8 +20,9 @@ AUDIO = HERE.parent / "audio"
 
 LEAD_IN = 0.0  # the voice hook starts on frame 0
 LINES = [
-    ("h1", "Five angles. Five spots. All exactly thirty-five degrees.", 0.25),
-    ("h2", "Drag any one. It won't budge.", 0.40),
+    ("h1", "These five angles look different.", 0.20),
+    ("h2", "They're identical. Thirty-five degrees, every single one.", 0.30),
+    ("h3", "Drag any one. It won't budge.", 0.40),
     ("l1", "It's the rule hiding behind Thales' ninety degrees. And one line explains it.", 0.35),
     ("b1a", "Connect the center to the point and both ends.", 0.25),
     ("b1b", "Every radius is equal, so you get two isosceles triangles. X and x. Y and y.", 0.45),

@@ -23,3 +23,13 @@ The hook rules were added to `RETENTION_PLAYBOOK.md` and first applied in `proje
 
 - the triangle Short (a contradiction hook)
 - the inscribed angle Short (a plain-words claim at frame 0)
+
+## Update 2026-10-13 (day 5, uploaded 2026-10-08)
+
+| Metric | Value |
+|---|---|
+| Views | 78.4K |
+| Engaged | 38.8K (49.5%) |
+| Stayed to watch | 54% (58% at day 3; it drifts down as reach widens) |
+| Average view duration | 45 s of 54.5 s (≈83%) |
+| Subscribers | 376 (4.8 per 1,000 views; 9.7 per 1,000 engaged) |

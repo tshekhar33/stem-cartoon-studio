@@ -1,55 +1,59 @@
 1
-00:00:00,000 --> 00:00:04,106
-Five angles. Five spots. All exactly thirty-five degrees.
+00:00:00,000 --> 00:00:01,813
+These five angles look different.
 
 2
-00:00:04,106 --> 00:00:05,929
-Drag any one. It won't budge.
+00:00:01,813 --> 00:00:05,148
+They're identical. Thirty-five degrees, every single one.
 
 3
-00:00:06,079 --> 00:00:10,524
-It's the rule hiding behind Thales' ninety degrees. And one line explains it.
+00:00:05,198 --> 00:00:07,021
+Drag any one. It won't budge.
 
 4
-00:00:10,624 --> 00:00:13,113
-Connect the center to the point and both ends.
+00:00:07,171 --> 00:00:11,616
+It's the rule hiding behind Thales' ninety degrees. And one line explains it.
 
 5
-00:00:13,113 --> 00:00:19,101
-Every radius is equal, so you get two isosceles triangles. X and x. Y and y.
+00:00:11,716 --> 00:00:14,205
+Connect the center to the point and both ends.
 
 6
-00:00:19,301 --> 00:00:20,989
-Now slide them to the center.
+00:00:14,205 --> 00:00:20,193
+Every radius is equal, so you get two isosceles triangles. X and x. Y and y.
 
 7
-00:00:21,039 --> 00:00:24,093
-The two x's fill this angle exactly. Two x.
+00:00:20,393 --> 00:00:22,081
+Now slide them to the center.
 
 8
-00:00:24,093 --> 00:00:26,593
-The two y's fill the other side. Two y.
+00:00:22,131 --> 00:00:25,185
+The two x's fill this angle exactly. Two x.
 
 9
-00:00:26,643 --> 00:00:32,360
-So the center gets two x plus two y. The edge only gets x plus y. Exactly half.
+00:00:25,185 --> 00:00:27,686
+The two y's fill the other side. Two y.
 
 10
-00:00:32,510 --> 00:00:36,415
-Seventy at the center means thirty-five at every point on the edge.
+00:00:27,736 --> 00:00:33,452
+So the center gets two x plus two y. The edge only gets x plus y. Exactly half.
 
 11
-00:00:36,865 --> 00:00:39,161
-So what if the center angle is one eighty?
+00:00:33,602 --> 00:00:37,508
+Seventy at the center means thirty-five at every point on the edge.
 
 12
-00:00:39,211 --> 00:00:43,400
-Half of one eighty is ninety. That's Thales. It was this rule all along.
+00:00:37,958 --> 00:00:40,254
+So what if the center angle is one eighty?
 
 13
-00:00:43,600 --> 00:00:47,799
-Drop below the chord, though, and you measure the other side. One forty-five.
+00:00:40,304 --> 00:00:44,493
+Half of one eighty is ninety. That's Thales. It was this rule all along.
 
 14
-00:00:47,999 --> 00:00:49,799
+00:00:44,693 --> 00:00:48,891
+Drop below the chord, though, and you measure the other side. One forty-five.
+
+15
+00:00:49,091 --> 00:00:50,891
 Follow, and remember.
