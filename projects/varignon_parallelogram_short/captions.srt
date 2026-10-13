@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:01,544
+This shape is a total mess.
+
+2
+00:00:01,544 --> 00:00:05,499
+But join its midpoints, and you always get a perfect parallelogram.
+
+3
+00:00:05,549 --> 00:00:09,344
+Drag any corner. It never breaks. Even when the shape caves in.
+
+4
+00:00:09,494 --> 00:00:13,757
+I didn't believe it either. One diagonal explains every single case.
+
+5
+00:00:13,857 --> 00:00:16,083
+Draw a diagonal, corner to corner.
+
+6
+00:00:16,083 --> 00:00:22,788
+In this triangle, the line joining two midpoints runs parallel to the diagonal. And it's exactly half as long.
+
+7
+00:00:22,888 --> 00:00:27,529
+The other triangle shares the same diagonal. Same rule. Parallel, and half.
+
+8
+00:00:27,679 --> 00:00:29,509
+So these two sides are twins.
+
+9
+00:00:29,559 --> 00:00:34,177
+Equal, and parallel. The other diagonal does the same for the other two sides.
+
+10
+00:00:34,227 --> 00:00:38,253
+Two pairs of parallel sides. That's a parallelogram, every time.
+
+11
+00:00:38,703 --> 00:00:39,969
+And here's a bonus.
+
+12
+00:00:39,969 --> 00:00:44,943
+Its area is always exactly half the messy shape. As long as the edges don't cross.
+
+13
+00:00:45,143 --> 00:00:46,943
+Follow, and remember.
