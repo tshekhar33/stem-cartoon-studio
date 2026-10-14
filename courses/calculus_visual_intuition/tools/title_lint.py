@@ -90,6 +90,13 @@ CANDIDATES = [
     ("re: theorem", "Why Does Integration Undo Differentiation?", "WHY DOES ∫ UNDO d/dx?"),
     ("re: speed", "How Is Speed at One Instant Not Just 0 ÷ 0?", "SPEED AT ONE INSTANT 0 m ÷ 0 s = ?"),
     ("re: 0.999", "Why 0.999… Is Exactly 1 (and Why It Feels Wrong)", "WHY 0.999… = 1"),
+    # --- Median-style pairings for upcoming videos (title = the full question, thumbnail = its core)
+    ("next: Moon", "Why Doesn't the Moon Just Fall Into the Earth?", "WHY DOESN'T IT FALL?"),
+    ("next: Gauss", "Why Can a Surface Know What's Inside It?", "WHY ∮E·dA = q/ε₀ ?"),
+    ("next: e", "What the Number e Really Is (It's Not Just 2.718)", "WHAT e REALLY IS 2.718…"),
+    ("next: i^i", "Why i^i Is a Real Number – A Proof, Not a Trick", "WHY i^i = 0.2079"),
+    ("next: 0/0", "Why 0/0 Can Be Any Number, Yet Is Undefined", "0 ÷ 0 = ?"),
+    ("next: x^3", "Why the Derivative of x³ Is 3x² – Seen on a Cube", "WHY d/dx x³ = 3x²"),
     # --- published titles that the Growth Plan flags (current, as shown there)
     ("old: speed at instant", "How Can You Measure Speed at One Exact Instant", ""),
     ("old: hit", "This Visualization Makes Calculus Click \U0001F631", ""),

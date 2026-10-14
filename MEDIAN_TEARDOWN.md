@@ -228,3 +228,48 @@ Some titles reach viewers outside Vietnam in English. Either the channel added t
   - a greeting is a WARN;
   - an agenda sentence that asks a "why" question counts as a promise, not a FAIL.
   - Its calibration on the five fixtures is unchanged.
+
+## 8. Using Median's colours and title pairing on our channel
+
+**Can we copy them?**
+- **The colour scheme: yes.** A black, monochrome look is generic: no one owns black with white text.
+- **The title forms: yes.** "Why X?", "What X really is", and an equation dispute are generic too.
+- **What we must not copy** is Median's trade dress as a whole:
+  - its wordmark;
+  - the exact layout and glow;
+  - its exact phrases, such as "A Proof, Not a Convention".
+
+  Our covers keep our own series mark and our own wording, so a viewer can never mistake one of our videos for theirs.
+
+**Colour is decided by a test, not by taste.**
+- `renders/packaging_mocks_v2/` renders every cover in three schemes, one per Test & Compare slot, so colour is the only thing that changes:
+
+  | Slot | Scheme |
+  |---|---|
+  | A | navy with a yellow accent: our palette |
+  | B | black monochrome: the Median look |
+  | C | black with one yellow accent: a hybrid |
+
+- `feed_compare_dark_mode.png` and `feed_compare_light_mode.png` show each cover the way the app shows it: thumbnail, a title wrapped to two lines, and the channel name.
+- **The plan:**
+  1. Run the A/B/C test on the three re-packaged videos.
+  2. Test & Compare judges by watch-time share, which is the right target.
+  3. Lock the scheme that wins on at least two of the three as the series look.
+- **A dark-mode warning.**
+  - Most phone viewers use the dark theme, where the feed background is near-black.
+  - Pure-black covers (B, C) lose their edge against it. They must rely on a bright hero object and large text, which is exactly what Median does.
+  - Navy (A) keeps a visible edge.
+  - This is a reason to test, not a verdict.
+
+**Title pairing.** The title is the full question. The thumbnail is its core: a small kicker, then the object or equation. Repeating words is allowed (`title_lint.py` only warns). Pairings for upcoming videos:
+
+| Video | Title | Thumbnail (kicker / payload) |
+|---|---|---|
+| Newton (re-package) | Why Doesn't the Moon Just Fall Into the Earth? | WHY DOESN'T / IT FALL? (with the Moon as the hero object) |
+| Divergence theorem (re-do) | Why Can a Surface Know What's Inside It? | WHY / ∮E·dA = q/ε₀ ? (Gauss's law, which Class-12 students already use) |
+| e | What the Number e Really Is (It's Not Just 2.718) | WHAT e REALLY IS / 2.718… |
+| i^i (our 161k Short) | Why i^i Is a Real Number – A Proof, Not a Trick | WHY / i^i = 0.2079 |
+| 0/0 | Why 0/0 Can Be Any Number, Yet Is Undefined | 0 ÷ 0 = ? |
+| x³ (our 100k Short) | Why the Derivative of x³ Is 3x² – Seen on a Cube | WHY / d/dx x³ = 3x² |
+
+All six pass `title_lint.py`; some draw only overlap warnings. Do not re-title *The Exception Everyone Memorizes*: it is a proven winner, and any change should go through Test & Compare first.

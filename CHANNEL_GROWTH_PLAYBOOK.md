@@ -40,7 +40,7 @@ Default source of long videos: our own Shorts outliers (i^i 161k, derivative 112
 - [ ] Is the text a small kicker (WHY / WHAT … REALLY IS, up to 3 words) over a heavy payload of up to 4 words or one equation?
 - [ ] Does it show the object or equation the viewer recognises? A mystery number alone ("42", "1.4 mm/s") does not say what the video is about.
 - [ ] Is there exactly one bright accent, on the surprising thing?
-- [ ] Does it use the series template: navy, hero object on the right, text bottom left, one yellow accent, series mark top right (`renders/packaging_mocks_v1/`)?
+- [ ] Does it use the series template: hero object on the right, text bottom left, series mark top right? The colour scheme (navy + yellow, black monochrome, or black + yellow) is chosen by the Test & Compare run in `MEDIAN_TEARDOWN.md` §8; mock-ups are in `renders/packaging_mocks_v2/`.
 - [ ] Have three variants been made for Test & Compare (object + contradiction; same object reframed; no-text)?
 
 ## 5. Opening gate (first 10 seconds)
