@@ -82,3 +82,9 @@ The formula of the Shorts with real data (Thales, triangle 270°):
 3. **Rhythmic stamps on counted words.** Measure the real word onsets from the narration audio (`audio/word_onsets.json`); don't use character-proportional estimates for counted words.
 4. **One-move proof** (one extra line, one tiling, one slide), then count or read the result.
 5. **Serif MathTex headlines in the house style.** The Inter-bold headlines in the inscribed and Varignon Shorts are untested; keep them only if their data beats Thales and the triangle.
+
+## Fact-check lesson: the same-area Short (2026-10-14)
+
+- **Check the current rationalised NCERT book before saying "your class N book".** The 2023-24 Class 9 book has 12 chapters. It dropped "Areas of Parallelograms and Triangles", "Constructions" and "Probability".
+- For dropped topics, keep the classroom-rule lock-in, but anchor it to a rule that every syllabus still teaches. For example: "Every math book says base times height."
+- The same rule applies to the Viviani v2 rework: no "class nine book" line.

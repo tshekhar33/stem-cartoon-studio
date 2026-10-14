@@ -1,0 +1,74 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 34.167,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Same area. Same area. Same area.",
+      "start": 0.0,
+      "end": 2.3
+    },
+    {
+      "id": "h2",
+      "text": "It leans more every time, but it's still exactly twenty-four squares.",
+      "start": 2.55,
+      "end": 6.362
+    },
+    {
+      "id": "h3",
+      "text": "Same base. Same height. That's all area cares about.",
+      "start": 6.712,
+      "end": 9.853
+    },
+    {
+      "id": "l1",
+      "text": "Every math book says base times height. I never saw why, until this.",
+      "start": 10.253,
+      "end": 14.285
+    },
+    {
+      "id": "b1a",
+      "text": "Smooth out the steps, and you get a slanted parallelogram.",
+      "start": 14.635,
+      "end": 17.749
+    },
+    {
+      "id": "b1b",
+      "text": "Cut the triangle off this end.",
+      "start": 17.999,
+      "end": 19.561
+    },
+    {
+      "id": "b1c",
+      "text": "Slide it to the other side. It fits perfectly.",
+      "start": 19.811,
+      "end": 22.287
+    },
+    {
+      "id": "b1d",
+      "text": "Now it's a rectangle. Six by four. The area never changed.",
+      "start": 22.687,
+      "end": 26.397
+    },
+    {
+      "id": "r1",
+      "text": "So is there a catch?",
+      "start": 27.097,
+      "end": 28.088
+    },
+    {
+      "id": "b2",
+      "text": "Lift the top line, and the area grows. The height is the whole secret.",
+      "start": 28.338,
+      "end": 32.317
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 32.767,
+      "end": 33.967
+    }
+  ]
+}

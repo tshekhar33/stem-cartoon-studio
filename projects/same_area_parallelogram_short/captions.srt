@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,550
+Same area. Same area. Same area.
+
+2
+00:00:02,550 --> 00:00:06,612
+It leans more every time, but it's still exactly 24 squares.
+
+3
+00:00:06,712 --> 00:00:10,103
+Same base. Same height. That's all area cares about.
+
+4
+00:00:10,253 --> 00:00:14,535
+Every math book says base × height. I never saw why, until this.
+
+5
+00:00:14,635 --> 00:00:17,999
+Smooth out the steps, and you get a slanted parallelogram.
+
+6
+00:00:17,999 --> 00:00:19,811
+Cut the triangle off this end.
+
+7
+00:00:19,811 --> 00:00:22,537
+Slide it to the other side. It fits perfectly.
+
+8
+00:00:22,687 --> 00:00:26,647
+Now it's a rectangle. 6 × 4. The area never changed.
+
+9
+00:00:27,097 --> 00:00:28,338
+So is there a catch?
+
+10
+00:00:28,338 --> 00:00:32,567
+Lift the top line, and the area grows. The height is the whole secret.
+
+11
+00:00:32,767 --> 00:00:34,567
+Follow, and remember.

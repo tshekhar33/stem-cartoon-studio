@@ -14,10 +14,10 @@
 | Oct 14 | Inscribed angle v2 | built | 9 Circles | "They look different." → stack → "Identical." |
 | Oct 16 | Varignon | built | 9 Quadrilaterals | "Messy shape." → side match → "Perfect." |
 | Oct 18 | Basic Proportionality Theorem ("the other Thales theorem") | build | 10 Triangles | "Two different ratios. Always equal." Live AD/DB = AE/EC while sliding |
-| Oct 20 | Parallelograms on the same base and between the same parallels have equal area | build | 9 Areas | "They look different. Same area." Shear plus cut-and-slide |
+| Oct 20 | Parallelograms on the same base and between the same parallels have equal area | built | base × height (pre-2023 NCERT 9 Areas; ICSE 9) | "They look different. Same area." Shear plus cut-and-slide |
 | Oct 22 | Cyclic quadrilateral: opposite angles sum to 180° | build | 9 Circles | "These never match. They always add to 180." |
 | Oct 24 | Tangents from an external point are equal | build | 10 Circles | "These can't be different lengths." Mirror fold |
-| Oct 26 | Viviani v2 | built, hook rework | 9 Areas | "This total should change. It doesn't." |
+| Oct 26 | Viviani v2 | built, hook rework | Areas (pre-2023 NCERT 9; ICSE 9) | "This total should change. It doesn't." |
 | Oct 27 | Long video, 16:9, 7–8 min: "7 Geometry Rules That Never Break" | build | 9–10 | Compilation with bridging narration and chapters |
 
 ## Build order
