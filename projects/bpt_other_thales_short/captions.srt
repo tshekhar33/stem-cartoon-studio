@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:02,292
+Two different ratios. Always equal.
+
+2
+00:00:02,292 --> 00:00:08,367
+Slide this line anywhere, as long as it stays parallel. The left split and the right split always match.
+
+3
+00:00:08,467 --> 00:00:14,515
+Your textbook calls this Thales' theorem. I memorized it without ever seeing why. It's one area trick.
+
+4
+00:00:14,665 --> 00:00:16,381
+Draw these two cross lines.
+
+5
+00:00:16,381 --> 00:00:22,123
+Two triangles with the same height compare exactly like their bases. That gives the left ratio.
+
+6
+00:00:22,173 --> 00:00:25,284
+The same trick on the other side gives the right ratio.
+
+7
+00:00:25,434 --> 00:00:27,626
+Now the key move. Watch these two.
+
+8
+00:00:27,626 --> 00:00:31,346
+They share the same base. And their tips sit on a line parallel to it.
+
+9
+00:00:31,346 --> 00:00:35,934
+Slide the tip along that line, and the area never changes. So they're equal.
+
+10
+00:00:36,034 --> 00:00:40,052
+Same pieces, same comparison. The two ratios have to match.
+
+11
+00:00:40,502 --> 00:00:41,448
+And the catch?
+
+12
+00:00:41,448 --> 00:00:44,893
+Tilt the line even slightly, and the ratios split apart.
+
+13
+00:00:45,093 --> 00:00:46,893
+Follow, and remember.
