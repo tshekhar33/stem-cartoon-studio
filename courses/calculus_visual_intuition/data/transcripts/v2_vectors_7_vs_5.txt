@@ -1,0 +1,315 @@
+# title: The 7-Unit Path vs. The 5-Unit Shortcut
+# outcome: fail
+# owner_note: Failed: the hook itself explains Pythagoras and distance vs displacement, which even a low-standard math student knows. The part was trimmed later, too late.
+# source: transcript pasted by the channel owner, 2026-10-14 (YouTube transcript export, unedited)
+0:00
+With this one puck, we can build vector
+0:02
+addition, multiplication by a number, and coordinates.
+0:06
+Every rule will be something we can watch
+0:08
+it do.
+0:09
+Connect the starting point to the finishing point
+0:11
+with one directed segment.
+0:13
+That arrow is the displacement vector.
+0:15
+Its direction tells the puck which way to
+0:17
+go.
+0:18
+Its length tells it how far the net
+0:20
+movement is.
+0:21
+For our shortcut, the length is 5 units.
+0:24
+The square root of 4 squared plus 3
+0:26
+squared.
+ What is a Displacement Vector?
+0:27
+The bent route is 7.
+0:29
+Distance traveled and displacement length are different measurements.
+0:33
+Add a detour, or even a loop.
+0:35
+As long as the start and finish stay
+0:37
+fixed, the displacement vector stays the same.
+0:41
+Now carry the instruction to a different starting
+0:43
+point.
+0:44
+The puck lands somewhere else, but it makes
+0:46
+exactly the same move.
+0:48
+These arrows have the same length and direction,
+0:50
+so they represent the same vector.
+0:53
+A vector is not tied to this particular
+0:55
+starting location.
+0:56
+A position is different.
+0:58
+It tells you where the puck is relative
+1:00
+to a chosen origin.
+1:02
+A displacement tells you the change between two
+1:04
+positions.
+1:05
+What happens if the puck follows two instructions?
+1:08
+First our original move.
+1:10
+Then 1 unit left, and 2 units up.
+1:12
+The second instruction starts where the first ends.
+1:15
+Place its tail at the first arrow's tip.
+1:18
+The puck simply follows the arrows in sequence.
+1:21
+The sum is one instruction from the original
+1:23
+start to the final finish.
+ Adding Vectors & Commutativity
+1:25
+Here, 4 right followed by 1 left leaves
+1:28
+3 right.
+1:29
+3 down followed by 2 up leaves 1
+1:31
+down. So 4, negative 3, plus negative 1, 2,
+1:36
+gives 3, negative 1.
+1:38
+We add the horizontal changes together, and the
+1:41
+vertical changes together.
+1:43
+Try reversing the order.
+1:44
+The puck visits a different intermediate point, but
+1:47
+finishes at the same place.
+1:49
+The two routes close a parallelogram.
+1:51
+That geometry explains why vector addition is commutative.
+1:55
+The first move plus the second equals the
+1:57
+second plus the first.
+1:59
+We have changed the route, while preserving the
+2:02
+final displacement.
+2:03
+Now choose the second move to be the
+2:05
+exact reverse of the first.
+2:07
+The puck returns home.
+2:09
+A vector plus its negative gives the zero
+2:11
+vector.
+2:12
+The zero vector means no net change.
+2:15
+Its length is zero, and it has no
+2:17
+direction.
+2:18
+It can represent a puck that never moved,
+2:21
+or one that completed a whole journey and
+2:23
+came back.
+2:24
+Instead of adding a new instruction, what if
+2:27
+we change the size of the original one?
+2:29
+Multiply it by 2.
+2:31
+Two copies of the same move, placed end
+2:33
+to end, give twice the length in the
+2:36
+same direction.
+2:37
+4 right and 3 down become 8 right
+2:40
+and 6 down.
+2:41
+Multiply by one half, and the puck stops
+ Scaling Vectors (Scalars & Negatives)
+2:44
+halfway.
+2:45
+The direction stays the same, while each coordinate
+2:47
+is halved.
+2:48
+2 right and 1 and a half down.
+2:51
+A negative multiplier reverses the direction.
+2:54
+Negative 1 takes us 4 left and 3
+2:56
+up.
+2:57
+Negative 2 takes us 8 left and 6
+3:00
+up.
+3:00
+Multiply by zero, and the instruction collapses to
+3:04
+no movement.
+3:05
+A number used to scale a vector is
+3:07
+called a scalar.
+3:08
+For a scalar c, every coordinate is multiplied
+3:11
+by c.
+3:12
+The length is multiplied by the absolute value
+3:15
+of c.
+3:16
+A negative sign changes direction, not the meaning
+3:19
+of length.
+3:20
+Let's make the measurements precise.
+3:22
+Choose a positive horizontal direction, a positive vertical
+3:25
+direction, and a unit.
+3:27
+These rulers describe our move as the ordered
+3:30
+pair 4, negative 3.
+3:32
+The order matters.
+3:33
+4, negative 3, means 4 horizontally and negative
+3:37
+3 vertically.
+ Coordinates: Changing the Language, Not the Vector
+3:39
+Negative 3, 4, is a different instruction.
+3:42
+The same two numbers can send the puck
+3:44
+somewhere else.
+3:45
+But those numbers belong to our chosen rulers.
+3:48
+Turn both measuring directions a quarter turn clockwise.
+3:52
+Keep the puck's movement fixed.
+3:54
+The new first direction points down, and the
+3:56
+new second direction points right.
+3:58
+The same move now has coordinates 3, 4.
+4:02
+The vector has not changed.
+4:04
+Its description has.
+4:05
+This distinction will matter throughout linear algebra.
+4:08
+Geometry is the object.
+4:11
+Coordinates are a language for describing it.
+4:13
+We can change the language while keeping the
+4:15
+object.
+4:16
+Here is a prediction.
+4:17
+Take twice our original move.
+4:19
+Then add the move 1 left and 2
+4:21
+up.
+4:22
+Where should the puck finish?
+4:23
+Twice 4, negative 3, is 8, negative 6.
+4:28
+Add negative 1 too.
+4:29
+The total is 7, negative 4.
+4:32
+Now run those instructions.
+4:34
+The puck arrives 7 units right and 4
+ Linear Combinations & Predictions
+4:36
+down from the start.
+4:38
+The calculation and the journey give the same
+4:40
+answer.
+4:41
+There is another rule hiding in the same
+4:43
+picture.
+4:44
+Double the sum of two moves, or double
+4:46
+each move and then add.
+4:48
+Both produce exactly the same final displacement.
+4:52
+One puck has given us three views of
+4:54
+a vector.
+4:55
+A change of position, a directed arrow, and
+4:58
+an ordered coordinate list.
+4:59
+Addition joins moves.
+5:01
+Scalar multiplication changes their size and, sometimes, their
+5:05
+direction.
+5:06
+Displacement is our first concrete model.
+5:09
+Later, vectors will describe other things that can
+5:12
+be added and scaled, including signals.
+5:15
+The operations will remain.
+5:17
+The objects will grow.
+5:18
+For now, keep the puck and give it
+5:20
+two movement instructions you can scale and combine.
+5:24
+Can those two reach every target on the
+5:26
+table? That question leads to span, independence, and basis.

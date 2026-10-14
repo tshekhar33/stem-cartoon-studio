@@ -1,6 +1,6 @@
 # Retention playbook for new math videos
 
-Read this before scripting every new NeutronandNumbers video, then complete the project's `analysis/RETENTION-PLAN.md` before detailed visual scoring or rendering. For evidence and limitations, see the [benchmark audit](../retention-audit-2026-09-26/RETENTION-AUDIT.md) and the [channel's highest-view video case study](../retention-audit-2026-09-26/BEST-VIDEO-CASE-STUDY.md). This is a production hypothesis set, **not** a guarantee of retention, a fixed re-hook clock, or a substitute for YouTube Studio data.
+Read this before scripting every new NeutronandNumbers video, then complete the project's `analysis/RETENTION-PLAN.md` before detailed visual scoring or rendering. For evidence and limitations, see the [benchmark audit](../retention-audit-2026-09-26/RETENTION-AUDIT.md) and the [channel's highest-view video case study](../retention-audit-2026-09-26/BEST-VIDEO-CASE-STUDY.md). For long videos, `LONGFORM_RULES.md` (14 Oct 2026) sets the floor test and the adopt/ban list and overrides this file where they differ; see its section 7. This is a production hypothesis set, **not** a guarantee of retention, a fixed re-hook clock, or a substitute for YouTube Studio data.
 
 ## Governing test
 
@@ -17,10 +17,10 @@ Before production, make a 0:00–0:45 table in `analysis/RETENTION-PLAN.md` show
 Apply these checks:
 
 1. **Title-to-frame match:** the first substantive frame must visibly concern the title's mathematical object or a plainly connected measured example. A muted first-12-second review should expose the unresolved question. A numerical time target is an experiment, not a universal rule.
-2. **Checkable micro-payoff:** show one small result that a viewer can verify before general notation or a long analogy. For the integral outlier this was 2 L/min × 3 min = 6 L, then the same 6 L as a rectangle. A verbal answer or formula name alone does not qualify.
+2. **Checkable micro-payoff:** show one small result that a viewer can verify before general notation or a long analogy. For the integral outlier this was 2 L/min × 3 min = 6 L, then the same 6 L as a rectangle. A verbal answer or formula name alone does not qualify. The micro-payoff is the representation switch (the same 6 L as a rectangle), not the multiplication; below-floor arithmetic is only an instrument (`LONGFORM_RULES.md` A5).
 3. **Setup budget:** count every new noun, symbol, unit, cast member, axis and rule before the first micro-payoff. Remove or postpone anything not needed for that result. Test the next three normal-length videos with no more than eight seconds of pre-payoff setup before 0:30 where the subject allows; document exceptions.
 4. **Continuity over decoration:** color coding and motion must clarify *which two states are compared*. If a viewer needs to infer the legend, add one local label or redundant shape cue despite the minimal-text convention.
-5. **Honest contrarian claim:** compare the hook sentence with the final proof. Challenge an incomplete belief without contradicting a true statement used later. “Area is the picture of accumulation, with units set by the axes” is safer than “integrals are not really about area.”
+5. **Honest contrarian claim:** compare the hook sentence with the final proof. Challenge an incomplete belief without contradicting a true statement used later. “Area is the picture of accumulation, with units set by the axes” is safer than “integrals are not really about area.” (Amended 14 Oct 2026: the tank video opened with exactly that line and succeeded, so a contrarian first line is adopted in `LONGFORM_RULES.md` A1; this honesty clause still applies.)
 6. **Earned re-hook:** after each local answer, alter one constraint of the same object and make a new falsifiable prediction. Do not insert a generic animation or question on a fixed clock.
 7. **Payoff breathing room:** list the dependency steps in the hardest claim, especially the ending. Allocate a distinct visual action and reading hold for each. If the final result needs more steps than the remaining time supports, simplify the thesis or move the result to a later video.
 

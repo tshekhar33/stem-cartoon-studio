@@ -1,0 +1,157 @@
+# title: The Exception Everyone Memorizes
+# outcome: success
+# owner_note: High retention and AVD.
+# source: transcript pasted by the channel owner, 2026-10-14 (YouTube transcript export, unedited)
+0:00
+Integrate x², and you get x³/3.
+0:03
+x⁵ gives x⁶/6.
+0:06
+x⁻² gives x⁻¹/(−1).
+0:11
+Add one to the power, divide by the new power.
+0:14
+It works for every power you try.
+0:16
+Except one.
+0:18
+1/x.
+0:18
+Add one to −1, and you get zero.
+0:21
+Now divide by that zero.
+0:24
+So is the area under 1/x infinite?
+0:26
+Look at it between one and two.
+0:29
+It fits inside a 1 × 1 square.
+0:32
+So the formula fails on an area that clearly exists.
+0:35
+By the end, you'll see what that area is, and why the power rule never really broke.
+ The Hidden Area Under 1/x
+0:42
+First, pin the area down.
+0:44
+A rectangle under the curve has area 1/2.
+0:47
+A rectangle over it has area one.
+0:50
+So the area is somewhere in between.
+0:52
+Call it A.
+ Stretching, Squashing, and Doubling
+0:54
+Now do something strange to that region.
+0:57
+Stretch it to twice the width.
+0:59
+Then squash it to half the height.
+1:01
+Twice as wide and half as tall.
+1:03
+The area hasn't changed.
+1:05
+And look where it lands.
+1:07
+It fits under the curve exactly, from two to four.
+1:10
+That's the special thing about 1/x.
+1:12
+Double x, and the height halves.
+1:15
+The curve maps onto itself.
+1:18
+So do it again.
+1:19
+Four to eight.
+1:20
+Then eight to sixteen.
+1:21
+Every doubling adds the same area, A.
+1:24
+From one to eight is three doublings, so three A.
+1:28
+This area isn't measuring how far you go.
+1:31
+It counts how many times you double.
+ Why Multiplication Becomes Addition
+1:34
+And counting multiplications is exactly what a logarithm does.
+1:40
+The same squash works for any factor.
+1:42
+Squash the region from one to three by two, and it lands on two to six.
+1:48
+So the area to six is the area to two, plus the area to three.
+1:52
+Multiply the endpoints, and the areas add.
+1:55
+That's the defining rule of a logarithm.
+1:58
+Which one?
+1:59
+Slide the endpoint until the area is exactly one.
+ Where the Number e Appears
+2:03
+It stops at 2.718.
+2:06
+That number is e.
+2:08
+The area under 1/x, from one to x, is ln x.
+2:13
+And A, the area from one to two, is ln 2.
+2:18
+About 0.693.
+2:19
+Right between 1/2 and one.
+2:24
+So the area exists, and it's a logarithm.
+ The Power Rule's Forgotten Constant
+2:27
+That still leaves the real question.
+2:29
+Why did the formula break?
+2:31
+The answer is hiding in the part everyone skips.
+2:35
+The + C.
+2:36
+Pick each answer so it starts at zero when x is one.
+2:42
+For xⁿ, that's (xⁿ⁺¹ − 1)/(n + 1).
+2:47
+Now slide n down toward −1.
+2:50
+The top and the bottom both shrink to zero together.
+2:54
+Their ratio doesn't blow up.
+2:55
+It settles onto one curve.
+2:58
+The natural log, ln x.
+2:59
+The same area we just found.
+ The Division by Zero Vanishes
+3:01
+Drop the −1, and the same curves race off to infinity.
+3:05
+The infinity was never in the area.
+3:08
+It was in the constant we usually throw away.
+3:13
+One honest footnote.
+3:15
+For negative x, the same argument gives ln|x|.
+ What Was Hiding in the Gap
+3:20
+For years I memorised the exception, n ≠ −1, without asking what was in the gap.
+3:28
+It was a logarithm.
+3:29
+The power rule only needed its constant back.
+3:32
+Neutron and Numbers.
+3:34
+Making the complex, simple.

@@ -1,6 +1,6 @@
 # Channel growth playbook — Neutron & Numbers
 
-Read this before choosing a topic, writing a script, or packaging any NeutronandNumbers video. It sits above `RETENTION_PLAYBOOK.md`: that file governs the inside of a video; this one governs what gets made and how it is packaged. Source analysis: Studio Advanced mode lifetime data read 3 Oct 2026, plus the public snapshot in `data/raw/` (30 Sep 2026).
+Read this before choosing a topic, writing a script, or packaging any NeutronandNumbers video. For the inside of long videos, `LONGFORM_RULES.md` (the floor test, adopt/ban list and 30-second test) takes precedence. It sits above `RETENTION_PLAYBOOK.md`: that file governs the inside of a video; this one governs what gets made and how it is packaged. Source analysis: Studio Advanced mode lifetime data read 3 Oct 2026, plus the public snapshot in `data/raw/` (30 Sep 2026).
 
 ## Why this exists (the numbers)
 
@@ -48,7 +48,7 @@ Default source of long videos: our own Shorts outliers (i^i 161k, derivative 112
 
 Shorts outline (30–45 s): object + bet (0–3 s) → smallest working case (3–12 s) → one change breaks the prediction (12–25 s) → picture resolves it, one silent second on the result (25–40 s) → cut on the result or next question; Related video link to the long version.
 
-Long outline (6–10 min): broken rule/bet + promise (0:00–0:20) → first small case works (0:20–1:00) → harder case breaks it (~1:00) → each section ends in a new failure of the same object → compression object proves the result (70–85%) → one reinterpretation + one larger consequence, end within 20 s of the payoff.
+Long outline (6–10 min): broken rule/bet + promise (0:00–0:20) → first small case works (0:20–1:00; Tier 1 or 2 only, never below-floor arithmetic — `LONGFORM_RULES.md`) → harder case breaks it (~1:00) → each section ends in a new failure of the same object → compression object proves the result (70–85%) → one reinterpretation + one larger consequence, end within 20 s of the payoff.
 
 ## 6. Narration gate (stock TTS voice is kept)
 

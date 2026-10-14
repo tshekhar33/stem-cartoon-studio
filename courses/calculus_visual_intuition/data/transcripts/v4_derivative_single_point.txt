@@ -1,0 +1,263 @@
+# title: The Mystery of the Single Point
+# outcome: moderate
+# owner_note: Got some engagement.
+# source: transcript pasted by the channel owner, 2026-10-14 (YouTube transcript export, unedited)
+0:00
+A single point cannot have a slope.
+0:02
+Through this point, I can draw this line,
+0:05
+or this one, or this one.
+0:07
+In fact, infinitely many lines pass through exactly
+0:11
+the same point.
+0:13
+And yet, calculus looks at that point and
+0:15
+confidently chooses one number.
+0:18
+Not a range, not a guess, one slope.
+0:22
+So where did that number come from?
+0:24
+By the end of this video, you will
+0:26
+see that the derivative is not a rule
+0:28
+for moving exponents.
+0:30
+It is the number that nearby points are
+0:32
+forced to agree on, and the best local
+0:35
+prediction a function can make.
+0:37
+Slope compares two changes.
+ Why Curves Break the Slope Formula
+0:40
+It asks how much the output changes for
+0:42
+a given change in input.
+0:44
+On a straight line, as two points move
+0:46
+together, the ratio of rise to run remains
+0:49
+completely unchanged.
+0:51
+But bend a line into a curve, and
+0:54
+that ratio changes depending on which two points
+0:57
+you choose.
+0:58
+Imagine your position is given by s of
+1:00
+t equals t squared.
+1:02
+At t equals 3, your position is 9
+1:05
+meters.
+1:06
+But that one isolated fact says nothing about
+1:09
+how fast you are moving.
+1:11
+Standing at 3 comma 9, infinitely many different
+1:15
+curves pass through your position.
+1:17
+One rising steeply, one nearly flat, one falling,
+1:22
+one with a sharp corner.
+1:23
+A single coordinate does not contain its own
+1:26
+derivative.
+1:27
+To know your local behavior, the surrounding function
+1:30
+matters.
+1:31
+You cannot determine your motion by looking only
+1:34
+at yourself.
+ Asking the Neighbors (Average Rates)
+1:35
+So you ask a neighbor.
+1:36
+Choose a second point at t equals 4.
+1:39
+The position is 16.
+1:40
+The average rate between t equals 3 and
+1:44
+t equals 4 is 16 minus 9 over
+1:48
+4 minus 3, which equals 7.
+1:51
+The neighbor at t equals 4 reports an
+1:54
+average rate of 7.
+1:55
+Now move the neighbor closer.
+1:58
+At t equals 3.5, the rate is
+2:01
+6.5. At t equals 3.1, it
+2:05
+reports 6.1. At t equals 3.01,
+2:09
+it reports 6.01. What do you think
+2:12
+the next neighbor will report?
+2:14
+Your neighbors do not give you the same
+2:15
+answer.
+2:16
+The distant neighbor says 7, a closer neighbor
+2:19
+says 6.5, a much closer neighbor says
+2:23
+6.1, and the neighbor almost touching you
+ The Agreement: Finding the Limit
+2:27
+says 6.01. Different answers, but not random
+2:31
+answers.
+2:32
+Look at the lines they leave behind.
+2:34
+Listen to the numbers.
+2:35
+They are all leaning towards the exact same
+2:39
+direction, 6.
+2:41
+The number none of your neighbors actually reported
+2:43
+exactly, but the number they were all pointing
+2:46
+towards.
+2:47
+This line is not selected because it merely
+2:50
+touches the curve.
+2:51
+It is selected because every sufficiently close comparison
+2:55
+points towards its slope.
+2:57
+What happens if we set the interval h
+2:59
+to 0?
+3:00
+On the left, plugging in h equals 0
+3:03
+gives 0 over 0.
+3:05
+Division by 0 is undefined.
+3:08
+On the right, keep h as an ordinary
+3:10
+non-zero number.
+3:12
+Expanding 3 plus h squared minus 3 squared
+3:16
+gives 6h plus h squared.
+3:19
+Divide by h to get 6 plus h.
+3:22
+As h approaches 0, we are left with
+3:25
+6 plus h.
+3:26
+The limit does not ask us to divide
+3:28
+by 0.
+3:29
+It asks what ordinary calculations approach before the
+3:33
+interval reaches 0.
+ The Derivative as a Prediction Rule
+3:35
+6 is not merely the angle of a
+3:37
+green line.
+3:38
+It is a prediction rule.
+3:40
+If time increases by a tiny amount, position
+3:43
+increases by approximately 6 times that amount.
+3:47
+Move forward by two hundredths of a second.
+3:50
+The derivative predicts an increase of 6 times
+3:53
+0.02, which is 0.12 meters.
+3:59
+9 becomes approximately 9.12. The exact position
+4:03
+is 3.02 squared, which is 9.1204.
+4:09
+The tangent line missed by only four ten
+4:12
+-thousandths.
+4:13
+That is what the derivative really gives us.
+4:15
+Not just a slope to draw, but a
+4:17
+local model we can use.
+4:19
+From far away, the function is curved.
+4:21
+But the closer we examine the neighborhood of
+4:24
+one smooth point, the more the curve behaves
+4:27
+like its tangent line.
+ Why "Zooming In" Works
+4:28
+Zoom in once, twice, three times.
+4:32
+Inside the viewfinder, the fundamental formula of calculus
+4:35
+emerges.
+4:36
+f of x plus h is approximately f
+4:39
+of x plus f prime of x times
+4:42
+h.
+4:43
+New output is approximately current height plus slope
+4:47
+multiplied by horizontal nudge.
+4:49
+The derivative is a slope.
+4:51
+But it is not just a slope.
+4:52
+It is the agreement reached by infinitely close
+4:56
+comparisons.
+4:57
+It is the multiplier connecting a tiny input
+5:00
+change to its output change.
+5:02
+It is the straight-line model hiding inside
+5:05
+a smooth curve.
+5:06
+The derivative is a local prediction rule.
+5:09
+And once a derivative predicts tiny changes, what
+5:12
+happens when we add all those tiny changes
+5:15
+back together?

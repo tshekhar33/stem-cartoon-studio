@@ -505,6 +505,8 @@ Do not mechanically force this structure when another structure explains the con
 
 # 15. FIRST 30 SECONDS
 
+For long videos, `LONGFORM_RULES.md` (14 Oct 2026, from the channel's own transcripts) takes precedence: no below-floor math in the opening, name the hard object by 0:15, promise by 0:45, and run its 30-second test.
+
 Viewer retention is important.
 
 Avoid openings such as:

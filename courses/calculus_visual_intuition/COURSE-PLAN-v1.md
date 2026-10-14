@@ -282,4 +282,5 @@ I moved *1/x* and *train tracks* (both untested, with no Short signal) behind Sh
 ### Files
 - `tools/verify_numbers.py`: 23 numeric checks behind every example above (all pass).
 - `tools/title_lint.py`: title and thumbnail-word lint against your gates.
+- `tools/hook_lint.py`: first-minute lint against `LONGFORM_RULES.md` (calibrate with `--calibrate` on `data/transcripts/`).
 - `data/long35_studio_2026-10-03.json`: your 35-video Studio table with my lane labels (lane labels are **[inferred]**). It contains per-video analytics, so keep this repo private.

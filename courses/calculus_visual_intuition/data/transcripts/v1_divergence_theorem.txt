@@ -1,0 +1,47 @@
+# title: Divergence theorem (video title not supplied; first chapter 'Fluid Flow in a Box')
+# outcome: fail
+# owner_note: Failed to gain AVD: the opening shows simple math that even a 2nd-class child knows (1 in, 2 out, what changes inside).
+# source: transcript pasted by the channel owner, 2026-10-14 (YouTube transcript export, unedited)
+Chapter 1: Fluid Flow in a Box
+0:000 secondsOne unit enters this box each second. To leave, we cannot see inside.
+0:055 secondsIf the flow is steady, one unit must be added there. That answer was easy for one box.
+0:1313 secondsIf we cut the inside into smaller boxes, do all those new surfaces change the answer? Put one dividing wall through the middle.
+Chapter 2: Why Internal Shared Faces Cancel
+0:2222 secondsAt this shared wall, the flow is one and a half out, one in, net half.
+0:2929 secondsRight, box two out, one and a half in, net half.
+0:3333 secondsThe shared flow is positive for one, negative for the other. It cancels. Half plus half is one.
+0:4141 secondsCut the box into four, then sixteen, then hundreds of tiny cells. Each internal face belongs to two neighbors.
+0:4949 secondsOne calls its crossing outward, the other calls that very same crossing inward. Every internal contribution cancels in a pair.
+0:5959 secondsOnly the outer skin is left.
+1:021 minute, 2 secondsThis already explains why the surface can report a total for the whole interior. But what exactly is each tiny cell reporting?
+Chapter 3: Zooming In: Derivatives & Local Divergence
+1:101 minute, 10 secondsThat question turns our box trick into an advanced calculus theorem.
+1:151 minute, 15 secondsIn our example, flow points only to the right, and its strength grows with position.
+1:211 minute, 21 secondsAt position x, write its strength as one plus x.
+1:251 minute, 25 secondsBecause this is a unit cube, the left face at x equals zero carries one unit outward negative.
+1:321 minute, 32 secondsThe right face at x equals one carries two outward positive units. The other four faces contribute zero.
+1:401 minute, 40 secondsThe flow runs along them, not through them. Now zoom into a very thin cell.
+1:461 minute, 46 secondsIts right face sees slightly stronger flow than its left.
+1:491 minute, 49 secondsSubtract those strengths, then divide by the cell's width.
+1:531 minute, 53 secondsAs the width shrinks, that quotient becomes the derivative of flow's strength with respect to x.
+2:002 minutesHere, the derivative of one plus x is one.
+2:032 minutes, 3 secondsSo every unit of volume contributes one unit of net outward flow.
+2:082 minutes, 8 secondsA real field can also cross front and back, top and bottom. Repeat that same subtraction for all three directions.
+Chapter 4: Sources, Sinks, and Net Outward Flow
+2:172 minutes, 17 secondsAdd the three local changes.
+2:192 minutes, 19 secondsThis number is called divergence, the net outward flow per unit volume at a point.
+2:252 minutes, 25 secondsPositive means a local net source, negative means a local net sink.
+2:302 minutes, 30 secondsTo measure the entire interior, multiply each cell's local divergence by its tiny volume and add the cells.
+2:392 minutes, 39 secondsMake the cells finer, and that sum becomes a volume integral. But we already watched the internal faces cancel.
+Chapter 5: The Divergence Theorem: Surface Integral vs. Volume Integral
+2:462 minutes, 46 secondsThe surviving outer faces make a surface integral of outward flow. Both calculations must therefore give the same total.
+2:542 minutes, 54 secondsCheck it on the original cube.
+2:562 minutes, 56 secondsOn the surface, two leaves and one enters, giving one.
+3:003 minutesInside, divergence is one everywhere, and the volume is one, also giving one.
+3:063 minutes, 6 secondsWe counted the net source in two ways, by what happens locally throughout the volume and by what escapes across its skin.
+3:143 minutes, 14 secondsThis is the divergence theorem.
+Chapter 6: What the Surface Can (and Cannot) Tell You
+3:163 minutes, 16 secondsThere is a limit to what the surface knows.
+3:193 minutes, 19 secondsIt gives the net total, not a source's location. Now change the flow. Put an equal source and sink inside.
+3:273 minutes, 27 secondsThe outer net can read zero, even though plenty is happening within.
+3:323 minutes, 32 secondsThe surface has measured a balance, not mapped the interior. Every hidden shared face cancels. Only the boundary survives.
