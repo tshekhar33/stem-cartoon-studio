@@ -65,3 +65,20 @@ Combine the two winning ingredients:
 The first build to apply this is the inscribed angle v2 hook: the five angles stack into one by 2.7 s.
 
 Still unknown: what the channel's 95% Shorts do in their first second. Get their first frames from the owner.
+
+### Owner review lesson: BPT v1 rejected, 2026-10-14
+
+A Short can follow the hook rules and still break the house formula. BPT v1 was rejected before upload because it was:
+
+- A small figure with five letters (A–E).
+- An abstract ratio payoff in small type.
+- A four-step proof.
+- Vague headlines ("the key move").
+
+The formula of the Shorts with real data (Thales, triangle 270°):
+
+1. **One big object** fills the frame. Avoid letters unless they're spoken.
+2. **The payoff is seen, not read.** Things land, match, tile or stamp. Numbers appear only as big headline readouts (`90°+90°+90°=270°`, `60% = 60%`, `3:2 = 3:2`).
+3. **Rhythmic stamps on counted words.** Measure the real word onsets from the narration audio (`audio/word_onsets.json`); don't use character-proportional estimates for counted words.
+4. **One-move proof** (one extra line, one tiling, one slide), then count or read the result.
+5. **Serif MathTex headlines in the house style.** The Inter-bold headlines in the inscribed and Varignon Shorts are untested; keep them only if their data beats Thales and the triangle.

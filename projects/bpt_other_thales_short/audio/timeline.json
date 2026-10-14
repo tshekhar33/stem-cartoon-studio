@@ -2,85 +2,85 @@
   "voice": "af_heart",
   "speed": 1.08,
   "sample_rate": 24000,
-  "duration": 46.493,
+  "duration": 46.741,
   "lines": [
     {
       "id": "h1",
-      "text": "Two different ratios. Always equal.",
+      "text": "A short side, and a long side.",
       "start": 0.0,
-      "end": 2.092
+      "end": 1.757
     },
     {
       "id": "h2",
-      "text": "Slide this line anywhere, as long as it stays parallel. The left split and the right split always match.",
-      "start": 2.292,
-      "end": 8.117
+      "text": "One. Two. Three. Four. Every parallel line hits both sides at the same mark.",
+      "start": 1.907,
+      "end": 6.677
+    },
+    {
+      "id": "h3",
+      "text": "Slide it anywhere. Sixty percent down here means sixty percent down there.",
+      "start": 7.027,
+      "end": 11.014
     },
     {
       "id": "l1",
-      "text": "Your textbook calls this Thales' theorem. I memorized it without ever seeing why. It's one area trick.",
-      "start": 8.467,
-      "end": 14.265
+      "text": "Your class ten book calls this Thales' theorem. Here's the picture it never showed me.",
+      "start": 11.414,
+      "end": 15.775
     },
     {
       "id": "b1a",
-      "text": "Draw these two cross lines.",
-      "start": 14.665,
-      "end": 16.131
+      "text": "Take the tiny triangle at the top.",
+      "start": 16.125,
+      "end": 18.023
     },
     {
       "id": "b1b",
-      "text": "Two triangles with the same height compare exactly like their bases. That gives the left ratio.",
-      "start": 16.381,
-      "end": 21.873
+      "text": "Slide copies of it down. The gaps are the same triangle, flipped. They tile the whole thing perfectly.",
+      "start": 18.273,
+      "end": 24.009
     },
     {
       "id": "b1c",
-      "text": "The same trick on the other side gives the right ratio.",
-      "start": 22.173,
-      "end": 25.034
+      "text": "So every row is equally tall, and each side splits into equal steps.",
+      "start": 24.359,
+      "end": 28.489
     },
     {
       "id": "r1",
-      "text": "Now the key move. Watch these two.",
-      "start": 25.434,
-      "end": 27.376
+      "text": "Now just count.",
+      "start": 28.939,
+      "end": 29.866
     },
     {
       "id": "b2a",
-      "text": "They share the same base. And their tips sit on a line parallel to it.",
-      "start": 27.626,
-      "end": 31.096
+      "text": "Three steps down on the left. Three steps down on the right.",
+      "start": 30.116,
+      "end": 33.145
     },
     {
       "id": "b2b",
-      "text": "Slide the tip along that line, and the area never changes. So they're equal.",
-      "start": 31.346,
-      "end": 35.684
-    },
-    {
-      "id": "b2c",
-      "text": "Same pieces, same comparison. The two ratios have to match.",
-      "start": 36.034,
-      "end": 39.802
+      "text": "Two steps left over, on both sides. Three to two, and three to two. That's the whole theorem.",
+      "start": 33.395,
+      "end": 38.499
     },
     {
       "id": "r2",
-      "text": "And the catch?",
-      "start": 40.502,
-      "end": 41.248
+      "text": "And if the line lands between the marks?",
+      "start": 39.199,
+      "end": 41.132
     },
     {
       "id": "b3",
-      "text": "Tilt the line even slightly, and the ratios split apart.",
-      "start": 41.448,
-      "end": 44.643
+      "text": "Use smaller tiles. The steps still line up, so it works anywhere.",
+      "start": 41.432,
+      "end": 44.891
     },
     {
       "id": "cta",
       "text": "Follow, and remember.",
-      "start": 45.093,
-      "end": 46.293
+      "start": 45.341,
+      "end": 46.541
     }
   ]
 }

@@ -20,18 +20,18 @@ AUDIO = HERE.parent / "audio"
 
 LEAD_IN = 0.0  # the voice hook starts on frame 0
 LINES = [
-    ("h1", "Two different ratios. Always equal.", 0.20),
-    ("h2", "Slide this line anywhere, as long as it stays parallel. The left split and the right split always match.", 0.35),
-    ("l1", "Your textbook calls this Thales' theorem. I memorized it without ever seeing why. It's one area trick.", 0.40),
-    ("b1a", "Draw these two cross lines.", 0.25),
-    ("b1b", "Two triangles with the same height compare exactly like their bases. That gives the left ratio.", 0.30),
-    ("b1c", "The same trick on the other side gives the right ratio.", 0.40),
-    ("r1", "Now the key move. Watch these two.", 0.25),
-    ("b2a", "They share the same base. And their tips sit on a line parallel to it.", 0.25),
-    ("b2b", "Slide the tip along that line, and the area never changes. So they're equal.", 0.35),
-    ("b2c", "Same pieces, same comparison. The two ratios have to match.", 0.70),
-    ("r2", "And the catch?", 0.20),
-    ("b3", "Tilt the line even slightly, and the ratios split apart.", 0.45),
+    ("h1", "A short side, and a long side.", 0.15),
+    ("h2", "One. Two. Three. Four. Every parallel line hits both sides at the same mark.", 0.35),
+    ("h3", "Slide it anywhere. Sixty percent down here means sixty percent down there.", 0.40),
+    ("l1", "Your class ten book calls this Thales' theorem. Here's the picture it never showed me.", 0.35),
+    ("b1a", "Take the tiny triangle at the top.", 0.25),
+    ("b1b", "Slide copies of it down. The gaps are the same triangle, flipped. They tile the whole thing perfectly.", 0.35),
+    ("b1c", "So every row is equally tall, and each side splits into equal steps.", 0.45),
+    ("r1", "Now just count.", 0.25),
+    ("b2a", "Three steps down on the left. Three steps down on the right.", 0.25),
+    ("b2b", "Two steps left over, on both sides. Three to two, and three to two. That's the whole theorem.", 0.70),
+    ("r2", "And if the line lands between the marks?", 0.30),
+    ("b3", "Use smaller tiles. The steps still line up, so it works anywhere.", 0.45),
     ("cta", "Follow, and remember.", 0.20),
 ]
 
