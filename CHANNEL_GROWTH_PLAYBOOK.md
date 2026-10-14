@@ -30,14 +30,17 @@ Default source of long videos: our own Shorts outliers (i^i 161k, derivative 112
 - [ ] Is it 40–60 characters (Shorts ≤50), plain English, read aloud once, spell-checked?
 - [ ] Is it free of emoji, hashtags, "99%", "Teachers lied", "No one told you", invented words (Flummox…), and shouting capitals?
 - [ ] Does the video actually prove what the title claims (read first and last narration lines together)?
-- [ ] Does the title avoid repeating any word that is on the thumbnail?
+- [ ] Repeat or complement? Median's top videos repeat the title's core on the thumbnail every time (`MEDIAN_TEARDOWN.md`), so this is a Test & Compare question, not a ban. `title_lint.py` only warns on overlap.
+- [ ] Does it follow a proven form: "Why [familiar object] [is/does …]", "What [object] really is", or an equation dispute ("… 1 or 9?"), optionally with " – [stance]"?
 - [ ] Shorts: at most one hashtag (#math); never #vedicmath / #ssc / #harvard on calculus or geometry?
 
 ## 4. Thumbnail gate
 
 - [ ] Does one object fill about two-thirds of the frame and read at ~160 px wide?
-- [ ] Are there 0–3 words, naming the contradiction rather than the topic?
+- [ ] Is the text a small kicker (WHY / WHAT … REALLY IS, up to 3 words) over a heavy payload of up to 4 words or one equation?
+- [ ] Does it show the object or equation the viewer recognises? A mystery number alone ("42", "1.4 mm/s") does not say what the video is about.
 - [ ] Is there exactly one bright accent, on the surprising thing?
+- [ ] Does it use the series template: navy, hero object on the right, text bottom left, one yellow accent, series mark top right (`renders/packaging_mocks_v1/`)?
 - [ ] Have three variants been made for Test & Compare (object + contradiction; same object reframed; no-text)?
 
 ## 5. Opening gate (first 10 seconds)

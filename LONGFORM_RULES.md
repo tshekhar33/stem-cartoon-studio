@@ -5,10 +5,11 @@ Read this before writing any long video (2 minutes or more) for Neutron & Number
 **Evidence.**
 - Five transcripts of the channel's own long videos, supplied by the channel owner on 14 Oct 2026, each with the owner's verdict. They are kept in `courses/calculus_visual_intuition/data/transcripts/`.
 - The Studio summary in `CHANNEL_GROWTH_PLAYBOOK.md`.
+- A teardown of 27 videos from Median, a 276K–522K-view maths channel (`MEDIAN_TEARDOWN.md`, 14 Oct 2026). It refined the tiers, A3, B2, B4 and the structure template.
 
 **Limits.**
 - Five videos is a small sample, and the outcome labels are the owner's.
-- No retention curves came with them. The exception is the tank video: it appears to be the channel's outlier, at 47.8 % average viewed.
+- No retention curves came with them. V3 uses the same tank example as the 2.8M-impression hit, but its chapters run past 3:45 while the hit is 3:19, so it is probably one of the two *Why Integrals Are More Than Just Area* uploads (5.3 % CTR and 44.5 % viewed, or 3.9 % and 29.7 %). This is an inference from the Studio table.
 - Treat these rules as the house standard, and test them in every postmortem (section 9).
 
 ## The rule in one sentence
@@ -56,6 +57,12 @@ The audience is Class 11–12 and first-year students (`CHANNEL_GROWTH_PLAYBOOK.
 - **Tier 1 is stated, never taught.** In the first 30 seconds it may appear only as the thing that is about to crack, for at most 15 seconds, as in V6.
 - **Tier 2 is named, or visibly at stake, by 0:15.** It is the reason the video exists.
 
+**Tiers classify sentences, not topics.**
+- A school-level object with a deep "why" is allowed, and it reaches the largest audience.
+- Median's three biggest videos are about negative × negative, 6 ÷ 2(1 + 2) and 0⁰ (`MEDIAN_TEARDOWN.md`).
+- None of them teaches the object (how to multiply negatives, how to apply PEMDAS). They prove why the rule holds, or show that it is only a convention.
+- A why-question about a familiar object counts as the Tier-2 stake in A2.
+
 When unsure of the tier, ask: *could a Class-12 student say this sentence before we do?* If yes, the sentence is Tier 0 or Tier 1. Cut it, shrink it into an instrument, or make it the thing that breaks.
 
 ## 3. Adopt: every long video does these
@@ -67,7 +74,7 @@ When unsure of the tier, ask: *could a Class-12 student say this sentence before
 
   Examples: V3, V4, V6.
 - **A2. Name the hard object by 0:15.** Make the Tier-2 stake visible by 0:30.
-- **A3. Promise by 0:45.** Say "By the end, you'll see …" and name the payoff that the last line delivers (V4 at 0:24, V6 at 0:35). A first-line thesis that the ending resolves can stand in for it, as in V3.
+- **A3. Promise by 0:45.** Say "By the end, you'll see …" and name the payoff that the last line delivers (V4 at 0:24, V6 at 0:35). A first-line thesis that the ending resolves can stand in for it, as in V3. Giving the answer early is allowed: Median states its verdict by about 0:45 in every top video and keeps the *why* as the suspense. A promise may also be a list of two to four why-questions ("why exactly 3.14, why the digits never end, why it changes in curved space").
 - **A4. Familiar material gets 15 seconds at most, then it cracks.** V6 cracks at 0:16.
 - **A5. Arithmetic is an instrument, never a lesson.** Section 2 defines an instrument.
 - **A6. First insight by 1:15, aiming for 0:45.** The insight is a picture that shows the viewer something they could not have said before (V3 at 0:37, V6 at 0:54–1:10).
@@ -94,13 +101,20 @@ When unsure of the tier, ask: *could a Class-12 student say this sentence before
   - "a vector is an arrow".
 
   Examples: V1, V2.
-- **B2. Agenda openings.** "With this one puck we can build A, B and C"; "In this video …"; "Today we'll …"; "We're going to learn …". Example: V2.
+- **B2. Topic agendas.** A list of things to learn instead of a question to answer: "With this one puck we can build A, B and C"; "Today we're going to learn …"; "In this video we'll cover …". Example: V2.
+  - A greeting ("Hello everyone") is discouraged but not banned. Median's 522K negative-numbers video opens with one, and the held belief follows within 10 seconds.
+  - "Today we'll answer: why …?" is a promise (A3), not an agenda.
 - **B3. Retreat phrases.** "Let's start smaller", "Let's start simple", "Let's start with the basics", "a quick refresher", "Before we get to …, let's …", "First, let's recall …". Example: our own Newton v1, line h2.
 - **B4. Questions with an obvious answer for a Class-12 student.** Examples:
   - V1 at 0:13: "Do all those new surfaces change the answer?"
   - Newton v1, h3: "Which hits the floor first?" Class-11 textbooks answer this.
 
   Test: write down the wrong answer a good student would give. If you cannot, cut the question.
+
+  The fix: prove the question is real within 30 seconds, using one of these:
+  - authorities disagree (calculators, Excel against Google, the comments section, two textbooks);
+  - history resisted the idea ("it took more than 1,000 years to accept negative numbers");
+  - the formula contradicts itself, as in V6, where it fails on an area that clearly exists.
 - **B5. Withholding.** Any of these:
   - the hard object's name after 0:30;
   - the promise after 0:45;
@@ -162,19 +176,34 @@ Put the answers in the project's `analysis/RETENTION-PLAN.md`.
   Run `hook_lint.py --calibrate` to reproduce this. Agreement on the data it was built from proves nothing about a new script.
 - It cannot judge whether a question's answer is obvious, or whether familiar material is being taught or used. Steps 2–5 are the real gate.
 
-## 6. Structure template for 4–8 minute videos
+## 6. Structure templates
+
+**4–8 minutes, one claim.**
 
 | Time | Beat |
 |---|---|
 | 0:00–0:15 | **Crack.** State the held rule fast, or show the impossible fact. Name the object. |
-| 0:15–0:35 | **Stake.** Make the tempting wrong answer visible. V6 asks "So is the area infinite?" and then shows the 1 × 1 square. |
-| 0:35–0:45 | **Promise.** |
+| 0:15–0:35 | **Stake.** Make the tempting wrong answer visible, and prove the question is real (B4's fix). V6 asks "So is the area infinite?" and then shows the 1 × 1 square. |
+| 0:35–0:45 | **Promise**, or the stance plus a list of why-questions. |
 | 0:45–1:15 | **First insight**, from a picture with numbers the viewer can check. |
 | 1:15 to about 75 % | **Chapters.** Each ends on a harder case of the same object. Include one prediction checkpoint and numbers that converge. |
+| about 75–85 % | **The viewer's objection.** Voice the smart objection and answer it. This is the late re-hook (V6's "+C"; Median's "why not just define 1 ÷ 0 = ∞?"). |
 | 75–90 % | **Proof.** The one picture that compresses the argument proves the main result. |
-| Last 10–15 % | **Close.** Resolve the first line. Add the honest footnote and the first-person line. Ask one forward question. Sign off. |
+| Last 10–15 % | **Close.** Resolve the first line. Add the honest footnote and the first-person line. Ask one forward question and one comment question. Sign off. |
 
-This fits the eight beats of `RETENTION_PLAYBOOK.md`. It fixes their times for long videos.
+**8–12 minutes, layered.** Use this only when the topic has at least three genuinely deeper sub-questions. It is the AVD experiment in `MEDIAN_TEARDOWN.md` §6.
+
+| Time | Beat |
+|---|---|
+| 0:00–0:20 | **The familiar fact**, stated fast and not taught. |
+| 0:10–0:40 | **The crack**, and proof that the question is real. |
+| 0:30–1:00 | **Stance plus a promise list** of two to four why-questions. |
+| 1:00–2:30 | **Make the familiar strange.** Either history of resistance, or the common explanations stated fairly and shown to fall short. Use it only to raise the stakes, never as a lecture. |
+| 2:30 to about 80 % | **One layer per promised question**, each deeper and each opened with a plain cue ("This is the part textbooks skip."). Every layer ends with a visible result. |
+| about 80–90 % | **The viewer's objection**, answered. |
+| Last 60 s | **Back to the title question**, one quotable line, and a comment question. |
+
+Both fit the eight beats of `RETENTION_PLAYBOOK.md`; they fix the beats' times for long videos.
 
 ## 7. Changes to the existing playbooks
 
@@ -185,6 +214,11 @@ This fits the eight beats of `RETENTION_PLAYBOOK.md`. It fixes their times for l
   - The honesty clause stays: the ending must support the claim.
   - V3's "not really about area … Area is only the picture" passes, because the film goes on to say what the area is a picture of.
 - **`AGENTS.md` §15**, "First 30 seconds", still applies. This file adds the floor test.
+- **`CHANNEL_GROWTH_PLAYBOOK.md` §3–4**, title and thumbnail gates, amended from `MEDIAN_TEARDOWN.md`:
+  - repeating the title on the thumbnail is now a test, not a ban;
+  - thumbnail text is a small kicker plus a payload of up to 4 words or one equation;
+  - the object must be on the cover;
+  - every long video uses one series template.
 
 ## 8. Audit of our own recent films
 

@@ -5,7 +5,10 @@ Rules checked (CHANNEL_GROWTH_PLAYBOOK.md, section 3, and the Growth Plan doc):
   - long-video title is 40-60 characters (shorter is a WARN: the playbook's own examples are shorter)
   - no emoji, hashtags, "99%", teacher-blame phrases, or banned script phrases
   - no shouting capitals (any all-caps word of 3+ letters)
-  - the title must not repeat words that appear on the thumbnail
+  - title words repeated on the thumbnail: WARN only (amended 14 Oct 2026; Median's top videos repeat the title on
+    the thumbnail every time, see MEDIAN_TEARDOWN.md, so repetition vs complement is a test, not a rule)
+  - thumbnail text: a light kicker plus a heavy payload; load (3+-letter words, plus 1 for an equation) over 7
+    FAILs, over 4 WARNs
 Not checkable here: invented/misspelled words, "read aloud once", and whether the video proves the claim.
 Those remain manual gates.
 
@@ -56,9 +59,13 @@ def lint(title, thumb=""):
             bump("FAIL", f'shouting capitals "{w}"')
     overlap = words(title) & words(thumb)
     if overlap:
-        bump("FAIL", "title repeats thumbnail words: " + ", ".join(sorted(overlap)))
-    if len(re.findall(r"[A-Za-z0-9½²³^/′']+", thumb)) > 3:
-        bump("FAIL", "thumbnail has more than 3 words/tokens")
+        bump("WARN", "title repeats thumbnail words (a test, not a rule): " + ", ".join(sorted(overlap)))
+    # visual load: words of 3+ letters, plus 1 if the text carries an equation or number
+    ntok = len(re.findall(r"[A-Za-z]{3,}", thumb)) + (1 if re.search(r"[0-9½²³^/′…∫÷×=+−√π?]", thumb) else 0)
+    if ntok > 7:
+        bump("FAIL", f"thumbnail load {ntok} (words + equation) > 7")
+    elif ntok > 4:
+        bump("WARN", f"thumbnail load {ntok}: keep a small kicker over a payload of 4 or fewer")
     return level, n, "; ".join(notes) or "ok"
 
 
@@ -79,6 +86,10 @@ CANDIDATES = [
     ("plan #2 i^i", "Why i^i Is a Real Number", "i^i = 0.2079"),
     ("plan #3 1/x", "Why 1/x Breaks the Power Rule", ""),
     ("plan #8 log", "What a Logarithm Actually Counts", "3"),
+    # --- re-packaging proposals for high-retention, low-CTR videos (MEDIAN_TEARDOWN.md section 6)
+    ("re: theorem", "Why Does Integration Undo Differentiation?", "WHY DOES ∫ UNDO d/dx?"),
+    ("re: speed", "How Is Speed at One Instant Not Just 0 ÷ 0?", "SPEED AT ONE INSTANT 0 m ÷ 0 s = ?"),
+    ("re: 0.999", "Why 0.999… Is Exactly 1 (and Why It Feels Wrong)", "WHY 0.999… = 1"),
     # --- published titles that the Growth Plan flags (current, as shown there)
     ("old: speed at instant", "How Can You Measure Speed at One Exact Instant", ""),
     ("old: hit", "This Visualization Makes Calculus Click \U0001F631", ""),

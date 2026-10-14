@@ -9,12 +9,14 @@ gate; this tool only makes the common failures impossible to miss.
 
 Checks (rule ids refer to LONGFORM_RULES.md):
   A1  first sentence names an above-floor object or states a tension          WARN if not
-  A2  an above-floor object (Tier 1 or 2) is named by 0:15                    WARN by 0:30, FAIL after
+  A2  an above-floor object (Tier 1 or 2), or a why-question, by 0:15        WARN by 0:30, FAIL after
   A3  an explicit promise ("by the end ...") by 0:45                          WARN if not (check the thesis by hand)
   B1  below-floor (Tier 0) content in the first 60 s                          FAIL if the video opens on it for more
                                                                               than 5 s or it fills more than 20 s;
                                                                               WARN above 10 s
-  B2  agenda opening in the first 30 s ("we can build", "in this video")      FAIL
+  B2  topic agenda in the first 30 s ("we can build", "we'll learn")        FAIL; a greeting is a WARN; an agenda
+                                                                              line that asks a why-question counts
+                                                                              as a promise (MEDIAN_TEARDOWN.md)
   B3  "let's start smaller / with the basics / a quick refresher"             FAIL in the first 60 s, WARN later
   B6  three or more definition sentences in a row in the first 90 s           WARN
   B8  talk-down words (easy, simple, obviously, basic, trivial ...)           FAIL in the first 60 s, INFO later
@@ -59,13 +61,16 @@ TENSION = [
 ]
 PROMISE = [
     r"\bby the end\b", r"\byou(?:'ll| will) (?:see|find|use|know|be able|work out|understand)\b",
-    r"\bwe(?:'ll| will) (?:find|prove|see|work out)\b",
+    r"\bwe(?:'ll| will) (?:find|prove|see|work out|answer)\b", r"\bthis video (?:will )?(?:explain|answer|show)\b",
 ]
-AGENDA = [
-    r"\bwe can build\b", r"\bwe(?:'ll| will) (?:cover|learn|explore|look at|discuss|talk about|start)\b",
-    r"\bin this video\b", r"\btoday\b", r"\bwe(?:'re| are) going to\b", r"\blet'?s learn\b", r"\bwelcome\b",
-    r"\bhello\b", r"\bthis video (?:covers|is about)\b",
+AGENDA = [  # topic agendas only: a list of things to learn, not a question to answer
+    r"\bwe can build\b", r"\bwe(?:'ll| will) (?:cover|learn|explore|look at|discuss|talk about)\b",
+    r"\b(?:today|in this video),? we(?:'re going to|'ll| will| are going to) (?:learn|cover|explore|look at|discuss|talk about)\b",
+    r"\bwe(?:'re| are) going to (?:learn|cover|explore|look at|discuss|talk about)\b", r"\blet'?s learn\b",
+    r"\bthis video (?:covers|is about)\b",
 ]
+GREETING = [r"\bhello\b", r"\bwelcome\b", r"\bhi (?:everyone|friends|all)\b"]
+WHY_QUESTION = re.compile(r"\bwhy\b|\?", re.I)
 START_SMALLER = [
     r"\blet'?s start (?:smaller|small|simple|simpler|with (?:the )?basics?|from (?:the )?basics?)\b",
     r"\bstart(?:ing)? with the basics\b", r"\brefresher\b", r"\bbefore we (?:begin|start|get to|dive)\b",
@@ -78,7 +83,7 @@ TALK_DOWN = [
 ]
 SIGN_OFF = re.compile(r"complex, simple|neutron (?:and|&) numbers", re.I)
 # Voicing the viewer's belief before breaking it ("That feels obvious.") is a hook device, not talk-down.
-VOICED_BELIEF = re.compile(r"\b(?:feels?|seems?|looks?|sounds?) (?:so |too |almost )?(?:obvious|simple|easy)\b", re.I)
+VOICED_BELIEF = re.compile(r"\b(?:feels?|seems?|looks?|sounds?)(?: like)?(?: \w+)? (?:obvious|simple|easy)\b", re.I)
 # Tier 0: below the floor (a Class-10 pass student can already do it). Seeded from the two failed openings.
 TIER0_MARKERS = [
     r"pythagor", r"square root of \w+ squared plus", r"\bdistance travel", r"\bdistance (?:and|vs\.?|versus) displacement",
@@ -282,16 +287,23 @@ def lint(path, wpm=140):
         if w:
             t_adv, adv_word = s["start"], w
             break
+    # A Tier-2 stake can also be a why-question about a familiar object (MEDIAN_TEARDOWN.md: tiers classify
+    # sentences, not topics). Count the first such question like a named object.
+    t_why = next((s["start"] for s in sents if re.search(r"\bwhy\b", s["text"], re.I) and "?" in s["text"]), None)
+    if t_why is not None and (t_adv is None or t_why < t_adv):
+        t_adv, adv_word = t_why, "why-question"
+    what = "a why-question (Tier-2 stake)" if adv_word == "why-question" else f'above-floor object "{adv_word}"'
     if t_adv is not None and t_adv <= 15:
-        add("A2", "PASS", f'above-floor object "{adv_word}" named at {mmss(t_adv)}')
+        add("A2", "PASS", f"{what} at {mmss(t_adv)}")
     elif t_adv is not None and t_adv <= 30:
-        add("A2", "WARN", f'above-floor object "{adv_word}" named only at {mmss(t_adv)} (target 0:15)')
+        add("A2", "WARN", f"{what} only at {mmss(t_adv)} (target 0:15)")
     else:
         where = f'at {mmss(t_adv)} ("{adv_word}")' if t_adv is not None else "never"
         add("A2", "FAIL", f"no above-floor object by 0:30; first named {where}")
 
     # A3
-    prom = next((s for s in sents if s["start"] <= 45 and any_re(PROMISE, s["text"])), None)
+    prom = next((s for s in sents if s["start"] <= 45 and (any_re(PROMISE, s["text"]) or
+                 (any_re(AGENDA, s["text"]) and WHY_QUESTION.search(s["text"])))), None)
     if prom:
         add("A3", "PASS", f'promise at {mmss(prom["start"])}: "{prom["text"][:90]}"')
     else:
@@ -327,8 +339,11 @@ def lint(path, wpm=140):
         txt, t = s["text"], s["start"]
         if t < 30:
             w = any_re(AGENDA, txt)
-            if w:
-                add("B2", "FAIL", f'agenda opening at {mmss(t)}: "{w}" in "{txt[:80]}"')
+            if w and not WHY_QUESTION.search(txt):
+                add("B2", "FAIL", f'topic agenda at {mmss(t)}: "{w}" in "{txt[:80]}"')
+            g = any_re(GREETING, txt)
+            if g:
+                add("B2", "WARN", f'greeting at {mmss(t)}: "{g}" (costs seconds; the held belief must follow at once)')
         w = any_re(START_SMALLER, txt)
         if w:
             add("B3", "FAIL" if t < 60 else "WARN", f'"{w}" at {mmss(t)}: "{txt[:80]}"')
