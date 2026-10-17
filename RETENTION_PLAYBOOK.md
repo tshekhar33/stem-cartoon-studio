@@ -88,3 +88,20 @@ The formula of the Shorts with real data (Thales, triangle 270°):
 - **Check the current rationalised NCERT book before saying "your class N book".** The 2023-24 Class 9 book has 12 chapters. It dropped "Areas of Parallelograms and Triangles", "Constructions" and "Probability".
 - For dropped topics, keep the classroom-rule lock-in, but anchor it to a rule that every syllabus still teaches. For example: "Every math book says base times height."
 - The same rule applies to the Viviani v2 rework: no "class nine book" line.
+
+## Evidence update 2026-10-17: three Shorts, one pattern
+
+| Short | Views | Stayed to watch | Average viewed | Subs per 1,000 engaged |
+|---|---|---|---|---|
+| Thales "always 90°" (named school rule, circles) | 120K | 51% | 83% | **9.3** |
+| Triangle "three right angles" (impossible claim, curiosity) | 41.9K | **62.2%** | 83% | 4.9 |
+| Inscribed angle v2 ("look different → identical") | 25.4K | 51% | **87%** | 7.0 |
+
+1. **The body works everywhere.** 83–87% average viewed on all three. Don't touch proof pacing.
+2. **Every loss is in the first second.** Stayed to watch drifts down about 3 points per doubling of reach, but the gap between Shorts is the hook.
+3. **Only the impossible claim hooks.** It must break a rule the viewer already knows ("three right angles" against 180°). "These look different, they're the same" is a weak contradiction and scored the worst. Replace hook rule 2's "contradiction" with: **an impossible claim against a known rule, proved visibly by about 3 s**.
+4. **Named school rules convert; circle theorems convert best.** Thales converts at 9.3 subscribers per 1,000 engaged, the inscribed angle at 7.0 even with a weak hook, and the curiosity triangle at 4.9. Subscribers came for "why the rules from school are true", mostly circles.
+5. **Winning formula for the next Shorts:** a circle (or named) school rule × an impossible-claim hook × the existing body.
+6. **Risk in the queue.**
+   - BPT v2 opens with "Same marks?" and same-area opens with "Same area?". Both use the "same" pattern that scored worst.
+   - Re-cut their first 3 s with impossible claims before posting, or post and watch stayed-to-watch at 48 h.

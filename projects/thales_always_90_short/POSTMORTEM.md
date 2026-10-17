@@ -33,3 +33,17 @@ The hook rules were added to `RETENTION_PLAYBOOK.md` and first applied in `proje
 | Stayed to watch | 54% (58% at day 3; it drifts down as reach widens) |
 | Average view duration | 45 s of 54.5 s (≈83%) |
 | Subscribers | 376 (4.8 per 1,000 views; 9.7 per 1,000 engaged) |
+
+## Update 2026-10-17 (day 9)
+
+| Metric | Value |
+|---|---|
+| Views | 120K (1.2 lakh) |
+| Engaged | 55.8K (46.5%) |
+| Stayed to watch | 51% (58% → 54% → 51% as reach widens) |
+| Average view duration | 45 s of 54.5 s (≈83%), unchanged |
+| Subscribers | 517 (4.3 per 1,000 views; 9.3 per 1,000 engaged) |
+| Since 2026-10-13 | +41.6K views, +141 subscribers (3.4 per 1,000 views; 8.3 per 1,000 engaged) |
+
+- Thales brought 74% of the subscribers from the three measured Shorts (517 of 698).
+- It passed 100K views, so the series-plan gate fires: make a same-object follow-up now.
