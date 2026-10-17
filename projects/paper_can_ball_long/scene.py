@@ -834,7 +834,7 @@ class Number(Chapter):
                 end=camB2.P(pts[-1]); prv=camB2.P(pts[-3])
                 g.add(Triangle(color=col,fill_opacity=1,stroke_width=0).scale(.16).move_to(end).rotate(-PI/2+np.arctan2(*(end-prv)[1::-1])))
             return g
-        b2m=ball2()
+        b2m=always_redraw(ball2)
         eq3=hl(head('curve',100,CORAL),tex(r'\times',110),head('curve',100,GOLD),tex('>',110),tex('0',120,CORAL),buff=.25)
         self.at(on('n5',0)-.06)
         self.play(FadeOut(static(cy_,arr)),FadeIn(b2m,scale=.9),FadeOut(eq2,shift=UP*.3),run_time=.45); self.hit('swipe')
@@ -844,18 +844,24 @@ class Number(Chapter):
         fit(ans,8.3).move_to([HX,HY-.12,0])
         self.at(on('n5',2)-.06)
         self.play(swap(eq3,ans),self.delta.smile(),run_time=.4); self.hit('ding')
+        self.play(camB2.az.animate.set_value(-44.),run_time=max(.3,cue('n6','triangle')-.2-self.t),rate_func=smooth)
         # 'It's the same number that makes a triangle on a ball add up to more than one eighty.'
         camG=Cam(el=22,az=45,scale=1.3,cx=HX,cy=-.8)
         N=sph(90,0); E0=sph(0,0); E90=sph(0,90)
-        def gtri():
-            g=VGroup(ball_disc(camG,1.6))
-            for p_,q_ in ((N,E0),(E0,E90),(E90,N)):
-                g.add(front_poly(camG,[1.61*unit(p_*(1-t)+q_*t) for t in np.linspace(0,1,30)],CORAL,9))
-            return g
-        gt=gtri()
+        gball=ball_disc(camG,1.6)
+        sides=VGroup(*[front_poly(camG,[1.61*unit(p_*(1-t)+q_*t) for t in np.linspace(0,1,30)],CORAL,9) for p_,q_ in ((N,E0),(E0,E90),(E90,N))])
+        def corner(P,A,B,d=.28):
+            ta=unit(A-np.dot(A,P)*P); tb=unit(B-np.dot(B,P)*P)
+            pts=[1.615*unit(P+d*x) for x in (ta,ta+tb,tb)]
+            return VMobject(stroke_color=GOLD,stroke_width=8).set_points_as_corners([camG.P(q) for q in pts])
+        corners=VGroup(corner(N,E0,E90),corner(E0,E90,N),corner(E90,N,E0))
+        gt=VGroup(gball,sides,corners)
         tr=hl(head('same number:',92),head('triangles',100,CORAL),tex(r'>180^\circ',112,CORAL))
         self.at(cue('n6','triangle')-.2)
-        self.play(FadeOut(b2m),FadeIn(gt,scale=.9),swap(ans,tr),run_time=.5); self.hit('stamp')
+        self.play(FadeOut(static(b2m)),FadeIn(gball,scale=.9),swap(ans,tr),run_time=.5); self.hit('swipe')
+        self.play(LaggedStart(*[Create(s_) for s_ in sides],lag_ratio=.9),run_time=1.2); self.hit('stamp')
+        for c_ in corners:
+            self.play(Create(c_),run_time=.25); self.hit('tick',self.t-.2)
         self.at(self.T1-.5)
         self.play(FadeOut(VGroup(gt,tr)),run_time=.4)
         self.finish()

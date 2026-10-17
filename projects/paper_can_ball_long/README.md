@@ -75,6 +75,29 @@ Set `CHAPTERS="Ball Maps"` to re-render only those chapters. The concat step reu
 
 ## QA
 
-QA_TABLE
+Upload master, 2026-10-17.
+
+| Check | Result |
+|---|---|
+| Container | 1920×1080, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 233.083 s (13985 frames) = narration end + 0.95 s |
+| Decode | 0 errors |
+| Loudness | −14.7 LUFS integrated, LRA 2.0 LU, true peak −2.0 dBFS |
+| Static holds | none ≥ 2.5 s (`freezedetect n=0.00003 d=2.5`); longest 2.32 s at 2:09 |
+| Sync | each clip padded to its exact frame span. Measured drift: none, except one 0.07 s overrun in the Tease (inside a single swap) |
+| Hook | the hard question starts at 7.5 s (under 10 s); the can and the ball are both on screen by 5 s |
+| Captions | `captions.srt`, 47 cues; numerals match the screen (2πr, 0, 180°, 14×, 500) |
+| SHA-256 | `output/upload-master.sha256` (`134c9190…`) |
+
+Gate found and fixed. The first master had a 2.73 s still hold at 2:51, where the ball sat behind "what a can never does". It passed in the 30 fps proof but failed at 60 fps. Fixes:
+- The ball now turns slowly under the answer.
+- The triangle is drawn side by side, with three right-angle marks (90 + 90 + 90).
+- Only the Number chapter was re-rendered.
+
+## Lessons for the next videos
+- **Run freezedetect on the master, not only the proof.** A hold that passes at 30 fps can fail at 60 fps.
+- **An `always_redraw` group whose submobject count grows (0 → 3 sides) does not animate progressively here.** It showed the finished triangle at once. Use `Create` on static parts when the camera is still.
+- **Corner cards limit headline width.** With a pinned card on each side, a one-line headline must stay under about 10.6 units (`hl` default), and a two-line headline under about 8.3.
+- **Check every moving object against the headline line at its first frame.** The ball sheet started too high and touched the title.
 
 Not verified: audience comprehension (no external viewer test). Retention-plan timings are hypotheses until the Studio curve arrives.
