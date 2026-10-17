@@ -1,0 +1,332 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 232.332,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "A can is just a rolled-up rectangle. Unroll the label, and not one square stretches.",
+      "start": 0.0,
+      "end": 4.949
+    },
+    {
+      "id": "h2",
+      "text": "So why can't the same paper wrap a ball?",
+      "start": 5.249,
+      "end": 7.23
+    },
+    {
+      "id": "h3",
+      "text": "Both are round. So what is the ball doing that a can never does?",
+      "start": 7.48,
+      "end": 10.702
+    },
+    {
+      "id": "p1",
+      "text": "Most people say a ball is just more curved.",
+      "start": 11.402,
+      "end": 13.511
+    },
+    {
+      "id": "p2",
+      "text": "So take a straw. It curves far tighter than a football, and the paper still wraps it perfectly.",
+      "start": 13.761,
+      "end": 18.896
+    },
+    {
+      "id": "p3",
+      "text": "So it's not how much it curves. It comes down to one number, and by the end you'll see it everywhere.",
+      "start": 19.296,
+      "end": 24.441
+    },
+    {
+      "id": "p4",
+      "text": "I believed the more curved answer for years. Let's test it properly.",
+      "start": 24.741,
+      "end": 28.43
+    },
+    {
+      "id": "s1a",
+      "text": "Paper follows one rule. It can bend, but it can't stretch.",
+      "start": 28.93,
+      "end": 32.137
+    },
+    {
+      "id": "s1b",
+      "text": "Draw squares on it. Roll it, curl it, fold it. Every square keeps its sides and its corners.",
+      "start": 32.437,
+      "end": 37.63
+    },
+    {
+      "id": "s1c",
+      "text": "Roll it into a can, and the squares just curve around. Up the side, the lines stay perfectly straight.",
+      "start": 37.93,
+      "end": 43.681
+    },
+    {
+      "id": "s1d",
+      "text": "That's why the label peels off as a flat rectangle. Around, times height. You know this one.",
+      "start": 43.981,
+      "end": 49.312
+    },
+    {
+      "id": "s1e",
+      "text": "Quick guess. Can paper wrap a cone? It's pointy, and curved.",
+      "start": 49.912,
+      "end": 53.105
+    },
+    {
+      "id": "s1f",
+      "text": "Yes. A party hat unrolls into a flat fan. Curved around, straight down the side, just like the can.",
+      "start": 53.705,
+      "end": 59.779
+    },
+    {
+      "id": "s2a",
+      "text": "Now press the same squares onto a ball.",
+      "start": 60.379,
+      "end": 62.34
+    },
+    {
+      "id": "s2b",
+      "text": "The top is fine. But toward the edge, there's too much paper. It has nowhere to go, so it bunches into wrinkles.",
+      "start": 62.59,
+      "end": 68.905
+    },
+    {
+      "id": "s2c",
+      "text": "Now go the other way. Peel a ball, and lay the skin flat. It splits into strips, with gaps between them.",
+      "start": 69.305,
+      "end": 75.075
+    },
+    {
+      "id": "s2c2",
+      "text": "Globe makers have printed maps like this for five hundred years. Flat strips with gaps, glued on by hand.",
+      "start": 75.475,
+      "end": 81.445
+    },
+    {
+      "id": "s2d",
+      "text": "Too much paper one way. Too little skin the other. Something about a ball doesn't add up.",
+      "start": 81.945,
+      "end": 86.485
+    },
+    {
+      "id": "t1",
+      "text": "Quick detour, one you've seen at every pizza place. A floppy slice droops.",
+      "start": 87.185,
+      "end": 91.34
+    },
+    {
+      "id": "t2",
+      "text": "Curl it across the middle, and suddenly the tip stands straight.",
+      "start": 91.59,
+      "end": 94.694
+    },
+    {
+      "id": "t3",
+      "text": "That's this exact rule. Bend one way, and the other way locks. Keep that slice in mind. We'll come back to it right after the ball.",
+      "start": 94.994,
+      "end": 102.301
+    },
+    {
+      "id": "c1",
+      "text": "Here's the test that settles it. Pin down a string, and swing a circle.",
+      "start": 103.001,
+      "end": 106.466
+    },
+    {
+      "id": "c2",
+      "text": "On paper, a string of length r draws a circle two pi r long. Same old formula.",
+      "start": 106.716,
+      "end": 111.761
+    },
+    {
+      "id": "c3",
+      "text": "Swing the same string on the can. Two pi r again. Exactly. The can is secretly flat.",
+      "start": 112.161,
+      "end": 117.505
+    },
+    {
+      "id": "c3b",
+      "text": "Guess before we swing it on the ball. Longer, shorter, or the same?",
+      "start": 118.205,
+      "end": 121.639
+    },
+    {
+      "id": "c4",
+      "text": "Now on the ball. The circle comes up short. With this string, about a third short.",
+      "start": 122.539,
+      "end": 126.905
+    },
+    {
+      "id": "c5",
+      "text": "That's the wrinkles. Paper brings two pi r of edge, and the ball only has room for less.",
+      "start": 127.305,
+      "end": 132.388
+    },
+    {
+      "id": "c6",
+      "text": "And on a saddle, like a chip, the circle comes out too long. Paper would have to stretch, or tear.",
+      "start": 132.788,
+      "end": 137.983
+    },
+    {
+      "id": "n1",
+      "text": "So that's the number. How much a small circle falls short. Mathematicians call it curvature.",
+      "start": 138.683,
+      "end": 143.839
+    },
+    {
+      "id": "n2",
+      "text": "Paper, zero. Can, zero. Ball, positive. Chip, negative.",
+      "start": 144.139,
+      "end": 148.137
+    },
+    {
+      "id": "n2b",
+      "text": "And an ant could measure it without ever leaving the surface. Just a string, and a ruler.",
+      "start": 148.537,
+      "end": 153.175
+    },
+    {
+      "id": "n2c",
+      "text": "Lettuce and coral grow too much edge, so they ruffle. That's curvature below zero.",
+      "start": 153.575,
+      "end": 158.213
+    },
+    {
+      "id": "n3",
+      "text": "And here's why the straw fooled us. This curvature multiplies two directions.",
+      "start": 158.713,
+      "end": 162.895
+    },
+    {
+      "id": "n4",
+      "text": "A can curves around, but not up. Anything times zero is zero, no matter how tight the curl.",
+      "start": 163.195,
+      "end": 168.446
+    },
+    {
+      "id": "n5",
+      "text": "A ball curves both ways at once. That's what a can never does.",
+      "start": 168.846,
+      "end": 172.065
+    },
+    {
+      "id": "n6",
+      "text": "It's the same number that makes a triangle on a ball add up to more than one eighty.",
+      "start": 172.565,
+      "end": 177.009
+    },
+    {
+      "id": "z1",
+      "text": "Now, the pizza.",
+      "start": 177.709,
+      "end": 178.654
+    },
+    {
+      "id": "z2",
+      "text": "A flat slice starts at zero. And bending without stretching can never change that number. Gauss proved it, and named it the remarkable theorem.",
+      "start": 178.904,
+      "end": 187.007
+    },
+    {
+      "id": "z3",
+      "text": "So curl the slice across, and that direction curves. The other one has to stay at zero. Straight. No droop.",
+      "start": 187.407,
+      "end": 193.609
+    },
+    {
+      "id": "z4",
+      "text": "It's the same trick in a tape measure, a page you hold curled at the edge, and a corrugated roof. Curve it across, and it stays stiff along.",
+      "start": 194.309,
+      "end": 201.885
+    },
+    {
+      "id": "m1",
+      "text": "And it's why every flat map of the Earth is wrong.",
+      "start": 202.485,
+      "end": 204.796
+    },
+    {
+      "id": "m2",
+      "text": "The Earth is a ball. Paper is zero. No flat map can keep every distance.",
+      "start": 205.046,
+      "end": 209.551
+    },
+    {
+      "id": "m3",
+      "text": "The usual map keeps shapes, and pays with size. Toward the poles, it blows the land up.",
+      "start": 209.951,
+      "end": 214.686
+    },
+    {
+      "id": "m4",
+      "text": "Greenland looks as big as Africa. Africa is fourteen times bigger.",
+      "start": 215.086,
+      "end": 218.986
+    },
+    {
+      "id": "m5",
+      "text": "Want the sizes right? Then cut the map like an orange peel. Gaps again, and Greenland shrinks back down.",
+      "start": 219.786,
+      "end": 225.73
+    },
+    {
+      "id": "e1",
+      "text": "So paper wraps a can, because a can is secretly flat. A ball never is.",
+      "start": 226.33,
+      "end": 230.532
+    },
+    {
+      "id": "e2",
+      "text": "Follow, and remember.",
+      "start": 230.932,
+      "end": 232.132
+    }
+  ],
+  "chapters": [
+    {
+      "id": "open",
+      "first_line": "h1",
+      "start": 0.0
+    },
+    {
+      "id": "paper",
+      "first_line": "s1a",
+      "start": 28.93
+    },
+    {
+      "id": "ball",
+      "first_line": "s2a",
+      "start": 60.379
+    },
+    {
+      "id": "tease",
+      "first_line": "t1",
+      "start": 87.185
+    },
+    {
+      "id": "circle",
+      "first_line": "c1",
+      "start": 103.001
+    },
+    {
+      "id": "number",
+      "first_line": "n1",
+      "start": 138.683
+    },
+    {
+      "id": "pizza",
+      "first_line": "z1",
+      "start": 177.709
+    },
+    {
+      "id": "maps",
+      "first_line": "m1",
+      "start": 202.485
+    }
+  ]
+}
