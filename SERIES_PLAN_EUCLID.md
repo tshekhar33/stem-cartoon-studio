@@ -20,6 +20,12 @@
 | Oct 26 | Viviani v2 | built, hook rework | Areas (pre-2023 NCERT 9; ICSE 9) | "This total should change. It doesn't." |
 | Oct 27 | Long video, 16:9, 7–8 min: "7 Geometry Rules That Never Break" | build | 9–10 | Compilation with bridging narration and chapters |
 
+## Owner decisions 2026-10-17
+
+- **Build the long video first.** Then resume the circle Shorts: the Thales same-object follow-up (the 100K gate), cyclic quadrilateral, tangents.
+- **Reminder owed:** when the long video is done, remind the owner to continue the Shorts.
+- **No changes to rendered Shorts** (BPT v2, same-area). Apply the 2026-10-17 learnings (an impossible claim against a known rule) to every new video.
+
 ## Build order
 
 1. BPT (Oct 15)

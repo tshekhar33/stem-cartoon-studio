@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:03,224
+This corner is 90°. I'm going to try to break it.
+
+2
+00:00:03,274 --> 00:00:08,297
+Push it toward the end. 90°. Up to the top. 90°. Anywhere on the circle.
+
+3
+00:00:08,647 --> 00:00:10,991
+Still exactly 90°. It won't break.
+
+4
+00:00:11,341 --> 00:00:16,544
+And it's not alone. Here are seven geometry rules that hold, no matter how hard you push.
+
+5
+00:00:16,594 --> 00:00:20,608
+I'll attack every one, and show you the single move that makes it unbreakable.
+
+6
+00:00:20,658 --> 00:00:23,966
+And at the end, the one hidden thing all seven depend on.
+
+7
+00:00:24,516 --> 00:00:30,322
+Rule 1 is this corner. Most people memorize it. I only believed it after one extra line.
+
+8
+00:00:30,472 --> 00:00:37,123
+Connect the center to the point. Every radius has the same length, so now there are two isosceles triangles.
+
+9
+00:00:37,173 --> 00:00:41,353
+Two equal angles here. α and α. Two here. β and β.
+
+10
+00:00:41,503 --> 00:00:45,983
+The big triangle holds all four. 2α + 2β is 180°.
+
+11
+00:00:46,033 --> 00:00:50,117
+Halve it. α + β is 90°. And that's exactly the corner.
+
+12
+00:00:50,867 --> 00:00:55,380
+Drag the point. α grows, β shrinks, and the sum never leaves 90°.
+
+13
+00:00:56,330 --> 00:01:00,211
+The only exception is the two ends, where there's no triangle at all.
+
+14
+00:01:00,461 --> 00:01:03,639
+But move one end off the diameter, and the ninety is gone.
+
+15
+00:01:03,989 --> 00:01:09,379
+35°. 35°. 35°. A different number, but still the same at every point.
+
+16
+00:01:09,729 --> 00:01:15,786
+Rule 2. Any chord gives one angle all along the edge, and it's exactly half the angle at the center.
+
+17
+00:01:15,836 --> 00:01:20,980
+Same move. Connect the center. Isosceles again. X and x. Y and y.
+
+18
+00:01:21,030 --> 00:01:28,099
+Slide the pieces to the center. 2x + 2y fill it. The edge only gets x + y. Exactly half.
+
+19
+00:01:28,849 --> 00:01:36,344
+Now open the chord into a diameter. The center is 180°, so the edge is 90°. Rule 1 was rule 2 all along.
+
+20
+00:01:36,594 --> 00:01:40,792
+Drop below the chord, though, and you measure the other side. 145°.
+
+21
+00:01:40,842 --> 00:01:48,959
+35° + 145° = 180°. So four points on a circle always make opposite corners that add up to 180°.
+
+22
+00:01:49,209 --> 00:01:53,628
+And notice: both proofs so far leaned on a triangle adding up to 180°.
+
+23
+00:01:53,978 --> 00:01:57,034
+Rule 3. Every triangle adds up to 180°.
+
+24
+00:01:57,084 --> 00:02:00,885
+Stretch it. Squash it. Make it skinny. 180°, every time.
+
+25
+00:02:01,535 --> 00:02:05,371
+Tear off the three corners and line them up. A perfectly straight line.
+
+26
+00:02:05,721 --> 00:02:08,055
+But that only shows it's true. Not why.
+
+27
+00:02:08,105 --> 00:02:12,117
+So why? Draw one line through the top corner, parallel to the base.
+
+28
+00:02:12,167 --> 00:02:16,250
+Each bottom angle has a twin up top. Same Z shape, same angle.
+
+29
+00:02:16,300 --> 00:02:19,113
+All three sit on one straight line. 180°.
+
+30
+00:02:19,863 --> 00:02:25,463
+Remember that parallel line. Three more rules are built on it, and it's the one step that can fail.
+
+31
+00:02:25,813 --> 00:02:30,308
+Rule 4. A short side, and a long side. Lines parallel to the base.
+
+32
+00:02:30,308 --> 00:02:34,510
+1. 2. 3. 4. Every one hits both sides at the same mark.
+
+33
+00:02:34,860 --> 00:02:38,044
+60% down here means 60% down there.
+
+34
+00:02:38,094 --> 00:02:46,005
+Here's why. Slide copies of the tiny top triangle down. The gaps are the same triangle, flipped. They tile the whole thing.
+
+35
+00:02:46,655 --> 00:02:52,493
+So both sides split into equal steps. 3 down, 2 left. 3 : 2, on both sides.
+
+36
+00:02:53,243 --> 00:02:58,038
+And if the line lands between the marks? Use smaller tiles. The steps still line up.
+
+37
+00:02:58,288 --> 00:03:04,136
+And a line exactly halfway joins the two midpoints, and it's exactly half the base. Keep that one.
+
+38
+00:03:04,486 --> 00:03:09,310
+Rule 5. Take any messy four-sided shape, and join the midpoints of its sides.
+
+39
+00:03:09,360 --> 00:03:14,959
+A perfect parallelogram. Drag any corner. It never breaks, even when the shape caves in.
+
+40
+00:03:15,609 --> 00:03:22,928
+Why? Draw one diagonal. In each triangle, the midpoint line runs parallel to it, and half as long. That's rule 4.
+
+41
+00:03:22,978 --> 00:03:29,332
+So opposite sides are twins. Equal, and parallel. The other diagonal does the same for the other pair.
+
+42
+00:03:30,082 --> 00:03:35,242
+Bonus: its area is exactly half the messy shape, as long as the edges don't cross.
+
+43
+00:03:35,592 --> 00:03:41,736
+Rule 6. Lean a parallelogram as far as you like. 24 squares. 24. 24.
+
+44
+00:03:42,086 --> 00:03:44,194
+Same base, same height, same area.
+
+45
+00:03:44,244 --> 00:03:47,608
+Smooth out the steps, and you get a slanted parallelogram.
+
+46
+00:03:47,658 --> 00:03:52,249
+Cut the triangle off this end. Slide it to the other side. It fits perfectly.
+
+47
+00:03:52,299 --> 00:03:56,259
+Now it's a rectangle. 6 × 4. The area never changed.
+
+48
+00:03:57,009 --> 00:04:01,688
+The catch? Lift the top line, and the area grows. The height is the whole secret.
+
+49
+00:04:02,038 --> 00:04:07,785
+Rule 7. An equilateral triangle, and a point anywhere inside. Measure straight to each side.
+
+50
+00:04:07,835 --> 00:04:13,642
+Drag the point. Pull it toward one side, and the others grow to cover it. The total never changes.
+
+51
+00:04:14,292 --> 00:04:21,516
+Connect the point to the corners. Now there are three smaller triangles, each on a full side, each as tall as one distance.
+
+52
+00:04:21,566 --> 00:04:29,369
+Their areas add up to the whole triangle. The side is the same every time, so it cancels. The three distances add up to the height.
+
+53
+00:04:30,119 --> 00:04:33,803
+Step outside, and the total overshoots. It only works inside.
+
+54
+00:04:34,353 --> 00:04:36,640
+Seven rules. Not one of them broke.
+
+55
+00:04:36,790 --> 00:04:43,898
+But look at what the proofs used. A parallel line. A slide. Base × height. Every one of them needs flat paper.
+
+56
+00:04:44,148 --> 00:04:45,923
+So draw a triangle on a ball.
+
+57
+00:04:45,973 --> 00:04:49,591
+90°. 90°. 90°. 270°.
+
+58
+00:04:50,341 --> 00:04:58,886
+On a sphere there are no parallel lines. Two lines that both start straight up still crash at the pole. That one step fails, and rule 3 falls.
+
+59
+00:04:59,036 --> 00:05:02,236
+And the bigger the triangle, the more its angles add up to.
+
+60
+00:05:02,486 --> 00:05:06,079
+And rules 1 and 2 were built on rule 3, so they fall with it.
+
+61
+00:05:06,329 --> 00:05:12,204
+Which means you can tell whether your world is flat without ever leaving it. Add up the angles of a triangle.
+
+62
+00:05:12,754 --> 00:05:16,656
+On flat paper, these seven never break. Follow, and remember.

@@ -1,0 +1,427 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 316.256,
+  "lines": [
+    {
+      "id": "o1",
+      "text": "This corner is ninety degrees. I'm going to try to break it.",
+      "start": 0.0,
+      "end": 2.974
+    },
+    {
+      "id": "o2",
+      "text": "Push it toward the end. Ninety. Up to the top. Ninety. Anywhere on the circle.",
+      "start": 3.274,
+      "end": 8.047
+    },
+    {
+      "id": "o3",
+      "text": "Still exactly ninety. It won't break.",
+      "start": 8.647,
+      "end": 10.741
+    },
+    {
+      "id": "o4",
+      "text": "And it's not alone. Here are seven geometry rules that hold, no matter how hard you push.",
+      "start": 11.341,
+      "end": 16.294
+    },
+    {
+      "id": "o5",
+      "text": "I'll attack every one, and show you the single move that makes it unbreakable.",
+      "start": 16.594,
+      "end": 20.358
+    },
+    {
+      "id": "o6",
+      "text": "And at the end, the one hidden thing all seven depend on.",
+      "start": 20.658,
+      "end": 23.716
+    },
+    {
+      "id": "a1",
+      "text": "Rule one is this corner. Most people memorize it. I only believed it after one extra line.",
+      "start": 24.516,
+      "end": 30.072
+    },
+    {
+      "id": "a2",
+      "text": "Connect the center to the point. Every radius has the same length, so now there are two isosceles triangles.",
+      "start": 30.472,
+      "end": 36.873
+    },
+    {
+      "id": "a3",
+      "text": "Two equal angles here. Alpha and alpha. Two here. Beta and beta.",
+      "start": 37.173,
+      "end": 41.103
+    },
+    {
+      "id": "a4",
+      "text": "The big triangle holds all four. Two alpha plus two beta is one eighty.",
+      "start": 41.503,
+      "end": 45.733
+    },
+    {
+      "id": "a5",
+      "text": "Halve it. Alpha plus beta is ninety. And that's exactly the corner.",
+      "start": 46.033,
+      "end": 49.867
+    },
+    {
+      "id": "a6",
+      "text": "Drag the point. Alpha grows, beta shrinks, and the sum never leaves ninety.",
+      "start": 50.867,
+      "end": 55.13
+    },
+    {
+      "id": "a6b",
+      "text": "The only exception is the two ends, where there's no triangle at all.",
+      "start": 56.33,
+      "end": 59.961
+    },
+    {
+      "id": "a7",
+      "text": "But move one end off the diameter, and the ninety is gone.",
+      "start": 60.461,
+      "end": 63.389
+    },
+    {
+      "id": "b1",
+      "text": "Thirty-five. Thirty-five. Thirty-five. A different number, but still the same at every point.",
+      "start": 63.989,
+      "end": 69.129
+    },
+    {
+      "id": "b2",
+      "text": "Rule two. Any chord gives one angle all along the edge, and it's exactly half the angle at the center.",
+      "start": 69.729,
+      "end": 75.536
+    },
+    {
+      "id": "b3",
+      "text": "Same move. Connect the center. Isosceles again. X and x. Y and y.",
+      "start": 75.836,
+      "end": 80.73
+    },
+    {
+      "id": "b4",
+      "text": "Slide the pieces to the center. Two x plus two y fill it. The edge only gets x plus y. Exactly half.",
+      "start": 81.03,
+      "end": 87.849
+    },
+    {
+      "id": "b5",
+      "text": "Now open the chord into a diameter. The center is one eighty, so the edge is ninety. Rule one was rule two all along.",
+      "start": 88.849,
+      "end": 96.094
+    },
+    {
+      "id": "b6",
+      "text": "Drop below the chord, though, and you measure the other side. One forty-five.",
+      "start": 96.594,
+      "end": 100.542
+    },
+    {
+      "id": "b7",
+      "text": "Thirty-five plus one forty-five is one eighty. So four points on a circle always make opposite corners that add up to one eighty.",
+      "start": 100.842,
+      "end": 108.709
+    },
+    {
+      "id": "b8",
+      "text": "And notice: both proofs so far leaned on a triangle adding up to one eighty.",
+      "start": 109.209,
+      "end": 113.378
+    },
+    {
+      "id": "c1",
+      "text": "Rule three. Every triangle adds up to one eighty.",
+      "start": 113.978,
+      "end": 116.784
+    },
+    {
+      "id": "c2",
+      "text": "Stretch it. Squash it. Make it skinny. One eighty, every time.",
+      "start": 117.084,
+      "end": 120.635
+    },
+    {
+      "id": "c2b",
+      "text": "Tear off the three corners and line them up. A perfectly straight line.",
+      "start": 121.535,
+      "end": 125.121
+    },
+    {
+      "id": "c2c",
+      "text": "But that only shows it's true. Not why.",
+      "start": 125.721,
+      "end": 127.805
+    },
+    {
+      "id": "c3",
+      "text": "So why? Draw one line through the top corner, parallel to the base.",
+      "start": 128.105,
+      "end": 131.867
+    },
+    {
+      "id": "c4",
+      "text": "Each bottom angle has a twin up top. Same Z shape, same angle.",
+      "start": 132.167,
+      "end": 136.0
+    },
+    {
+      "id": "c5",
+      "text": "All three sit on one straight line. One eighty.",
+      "start": 136.3,
+      "end": 138.863
+    },
+    {
+      "id": "c6",
+      "text": "Remember that parallel line. Three more rules are built on it, and it's the one step that can fail.",
+      "start": 139.863,
+      "end": 145.213
+    },
+    {
+      "id": "d1",
+      "text": "Rule four. A short side, and a long side. Lines parallel to the base.",
+      "start": 145.813,
+      "end": 150.108
+    },
+    {
+      "id": "d2",
+      "text": "One. Two. Three. Four. Every one hits both sides at the same mark.",
+      "start": 150.308,
+      "end": 154.26
+    },
+    {
+      "id": "d3",
+      "text": "Sixty percent down here means sixty percent down there.",
+      "start": 154.86,
+      "end": 157.794
+    },
+    {
+      "id": "d4",
+      "text": "Here's why. Slide copies of the tiny top triangle down. The gaps are the same triangle, flipped. They tile the whole thing.",
+      "start": 158.094,
+      "end": 165.755
+    },
+    {
+      "id": "d5",
+      "text": "So both sides split into equal steps. Three down, two left. Three to two, on both sides.",
+      "start": 166.655,
+      "end": 172.243
+    },
+    {
+      "id": "d5b",
+      "text": "And if the line lands between the marks? Use smaller tiles. The steps still line up.",
+      "start": 173.243,
+      "end": 177.788
+    },
+    {
+      "id": "d6",
+      "text": "And a line exactly halfway joins the two midpoints, and it's exactly half the base. Keep that one.",
+      "start": 178.288,
+      "end": 183.886
+    },
+    {
+      "id": "e1",
+      "text": "Rule five. Take any messy four-sided shape, and join the midpoints of its sides.",
+      "start": 184.486,
+      "end": 189.06
+    },
+    {
+      "id": "e2",
+      "text": "A perfect parallelogram. Drag any corner. It never breaks, even when the shape caves in.",
+      "start": 189.36,
+      "end": 194.709
+    },
+    {
+      "id": "e3",
+      "text": "Why? Draw one diagonal. In each triangle, the midpoint line runs parallel to it, and half as long. That's rule four.",
+      "start": 195.609,
+      "end": 202.678
+    },
+    {
+      "id": "e4",
+      "text": "So opposite sides are twins. Equal, and parallel. The other diagonal does the same for the other pair.",
+      "start": 202.978,
+      "end": 209.082
+    },
+    {
+      "id": "e5",
+      "text": "Bonus: its area is exactly half the messy shape, as long as the edges don't cross.",
+      "start": 210.082,
+      "end": 214.992
+    },
+    {
+      "id": "f1",
+      "text": "Rule six. Lean a parallelogram as far as you like. Twenty-four squares. Twenty-four. Twenty-four.",
+      "start": 215.592,
+      "end": 221.486
+    },
+    {
+      "id": "f2",
+      "text": "Same base, same height, same area.",
+      "start": 222.086,
+      "end": 223.944
+    },
+    {
+      "id": "f2b",
+      "text": "Smooth out the steps, and you get a slanted parallelogram.",
+      "start": 224.244,
+      "end": 227.358
+    },
+    {
+      "id": "f3",
+      "text": "Cut the triangle off this end. Slide it to the other side. It fits perfectly.",
+      "start": 227.658,
+      "end": 231.999
+    },
+    {
+      "id": "f4",
+      "text": "Now it's a rectangle. Six by four. The area never changed.",
+      "start": 232.299,
+      "end": 236.009
+    },
+    {
+      "id": "f5",
+      "text": "The catch? Lift the top line, and the area grows. The height is the whole secret.",
+      "start": 237.009,
+      "end": 241.438
+    },
+    {
+      "id": "g1",
+      "text": "Rule seven. An equilateral triangle, and a point anywhere inside. Measure straight to each side.",
+      "start": 242.038,
+      "end": 247.535
+    },
+    {
+      "id": "g2",
+      "text": "Drag the point. Pull it toward one side, and the others grow to cover it. The total never changes.",
+      "start": 247.835,
+      "end": 253.392
+    },
+    {
+      "id": "g3",
+      "text": "Connect the point to the corners. Now there are three smaller triangles, each on a full side, each as tall as one distance.",
+      "start": 254.292,
+      "end": 261.266
+    },
+    {
+      "id": "g4",
+      "text": "Their areas add up to the whole triangle. The side is the same every time, so it cancels. The three distances add up to the height.",
+      "start": 261.566,
+      "end": 269.119
+    },
+    {
+      "id": "g5",
+      "text": "Step outside, and the total overshoots. It only works inside.",
+      "start": 270.119,
+      "end": 273.553
+    },
+    {
+      "id": "h1",
+      "text": "Seven rules. Not one of them broke.",
+      "start": 274.353,
+      "end": 276.39
+    },
+    {
+      "id": "h2",
+      "text": "But look at what the proofs used. A parallel line. A slide. Base times height. Every one of them needs flat paper.",
+      "start": 276.79,
+      "end": 283.648
+    },
+    {
+      "id": "h3",
+      "text": "So draw a triangle on a ball.",
+      "start": 284.148,
+      "end": 285.673
+    },
+    {
+      "id": "h4",
+      "text": "Ninety. Ninety. Ninety. Two hundred seventy degrees.",
+      "start": 285.973,
+      "end": 289.341
+    },
+    {
+      "id": "h5",
+      "text": "On a sphere there are no parallel lines. Two lines that both start straight up still crash at the pole. That one step fails, and rule three falls.",
+      "start": 290.341,
+      "end": 298.636
+    },
+    {
+      "id": "h5b",
+      "text": "And the bigger the triangle, the more its angles add up to.",
+      "start": 299.036,
+      "end": 301.986
+    },
+    {
+      "id": "h6",
+      "text": "And rules one and two were built on rule three, so they fall with it.",
+      "start": 302.486,
+      "end": 305.829
+    },
+    {
+      "id": "h7",
+      "text": "Which means you can tell whether your world is flat without ever leaving it. Add up the angles of a triangle.",
+      "start": 306.329,
+      "end": 311.954
+    },
+    {
+      "id": "h8",
+      "text": "On flat paper, these seven never break. Follow, and remember.",
+      "start": 312.754,
+      "end": 316.056
+    }
+  ],
+  "chapters": [
+    {
+      "id": "open",
+      "first_line": "o1",
+      "start": 0.0
+    },
+    {
+      "id": "rule1",
+      "first_line": "a1",
+      "start": 24.516
+    },
+    {
+      "id": "rule2",
+      "first_line": "b1",
+      "start": 63.989
+    },
+    {
+      "id": "rule3",
+      "first_line": "c1",
+      "start": 113.978
+    },
+    {
+      "id": "rule4",
+      "first_line": "d1",
+      "start": 145.813
+    },
+    {
+      "id": "rule5",
+      "first_line": "e1",
+      "start": 184.486
+    },
+    {
+      "id": "rule6",
+      "first_line": "f1",
+      "start": 215.592
+    },
+    {
+      "id": "rule7",
+      "first_line": "g1",
+      "start": 242.038
+    },
+    {
+      "id": "finale",
+      "first_line": "h1",
+      "start": 274.353
+    }
+  ]
+}
