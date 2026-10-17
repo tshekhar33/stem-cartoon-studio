@@ -9,7 +9,7 @@ WORK=${WORK:-/tmp/geometry_rules_long_$MODE}; mkdir -p "$WORK"
 CH=(Open Rule1 Rule2 Rule3 Rule4 Rule5 Rule6 Rule7 Finale)
 render() { manim -r $RES --fps $FPS --disable_caching --media_dir "$WORK/m_$1" --progress_bar none -v WARNING scene.py $1 > "$WORK/log_$1.txt" 2>&1 || { echo "FAIL $1"; tail -5 "$WORK/log_$1.txt"; exit 1; }; }
 export -f render; export RES FPS WORK
-printf '%s\n' "${CH[@]}" | xargs -P ${JOBS:-3} -I{} bash -c 'render {}'
+printf '%s\n' ${CHAPTERS:-${CH[@]}} | xargs -P ${JOBS:-3} -I{} bash -c 'render {}'
 # exact frame counts from the chapter boundaries
 python3 - "$FPS" "$WORK" <<'PY'
 import sys, json

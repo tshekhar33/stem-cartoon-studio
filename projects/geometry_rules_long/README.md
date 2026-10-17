@@ -58,3 +58,18 @@ manim -s -r 1280,720 thumbs.py ThumbA   # also ThumbB, ThumbC
 - **Exact chapter spans.** `tools/build.sh` pads or trims each chapter clip to its frame span before concatenating, so picture and narration cannot drift apart across chapters.
 - **Live waits.** A dt-based clock updater keeps every wait live. This avoids the frozen-frame bug from the same-area Short and drives the tile icons.
 - **Separate media directories.** Each chapter renders into its own media dir; a shared LaTeX cache raced under parallel renders.
+
+## QA (upload master, 2026-10-17)
+
+| Check | Result |
+|---|---|
+| Container | 1920×1080, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 317.000 s (19020 frames) = narration end + 0.95 s |
+| Decode | 0 errors |
+| Loudness | −14.9 LUFS integrated, LRA 2.1 LU, true peak −1.5 dBFS |
+| Static holds | none ≥ 2.5 s (`freezedetect n=0.00003 d=2.5`). One 2.8 s hold in Rule 4 was found and fixed with a tile shimmer |
+| Sync | zero timing drift in every chapter; each clip padded to its exact frame span |
+| Captions | `captions.srt`, 62 cues, numerals match the screen |
+| SHA-256 | `output/upload-master.sha256` |
+
+Not verified: audience comprehension (no external viewer test). Retention-plan timings are hypotheses until the Studio curve arrives.

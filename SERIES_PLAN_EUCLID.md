@@ -18,7 +18,7 @@
 | Oct 22 | Cyclic quadrilateral: opposite angles sum to 180° | build | 9 Circles | "These never match. They always add to 180." |
 | Oct 24 | Tangents from an external point are equal | build | 10 Circles | "These can't be different lengths." Mirror fold |
 | Oct 26 | Viviani v2 | built, hook rework | Areas (pre-2023 NCERT 9; ICSE 9) | "This total should change. It doesn't." |
-| Oct 27 | Long video, 16:9, 7–8 min: "7 Geometry Rules That Never Break" | build | 9–10 | Compilation with bridging narration and chapters |
+| Oct 27 | Long video, 16:9: "7 Geometry Rules That Never Break" (built 2026-10-17, 5:17; `projects/geometry_rules_long`) | built | 9–10 | Compilation with bridging narration and chapters |
 
 ## Owner decisions 2026-10-17
 

@@ -682,6 +682,9 @@ class Rule4(Chapter):
         self.at(on('d5',5)-.06)
         self.play(FadeIn(res[1:],scale=1.4),run_time=.3); self.hit('stamp')
         self.play(Circumscribe(res,color=GOLD,buff=.15),self.delta.smile(),run_time=.8); self.hit('ding')
+        allt2=sorted([*copies,*[u for u,_ in dcop]],key=lambda m_: -m_.get_center()[1])
+        self.play(LaggedStart(*[m_.animate(rate_func=there_and_back).set_fill(opacity=.6) for m_ in allt2],lag_ratio=.05),
+                  cut.animate(rate_func=there_and_back).set_stroke(width=20),run_time=1.6)   # keep the hold alive (no static >2.5 s)
 
         # ---------------- between the marks: smaller tiles ----------------
         btw=hl(head('between the marks?',100,CORAL))

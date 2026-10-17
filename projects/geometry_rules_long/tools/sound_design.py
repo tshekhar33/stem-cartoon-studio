@@ -106,7 +106,9 @@ def main():
     events=[]; end=0.
     for c in CHAPTERS:
         ev=json.loads((A/f'sfx_{c}.json').read_text()); events+=ev['events']; end=max(end,ev['end'])
-    dur=end; N=int(round(dur*SR))
+    tl=json.loads((A/'timeline.json').read_text())
+    dur=round((tl['lines'][-1]['end']+.95)*60)/60   # = video END (frame-quantised, as in common.py)
+    N=int(round(dur*SR))
     sfx=np.zeros(N)
     for t0,k in events:
         c=riser(float(k.split(':')[1])) if k.startswith('riser') else BANK[k]()
@@ -115,7 +117,7 @@ def main():
     vv=np.zeros(N); n=min(N,len(v)); vv[:n]=v[:n]
     act=uniform_filter1d((np.abs(vv)>.02).astype(float),int(.15*SR))
     duck=1-.75*np.clip(act*3,0,1)
-    music=bed(dur)[:N]
+    music=np.pad(bed(dur+.1),(0,1))[:N]
     fade=np.minimum(1,np.minimum(np.arange(N)/(.8*SR),(N-np.arange(N))/(2.0*SR)))
     mix=vv+.5*sfx*(1-.35*np.clip(act*3,0,1))+.38*music*duck*fade
     mix/=max(1,np.abs(mix).max()/.95)
