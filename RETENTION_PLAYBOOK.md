@@ -105,3 +105,28 @@ The formula of the Shorts with real data (Thales, triangle 270°):
 6. **Risk in the queue.**
    - BPT v2 opens with "Same marks?" and same-area opens with "Same area?". Both use the "same" pattern that scored worst.
    - Re-cut their first 3 s with impossible claims before posting, or post and watch stayed-to-watch at 48 h.
+
+## Owner tactics for long videos (2026-10-17, from the channel owner)
+
+These are hypotheses to test against Studio retention curves. The baseline is "7 Geometry Rules That Never Break".
+
+1. **Hook = explain, then twist, under 10 s.**
+   - Open by visually *explaining* one thing about the topic, so the viewer gets a quick "aha" (for example, a can is a rolled-up rectangle: the label unrolls flat).
+   - Then the topic object drops into the same picture and fails.
+   - Then a *harder* question lands (for example, "Both are round. What is the ball doing that a can never does?").
+   - Never open on a formula or a theorem name. A grade-8 formula in the hook gives viewers an exit.
+2. **The title, thumbnail and hook ask the same question.**
+3. **Known school math is a 2–3 s reminder.** It lands on the object ("Around, times height. You know this one."). It is never a lesson.
+4. **One mid-video tease, board-creator style.**
+   - Introduce a second, familiar problem mid-explanation and give a glimpse of the method: "bend one way, and the other way locks straight".
+   - Give a time anchor: "we'll come back to it right after the ball". Pay it off 60–80% of the way in.
+   - The glimpse is what keeps viewers who already know the problem.
+   - Use at most two open loops: the title question and the tease.
+   - Avoid banned bait such as "No one told you".
+5. **Less "AI-made" feel.**
+   - Predict, then test, then surprise.
+   - One honest first-person misstep.
+   - Drawings appear at the moment they are explained.
+   - Pauses before reveals.
+   - A conversational rhythm rather than a list rhythm.
+6. **Channel motto: making complex simple.** Name the deep idea (for example, Gauss's "remarkable theorem") only after the viewer has seen it work.
