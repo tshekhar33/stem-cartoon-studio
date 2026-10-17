@@ -274,9 +274,9 @@ class Ball(Chapter):
         self.setup_chapter()
         card=number_card(); self.add(card)
         Rs=1.6
-        cam=Cam(el=24,az=-60,scale=1.25,cx=HX,cy=-1.0)
+        cam=Cam(el=24,az=-60,scale=1.25,cx=HX,cy=-1.25)
         UV=sheet_grid(4.8,4.8,30,30)
-        press=ValueTracker(0.); pleat=ValueTracker(0.); lift=ValueTracker(.6); pop=ValueTracker(0.); ring=ValueTracker(0.)
+        press=ValueTracker(0.); pleat=ValueTracker(0.); lift=ValueTracker(.5); pop=ValueTracker(0.); ring=ValueTracker(0.)
         def scene3d():
             if pop.get_value()<.01: return VMobject()
             v=cam.basis()[0]
@@ -807,7 +807,8 @@ class Number(Chapter):
         self.at(cue('n3','straw')-.15)
         self.play(FadeOut(static(rm)),FadeIn(cy_),swap(bz,sf),run_time=.45); self.hit('swipe')
         arr=always_redraw(lambda: cyl_arrows(camK,Rk.get_value()+.08,Hc))
-        mul=hl(head(r'curvature\vphantom{dp}',96,TEAL),tex('=',104),head(r'around\vphantom{dp}',96,CORAL),tex(r'\times',104),head(r'up\vphantom{dp}',100,TEAL))
+        mul=hl(head('curvature',96,TEAL),tex('=',104),head('around',96,CORAL),tex(r'\times',104),head('up',100,TEAL))
+        mul[4].shift(UP*(mul[2].get_bottom()[1]-mul[4][0][0].get_bottom()[1]))
         self.at(cue('n3','multiplies')-.15)
         self.add(arr)
         self.play(swap(sf,mul,'scale'),run_time=.36); self.hit('stamp')
@@ -914,7 +915,7 @@ class Pizza(Chapter):
         self.at(on('z3',4)-.06)
         self.play(swap(st,nd),pr.kd.animate(rate_func=there_and_back).set_value(.05),run_time=.5); self.hit('ding')
         # 'It's the same trick in a tape measure, a page you hold curled at the edge, and a corrugated roof.'
-        xs=[-4.4,.5,5.0]; Y=-.5
+        xs=[-4.3,.6,5.0]; Y=-.5
         def tape(c):
             camT=Cam(el=22,az=-70,scale=.82,cx=c[0],cy=c[1]); XY=np.stack(np.meshgrid(np.linspace(0,4.6,18),np.linspace(-.45,.45,7),indexing='ij'),-1)
             case=RoundedRectangle(width=1.9,height=1.8,corner_radius=.3,stroke_color=INK,stroke_width=4,fill_color=CORAL,fill_opacity=1).move_to(camT.P(np.array([-.6,0,0])))
@@ -927,6 +928,7 @@ class Pizza(Chapter):
             X,Yy=np.meshgrid(np.linspace(-1.7,1.7,8),np.linspace(-1.6,1.6,35),indexing='ij')
             return draw_mesh(camR,np.stack([X,Yy,.18*np.sin(7*Yy)],-1),'#9FB3C8',back='#7F93A8',grid=None,outline_w=3)
         items=[tape((xs[0],Y)),page((xs[1],Y)),roof((xs[2],Y))]
+        for it,x in zip(items,xs): it.move_to([x,Y,0])
         labs=[head(t_,60).move_to([x,Y-2.1,0]) for t_,x in zip(('tape measure','curled page','corrugated roof'),xs)]
         tr=hl(head('the same trick',104,GOLD))
         self.at(on('z4',0)-.06)
@@ -1069,7 +1071,7 @@ class Maps(Chapter):
         self.play(swap(ga,gs),Indicate(GLm,color=TEAL,scale_factor=1.15),run_time=.6); self.hit('ding')
         # 'So paper wraps a can, because a can is secretly flat. A ball never is.'
         camC=Cam(el=14,az=-80,scale=.85,cx=-2.6,cy=-.9); UVc=sheet_grid(2*np.pi*1.25,2.6,30,4)
-        wk=ValueTracker(.15); bp_=ValueTracker(.2)
+        wk=ValueTracker(.45); bp_=ValueTracker(.2)
         can=always_redraw(lambda: draw_mesh(camC,roll(UVc,wk.get_value(),1.25)-np.array([0,1.25,0]),TEAL,back='#BFE3E0',grid=(3,1),grid_op=.5,outline_w=4))
         camB=Cam(el=24,az=-60,scale=1.0,cx=3.6,cy=-.9); UV2=sheet_grid(4.4,4.4,22,22); v=camB.basis()[0]
         ball=always_redraw(lambda: VGroup(ball_disc(camB,1.45),draw_mesh(camB,drape(UV2,1.45,bp_.get_value(),bp_.get_value())+np.array([0,0,.5*(1-bp_.get_value())]),PAPER,back='#E8E1D0',
@@ -1077,8 +1079,9 @@ class Maps(Chapter):
         c0=tex('0',110,TEAL).move_to([-2.6,1.6,0]); bpl=tex('+',110,CORAL).move_to([3.6,1.6,0])
         fin=hl(head('a can is',96),head('secretly flat',108,TEAL))
         self.at(cue('e1')-.05)
-        self.play(FadeOut(VGroup(lobes,gaps,grat,GLm,AFm,gname,aname)),FadeIn(can,scale=.9),swap(gs,fin),run_time=.6); self.hit('swipe')
-        self.play(wk.animate.set_value(1.),run_time=1.1,rate_func=smooth); self.hit('whoosh',self.t-1.0)
+        self.play(FadeOut(VGroup(lobes,gaps,grat,GLm,AFm,gname,aname)),swap(gs,fin),run_time=.35); self.hit('swipe')
+        self.play(FadeIn(can),run_time=.25)
+        self.play(wk.animate.set_value(1.),run_time=.95,rate_func=smooth); self.hit('whoosh',self.t-.9)
         self.play(FadeIn(c0,scale=1.4),run_time=.3); self.hit('pop')
         fin2=VGroup(VGroup(head('a can is',90),head('secretly flat.',100,TEAL)).arrange(RIGHT,buff=.25),VGroup(head('a ball',100,CORAL),head('never is.',90)).arrange(RIGHT,buff=.25)).arrange(DOWN,buff=.1)
         fit(fin2).move_to([HX,HY-.15,0])

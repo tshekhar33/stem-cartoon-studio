@@ -1,0 +1,80 @@
+# Why Paper Can Wrap a Can—but Not a Ball (long video, 16:9)
+
+| | |
+|---|---|
+| Master | `../../renders/paper_can_ball_long_v1_1920x1080_60fps.mp4` |
+| Format | 1920×1080, 60 fps, 3-frame motion-blur blend, 3:53 |
+| Voice | Kokoro `af_heart`, speed 1.08 (the house voice) |
+| Sound | Synthesized SFX + 100 BPM bed (`tools/sound_design.py`), −14 LUFS |
+| Origin | Owner request, 2026-10-17. It is the first video built with the owner's tactics (RETENTION_PLAYBOOK.md, "Owner tactics for long videos") |
+
+## How the owner's tactics are applied
+
+The full plan with timestamps is in `analysis/RETENTION-PLAN.md`.
+
+- **Explain, then twist, with the hard question in under 10 s.**
+  - 0:00 A can unrolls into a flat label, and not one square stretches.
+  - 0:05 The same sheet wrinkles on a ball.
+  - 0:07 "Both are round. So what is the ball doing that a can never does?"
+- **Title, thumbnail and hook ask one question.** All three thumbnails show the wrapped can ✓ and the wrinkled ball ✗.
+- **Grade-8 math only as reminders.**
+  - "Around, times height. You know this one." (about 3 s)
+  - "Two pi r … Same old formula." (about 4 s)
+  - No formula is spoken in the hook.
+- **One board-creator tease with a glimpse.**
+  - 1:27 Quick detour: a pizza slice droops, then curling it across makes the tip stand straight.
+  - Time anchor: "We'll come back to it right after the ball." A pinned "later" card stays on screen.
+  - It is paid off at 2:57 with Gauss's remarkable theorem.
+- **Less AI-made feel.**
+  - Predict, test, surprise: the straw test, the cone guess, and the longer/shorter/same guess.
+  - A first-person misstep: "I believed the more curved answer for years."
+  - The deep idea is named only after it is seen.
+- **Making complex simple.** Gaussian curvature is never defined by formula. It is a string, a ruler and "how much a small circle falls short", and then "curve × curve".
+
+## Chapters
+
+| Start | Chapter | Picture | Payoff |
+|---|---|---|---|
+| 0:00 | Open | can unrolls; sheet wrinkles on a ball; straw wraps fine | "it's not how much it curves"; open loop "one number ?" |
+| 0:28 | Paper's one rule | squares survive roll, curl, fold; can label = flat rectangle; cone unrolls to a fan | bend ✓, stretch ✗; around × height reminder |
+| 1:00 | Paper on a ball | drape with true pleats; peeled globe gores with gaps | too much paper ↔ too little skin |
+| 1:27 | Tease: the pizza | droop, then curl across: the tip locks straight | pinned "later" card |
+| 1:43 | The string test | paper 2πr; can 2πr exactly; viewer guess; ball 2/π (36% short); saddle 1.123× too long | bars for paper, can, ball, saddle |
+| 2:18 | The one number | card flips to "curvature"; 0, 0, +, −; ant with string and ruler; ruffles; curve × 0 = 0 (can, straw); curve × curve > 0 (ball); triangle > 180° | the open loop is paid |
+| 2:57 | The pizza, explained | slice at 0; bending can't change it (Theorema Egregium, 1827); curl across ⇒ straight along; tape measure, page, roof | the tease is paid |
+| 3:22 | Maps | globe ≠ flat; Mercator with Tissot circles; Greenland vs Africa (14×); interrupted equal-area "orange peel" | "a can is secretly flat. a ball never is." |
+
+## Rebuild
+
+```bash
+cd projects/paper_can_ball_long
+python tools/make_narration.py --model kokoro-v1.0.onnx --voices voices-v1.0.bin --voice af_heart --speed 1.08
+python tools/word_onsets.py h1 h3 p2 s1b n2 c2 c3 c4 m4 s2b s2d t2 t3 z2 z3 z4 m2 n4 n5
+WORK=/tmp/pcb_proof  tools/build.sh proof     # 960x540@30, every chapter, padded to exact spans, concatenated
+WORK=/tmp/pcb_master tools/build.sh master    # 1920x1080@60 (writes audio/sfx_<chapter>.json)
+python tools/sound_design.py && python tools/make_captions.py
+ffmpeg -i $WORK/video.mp4 -i audio/mix_premaster.wav -map 0:v -map 1:a -c:v copy \
+  -af "loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.66:attack=2:release=40:level=false" \
+  -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
+  ../../renders/paper_can_ball_long_v1_1920x1080_60fps.mp4
+manim -s -r 1280,720 thumbs.py ThumbA   # also ThumbB, ThumbC
+```
+
+Set `CHAPTERS="Ball Maps"` to re-render only those chapters. The concat step reuses the other clips already in `$WORK`. `JOBS` sets parallel renders (default 3).
+
+## Build notes
+
+- **2.5D surface renderer** (`common.py`):
+  - An orthographic `Cam`, painter's sort, and quantised two-tone shading.
+  - Depth buckets merge polygons and lines into a few VMobjects per frame (about 0.02–0.05 s per mesh).
+  - Every bending is an exact isometry: `roll`, `cone_roll`, `bend_along`, `curl_across`. So the grid squares on screen really keep their sides.
+- **Ball drape.** It uses the geodesic polar map. The pleats are sized by the true circumferential excess 1 − sin(ρ/R)/(ρ/R), so the wrinkles show the real amount of extra paper.
+- **Saddle circle.** It is a real geodesic circle, traced by RK4 shooting on z = (x² − y²)/(2a). Its bar length (1.123) is computed, not chosen.
+- **Map outlines.** They are coarse, hand-entered coastlines (`geo.py`). Their spherical areas are checked in FACT-CHECK.md.
+- **Chapter structure.** There is one Scene per chapter with frame-quantised boundaries. `self.at()` takes global narration time. A dt-based clock updater keeps every wait live. Each chapter renders into its own media dir, because a shared LaTeX cache races under parallel renders.
+
+## QA
+
+QA_TABLE
+
+Not verified: audience comprehension (no external viewer test). Retention-plan timings are hypotheses until the Studio curve arrives.
