@@ -23,7 +23,8 @@
 ## Owner decisions 2026-10-17
 
 - **Build the long video first.** Then resume the circle Shorts: the Thales same-object follow-up (the 100K gate), cyclic quadrilateral, tangents.
-- **Reminder owed:** when the long video is done, remind the owner to continue the Shorts.
+- **Reminder owed:** when the long video is done, remind the owner to continue the Shorts. *Done 2026-10-17; the owner said go.*
+- **Built 2026-10-17:** the Thales same-object follow-up, "Two straight edges just drew a perfect circle" (`projects/thales_converse_circle_short`). Next: cyclic quadrilateral, then tangents.
 - **No changes to rendered Shorts** (BPT v2, same-area). Apply the 2026-10-17 learnings (an impossible claim against a known rule) to every new video.
 
 ## Build order

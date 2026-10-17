@@ -1,0 +1,68 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 39.06,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Two straight edges just drew a perfect circle.",
+      "start": 0.0,
+      "end": 2.326
+    },
+    {
+      "id": "h2",
+      "text": "Push a right angle against two pins. Wherever it slides, the corner stays on one circle.",
+      "start": 2.576,
+      "end": 7.592
+    },
+    {
+      "id": "l1",
+      "text": "It's Thales' rule, running backwards. I never knew it worked both ways.",
+      "start": 7.942,
+      "end": 11.634
+    },
+    {
+      "id": "b1a",
+      "text": "Here's why. Join the corner to the middle of the pins.",
+      "start": 11.984,
+      "end": 14.697
+    },
+    {
+      "id": "b1b",
+      "text": "Spin the triangle half a turn around that point. Now it's a rectangle.",
+      "start": 14.947,
+      "end": 18.866
+    },
+    {
+      "id": "b1c",
+      "text": "A rectangle's diagonals are equal, and they cut each other in half.",
+      "start": 19.166,
+      "end": 22.727
+    },
+    {
+      "id": "b1d",
+      "text": "So the corner is exactly as far from the middle as each pin. Every time. That's a circle.",
+      "start": 23.027,
+      "end": 28.04
+    },
+    {
+      "id": "r1",
+      "text": "So what if the angle isn't ninety?",
+      "start": 28.74,
+      "end": 30.465
+    },
+    {
+      "id": "b2",
+      "text": "Open it wider, and the corner sinks inside. Close it, and it drifts outside. Only ninety stays on the circle.",
+      "start": 30.715,
+      "end": 37.21
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 37.66,
+      "end": 38.86
+    }
+  ]
+}

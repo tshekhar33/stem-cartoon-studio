@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,576
+Two straight edges just drew a perfect circle.
+
+2
+00:00:02,576 --> 00:00:07,842
+Push a right angle against two pins. Wherever it slides, the corner stays on one circle.
+
+3
+00:00:07,942 --> 00:00:11,884
+It's Thales' rule, running backwards. I never knew it worked both ways.
+
+4
+00:00:11,984 --> 00:00:14,947
+Here's why. Join the corner to the middle of the pins.
+
+5
+00:00:14,947 --> 00:00:19,116
+Spin the triangle half a turn around that point. Now it's a rectangle.
+
+6
+00:00:19,166 --> 00:00:22,977
+A rectangle's diagonals are equal, and they cut each other in half.
+
+7
+00:00:23,027 --> 00:00:28,290
+So the corner is exactly as far from the middle as each pin. Every time. That's a circle.
+
+8
+00:00:28,740 --> 00:00:30,715
+So what if the angle isn't 90°?
+
+9
+00:00:30,715 --> 00:00:37,460
+Open it wider, and the corner sinks inside. Close it, and it drifts outside. Only 90° stays on the circle.
+
+10
+00:00:37,660 --> 00:00:39,460
+Follow, and remember.
