@@ -87,6 +87,21 @@ manim -s -r 1280,720 thumbs.py ThumbA   # also ThumbB, ThumbC
 - **Live waits.** A dt-based clock updater keeps every wait live. This avoids the frozen-frame bug from the same-area Short and drives the tile icons.
 - **Separate media directories.** Each chapter renders into its own media dir; a shared LaTeX cache raced under parallel renders.
 
+## QA (v2 master, 2026-10-18)
+
+| Check | Result |
+|---|---|
+| Container | 1920×1080, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 350.833 s (21050 frames) = narration end + 0.95 s |
+| Decode | 0 errors |
+| Loudness | −14.5 LUFS integrated, LRA 2.6 LU, true peak −3.2 dBFS |
+| Static holds | none ≥ 2.5 s, which also passes the long-form 4 s gate |
+| Sync | worst lag 0.21 s (5:14); each clip padded to its exact frame span |
+| Sound | 21 payoff tones (3.6 per minute); no other SFX; pad bed under the voice |
+| Hook ↔ thumbnails | A "always 90°" at 0:04; B "90° + 90° + 90° = 270°" complete at 0:10.5; the spoken question at 0:12.8 (later than the 10 s gate; the contradiction is on screen before it) |
+| Captions | `captions.srt`, 62 cues, v2 times |
+| SHA-256 | `output/upload-master.sha256` (`c95bc1ed…`); v1 in `output/upload-master-v1.sha256` |
+
 ## QA (v1 master, 2026-10-17, archived)
 
 | Check | Result |

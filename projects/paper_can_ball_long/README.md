@@ -96,6 +96,22 @@ Set `CHAPTERS="Ball Maps"` to re-render only those chapters. The concat step reu
 - **Map outlines.** They are coarse, hand-entered coastlines (`geo.py`). Their spherical areas are checked in FACT-CHECK.md.
 - **Chapter structure.** There is one Scene per chapter with frame-quantised boundaries. `self.at()` takes global narration time. A dt-based clock updater keeps every wait live. Each chapter renders into its own media dir, because a shared LaTeX cache races under parallel renders.
 
+## QA (v2 master, 2026-10-18)
+
+| Check | Result |
+|---|---|
+| Container | 1920×1080, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 262.217 s (15733 frames) = narration end + 0.95 s |
+| Decode | 0 errors |
+| Loudness | −14.6 LUFS integrated, LRA 2.4 LU, true peak −3.2 dBFS |
+| Static holds | none ≥ 4 s (long-form gate). Four holds of 2.6–3.2 s while the voice explains (0:25, 0:29, 0:46, 3:46) |
+| Sync | worst lag 0.16 s (2:42); each clip padded to its exact frame span |
+| Sound | 15 payoff tones (3.4 per minute); no other SFX; pad bed about 18 dB under the voice |
+| Text | about one headline change per 5 s; no headline drawn over another (frame review) |
+| Hook | the can and the ball are both on screen by 0:06; the hard question starts at 8.2 s |
+| Captions | `captions.srt`, 47 cues, v2 times |
+| SHA-256 | `output/upload-master.sha256` (`6db9e2a3…`); v1 in `output/upload-master-v1.sha256` |
+
 ## QA (v1, archived)
 
 Upload master, 2026-10-17.
@@ -124,3 +140,6 @@ Gate found and fixed. The first master had a 2.73 s still hold at 2:51, where th
 - **Check every moving object against the headline line at its first frame.** The ball sheet started too high and touched the title.
 
 Not verified: audience comprehension (no external viewer test). Retention-plan timings are hypotheses until the Studio curve arrives.
+- **Long-form is its own format (2026-10-18).** The Shorts tempo (a sound on every change, a text change every 2 s, 0.4 s pauses) does not carry over to long videos. Check a long video against `LONGFORM_PLAYBOOK.md` before rendering.
+- **Manim's `Scene.remove` drops only the exact object.** A headline that entered in slices (`FadeIn(h[:3])`) leaves its parts on screen. Remove every top-level group built from its parts (see `Handoff`).
+- **A minimum animation length breaks counted beats.** Exempt word-synced runs (`fast=True`), then check drift in every chapter.
