@@ -69,6 +69,7 @@ This file applies to **long videos only** (16:9, 2 minutes and longer). Shorts k
 | Static hold | < 4 s (`freezedetect n=0.00003 d=4`) | < 2.5 s |
 | Loudness | −14 LUFS, true peak ≤ −1.5 dBFS | same |
 | Hook | hard question starts < 10 s | first 3 words carry the tension |
+| Thumbnail match | every thumbnail's promise appears in the hook; the aha is visible with sound off | same |
 
 ## Tools
 - `projects/paper_can_ball_long/tools/sound_design.py` carries a `PROFILE` switch:

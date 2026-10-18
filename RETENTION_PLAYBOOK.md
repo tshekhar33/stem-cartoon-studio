@@ -134,3 +134,8 @@ These are hypotheses to test against Studio retention curves. The baseline is "7
    - Pauses before reveals.
    - A conversational rhythm rather than a list rhythm.
 6. **Channel motto: making complex simple.** Name the deep idea (for example, Gauss's "remarkable theorem") only after the viewer has seen it work.
+7. **The hook question and the aha are clear, and match the thumbnail (owner rule, 2026-10-18; applies to every video, long or Short).**
+   - Write each thumbnail's promise in one plain sentence ("this corner is always 90°", "a triangle with 270°").
+   - The hook must ask, or visibly show, that same promise in the first ~10 s. A thumbnail promise first seen near the end is a broken promise for everyone who clicked that thumbnail.
+   - The aha must be visible with the sound off: one object, one change, and the result on screen in big plain type or as a picture, with one sentence of voice.
+   - Gate: before rendering, list every thumbnail with the second its promise appears in the hook and the second its aha is shown and explained. Record the list in the project's `analysis/RETENTION-PLAN.md`.

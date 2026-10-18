@@ -1,4 +1,39 @@
-# Retention plan (Gate 2): 7 Geometry Rules That Never Break
+# Retention plan (Gate 2): 7 Geometry Rules That Never Break (v2)
+
+v2 (2026-10-18) applies the owner's review:
+- the long-form pace and sound of `LONGFORM_PLAYBOOK.md`, separate from the Shorts rules;
+- the owner rule that the hook question and the aha are clear and match every thumbnail's promise.
+
+The v1 plan below is kept for reference. Its times are v1 times.
+
+## v2 tempo: v1 (Shorts pace) → v2 (long-form)
+| Measure | v1 | v2 |
+|---|---|---|
+| Voice | speed 1.08; 173 wpm overall; mean pause 0.56 s | speed 1.00; 159 wpm overall; pauses 0.6 s default, 1.0 s after questions and payoffs, 1.6 s at chapter turns |
+| Sound effects | 310 (58.7 per minute) on every text change, tile and move | 21 soft tones (3.6 per minute), payoffs only |
+| Music | 100 BPM pulse (kick, hats, pad) | pad only, one chord per 8 s, ducked under the voice |
+| Headline changes | about one per 3.4 s | about one per 5 s (21 narration echoes removed) |
+| Length | 5:17 | 5:51 |
+
+## v2 hook: explain, then twist, then the hard question
+| Time | Picture | Voice |
+|---|---|---|
+| 0:00–0:03 | The Thales circle; "this corner = 90°"; the point sweeps the arc (end, top, other end) and the corner readout stays 90° | "This corner is ninety degrees. Push it anywhere on the circle." |
+| 0:04–0:05 | "always 90°" (thumbnail A's words) | "Still ninety. It never breaks." |
+| 0:06–0:12 | The circle steps aside. A globe appears and a triangle is drawn on it. Three right-angle marks land one by one with "90° + 90° + 90° = 270°" (thumbnail B) | "But draw a triangle on a ball, and you get ninety, ninety, ninety. Two hundred seventy degrees." |
+| 0:13–0:16 | A flat sheet slides under the circle; "what is flat paper doing?" | "So what is flat paper secretly doing for every rule you learned?" |
+| 0:17–0:31 | The 7 rule tiles, then the "?" card | the promise: seven rules, one move each, and the one thing all seven need |
+
+The twist starts at 6.2 s and the 270° is on screen by 10.5 s. The spoken question starts at 12.8 s, which is later than the 10 s owner gate. The contradiction itself, a triangle with three right angles, is on screen before 10 s.
+
+## Thumbnail ↔ hook ↔ aha (owner rule, 2026-10-18)
+| Thumbnail promise | Hook shows it | Aha shown and explained |
+|---|---|---|
+| A: this corner is always 90° | 0:00–0:05: the corner reads 90° wherever the point goes; "always 90°" | 0:32–1:14 (Rule 1): connect the centre; two isosceles triangles; 2α + 2β = 180°, so α + β = 90° (sound off: the wedges and the sum are on screen) |
+| B: a triangle with 270°? | 0:06–0:12: three right-angle marks on a globe triangle; "90° + 90° + 90° = 270°" | 5:04–5:50 (Finale): every proof used a parallel line; a sphere has none (two "parallel" lines meet at the pole); so the angle sum tells flat from curved |
+| C: the Thales circle, no text | 0:00, the same circle and corner | as A |
+
+## v1 plan (archived)
 
 Promise in the title: seven rules that never break. Frame 0 shows the first rule's object, the Thales circle, with the claim "this corner = 90°". The first spoken words are an attempt to break it.
 

@@ -16,6 +16,13 @@ Timings are v2 narration times. They are hypotheses until the Studio retention c
 | Fastest text or object change | 0.36 s | 0.6 s |
 | Length | 3:53 | 4:22 |
 
+## Thumbnail ↔ hook ↔ aha (owner rule, 2026-10-18)
+| Thumbnail promise | Hook shows it | Aha shown and explained |
+|---|---|---|
+| A: the same paper wraps a can ✓, wrinkles on a ball ✗, "why?" | 0:00–0:08: the label unrolls flat ("0 stretch"); the same sheet wrinkles on a ball; "So why can't the same paper wrap a ball?" | 2:18–2:22: the ball circle comes up a third short (sound off: the bar is 64% long, with the missing part dashed). 3:10: "curve × curve > 0: a ball curves both ways at once". 4:14: "a can is secretly flat. a ball never is." |
+| B: "same paper. why not the ball?" | same as A | same as A |
+| C: Delta with can ✓ and ball ✗, no text | same as A | same as A |
+
 ## 1. Hook: explain, then twist (hard question in under 10 s)
 | Time | Picture | Voice |
 |---|---|---|

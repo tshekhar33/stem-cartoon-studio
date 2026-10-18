@@ -1,7 +1,11 @@
 """Original, procedurally synthesized SFX + music bed (no samples => no third-party copyright).
 
 Reads audio/narration.wav + audio/sfx_<chapter>.json (global times), writes audio/mix_premaster.wav (48 kHz stereo).
-Bed: 100 BPM soft pulse (sub kick, filtered pad on Am-F-C-G, airy hats) ducked under the voice.
+
+PROFILE (LONGFORM_PLAYBOOK.md):
+  long  - only payoff marks (self.reveal) sound, as soft tones; pad-only bed (no kick, no hats), one chord per 8 s,
+          ducked about -24 dB under the voice and rising in the pauses.
+  short - every hit sounds; 100 BPM pulse bed (sub kick, pad on Am-F-C-G, airy hats). The Shorts mix.
 """
 import json
 from pathlib import Path
@@ -11,6 +15,7 @@ from scipy.signal import lfilter
 from scipy.ndimage import uniform_filter1d
 
 A=Path(__file__).resolve().parent.parent/'audio'; SR=48000
+PROFILE='long'
 rng=np.random.default_rng(11)
 T=lambda d: np.arange(int(d*SR))/SR
 
@@ -76,7 +81,32 @@ def tear():
     return .5*out*np.linspace(1,.4,len(out))
 
 
-BANK=dict(tear=tear,whoosh=whoosh,swipe=swipe,click=click,tick=tick,pop=pop,stamp=stamp,ding=ding)
+def bell(freqs,d=1.6,amp=.22):
+    t=T(d); return amp*sum(np.sin(2*np.pi*f*t)*np.exp(-t/(.45 if i else .7))/(1+i) for i,f in enumerate(freqs))*np.minimum(t/.012,1)
+
+
+def chime(): return bell((659.3,1318.5,1977.8))          # E5 with soft partials: a small "it works"
+def low(): return bell((220.,330.,440.),d=1.4,amp=.2)     # A3: a soft "that fails"
+def resolve():                                             # C-E-G rolled: the close
+    out=np.zeros(int(2.2*SR))
+    for k,f in enumerate((523.3,659.3,784.0)):
+        b=bell((f,2*f),d=1.9,amp=.16); a=int(k*.11*SR); out[a:a+len(b)]+=b[:len(out)-a]
+    return out
+
+
+BANK=dict(tear=tear,whoosh=whoosh,swipe=swipe,click=click,tick=tick,pop=pop,stamp=stamp,ding=ding,chime=chime,low=low,resolve=resolve)
+
+
+def pad_bed(dur):
+    """Long-form bed: soft pad only, one chord per 8 s, slow swells; no beat."""
+    t=T(dur); out=np.zeros(len(t)); seg_d=8.
+    chords=[(220,261.6,329.6),(174.6,220,261.6),(130.8,164.8,196),(196,246.9,293.7)]
+    for i in range(int(dur/seg_d)+1):
+        a=int(i*seg_d*SR); seg=T(seg_d+1.5); f=chords[i%4]
+        pad=sum(np.sin(2*np.pi*fr*seg)+.25*np.sin(2*np.pi*2*fr*seg+.3) for fr in f)
+        pad*=np.minimum(seg/1.5,1)*np.minimum(np.maximum(seg_d+1.5-seg,0)/1.5,1)
+        b=min(len(out),a+len(seg)); out[a:b]+=.05*pad[:b-a]
+    return lp(out,.25)
 
 
 def bed(dur):
@@ -110,20 +140,28 @@ def main():
     dur=round((tl['lines'][-1]['end']+.95)*60)/60   # = video END (frame-quantised, as in common.py)
     N=int(round(dur*SR))
     sfx=np.zeros(N)
+    if PROFILE=='long': events=[(t0,k[2:]) for t0,k in events if k.startswith('R:')]
+    else: events=[(t0,k[2:] if k.startswith('R:') else k) for t0,k in events if not (k.startswith('R:') and k[2:] in ('chime','low','resolve'))]
     for t0,k in events:
         c=riser(float(k.split(':')[1])) if k.startswith('riser') else BANK[k]()
         i=int(max(0,t0)*SR); j=min(N,i+len(c))
         if i<N: sfx[i:j]+=c[:j-i]
     vv=np.zeros(N); n=min(N,len(v)); vv[:n]=v[:n]
     act=uniform_filter1d((np.abs(vv)>.02).astype(float),int(.15*SR))
-    duck=1-.75*np.clip(act*3,0,1)
-    music=np.pad(bed(dur+.1),(0,1))[:N]
     fade=np.minimum(1,np.minimum(np.arange(N)/(.8*SR),(N-np.arange(N))/(2.0*SR)))
-    mix=vv+.5*sfx*(1-.35*np.clip(act*3,0,1))+.38*music*duck*fade
+    if PROFILE=='long':
+        act=uniform_filter1d((np.abs(vv)>.02).astype(float),int(.6*SR))      # slower ducking: rises only in real pauses
+        duck=1-.94*np.clip(act*2,0,1)                                         # about -24 dB under the voice
+        music=np.pad(pad_bed(dur+.1),(0,1))[:N]
+        mix=vv+.55*sfx+.42*music*duck*fade
+    else:
+        duck=1-.75*np.clip(act*3,0,1)
+        music=np.pad(bed(dur+.1),(0,1))[:N]
+        mix=vv+.5*sfx*(1-.35*np.clip(act*3,0,1))+.38*music*duck*fade
     mix/=max(1,np.abs(mix).max()/.95)
     L=mix+.04*np.roll(sfx+music,24); R=mix-.04*np.roll(sfx+music,24)
     sf.write(A/'mix_premaster.wav',np.stack([L,R],1),SR)
-    print('ok',round(dur,3),len(events))
+    print('ok',PROFILE,round(dur,3),len(events),'events',round(len(events)/dur*60,1),'per min')
 
 
 if __name__=='__main__':

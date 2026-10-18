@@ -23,59 +23,75 @@ class Open(Chapter):
     def construct(self):
         self.setup_chapter()
         rig=Rig(p=150.); base,legs,corner=rig.parts()
+        # 'This corner is ninety degrees. Push it anywhere on the circle.'  (thumbnail A: always 90)
         h0=hl(head('this corner',90),tex('=',104),tex(r'90^\circ',112,TEAL))
         self.add(base,legs,corner,h0)
-        self.hit('stamp',0.); self.hit('whoosh',0.)
-        self.play(rig.p.animate(rate_func=spring).set_value(62.),run_time=.9)
-        self.play(rig.p.animate.set_value(118.),run_time=1.1,rate_func=smooth)
-        brk=hl(head('break it?',116,CORAL))
-        self.at(cue('o1','break')-.12)
-        self.play(swap(h0,brk,'scale'),self.delta.arm_to(rig.P()),self.delta.surprised(),run_time=.36); self.hit('stamp')
-        self.play(self.delta.arm_rest(),run_time=.3)
-        # 'Push it toward the end. Ninety. Up to the top. Ninety. Anywhere on the circle.'
-        tally=VGroup(*[tex(r'90^\circ',124,TEAL) if k%2==0 else tex('=',124) for k in range(5)]).arrange(RIGHT,buff=.3)
-        fit(tally).move_to([HX,HY,0])
-        self.at(on('o2',0)-.05)
-        self.hit('whoosh')
-        self.play(rig.p.animate.set_value(10.),run_time=max(.4,on('o2',1)-.12-self.t),rate_func=smooth)
-        self.play(Succession(FadeOut(brk,shift=UP*.3,run_time=.12),FadeIn(tally[0],scale=1.4,run_time=.2)),
-                  Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6,run_time=.4)); self.hit('stamp')
-        self.at(on('o2',2)-.05)
-        self.play(rig.p.animate.set_value(90.),run_time=max(.4,on('o2',3)-.12-self.t),rate_func=smooth)
-        self.play(FadeIn(tally[1]),FadeIn(tally[2],scale=1.4),Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6),run_time=.3); self.hit('stamp')
-        self.at(on('o2',5)-.05)
-        self.hit('whoosh')
-        for v,d in ((172.,.55),(24.,.7),(135.,.55)):
-            self.play(rig.p.animate.set_value(v),run_time=d,rate_func=smooth); self.hit('tick')
-        self.at(cue('o3','ninety')-.1)
-        self.play(FadeIn(tally[3]),FadeIn(tally[4],scale=1.4),Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6),run_time=.3); self.hit('stamp')
-        wont=hl(head("it won't break",104,TEAL))
-        self.at(on('o3',2)-.05)
-        self.play(swap(tally,wont,'scale'),self.delta.smile(),run_time=.36); self.hit('ding')
-        self.play(rig.p.animate.set_value(100.),run_time=.6,rate_func=smooth)
+        self.play(rig.p.animate.set_value(118.),run_time=1.6,rate_func=smooth)
+        self.at(on('o1',1)-.05)   # 'Push'
+        self.play(rig.p.animate.set_value(22.),run_time=.5,rate_func=smooth,fast=True)
+        self.play(rig.p.animate.set_value(162.),run_time=.65,rate_func=smooth,fast=True)
+        self.play(rig.p.animate.set_value(70.),run_time=.5,rate_func=smooth,fast=True)
+        # 'Still ninety. It never breaks.'
+        alw=hl(head('always',104),tex(r'90^\circ',124,TEAL))
+        self.at(cue('o2')-.05)
+        self.play(swap(h0,alw),Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6),self.delta.smile(),run_time=.6); self.reveal('chime')
+        self.play(rig.p.animate.set_value(110.),run_time=1.0,rate_func=smooth)
+        # 'But draw a triangle on a ball, and you get ninety, ninety, ninety. Two hundred seventy degrees.'  (thumbnail B)
+        G=Globe([3.1,-.75],2.75,lat=22,lon=10); G.op.set_value(0.)
+        globe=always_redraw(G.body)
+        N=sph(90,0); E0=sph(0,0); E90=sph(0,90)
+        self.at(cue('o3')-.05)
+        self.add(globe)
+        self.play(rig.cx.animate.set_value(-3.9),rig.cy.animate.set_value(-.9),rig.R.animate.set_value(1.75),FadeOut(alw),run_time=.6,rate_func=smooth)
+        self.play(G.op.animate.set_value(1.),G.lon.animate.set_value(40.),run_time=.6,rate_func=smooth)
+        tri_t=ValueTracker(0.)
+        def gtri():
+            k=tri_t.get_value(); g=VGroup()
+            for (p_,q_),f0 in zip(((N,E0),(E0,E90),(E90,N)),(0,1/3,2/3)):
+                f=np.clip((k-f0)*3,0,1)
+                if f>0: g.add(G.arc(p_,slerp(p_,q_,f),CORAL,10,n=40))
+            return g
+        gt=always_redraw(gtri); self.add(gt)
+        O3=[2.30,2.90,3.45,4.25]   # measured: ninety, ninety, ninety, two hundred seventy (s after the line start)
+        self.play(tri_t.animate.set_value(1.),G.lon.animate.set_value(45.),run_time=max(.6,cue('o3')+O3[0]-.1-self.t),rate_func=smooth)
+        marks=[always_redraw(lambda P=P,Q=Q,R=R: G.corner(P,Q,R,.22,YELLOW)) for P,Q,R in ((E0,E90,N),(E90,N,E0),(N,E0,E90))]
+        h270=hl(tex(r'90^\circ',112),tex('+',112),tex(r'90^\circ',112),tex('+',112),tex(r'90^\circ',112),tex('=',112),tex(r'270^\circ',124,CORAL),buff=.2)
+        for k in range(3):
+            self.at(cue('o3')+O3[k]-.06)
+            anims=[Create(marks[k]),FadeIn(h270[2*k],scale=1.3)]
+            if k: anims.append(FadeIn(h270[2*k-1]))
+            self.play(*anims,run_time=.45,fast=True)
+        self.at(cue('o3')+O3[3]-.06)
+        self.play(FadeIn(h270[5]),FadeIn(h270[6],scale=1.3),self.delta.surprised(),run_time=.6); self.reveal('low')
+        # 'So what is flat paper secretly doing for every rule you learned?'
+        sheet=Rectangle(width=5.6,height=4.6,stroke_color=INK,stroke_width=3,fill_color=WHITE,fill_opacity=.95).move_to([-3.9,-.9,0]).rotate(-.02)
+        shadow=sheet.copy().set_stroke(width=0).set_fill(BLACK,.07).shift(DOWN*.1+RIGHT*.08)
+        paper=VGroup(shadow,sheet).set_z_index(-2)
+        fq=hl(head('what is',96),head('flat paper',108,TEAL),head('doing?',96))
+        self.at(cue('o4')-.05)
+        self.play(FadeIn(paper,shift=UP*.4),swap(h270,fq),self.delta.arm_to(np.array([-3.9,-.9,0])),run_time=.8)
+        self.play(self.delta.arm_rest(),run_time=.6)
+        self.at(cue('o4','every rule')-.1)
+        self.play(G.lon.animate.set_value(60.),run_time=1.2,rate_func=there_and_back)
 
         # ---------------- 'And it's not alone' -> the seven-rule grid ----------------
         frames=[tile_frame(i) for i in range(7)]
         icons=[always_redraw(lambda i=i: icon(i,self.clk.get_value())) for i in range(1,7)]
         f0c=TILE_C[0]+DOWN*.17
-        self.at(cue('o4')+.02)
+        self.at(LINES['o4']['end']+.1)   # move in the pause after the question
         self.hit('whoosh')
         self.add(frames[0]); self.bring_to_front(base,legs,corner)
         self.play(rig.cx.animate.set_value(f0c[0]),rig.cy.animate.set_value(f0c[1]),rig.R.animate.set_value(.85),
-                  FadeIn(frames[0]),FadeOut(wont,shift=UP*.3),run_time=.8,rate_func=smooth)
+                  FadeIn(frames[0]),FadeOut(paper),FadeOut(static(globe,gt,*marks)),run_time=.8,rate_func=smooth)
         drv=Mobject(); drv.add_updater(lambda m: rig.p.set_value(95+55*np.sin(1.3*self.clk.get_value())));
-        self.play(rig.p.animate.set_value(95+55*np.sin(1.3*(self.clk.get_value()+.5))),run_time=.5,rate_func=smooth)
+        self.play(rig.p.animate.set_value(95+55*np.sin(1.3*(self.clk.get_value()+.4))),run_time=.4,rate_func=smooth,fast=True)
         self.add(drv)
         seven=hl(tex('7',124,TEAL),head('rules that never break',88))
-        self.at(cue('o4','seven')-.1)
-        self.play(FadeIn(seven,shift=UP*.3),LaggedStart(*[AnimationGroup(FadeIn(frames[i],scale=.7),FadeIn(icons[i-1])) for i in range(1,7)],lag_ratio=.16),run_time=1.3)
+        self.at(cue('o5','seven')-.1)
+        self.play(swap(fq,seven),LaggedStart(*[AnimationGroup(FadeIn(frames[i],scale=.7),FadeIn(icons[i-1])) for i in range(1,7)],lag_ratio=.16),run_time=1.3)
         for k in range(6): self.hit('pop',self.t-1.2+.19*k)
-        push=self.delta.get_top()+UP*.5+RIGHT*.5
-        self.at(cue('o4','push')-.1)
-        self.play(self.delta.arm_to(push),run_time=.25); self.hit('click')
-        self.play(self.delta.arm_rest(),run_time=.3)
         # 'I'll attack every one, and show you the single move that makes it unbreakable.'
-        atk=hl(head('attack',104,CORAL),head('every one',96))
+        atk=hl(head('attack',104,CORAL),head('every one',96),minor=True)
         self.at(cue('o5','attack')-.1)
         self.play(swap(seven,atk),run_time=.36); self.hit('stamp')
         self.play(LaggedStart(*[Flash(TILE_C[i]+UP*.1,color=CORAL,line_length=.35,flash_radius=1.0) for i in range(7)],lag_ratio=.18),run_time=1.1)
@@ -87,10 +103,9 @@ class Open(Chapter):
         card=VGroup(tile_frame(7,num=False),tex('?',150,CORAL).move_to(TILE_C[7]))
         card[0][0].set_fill(INK,.06)
         hid=hl(tex('+1',116,CORAL),head('hidden thing',96))
-        self.at(cue('o6','hidden')-.45)
+        self.at(cue('o6','one thing')-.45)
         self.riser(.5)
-        self.play(FadeIn(card,scale=.6),run_time=.45,rate_func=spring); self.hit('stamp')
-        self.play(swap(one,hid),run_time=.36)
+        self.play(FadeIn(card,scale=.6),swap(one,hid),run_time=.7); self.hit('stamp')
         links=VGroup(*[DashedLine(TILE_C[7],TILE_C[i],color=CORAL,stroke_width=3,dash_length=.12,stroke_opacity=.6).set_z_index(-1) for i in range(7)])
         self.at(cue('o6','all seven')-.1)
         self.play(LaggedStart(*[Create(l_) for l_ in links],lag_ratio=.08),Indicate(card[1],color=CORAL,scale_factor=1.25),run_time=.7); self.hit('swipe')
@@ -115,7 +130,7 @@ class Rule1(Chapter):
         h1=hl(head('the',90),tex(r'90^\circ',108,TEAL),head('corner',90))
         self.play(FadeIn(self.chip,shift=RIGHT*.3),FadeIn(h1,shift=UP*.3),run_time=.4); self.hit('swipe')
         self.play(rig.p.animate.set_value(108.),run_time=.95,rate_func=smooth)
-        mem=hl(head('memorize it?',100))
+        mem=hl(head('memorize it?',100),minor=True)
         self.at(cue('a1','Most')-.1)
         self.play(swap(h1,mem),run_time=.36); self.hit('swipe')
         self.at(cue('a1','I only')-.1)
@@ -177,7 +192,7 @@ class Rule1(Chapter):
         self.at(cue('a5','ninety')-.1)
         self.play(FadeIn(eq2[4],scale=1.5),run_time=.25); self.hit('stamp')
         self.at(cue('a5','corner')-.15)
-        self.play(rig.mark.animate.set_value(1.),Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6),self.delta.smile(),run_time=.5); self.hit('ding')
+        self.play(rig.mark.animate.set_value(1.),Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6),self.delta.smile(),run_time=.5); self.hit('ding'); self.reveal('chime')
         self.play(Circumscribe(eq2,color=YELLOW,buff=.15),run_time=.9)
 
         # ---------------- drag: the sum never leaves 90 ----------------
@@ -212,7 +227,7 @@ class Rule1(Chapter):
         self.hit('whoosh')
         self.play(rig.b.animate.set_value(-110.),run_time=max(.6,cue('a7','gone')-.25-self.t),rate_func=smooth)
         gone=hl(head('the',90),tex(r'90^\circ',108,CORAL),head('is gone',90))
-        self.play(swap(ends,gone),run_time=.36); self.hit('stamp')
+        self.play(swap(ends,gone),run_time=.36); self.hit('stamp'); self.reveal('low')
         strike=Line(gone[1].get_corner(DL)+DL*.1,gone[1].get_corner(UR)+UR*.1,color=INK,stroke_width=8)
         self.play(Create(strike),run_time=.2)
         self.play(rig.a.animate.set_value(235.),rig.b.animate.set_value(-55.),rig.p.animate.set_value(170.),
@@ -314,9 +329,9 @@ class Rule2(Chapter):
         self.play(FadeIn(r1,shift=UP*.2),run_time=.3); self.hit('click')
         self.at(on('b4',4)-.05)
         self.play(FadeIn(r2,shift=UP*.2),run_time=.3); self.hit('click')
-        exh=hl(head('exactly',96),head('half',116,CORAL))
+        exh=hl(head('exactly',96),head('half',116,CORAL),minor=True)
         self.at(on('b4',5)-.06)
-        self.play(swap(half,exh,'scale'),run_time=.36); self.hit('stamp')
+        self.play(swap(half,exh,'scale'),run_time=.36); self.hit('stamp'); self.reveal('chime')
         self.play(Circumscribe(rows,color=YELLOW,buff=.15),run_time=1.0)
 
         # ---------------- open the chord into a diameter ----------------
@@ -335,7 +350,7 @@ class Rule2(Chapter):
         self.at(cue('b5','diameter')-.7)
         self.riser(1.0)
         self.play(rig.a.animate.set_value(180.),rig.b.animate.set_value(0.),rig.p.animate.set_value(90.),run_time=1.1,rate_func=smooth); self.hit('ding')
-        c180=hl(head('center',92,TEAL),tex(r'180^\circ',108,TEAL))
+        c180=hl(head('center',92,TEAL),tex(r'180^\circ',108,TEAL),minor=True)
         self.at(on('b5',1)-.06)
         self.play(swap(exh,c180),run_time=.36); self.hit('stamp')
         e90=hl(head('center',92,TEAL),tex(r'180^\circ',108,TEAL),tex(r'\to',104),head('edge',92,CORAL),tex(r'90^\circ',108,CORAL))
@@ -343,7 +358,7 @@ class Rule2(Chapter):
         self.play(FadeOut(c180,run_time=.05),FadeIn(e90[:2],run_time=.05),FadeIn(e90[2:],scale=1.4),Flash(rig.P(),color=YELLOW,line_length=.3,flash_radius=.6),run_time=.3); self.remove(c180); self.hit('stamp')
         r12=hl(head('rule 1',100,TEAL),tex('=',108),head('rule 2',100,CORAL))
         self.at(on('b5',3)-.06)
-        self.play(swap(e90,r12,'scale'),self.delta.smile(),run_time=.36); self.hit('ding')
+        self.play(swap(e90,r12,'scale'),self.delta.smile(),run_time=.36); self.hit('ding'); self.reveal('chime')
         self.play(rig.p.animate.set_value(130.),run_time=1.0,rate_func=smooth)
 
         # ---------------- the other side of the chord ----------------
@@ -382,7 +397,7 @@ class Rule2(Chapter):
         self.at(on('b7',8)-.05)
         self.play(Flash(P,color=CORAL,line_length=.25,flash_radius=.55),Flash(Q,color=CORAL,line_length=.25,flash_radius=.55),run_time=.6); self.hit('click')
         self.at(on('b7',10)-.06)
-        self.play(swap(sm,opp,'scale'),run_time=.36); self.hit('stamp')
+        self.play(swap(sm,opp,'scale'),run_time=.36); self.hit('stamp'); self.reveal('chime')
 
         # ---------------- both proofs leaned on the triangle sum ----------------
         self.at(cue('b8')+.02)
@@ -489,7 +504,7 @@ class Rule3(Chapter):
         arc180=Arc(radius=1.3,start_angle=0,angle=PI,arc_center=Q,color=INK,stroke_width=5)
         sl=hl(head('straight line',96,TEAL),tex('=',104),tex(r'180^\circ',112))
         self.at(cue('c2b','straight')-.1)
-        self.play(Create(arc180),baseL.animate.set_color(TEAL),FadeOut(lv),FadeIn(sl,shift=UP*.3),run_time=.4); self.hit('ding')
+        self.play(Create(arc180),baseL.animate.set_color(TEAL),FadeOut(lv),FadeIn(sl,shift=UP*.3),run_time=.4); self.hit('ding'); self.reveal('chime')
         tru=hl(head('true',104,TEAL),tex(r'\checkmark',104,TEAL))
         self.at(cue('c2c','true')-.1)
         self.play(swap(sl,tru,'scale'),run_time=.36); self.hit('pop')
@@ -513,7 +528,7 @@ class Rule3(Chapter):
         z1=VMobject(stroke_color=TEAL,stroke_width=10).set_points_as_corners([Cp+LEFT*2.4,Cp,Ap,Ap+RIGHT*2.4])
         z2=VMobject(stroke_color=CORAL,stroke_width=10).set_points_as_corners([Cp+RIGHT*2.4,Cp,Bp,Bp+LEFT*2.4])
         ac,bc=W[0].copy(),W[1].copy()
-        tw=hl(head('a twin',100),head('up top',100,TEAL))
+        tw=hl(head('a twin',100),head('up top',100,TEAL),minor=True)
         self.at(on('c4',0)-.05)
         self.play(Create(z1),swap(pl,tw),run_time=.45); self.hit('click')
         self.play(Rotate(ac,PI,about_point=(Ap+Cp)/2),run_time=.8,rate_func=smooth); self.hit('pop')
@@ -525,13 +540,13 @@ class Rule3(Chapter):
         top=Arc(radius=1.3,start_angle=0,angle=PI,arc_center=Cp,color=INK,stroke_width=6)
         st=hl(head('one straight line',96,TEAL),tex('=',104),tex(r'180^\circ',112))
         self.at(cue('c5','one straight')-.1)
-        self.play(swap(zz,st),Create(top),par.animate.set_color(TEAL),run_time=.5); self.hit('ding')
+        self.play(swap(zz,st),Create(top),par.animate.set_color(TEAL),run_time=.5); self.hit('ding'); self.reveal('chime')
         self.at(cue('c5','One eighty')-.1)
         self.play(VGroup(W[2],ac,bc).animate.scale(1.12,about_point=Cp),rate_func=there_and_back,run_time=.5); self.hit('stamp')
 
         # ---------------- remember that line: rules 4-6 stand on it; it is the step that can fail ----------------
         glow=Line(Cp+LEFT*3.6,Cp+RIGHT*3.6,color=TEAL,stroke_width=18)
-        rem=hl(head('remember',96),head('this line',104,TEAL))
+        rem=hl(head('remember',96),head('this line',104,TEAL),minor=True)
         self.at(cue('c6')+.02)
         self.play(swap(st,rem),ShowPassingFlash(glow,time_width=.6),run_time=.8); self.hit('swipe')
         frs=VGroup(*[RoundedRectangle(width=2.5,height=1.75,corner_radius=.15,stroke_color=INK,stroke_width=3,fill_color=PAPER,fill_opacity=1).move_to([5.75,y,0]) for y in (1.55,-.45,-2.45)])
@@ -642,7 +657,7 @@ class Rule4(Chapter):
         self.hit('swipe')
         self.play(LaggedStart(*[c_.animate.shift(lat(i,j,n)-A) for c_,(i,j) in zip(copies,ups(n))],lag_ratio=.07),run_time=1.3)
         for k in range(0,15,2): self.hit('tick',self.t-1.2+.08*k)
-        fl=hl(head('flipped copies',104,GOLD))
+        fl=hl(head('flipped copies',104,GOLD),minor=True)
         self.at(cue('d4','gaps')-.1)
         self.play(swap(sc,fl),run_time=.36)
         dcop=[]
@@ -681,7 +696,7 @@ class Rule4(Chapter):
         self.play(FadeOut(es,shift=UP*.3,run_time=.14),FadeIn(res[0],scale=1.4,run_time=.25)); self.hit('stamp')
         self.at(on('d5',5)-.06)
         self.play(FadeIn(res[1:],scale=1.4),run_time=.3); self.hit('stamp')
-        self.play(Circumscribe(res,color=GOLD,buff=.15),self.delta.smile(),run_time=.8); self.hit('ding')
+        self.play(Circumscribe(res,color=GOLD,buff=.15),self.delta.smile(),run_time=.8); self.hit('ding'); self.reveal('chime')
         allt2=sorted([*copies,*[u for u,_ in dcop]],key=lambda m_: -m_.get_center()[1])
         self.play(LaggedStart(*[m_.animate(rate_func=there_and_back).set_fill(opacity=.6) for m_ in allt2],lag_ratio=.05),
                   cut.animate(rate_func=there_and_back).set_stroke(width=20),run_time=1.6)   # keep the hold alive (no static >2.5 s)
@@ -694,7 +709,7 @@ class Rule4(Chapter):
         tk8=side_ticks(m,.17)
         tiles8=VGroup(*[up_tri(i,j,m,TEAL,.45) for i,j in ups(m)],
                       *[Polygon(lat(i,j,m),lat(i,j+1,m),lat(i+1,j+1,m),stroke_color=INK,stroke_width=2,fill_color=YELLOW,fill_opacity=.5) for i,j in downs(m)])
-        smt=hl(head('smaller tiles',104,TEAL))
+        smt=hl(head('smaller tiles',104,TEAL),minor=True)
         self.at(cue('d5b','smaller')-.15)
         self.play(swap(btw,smt),FadeOut(VGroup(tiles,rungs,tk,top)),run_time=.36)
         self.play(LaggedStart(*[FadeIn(t_,scale=.5) for t_ in tiles8],lag_ratio=.012),FadeIn(tk8),run_time=1.0)
@@ -720,7 +735,7 @@ class Rule4(Chapter):
         x2=tex(r'\times 2',80,INK).next_to((B+C)/2,DOWN,buff=.15).shift(RIGHT*.4)
         self.play(FadeIn(x2,scale=1.5),run_time=.25)
         self.at(cue('d6','Keep')-.1)
-        self.play(Circumscribe(hb,color=GOLD,buff=.15),self.delta.arm_to(self.delta.get_top()+UP*.6+RIGHT*.2),run_time=.6); self.hit('ding')
+        self.play(Circumscribe(hb,color=GOLD,buff=.15),self.delta.arm_to(self.delta.get_top()+UP*.6+RIGHT*.2),run_time=.6); self.hit('ding'); self.reveal('chime')
         self.play(self.delta.arm_rest(),run_time=.25)
         self.at(self.T1-.5)
         self.play(FadeOut(VGroup(tri,left,right,tk,cut,mids,c1,c2,x2,hb)),run_time=.4)
@@ -802,7 +817,7 @@ class Rule5(Chapter):
         cp=Line(P,Q,color=YELLOW,stroke_width=15)
         perfect=hl(head('perfect',104,TEAL),head('parallelogram',104,TEAL))
         self.add(cp); self.hit('whoosh')
-        self.play(cp.animate.shift((R+S)/2-(P+Q)/2),swap(mess,perfect,'scale'),run_time=.5,rate_func=smooth); self.hit('stamp')
+        self.play(cp.animate.shift((R+S)/2-(P+Q)/2),swap(mess,perfect,'scale'),run_time=.5,rate_func=smooth); self.hit('stamp'); self.reveal('chime')
         self.play(FadeOut(cp),Flash((R+S)/2,color=YELLOW,line_length=.3,flash_radius=.6),run_time=.35)
         # 'Drag any corner. It never breaks, even when the shape caves in.'
         def go(pts,d):
@@ -817,7 +832,7 @@ class Rule5(Chapter):
         nb=hl(head('never breaks',104,TEAL))
         self.at(on('e2',3)-.06)
         self.play(swap(perfect,nb),run_time=.36); self.hit('stamp')
-        cave=hl(head('even',96),head('caved in',104,CORAL))
+        cave=hl(head('even',96),head('caved in',104,CORAL),minor=True)
         self.at(on('e2',4)-.06)
         self.play(swap(nb,cave),X[2].animate.set_value(VT(.1,1.0)[0]),Y[2].animate.set_value(VT(.1,1.0)[1]),run_time=.8,rate_func=smooth); self.hit('stamp')
         go({0:(-3.2,3.0),1:(2.8,4.0)},.9)
@@ -827,14 +842,14 @@ class Rule5(Chapter):
         go({i:VBASE[i] for i in range(4)},.7); self.hit('whoosh')
         A,B,C,D=[VT(*VBASE[i]) for i in range(4)]; P,Q,R,S=(A+B)/2,(B+C)/2,(C+D)/2,(D+A)/2
         diagAC=DashedLine(A,C,color=TEAL,stroke_width=8,dash_length=.18)
-        od=hl(head('one diagonal',104,TEAL))
+        od=hl(head('one diagonal',104,TEAL),minor=True)
         self.at(cue('e3','diagonal')-.1)
         self.play(swap(cave,od),Create(diagAC),run_time=.6); self.hit('swipe')
         t1=Polygon(A,B,C,stroke_width=0,fill_color=TEAL,fill_opacity=.18)
         self.at(cue('e3','each triangle')-.1)
         self.play(FadeIn(t1),run_time=.35); self.hit('pop')
         pq=Line(P,Q,color=TEAL,stroke_width=17)
-        pa=hl(head('parallel',104,TEAL))
+        pa=hl(head('parallel',104,TEAL),minor=True)
         self.at(cue('e3','midpoint line')-.1)
         self.play(Create(pq),run_time=.4); self.hit('click')
         self.at(cue('e3','parallel')-.1)
@@ -857,8 +872,8 @@ class Rule5(Chapter):
         tw=hl(head('opposite sides:',92),head('twins',108,TEAL))
         self.at(cue('e4','twins')-.25)
         twc=pq.copy().set_color(YELLOW)
-        self.play(swap(rf,tw),FadeOut(t2,run_time=.3),twc.animate(run_time=.55,rate_func=smooth).shift((R+S)/2-(P+Q)/2)); self.hit('stamp'); self.hit('ding')
-        ep=hl(head('equal',104,TEAL),head('and parallel',104))
+        self.play(swap(rf,tw),FadeOut(t2,run_time=.3),twc.animate(run_time=.55,rate_func=smooth).shift((R+S)/2-(P+Q)/2)); self.hit('stamp'); self.hit('ding'); self.reveal('chime')
+        ep=hl(head('equal',104,TEAL),head('and parallel',104),minor=True)
         self.at(cue('e4','Equal')-.1)
         self.play(swap(tw,ep),FadeOut(twc),run_time=.36); self.hit('stamp')
         diagBD=DashedLine(B,D,color=CORAL,stroke_width=8,dash_length=.18)
@@ -872,7 +887,7 @@ class Rule5(Chapter):
         self.play(FadeOut(tw2),run_time=.2)
 
         # ---------------- bonus: area exactly half (until the edges cross) ----------------
-        bonus=hl(head('bonus:',104,GOLD),head('area',96))
+        bonus=hl(head('bonus:',104,GOLD),head('area',96),minor=True)
         self.at(cue('e5')-.05)
         self.play(swap(ep,bonus),FadeOut(VGroup(pq,rs,qr,sp,diagAC,diagBD,r4f,r4n,*static(r4i))),fill_op.animate.set_value(1.),rop.animate.set_value(1.),run_time=.45); self.hit('stamp')
         eh=hl(head('area',96),tex('=',104),head('exactly half',104,GOLD))
@@ -948,11 +963,11 @@ class Rule6(Chapter):
         P=p.get_value(); X0=x0()
         BL=np.array([X0,Y6,0]); BR=BL+RIGHT*W6; TR=BR+np.array([P,H6,0]); TLp=BL+np.array([P,H6,0])
         para=Polygon(BL,BR,TR,TLp,stroke_color=INK,stroke_width=9,fill_color=TEAL,fill_opacity=.85)
-        sm=hl(head('smooth out the steps',100))
+        sm=hl(head('smooth out the steps',100),minor=True)
         self.at(cue('f2b')-.05)
         self.play(swap(sbh,sm),FadeOut(static(base,hgt)),run_time=.36)
         self.play(FadeIn(para),gop.animate.set_value(0.),run_time=.6); self.hit('swipe')
-        pg=hl(head('parallelogram',104,TEAL))
+        pg=hl(head('parallelogram',104,TEAL),minor=True)
         self.at(cue('f2b','parallelogram')-.1)
         self.play(swap(sm,pg),para.animate(rate_func=there_and_back).scale(1.05),run_time=.4); self.hit('pop')
         # 'Cut the triangle off this end. Slide it to the other side. It fits perfectly.'
@@ -965,7 +980,7 @@ class Rule6(Chapter):
         self.play(swap(pg,cut),Create(cutline),run_time=.45); self.hit('click')
         self.remove(para); self.add(rest,tri,cutline)
         self.play(tri.animate.shift(DOWN*.15+LEFT*.15),run_time=.25); self.hit('tear')
-        sl=hl(head('slide it',108,CORAL))
+        sl=hl(head('slide it',108,CORAL),minor=True)
         self.at(cue('f3','Slide')-.1)
         self.hit('whoosh')
         self.play(swap(cut,sl),tri.animate.shift(RIGHT*W6+UP*.15+RIGHT*.15),FadeOut(cutline),run_time=.9,rate_func=smooth); self.hit('stamp')
@@ -975,7 +990,7 @@ class Rule6(Chapter):
         self.remove(rest,tri); self.add(rect)
         rg=VGroup(*[Line([foot[0]+c*U6,Y6,0],[foot[0]+c*U6,Y6+H6,0],color=INK,stroke_width=2.5) for c in range(1,NC)],
                   *[Line([foot[0],Y6+r*U6,0],[foot[0]+W6,Y6+r*U6,0],color=INK,stroke_width=2.5) for r in range(1,NR)])
-        rc=hl(head('rectangle',108,TEAL))
+        rc=hl(head('rectangle',108,TEAL),minor=True)
         self.at(on('f4',1)-.05)
         self.play(swap(sl,rc),Create(rg),run_time=.45); self.hit('pop')
         res=hl(tex('6',124,GOLD),tex(r'\times',124),tex('4',124,CORAL),tex('=',124),tex('24',124,TEAL),buff=.25)
@@ -986,10 +1001,10 @@ class Rule6(Chapter):
         self.at(on('f4',3)-.05)
         self.play(FadeIn(res[1:3],scale=1.3),GrowFromCenter(hg2),run_time=.35); self.hit('stamp')
         self.at(on('f4',4)-.05)
-        self.play(FadeIn(res[3:],scale=1.3),self.delta.smile(),run_time=.35); self.hit('ding')
+        self.play(FadeIn(res[3:],scale=1.3),self.delta.smile(),run_time=.35); self.hit('ding'); self.reveal('chime')
         self.play(Circumscribe(res,color=YELLOW,buff=.15),run_time=.9)
         # 'The catch? Lift the top line, and the area grows. The height is the whole secret.'
-        ct=hl(head('the catch?',108,CORAL))
+        ct=hl(head('the catch?',108,CORAL),minor=True)
         self.at(cue('f5')-.03)
         p.set_value(1.6)
         hgt2=always_redraw(lambda: DoubleArrow([hx(),Y6,0],[hx(),top_y(),0],buff=0,color=CORAL,stroke_width=9,tip_length=.26))
@@ -1001,7 +1016,7 @@ class Rule6(Chapter):
         self.play(nr.animate.set_value(5),run_time=.8,rate_func=smooth)
         self.play(Succession(FadeOut(ct,shift=UP*.3,run_time=.14),FadeIn(lift[0],scale=1.3,run_time=.22))); self.hit('stamp')
         self.at(cue('f5','grows')-.1)
-        self.play(FadeIn(lift[1:],scale=1.3),run_time=.3); self.hit('stamp')
+        self.play(FadeIn(lift[1:],scale=1.3),run_time=.3); self.hit('stamp'); self.reveal('low')
         sec=hl(head('height',104,CORAL),head('is the secret',92))
         self.at(cue('f5','height')-.12)
         self.play(swap(lift,sec),nr.animate.set_value(4),run_time=.6); self.hit('click')
@@ -1070,7 +1085,7 @@ class Rule7(Chapter):
         def follow(m): px.set_value(path7(u.get_value())[0]); py.set_value(path7(u.get_value())[1])
         drv=Mobject(); drv.add_updater(follow); self.add(drv)
         self.play(u.animate.set_value(.25),run_time=max(.3,cue('g1','Measure')-.1-self.t),rate_func=linear)
-        ms=hl(head('straight to',96),head('each side',104,TEAL))
+        ms=hl(head('straight to',96),head('each side',104,TEAL),minor=True)
         self.play(pk.animate.set_value(1.),swap(eq,ms),u.animate(rate_func=linear).set_value(.32),run_time=.5); self.hit('swipe')
         self.play(u.animate.set_value(.5),bop.animate.set_value(1.),run_time=max(.4,cue('g2')-self.t),rate_func=linear); self.hit('pop')
         # 'Drag the point. Pull it toward one side, and the others grow to cover it. The total never changes.'
@@ -1082,7 +1097,7 @@ class Rule7(Chapter):
         self.play(px.animate.set_value(CX7+.2),py.animate.set_value(BY7+H7-.75),run_time=1.0,rate_func=smooth); self.hit('click')
         tot=hl(head('total',100),tex('=',108),head('height',104,TEAL))
         self.at(cue('g2','total')-.1)
-        self.play(swap(ms,tot,'scale'),Flash([BARX,BY7+H7,0],color=TEAL,line_length=.25,flash_radius=.45),run_time=.4); self.hit('ding')
+        self.play(swap(ms,tot,'scale'),Flash([BARX,BY7+H7,0],color=TEAL,line_length=.25,flash_radius=.45),run_time=.4); self.hit('ding'); self.reveal('chime')
         self.play(px.animate.set_value(CX7+1.1),py.animate.set_value(BY7+1.2),run_time=1.0,rate_func=smooth)
         self.play(px.animate.set_value(CX7-.45),py.animate.set_value(BY7+1.75),run_time=.9,rate_func=smooth)
 
@@ -1126,7 +1141,7 @@ class Rule7(Chapter):
         self.play(FadeOut(VGroup(row,cancel),shift=UP*.3,run_time=.14),FadeIn(fin,scale=1.3,run_time=.25)); self.hit('stamp')
         self.play(FadeOut(VGroup(spokes,pieces,edges,sticks)),run_time=.4)
         self.at(on('g4',6)-.05)
-        self.play(Circumscribe(bg,color=TEAL,buff=.1),run_time=.7); self.hit('ding')
+        self.play(Circumscribe(bg,color=TEAL,buff=.1),run_time=.7); self.hit('ding'); self.reveal('chime')
 
         # ---------------- step outside: it overshoots ----------------
         self.at(cue('g5')-.05)
@@ -1235,14 +1250,14 @@ class Finale(Chapter):
         self.at(on('h2',6)-.1)
         self.play(card[1].animate.stretch(0,0),run_time=.15)
         self.remove(card[1]); card[0][0].set_fill(PAPER,1)
-        self.play(FadeIn(flat,scale=1.2),FadeIn(fp,scale=1.35),run_time=.3); self.hit('stamp'); self.hit('ding',self.t+.05)
+        self.play(FadeIn(flat,scale=1.2),FadeIn(fp,scale=1.35),run_time=.3); self.hit('stamp'); self.hit('ding',self.t+.05); self.reveal('chime')
         self.play(Circumscribe(card,color=TEAL,buff=.06),run_time=.8)
 
         # ---------------- a triangle on a ball ----------------
         G=Globe([.4,-.7],3.0,lat=22,lon=-60); G.op.set_value(0.)
         globe=always_redraw(G.body)
         N=sph(90,0); E0=sph(0,0); E90=sph(0,90)
-        ball=hl(head('on a ball',110,CORAL))
+        ball=hl(head('on a ball',110,CORAL),minor=True)
         self.at(cue('h3')+.02)
         self.add(globe)
         self.play(FadeOut(VGroup(*frames,*checks,card,flat,paper,*static(*icons))),swap(fp,ball),G.op.animate.set_value(1.),
@@ -1266,7 +1281,7 @@ class Finale(Chapter):
             else: anims.append(FadeOut(ball,shift=UP*.3))
             self.play(*anims,run_time=.25); self.hit('stamp')
         self.at(on('h4',3)-.06)
-        self.play(FadeIn(h270[5]),FadeIn(h270[6],scale=1.8),run_time=.3,rate_func=spring); self.hit('stamp')
+        self.play(FadeIn(h270[5]),FadeIn(h270[6],scale=1.8),run_time=.3,rate_func=spring); self.hit('stamp'); self.reveal('low')
         self.play(self.delta.surprised(),G.lon.animate.set_value(55.),run_time=.9,rate_func=there_and_back)
 
         # ---------------- no parallel lines: the step fails ----------------
@@ -1282,7 +1297,7 @@ class Finale(Chapter):
         self.riser(1.2)
         self.play(mt.animate.set_value(1.),run_time=max(.6,cue('h5','crash')-self.t),rate_func=smooth)
         self.play(Flash(G.proj(N)[0],color=CORAL,line_length=.35,flash_radius=.5),run_time=.45); self.hit('stamp')
-        fails=hl(head('that step',96),head('fails',112,CORAL))
+        fails=hl(head('that step',96),head('fails',112,CORAL),minor=True)
         self.at(on('h5',3)-.06)
         self.play(swap(npl,fails),run_time=.36); self.hit('stamp')
         def mini(i,y):
@@ -1327,7 +1342,7 @@ class Finale(Chapter):
         fall=hl(head('they fall',104,CORAL),head('with it',96))
         self.at(cue('h6','fall with')-.12)
         x1,x2=broken(m1[0]),broken(m2[0])
-        self.play(Create(x2),Rotate(m2,-.22,about_point=m2.get_corner(DR)),swap(on3,fall),run_time=.35); self.hit('tear')
+        self.play(Create(x2),Rotate(m2,-.22,about_point=m2.get_corner(DR)),swap(on3,fall),run_time=.35); self.hit('tear'); self.reveal('low')
         self.play(Create(x1),Rotate(m1,-.22,about_point=m1.get_corner(DR)),run_time=.35); self.hit('tear')
 
         # ---------------- you can tell if your world is flat ----------------
@@ -1360,7 +1375,7 @@ class Finale(Chapter):
         self.play(FadeIn(sheet2),LaggedStart(*[AnimationGroup(FadeIn(frames2[i],scale=.85),FadeIn(icons2[i]),FadeIn(checks2[i])) for i in range(7)],FadeIn(card2,scale=.85),lag_ratio=.06),
                   FadeIn(nb[0],shift=UP*.3),run_time=.8); self.hit('whoosh')
         self.at(cue('h8','never break')-.1)
-        self.play(FadeIn(nb[1],scale=1.35),self.delta.smile(),run_time=.3); self.hit('stamp'); self.hit('ding',self.t+.05)
+        self.play(FadeIn(nb[1],scale=1.35),self.delta.smile(),run_time=.3); self.hit('stamp'); self.hit('ding',self.t+.05); self.reveal('resolve')
         self.at(cue('h8','Follow')-.1)
         self.wave(); self.wave(.6,.1)
         self.finish()
