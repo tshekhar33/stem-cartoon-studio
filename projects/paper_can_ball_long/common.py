@@ -28,6 +28,9 @@ CHIDS=[c['id'] for c in TL['chapters']]
 BOUND=[q(c['start']) for c in TL['chapters']]+[q(TL['lines'][-1]['end']+.95)]
 END=BOUND[-1]
 HY=3.62; HX=.6; FLOOR_Y=-3.95
+# LONGFORM_PLAYBOOK.md: long videos use their own tempo and sound, separate from the Shorts rules.
+PROFILE='long'
+MIN_RT=.6   # long-form: no text or object change faster than this
 
 
 def cue(lid,word=None,nth=1):
@@ -44,11 +47,29 @@ def head(s,size=90,color=INK): return MathTex(r'\text{'+s+'}',font_size=size,col
 def fit(m,w=11.5):
     if m.width>w: m.scale_to_fit_width(w)
     return m
-def hl(*parts,buff=.28,w=10.6,y=HY):
-    return fit(VGroup(*parts).arrange(RIGHT,buff=buff),w).move_to([HX,y,0])
+def hl(*parts,buff=.28,w=10.6,y=HY,minor=False):
+    """Headline. minor=True marks an echo of the narration: in long-form it never reaches the screen, the key
+    headline before it simply stays up (Mayer's redundancy principle; LONGFORM_PLAYBOOK.md rule 4)."""
+    g=fit(VGroup(*parts).arrange(RIGHT,buff=buff),w).move_to([HX,y,0]); g.minor=minor; return g
 def unit(v):
     n=np.linalg.norm(v); return v/n if n>1e-12 else v
+class Handoff(Animation):
+    """A minor headline silently takes over the key headline on screen (same look), so later swaps and fades still work."""
+    def __init__(self,old,new,**kw):
+        self.old=old; super().__init__(new,**kw)
+    def _setup_scene(self,scene):
+        super()._setup_scene(scene)
+        if self.old in scene.mobjects:
+            self.mobject.become(self.old.copy()); scene.remove(self.old); scene.add(self.mobject)
+        else:  # the key headline is already gone: stay blank
+            self.mobject.become(VGroup())
+    def interpolate_mobject(self,alpha): pass
+
+
 def swap(old,new,mode='shift'):
+    if PROFILE=='long' and getattr(new,'minor',False): return Handoff(old,new)
+    if PROFILE=='long':  # calm text change: fade out, then fade in in place (no pop, no scale burst)
+        return Succession(FadeOut(old,run_time=.28),FadeIn(new,shift=UP*.12,run_time=.42))
     kw=dict(shift=UP*.3) if mode=='shift' else dict(scale=1.35)
     return Succession(FadeOut(old,shift=UP*.3,run_time=.14),FadeIn(new,run_time=.22,**kw))
 def spring(t): return 1-np.exp(-6.5*t)*np.cos(10.5*t) if t<1 else 1.
@@ -292,7 +313,11 @@ class Chapter(Scene):
 
     @property
     def t(self): return self.renderer.time+self.T0
-    def hit(self,k,t=None): self.sfx.append((self.t if t is None else t,k))
+    def hit(self,k,t=None): self.sfx.append((self.t if t is None else t,k))   # Shorts-style hit: muted in the long profile
+    def reveal(self,k='chime',t=None): self.sfx.append((self.t if t is None else t,'R:'+k))   # a payoff: sounds in both profiles
+    def play(self,*anims,**kw):
+        if PROFILE=='long' and kw.get('run_time') is not None and kw['run_time']<MIN_RT: kw['run_time']=MIN_RT
+        super().play(*anims,**kw)
     def riser(self,d,t=None): self.sfx.append((self.t if t is None else t,f'riser:{d}'))
     def at(self,t):
         dt=t-self.t

@@ -44,6 +44,8 @@ For future supplied narration, independently check every spoken numerical result
 
 ## Shorts hook rules: Thales data lesson, 2026-10-11
 
+> **Shorts only.** Long videos follow `LONGFORM_PLAYBOOK.md` for pace, sound and on-screen text (owner decision, 2026-10-18). Shorts keep these rules; they are working.
+
 Thales scored 58% stayed-to-watch but ≈83% average viewed. The swipe happened in the first 1–2 s, not in the explanation. Every Short now follows these rules:
 
 1. **Tension in the first three spoken words.** Give the claim or contradiction first ("Three right angles." / "Five angles. Five spots."); instructions come after.
@@ -107,6 +109,8 @@ The formula of the Shorts with real data (Thales, triangle 270°):
    - Re-cut their first 3 s with impossible claims before posting, or post and watch stayed-to-watch at 48 h.
 
 ## Owner tactics for long videos (2026-10-17, from the channel owner)
+
+Pace, sound effects, music and on-screen text density for long videos are set in `LONGFORM_PLAYBOOK.md`, separate from the Shorts rules.
 
 These are hypotheses to test against Studio retention curves. The baseline is "7 Geometry Rules That Never Break".
 
