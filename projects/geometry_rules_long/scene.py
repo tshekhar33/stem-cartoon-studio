@@ -215,10 +215,10 @@ class Rule1(Chapter):
         self.at(cue('a6b','two ends')-.75)
         self.play(rig.p.animate.set_value(177.),run_time=.6,rate_func=smooth)
         ringA=Circle(radius=.42,color=CORAL,stroke_width=8).move_to(rig.A())
-        self.play(Create(ringA),FadeIn(ends,shift=UP*.3),run_time=.3); self.hit('pop')
+        self.play(Create(ringA),FadeIn(ends,shift=UP*.3),run_time=.4,fast=True); self.hit('pop')
         self.play(rig.p.animate.set_value(3.),run_time=.7,rate_func=smooth)
         ringB=Circle(radius=.42,color=CORAL,stroke_width=8).move_to(rig.B())
-        self.play(Create(ringB),run_time=.25); self.hit('pop')
+        self.play(Create(ringB),run_time=.25,fast=True); self.hit('pop')
         self.at(cue('a6b','no triangle')-.1)
         self.play(rig.p.animate.set_value(115.),FadeOut(VGroup(ringA,ringB)),run_time=.8,rate_func=smooth)
 
@@ -295,7 +295,7 @@ class Rule2(Chapter):
         self.add(odot)
         self.play(LaggedStart(*[Create(r) for r in radii],lag_ratio=.25),run_time=.6); self.hit('swipe')
         ticks=VGroup(*[tick_mark(O,X) for X in (P,A,B)])
-        self.play(FadeIn(ticks,scale=1.5),run_time=.25); self.hit('click')
+        self.play(FadeIn(ticks,scale=1.5),run_time=.25,fast=True); self.hit('click')
         shade=VGroup(Polygon(P,O,A,stroke_width=0,fill_color=TEAL,fill_opacity=.16),Polygon(P,O,B,stroke_width=0,fill_color=YELLOW,fill_opacity=.22))
         self.at(on('b3',3)-.05)
         self.play(FadeIn(shade),run_time=.35)
@@ -350,7 +350,7 @@ class Rule2(Chapter):
         self.at(cue('b5','diameter')-.7)
         self.riser(1.0)
         self.play(rig.a.animate.set_value(180.),rig.b.animate.set_value(0.),rig.p.animate.set_value(90.),run_time=1.1,rate_func=smooth); self.hit('ding')
-        c180=hl(head('center',92,TEAL),tex(r'180^\circ',108,TEAL),minor=True)
+        c180=hl(head('center',92,TEAL),tex(r'180^\circ',108,TEAL))
         self.at(on('b5',1)-.06)
         self.play(swap(exh,c180),run_time=.36); self.hit('stamp')
         e90=hl(head('center',92,TEAL),tex(r'180^\circ',108,TEAL),tex(r'\to',104),head('edge',92,CORAL),tex(r'90^\circ',108,CORAL))
@@ -383,9 +383,9 @@ class Rule2(Chapter):
         self.at(on('b7',0)-.06)
         self.play(FadeOut(o145,shift=UP*.3,run_time=.12),FadeIn(sm[0],scale=1.4,run_time=.22)); self.hit('stamp')
         self.at(on('b7',3)-.06)
-        self.play(FadeIn(sm[1]),FadeIn(sm[2],scale=1.4),run_time=.25); self.hit('stamp')
+        self.play(FadeIn(sm[1]),FadeIn(sm[2],scale=1.4),run_time=.25,fast=True); self.hit('stamp')
         self.at(cue('b7','one eighty')-.1)
-        self.play(FadeIn(sm[3]),FadeIn(sm[4],scale=1.4),run_time=.25); self.hit('stamp')
+        self.play(FadeIn(sm[3]),FadeIn(sm[4],scale=1.4),run_time=.25,fast=True); self.hit('stamp')
         lw.clear_updaters()
         Q=rig.pt(270.); P=rig.P()
         quad=Polygon(P,A,Q,B,stroke_color=YELLOW,stroke_width=12,fill_color=YELLOW,fill_opacity=.12)
@@ -479,7 +479,7 @@ class Rule3(Chapter):
         self.at(on('c2',2)+.25)
         self.play(cx.animate.set_value(-1.5),cy.animate.set_value(-2.55),bx.animate.set_value(2.4),run_time=.6,rate_func=smooth); self.hit('click')
         self.at(on('c2',2)+.85)
-        self.play(Circumscribe(lv,color=YELLOW,buff=.12),run_time=.5); self.hit('stamp')
+        self.play(Circumscribe(lv,color=YELLOW,buff=.12),run_time=.5,fast=True); self.hit('stamp')
         self.play(cx.animate.set_value(-1.2),cy.animate.set_value(1.9),bx.animate.set_value(1.8),run_time=.7,rate_func=smooth)
 
         # ---------------- tear the corners, line them up ----------------
@@ -507,7 +507,7 @@ class Rule3(Chapter):
         self.play(Create(arc180),baseL.animate.set_color(TEAL),FadeOut(lv),FadeIn(sl,shift=UP*.3),run_time=.4); self.hit('ding'); self.reveal('chime')
         tru=hl(head('true',104,TEAL),tex(r'\checkmark',104,TEAL))
         self.at(cue('c2c','true')-.1)
-        self.play(swap(sl,tru,'scale'),run_time=.36); self.hit('pop')
+        self.play(swap(sl,tru,'scale'),run_time=.45,fast=True); self.hit('pop')
         lay=hl(head('true',104,TEAL),tex(r'\checkmark',104,TEAL),head('but why?',104,CORAL),buff=.3)
         extra=lay[2]; why=VGroup(tru,extra)
         self.at(cue('c2c','Not why')-.08)
@@ -614,9 +614,9 @@ class Rule4(Chapter):
             start=Line(A,A+(C-A)*1e-3,color=INK,stroke_width=8)
             self.at(on('d2',k)-.3)
             self.add(start)
-            self.play(Transform(start,r),run_time=.3,rate_func=rush_into)
+            self.play(Transform(start,r),run_time=.3,rate_func=rush_into,fast=True)
             self.remove(start); self.add(r); rungs.add(r); self.hit('stamp')
-            self.play(Flash(r.get_start(),color=YELLOW,line_length=.22,flash_radius=.35),Flash(r.get_end(),color=YELLOW,line_length=.22,flash_radius=.35),run_time=.22)
+            self.play(Flash(r.get_start(),color=YELLOW,line_length=.22,flash_radius=.35),Flash(r.get_end(),color=YELLOW,line_length=.22,flash_radius=.35),run_time=.22,fast=True)
         nums=VGroup()
         for k in range(1,5):
             for P,col,sgn in ((B,TEAL,-1),(C,CORAL,1)):
@@ -646,12 +646,12 @@ class Rule4(Chapter):
         n=5
         self.remove(hp)
         why=hl(head("here's why",104))
-        self.play(FadeOut(sl),FadeIn(why,shift=UP*.3),run_time=.3)
+        self.play(FadeOut(sl),FadeIn(why,shift=UP*.3),run_time=.45,fast=True)
         top=up_tri(0,0,n,TEAL,.85)
         sc=hl(head('slide copies',100),head('down',100,TEAL))
         self.at(cue('d4','Slide')-.1)
         self.play(swap(why,sc),FadeIn(top,scale=1.3),run_time=.4); self.hit('pop')
-        self.play(top.animate.scale(1.25),rate_func=there_and_back,run_time=.45)
+        self.play(top.animate.scale(1.25),rate_func=there_and_back,run_time=.45,fast=True)
         copies=[top.copy().set_fill(opacity=.5) for _ in ups(n)]
         self.at(cue('d4','tiny')-.1)
         self.hit('swipe')
@@ -687,15 +687,15 @@ class Rule4(Chapter):
         l3,r3=cnt(B,TEAL,[0,1,2],-1),cnt(C,CORAL,[0,1,2],1); l2,r2=cnt(B,INK,[3,4],-1),cnt(C,INK,[3,4],1)
         self.at(on('d5',2)-.08)
         self.play(tiles.animate.set_fill(opacity=.18),rungs.animate.set_stroke(opacity=.3),Create(cut),
-                  LaggedStart(*[FadeIn(m_,scale=1.6) for m_ in (*l3,*r3)],lag_ratio=.1),run_time=.45)
+                  LaggedStart(*[FadeIn(m_,scale=1.6) for m_ in (*l3,*r3)],lag_ratio=.1),run_time=.45,fast=True)
         for k in range(3): self.hit('pop',self.t-.4+.12*k)
         self.at(on('d5',3)-.06)
-        self.play(LaggedStart(*[FadeIn(m_,scale=1.6) for m_ in (*l2,*r2)],lag_ratio=.12),run_time=.4); self.hit('click')
+        self.play(LaggedStart(*[FadeIn(m_,scale=1.6) for m_ in (*l2,*r2)],lag_ratio=.12),run_time=.4,fast=True); self.hit('click')
         res=VGroup(tex('3:2',124,TEAL),tex('=',124),tex('3:2',124,CORAL)).arrange(RIGHT,buff=.35); fit(res).move_to([HX,HY,0])
         self.at(on('d5',4)-.06)
         self.play(FadeOut(es,shift=UP*.3,run_time=.14),FadeIn(res[0],scale=1.4,run_time=.25)); self.hit('stamp')
         self.at(on('d5',5)-.06)
-        self.play(FadeIn(res[1:],scale=1.4),run_time=.3); self.hit('stamp')
+        self.play(FadeIn(res[1:],scale=1.4),run_time=.3,fast=True); self.hit('stamp')
         self.play(Circumscribe(res,color=GOLD,buff=.15),self.delta.smile(),run_time=.8); self.hit('ding'); self.reveal('chime')
         allt2=sorted([*copies,*[u for u,_ in dcop]],key=lambda m_: -m_.get_center()[1])
         self.play(LaggedStart(*[m_.animate(rate_func=there_and_back).set_fill(opacity=.6) for m_ in allt2],lag_ratio=.05),
@@ -733,7 +733,7 @@ class Rule4(Chapter):
         self.hit('whoosh')
         self.play(c1.animate.shift(B-D),c2.animate.shift(B-D+(E-D)),swap(mp,hb),run_time=.8,rate_func=smooth); self.hit('stamp')
         x2=tex(r'\times 2',80,INK).next_to((B+C)/2,DOWN,buff=.15).shift(RIGHT*.4)
-        self.play(FadeIn(x2,scale=1.5),run_time=.25)
+        self.play(FadeIn(x2,scale=1.5),run_time=.25,fast=True)
         self.at(cue('d6','Keep')-.1)
         self.play(Circumscribe(hb,color=GOLD,buff=.15),self.delta.arm_to(self.delta.get_top()+UP*.6+RIGHT*.2),run_time=.6); self.hit('ding'); self.reveal('chime')
         self.play(self.delta.arm_rest(),run_time=.25)
@@ -1231,7 +1231,7 @@ class Finale(Chapter):
             self.at(t_-.06)
             h=hl(head(txt,104,color))
             anims=[f_[0].animate.set_stroke(color if k in idx else INK,9 if k in idx else 4) for k,f_ in enumerate(frames)]
-            self.play(*anims,swap(self.cur,h),run_time=.36); self.hit('stamp'); self.cur=h
+            self.play(*anims,swap(self.cur,h),run_time=.45,fast=True); self.hit('stamp'); self.cur=h
         self.cur=used
         light((2,3,4),TEAL,'a parallel line',on('h2',2))
         light((1,3,5),CORAL,'a slide',on('h2',3))
@@ -1248,10 +1248,10 @@ class Finale(Chapter):
         self.add(paper.shift(DOWN*9))
         self.play(paper.animate.shift(UP*9),FadeIn(card,scale=.7),run_time=.5,rate_func=smooth); self.hit('whoosh')
         self.at(on('h2',6)-.1)
-        self.play(card[1].animate.stretch(0,0),run_time=.15)
+        self.play(card[1].animate.stretch(0,0),run_time=.15,fast=True)
         self.remove(card[1]); card[0][0].set_fill(PAPER,1)
         self.play(FadeIn(flat,scale=1.2),FadeIn(fp,scale=1.35),run_time=.3); self.hit('stamp'); self.hit('ding',self.t+.05); self.reveal('chime')
-        self.play(Circumscribe(card,color=TEAL,buff=.06),run_time=.8)
+        self.play(Circumscribe(card,color=TEAL,buff=.06),run_time=.6)
 
         # ---------------- a triangle on a ball ----------------
         G=Globe([.4,-.7],3.0,lat=22,lon=-60); G.op.set_value(0.)
