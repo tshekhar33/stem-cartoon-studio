@@ -59,9 +59,10 @@ class Handoff(Animation):
         self.old=old; super().__init__(new,**kw)
     def _setup_scene(self,scene):
         super()._setup_scene(scene)
-        on_screen=set(scene.get_mobject_family_members())
-        if any(m in on_screen for m in self.old.get_family()):   # also when it entered in slices (FadeIn(h[:3]), ...)
-            self.mobject.become(self.old.copy()); scene.remove(self.old); scene.add(self.mobject)
+        fam=set(self.old.get_family())
+        parts=[m for m in scene.mobjects if m is self.old or (m.submobjects and set(m.get_family()[1:])<=fam)]   # itself, or the slices it entered in
+        if parts:
+            self.mobject.become(self.old.copy()); scene.remove(*parts); scene.add(self.mobject)
         else:  # the key headline is already gone: stay blank
             self.mobject.become(VGroup())
     def interpolate_mobject(self,alpha): pass

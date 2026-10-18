@@ -58,21 +58,23 @@ Timings are v2 narration times. They are hypotheses until the Studio retention c
 - The theorem's name arrives at 3:29, after the pizza has shown it.
 
 ## 6. Payoff ladder (each payoff gets one soft tone; nothing else makes a sound)
-- 0:03 0 stretch (chime)
-- 0:06 the ball wrinkles (low tone)
-- 0:19 the straw still wraps (chime)
+- 0:04 0 stretch (chime)
+- 0:08 the ball wrinkles (low tone)
+- 0:21 the straw still wraps (chime)
 - 1:00 the cone unrolls: yes (chime)
-- 1:19 the wrinkles on the ball (low tone)
-- 1:46 the pizza tip stands straight (chime)
+- 1:16 the wrinkles on the ball (low tone)
+- 1:45 the pizza tip stands straight (chime)
 - 2:10 the can circle = 2πr exactly (chime)
 - 2:22 the ball circle is about a third short (low tone)
-- 2:32 the saddle circle is too long (low tone)
-- 2:41 "curvature" (chime)
-- 3:06 huge × 0 = 0: the straw solved (chime)
-- 3:17 three right angles on the ball (chime)
-- 3:34 no droop (chime)
+- 2:33 the saddle circle is too long (low tone)
+- 2:42 "curvature" (chime)
+- 3:08 huge × 0 = 0: the straw solved (chime)
+- 3:19 three right angles on the ball (chime)
+- 3:38 no droop (chime)
 - 4:05 Africa is 14× Greenland (chime)
 - 4:19 a ball never is (resolve)
+
+The longest gap between two tones is 0:21 → 1:00 (39 s). Paper's chapter only reminds; it has no payoff to sound.
 
 ## 7. Close
 - The last payoff lands at 4:19. The sign-off "Follow, and remember." ends at 4:21.
