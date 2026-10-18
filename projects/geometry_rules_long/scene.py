@@ -329,7 +329,7 @@ class Rule2(Chapter):
         self.play(FadeIn(r1,shift=UP*.2),run_time=.3); self.hit('click')
         self.at(on('b4',4)-.05)
         self.play(FadeIn(r2,shift=UP*.2),run_time=.3); self.hit('click')
-        exh=hl(head('exactly',96),head('half',116,CORAL),minor=True)
+        exh=hl(head('exactly',96),head('half',116,CORAL))
         self.at(on('b4',5)-.06)
         self.play(swap(half,exh,'scale'),run_time=.36); self.hit('stamp'); self.reveal('chime')
         self.play(Circumscribe(rows,color=YELLOW,buff=.15),run_time=1.0)

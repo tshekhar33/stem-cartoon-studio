@@ -2,11 +2,38 @@
 
 | | |
 |---|---|
-| Master | `../../renders/geometry_rules_long_v1_1920x1080_60fps.mp4` |
-| Format | 1920×1080, 60 fps, 3-frame motion-blur blend, 5:17 |
-| Voice | Kokoro `af_heart`, speed 1.08 (the house voice of the Euclid Shorts) |
-| Sound | Synthesized SFX + 100 BPM bed (`tools/sound_design.py`), −14 LUFS |
+| Master (v2, upload this) | `../../renders/geometry_rules_long_v2_1920x1080_60fps.mp4` |
+| Format | 1920×1080, 60 fps, 3-frame motion-blur blend, 5:51 |
+| Voice | Kokoro `af_heart`, speed 1.00, long-form pauses (`LONGFORM_PLAYBOOK.md`) |
+| Sound | Long profile: 21 soft payoff tones, a pad-only bed ducked under the voice (`tools/sound_design.py`), −14 LUFS |
 | Plan slot | SERIES_PLAN_EUCLID.md, long video (owner chose to build it before the remaining circle Shorts, 2026-10-17) |
+| v1 | `../../renders/geometry_rules_long_v1_1920x1080_60fps.mp4` (5:17) used the Shorts pace and Shorts sound. It is kept unchanged for comparison and should not be uploaded |
+
+## v2 (owner review, 2026-10-18)
+
+The owner made two calls:
+1. Long videos must not use the Shorts pace and Shorts sound effects. The long-form rules live in `LONGFORM_PLAYBOOK.md`; the Shorts rules stay unchanged.
+2. The hook question and the aha must be clear and must match every thumbnail's promise (RETENTION_PLAYBOOK.md, owner rule 7).
+
+**Hook fix.** In v1, thumbnail B ("270°?") was first paid off at 4:46. The v2 cold open shows both thumbnail promises before 0:13:
+- 0:00 the corner stays 90° wherever the point goes, under "always 90°";
+- 0:06 a triangle on a ball gets three right-angle marks, "90° + 90° + 90° = 270°";
+- 0:13 "So what is flat paper secretly doing for every rule you learned?"
+
+The finale then pays it off: "Now, back to that triangle on a ball."
+
+| Measure | v1 (Shorts pace) | v2 (long-form) |
+|---|---|---|
+| Voice | speed 1.08; 173 wpm overall; mean pause 0.56 s | speed 1.00; 159 wpm overall; 0.6 s default; 1.0 s after questions and payoffs; 1.6 s at chapter turns; 0.5 s in the hook |
+| Sound effects | 310 (58.7 per minute) on every text change, tile and move | 21 soft tones (3.6 per minute), payoffs only |
+| Music | 100 BPM pulse (kick, hats, pad) | pad only, one chord per 8 s, ducked under the voice |
+| Headline changes | about one per 3.4 s | about one per 5 s (19 narration echoes removed with `hl(..., minor=True)`) |
+| Length | 5:17 | 5:51 |
+
+The machinery is the same as in paper/can/ball v2:
+- `PROFILE='long'`, `Handoff` and `self.reveal()` in `common.py`;
+- the 0.6 s minimum, with `fast=True` for counted or word-synced beats;
+- `tools/align_onsets.py` keeps each scored word index on its word.
 
 ## Why it is built this way (data of 2026-10-17)
 
@@ -23,7 +50,7 @@
 
 **Length.** The plan estimated 7–8 min. The finished script covers all seven proofs plus the finale in 5:17, at the house voice speed with no filler. That is inside the playbook's long-video target of ≥40% average viewed at 4–6 min.
 
-## Chapters
+## Chapters (v1 times; v2 times are in PACKAGING.md)
 
 | Start | Chapter | One move | Honest limit / bridge |
 |---|---|---|---|
@@ -41,14 +68,15 @@
 
 ```bash
 cd projects/geometry_rules_long
-python tools/make_narration.py --model kokoro-v1.0.onnx --voices voices-v1.0.bin --voice af_heart --speed 1.08
-python tools/word_onsets.py o1 o2 o3 o4 a3 a4 a5 b1 b3 b4 b5 b7 c2 c2b c4 d2 d5 e2 f1 f4 g4 h2 h4 h5
+python tools/make_narration.py --model kokoro-v1.0.onnx --voices voices-v1.0.bin --voice af_heart --speed 1.00
+python tools/word_onsets.py o1 o2 o3 o4 o5 o6 a3 a4 a5 b1 b3 b4 b5 b7 c2 c2b c4 d2 d5 e2 f1 f4 g4 h2 h4 h5
+python tools/align_onsets.py   # keep each scored word index on its word
 tools/build.sh proof     # 960x540@30, every chapter, padded to exact spans, concatenated
 tools/build.sh master    # 1920x1080@60 (writes audio/sfx_<chapter>.json)
 python tools/sound_design.py && python tools/make_captions.py
 ffmpeg -i $WORK/video.mp4 -i audio/mix_premaster.wav -map 0:v -map 1:a -c:v copy \
-  -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
-  ../../renders/geometry_rules_long_v1_1920x1080_60fps.mp4
+  -af "loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.66:attack=2:release=40:level=false" -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
+  ../../renders/geometry_rules_long_v2_1920x1080_60fps.mp4
 manim -s -r 1280,720 thumbs.py ThumbA   # also ThumbB, ThumbC
 ```
 
@@ -59,7 +87,7 @@ manim -s -r 1280,720 thumbs.py ThumbA   # also ThumbB, ThumbC
 - **Live waits.** A dt-based clock updater keeps every wait live. This avoids the frozen-frame bug from the same-area Short and drives the tile icons.
 - **Separate media directories.** Each chapter renders into its own media dir; a shared LaTeX cache raced under parallel renders.
 
-## QA (upload master, 2026-10-17)
+## QA (v1 master, 2026-10-17, archived)
 
 | Check | Result |
 |---|---|
