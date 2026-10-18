@@ -1,4 +1,6 @@
-# Upload package (upload `renders/paper_can_ball_long_v1_1920x1080_60fps.mp4`)
+# Upload package (upload `renders/paper_can_ball_long_v2_1920x1080_60fps.mp4`)
+
+v2 replaces v1. It uses the long-form pace and sound of `LONGFORM_PLAYBOOK.md`; v1 used the Shorts pace and is kept only for comparison.
 
 ## Title
 **Why Paper Can Wrap a Can—but Not a Ball** (39 characters; the owner's title)
@@ -23,13 +25,13 @@ Title, thumbnail and hook ask one question (owner tactic 2):
 A can is just a rolled-up rectangle: unroll the label and not one square stretches. So why can't the same paper wrap a ball? It isn't because a ball is more curved; a straw curves far more and paper wraps it fine. It comes down to one number you can measure with a string, and it explains why a pizza slice stops drooping when you curl it, and why every flat map of the Earth is wrong.
 
 0:00 Why can't paper wrap a ball?
-0:28 Paper's one rule: bend, never stretch
-1:00 Paper on a ball: wrinkles and gaps
-1:27 Quick detour: the pizza trick
-1:43 The string test: 2πr, or not?
-2:18 The one number: curvature
-2:57 The pizza, explained (Gauss's remarkable theorem)
-3:22 Why every flat map is wrong
+0:33 Paper's one rule: bend, never stretch
+1:08 Paper on a ball: wrinkles and gaps
+1:38 Quick detour: the pizza trick
+1:56 The string test: 2πr, or not?
+2:36 The one number: curvature
+3:20 The pizza, explained (Gauss's remarkable theorem)
+3:48 Why every flat map is wrong
 
 #math
 
@@ -41,6 +43,6 @@ paper on a ball, why paper wrinkles on a sphere, gaussian curvature, theorema eg
 - **Captions:** upload `captions.srt` (English, 47 cues, numerals match the screen).
 - **End screen:** the triangle 270° Short (the same curvature, seen in angles) and the Thales Short.
 - **Cards:**
-  - 2:52 → triangle 270° Short ("more than one eighty")
-  - 3:30 → 7 Geometry Rules long video (rules that need flat paper)
+  - 3:14 → triangle 270° Short ("more than one eighty")
+  - 3:55 → 7 Geometry Rules long video (rules that need flat paper)
 - **Pinned comment:** "What else gets stiff when you curve it across? (Mine: a tape measure.) Next up: opposite corners of a circle quadrilateral that always add to 180°."

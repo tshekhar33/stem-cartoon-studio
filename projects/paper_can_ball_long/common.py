@@ -59,7 +59,8 @@ class Handoff(Animation):
         self.old=old; super().__init__(new,**kw)
     def _setup_scene(self,scene):
         super()._setup_scene(scene)
-        if self.old in scene.mobjects:
+        on_screen=set(scene.get_mobject_family_members())
+        if any(m in on_screen for m in self.old.get_family()):   # also when it entered in slices (FadeIn(h[:3]), ...)
             self.mobject.become(self.old.copy()); scene.remove(self.old); scene.add(self.mobject)
         else:  # the key headline is already gone: stay blank
             self.mobject.become(VGroup())
@@ -315,8 +316,12 @@ class Chapter(Scene):
     def t(self): return self.renderer.time+self.T0
     def hit(self,k,t=None): self.sfx.append((self.t if t is None else t,k))   # Shorts-style hit: muted in the long profile
     def reveal(self,k='chime',t=None): self.sfx.append((self.t if t is None else t,'R:'+k))   # a payoff: sounds in both profiles
-    def play(self,*anims,**kw):
-        if PROFILE=='long' and kw.get('run_time') is not None and kw['run_time']<MIN_RT: kw['run_time']=MIN_RT
+    def play(self,*anims,fast=False,**kw):
+        if PROFILE=='long':
+            if anims and all(isinstance(a,Handoff) for a in anims): kw['run_time']=1/MFPS   # nothing changes on screen
+            elif not fast and kw.get('run_time') is not None and kw['run_time']<MIN_RT: kw['run_time']=MIN_RT
+            rt=kw.get('run_time')
+            if rt is not None and self.t+rt>self.T1-1e-3: kw['run_time']=max(1/MFPS,self.T1-self.t)   # never run past the chapter end
         super().play(*anims,**kw)
     def riser(self,d,t=None): self.sfx.append((self.t if t is None else t,f'riser:{d}'))
     def at(self,t):

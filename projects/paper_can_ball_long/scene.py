@@ -178,7 +178,7 @@ class Paper(Chapter):
         self.play(swap(rule2,sq),pr.gop.animate.set_value(1.),run_time=.5); self.hit('swipe')
         for k,(trk,val) in enumerate(((pr.k,.55),(pr.k,0.),(pr.fa,1.1))):
             self.at(on('s1b',k+1)-.08)
-            self.play(trk.animate.set_value(val),run_time=.45,rate_func=smooth); self.hit('whoosh' if k<2 else 'click')
+            self.play(trk.animate.set_value(val),run_time=.45,rate_func=smooth,fast=True); self.hit('whoosh' if k<2 else 'click')
         keep=hl(head('every square',96),head('stays a square',104,CORAL))
         self.at(on('s1b',4)-.06)
         self.play(swap(sq,keep,'scale'),pr.fa.animate.set_value(0.),run_time=.5); self.hit('stamp')
@@ -227,7 +227,7 @@ class Paper(Chapter):
         self.play(self.delta.arm_to(self.delta.get_top()+UP*.6+RIGHT*.4),run_time=.3)
         # 'Yes. A party hat unrolls into a flat fan. Curved around, straight down the side, just like the can.'
         yes=hl(head('yes',110,TEAL),tex(r'\checkmark',110,TEAL))
-        self.at(cue('s1f')-.05)
+        self.at(cue('s1f')-.3)
         self.play(swap(gq,yes,'scale'),self.delta.arm_rest(),self.delta.smile(),run_time=.36); self.hit('stamp'); self.reveal('chime')
         fan=hl(head('unrolls into',92),head('a flat fan',104,GOLD),minor=True)
         self.at(cue('s1f','party hat')-.1)
@@ -741,7 +741,7 @@ class Number(Chapter):
         objs=[mini_paper((xs[0],Y),KM),mini_can((xs[1],Y-.1),KM),mini_ball((xs[2],Y),KM),mini_saddle((xs[3],Y-.1),KM)]
         badges=[tex(s_,110,c_).move_to([x,Y-2.0,0]) for s_,c_,x in (('0',TEAL,xs[0]),('0',TEAL,xs[1]),('+',CORAL,xs[2]),('-',GOLD,xs[3]))]
         names=[head(n_,56).move_to([x,Y+1.7,0]) for n_,x in zip(('paper','can','ball','chip'),xs)]
-        self.at(on('n2',0)-.35)
+        self.at(on('n2',0)-.75)
         self.play(card.animate.scale(1/1.7).move_to([6.35,2.2,0]),FadeOut(bs),FadeOut(cv,shift=UP*.3),run_time=.3)
         for k,t_ in enumerate((on('n2',0),on('n2',1),cue('n2','Ball'),cue('n2','Chip'))):
             self.at(t_-.06)
