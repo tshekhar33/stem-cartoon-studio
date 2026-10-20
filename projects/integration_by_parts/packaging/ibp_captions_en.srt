@@ -1,0 +1,545 @@
+1
+00:00:00,000 --> 00:00:03,400
+This red area sits under the curve log x.
+
+2
+00:00:03,400 --> 00:00:06,900
+You can find it exactly,
+without ever integrating log x.
+
+3
+00:00:06,920 --> 00:00:08,990
+All you need is one rectangle.
+
+4
+00:00:09,030 --> 00:00:09,910
+Quick test.
+
+5
+00:00:09,960 --> 00:00:15,150
+From one to e, is the red area about
+a half, about one, or about two?
+
+6
+00:00:15,230 --> 00:00:16,250
+Lock in a guess.
+
+7
+00:00:17,610 --> 00:00:19,040
+Exactly one.
+
+8
+00:00:19,040 --> 00:00:20,970
+The whole rectangle is e.
+
+9
+00:00:21,020 --> 00:00:23,820
+The grey part beside the
+curve is e minus one.
+
+10
+00:00:23,820 --> 00:00:25,830
+Take it away, and one is left.
+
+11
+00:00:25,890 --> 00:00:28,840
+That rectangle trick is
+integration by parts.
+
+12
+00:00:28,850 --> 00:00:31,750
+The formula every calculus
+student memorises, minus
+
+13
+00:00:31,750 --> 00:00:34,320
+sign and all, just describes this picture.
+
+14
+00:00:34,390 --> 00:00:37,550
+By the end, you'll see where that
+minus sign comes from, how to pick
+
+15
+00:00:37,550 --> 00:00:41,560
+u without memorising a rule,
+and why the D-I table works.
+
+16
+00:00:41,560 --> 00:00:44,810
+And there's one integral that keeps
+coming back to where it started.
+
+17
+00:00:44,810 --> 00:00:46,610
+The picture solves that one too.
+
+18
+00:00:46,710 --> 00:00:48,860
+So where does the rectangle come from?
+
+19
+00:00:48,990 --> 00:00:50,290
+Start with a small one.
+
+20
+00:00:50,290 --> 00:00:54,540
+One side is u, the other is
+v, so its area is u times v.
+
+21
+00:00:54,730 --> 00:00:57,180
+Now let both sides grow, just a little.
+
+22
+00:00:57,180 --> 00:00:58,330
+Don't watch the sides.
+
+23
+00:00:58,330 --> 00:00:59,910
+Watch the new area.
+
+24
+00:00:59,910 --> 00:01:01,730
+It comes in three pieces.
+
+25
+00:01:01,790 --> 00:01:03,330
+A thin strip up the side:
+
+26
+00:01:03,330 --> 00:01:05,400
+u times a tiny bit of v.
+
+27
+00:01:05,400 --> 00:01:07,220
+We write that u d v.
+
+28
+00:01:07,290 --> 00:01:08,850
+A thin strip along the top:
+
+29
+00:01:08,850 --> 00:01:11,840
+v times a tiny bit of u, v d u.
+
+30
+00:01:11,860 --> 00:01:13,270
+And a little corner.
+
+31
+00:01:13,270 --> 00:01:16,460
+Grow each side by a tenth,
+and the corner is a hundredth.
+
+32
+00:01:16,460 --> 00:01:19,040
+Grow by a hundredth, and
+it's a ten-thousandth.
+
+33
+00:01:19,040 --> 00:01:20,450
+The corner vanishes.
+
+34
+00:01:20,450 --> 00:01:22,100
+Only the strips survive.
+
+35
+00:01:22,140 --> 00:01:24,590
+That's the product rule, in one picture.
+
+36
+00:01:24,720 --> 00:01:28,000
+Now keep growing it, all
+the way to a big rectangle.
+
+37
+00:01:28,050 --> 00:01:30,640
+Every step adds one strip of each kind.
+
+38
+00:01:30,650 --> 00:01:34,310
+Add them all up, and they fill the
+big rectangle minus the small one.
+
+39
+00:01:34,310 --> 00:01:38,310
+So the integral of u d v,
+plus the integral of v d u,
+
+40
+00:01:38,310 --> 00:01:41,690
+equals u v at the end,
+minus u v at the start.
+
+41
+00:01:41,690 --> 00:01:43,590
+But you never want both strips.
+
+42
+00:01:43,590 --> 00:01:44,610
+You want one.
+
+43
+00:01:44,610 --> 00:01:46,410
+So move the other across.
+
+44
+00:01:46,410 --> 00:01:51,290
+The integral of u d v equals u
+v, minus the integral of v d u.
+
+45
+00:01:51,290 --> 00:01:52,360
+There's the formula.
+
+46
+00:01:52,370 --> 00:01:53,950
+And there's the minus sign.
+
+47
+00:01:53,950 --> 00:01:54,430
+It means:
+
+48
+00:01:54,430 --> 00:01:56,390
+take away the other area.
+
+49
+00:01:56,410 --> 00:01:58,680
+Brook Taylor, the man
+behind Taylor series,
+
+50
+00:01:58,680 --> 00:02:01,010
+published this in seventeen fifteen.
+
+51
+00:02:01,110 --> 00:02:02,850
+Here's the whole thing at once.
+
+52
+00:02:02,850 --> 00:02:06,290
+Trace a curve, with v along
+the bottom and u up the side.
+
+53
+00:02:06,290 --> 00:02:08,940
+The u d v strips stack under the curve.
+
+54
+00:02:08,940 --> 00:02:11,180
+The v d u strips stack beside it.
+
+55
+00:02:11,180 --> 00:02:14,880
+Together, they fill the gap between
+the big rectangle and the small one.
+
+56
+00:02:14,880 --> 00:02:15,970
+Exactly.
+
+57
+00:02:16,550 --> 00:02:18,900
+It still works when u or v shrinks.
+
+58
+00:02:18,900 --> 00:02:20,750
+Those strips just count as negative.
+
+59
+00:02:20,870 --> 00:02:23,320
+Now watch it crack the opening question.
+
+60
+00:02:23,320 --> 00:02:26,190
+Let u be log x, and v be x.
+
+61
+00:02:26,190 --> 00:02:28,930
+The red area is the integral of u d v.
+
+62
+00:02:28,930 --> 00:02:30,940
+The grey area is v d u:
+
+63
+00:02:30,940 --> 00:02:33,240
+x times one over x, d x.
+
+64
+00:02:33,240 --> 00:02:36,990
+The x's cancel, so the grey
+area is just the change in x.
+
+65
+00:02:36,990 --> 00:02:39,530
+From one to e, that's e minus one.
+
+66
+00:02:39,560 --> 00:02:40,910
+Rectangle, e.
+
+67
+00:02:40,910 --> 00:02:42,990
+Minus grey, e minus one.
+
+68
+00:02:42,990 --> 00:02:44,200
+Red, one.
+
+69
+00:02:44,200 --> 00:02:46,950
+And for any range, the
+same picture says the
+
+70
+00:02:46,950 --> 00:02:50,870
+integral of log x is x log x minus x.
+
+71
+00:02:51,000 --> 00:02:54,730
+The answer everyone memorises,
+read straight off a rectangle.
+
+72
+00:02:54,830 --> 00:02:55,870
+Second bet.
+
+73
+00:02:55,960 --> 00:02:59,730
+The integral of x times e
+to the x, from zero to one.
+
+74
+00:02:59,820 --> 00:03:02,210
+Same answer as log x, or different?
+
+75
+00:03:02,330 --> 00:03:03,040
+Guess.
+
+76
+00:03:04,150 --> 00:03:06,000
+Also exactly one.
+
+77
+00:03:06,120 --> 00:03:09,240
+Let u be x, and v be e to the x.
+
+78
+00:03:09,280 --> 00:03:13,210
+The curve e to the x is log x,
+mirrored across the diagonal.
+
+79
+00:03:13,240 --> 00:03:16,530
+So the region we want is
+the log x region, flipped.
+
+80
+00:03:16,550 --> 00:03:17,450
+Same shape.
+
+81
+00:03:17,450 --> 00:03:18,470
+Same area.
+
+82
+00:03:18,630 --> 00:03:21,310
+But that only worked
+because I picked u well.
+
+83
+00:03:21,380 --> 00:03:23,720
+Every use of this formula is a trade.
+
+84
+00:03:23,780 --> 00:03:26,320
+You give up the area you
+want for the other one.
+
+85
+00:03:26,380 --> 00:03:28,950
+A good trade makes the new area easier.
+
+86
+00:03:28,960 --> 00:03:30,840
+A bad trade makes it worse.
+
+87
+00:03:30,940 --> 00:03:34,260
+Try u equals e to the x
+instead, and the trade hands
+
+88
+00:03:34,260 --> 00:03:37,180
+you x squared over two, times e to the x.
+
+89
+00:03:37,220 --> 00:03:38,850
+Harder than where you started.
+
+90
+00:03:38,940 --> 00:03:40,830
+So pick a u that gets simpler when you
+
+91
+00:03:40,830 --> 00:03:43,860
+differentiate it, like
+x, which becomes one.
+
+92
+00:03:43,920 --> 00:03:49,210
+And pick a d v you can integrate, like
+e to the x, which stays e to the x.
+
+93
+00:03:49,290 --> 00:03:52,450
+The rule of thumb called
+LIATE is a shortcut for this.
+
+94
+00:03:52,520 --> 00:03:57,140
+When it fails, and sometimes it
+does, ask the trade question instead.
+
+95
+00:03:57,270 --> 00:03:59,530
+Sometimes one trade isn't enough.
+
+96
+00:03:59,590 --> 00:04:02,040
+Take x squared times e to the x.
+
+97
+00:04:02,070 --> 00:04:05,000
+Trade once, and x squared becomes two x.
+
+98
+00:04:05,050 --> 00:04:08,800
+Trade again, and two x becomes
+just two, which is easy.
+
+99
+00:04:08,890 --> 00:04:11,990
+Each trade drops the power
+of x by one, and each
+
+100
+00:04:11,990 --> 00:04:14,710
+carries a minus sign,
+so the signs alternate:
+
+101
+00:04:14,710 --> 00:04:16,760
+plus, minus, plus.
+
+102
+00:04:16,850 --> 00:04:22,100
+The answer is x squared, minus two
+x, plus two, all times e to the x.
+
+103
+00:04:22,180 --> 00:04:24,400
+Put the derivatives in one
+column and the integrals
+
+104
+00:04:24,400 --> 00:04:26,980
+in the other, and that's the D-I table.
+
+105
+00:04:27,020 --> 00:04:27,860
+Not a trick.
+
+106
+00:04:27,860 --> 00:04:30,230
+The same trade, again and again.
+
+107
+00:04:30,390 --> 00:04:31,860
+Now the one that comes back.
+
+108
+00:04:31,900 --> 00:04:34,350
+Take e to the x times sine x.
+
+109
+00:04:34,380 --> 00:04:36,940
+Trade once, and sine becomes cosine.
+
+110
+00:04:36,950 --> 00:04:39,970
+Trade again, and cosine
+becomes minus sine.
+
+111
+00:04:40,000 --> 00:04:43,570
+And the integral you started with
+is back, with a minus sign in front.
+
+112
+00:04:43,670 --> 00:04:45,580
+It looks like going in circles.
+
+113
+00:04:45,580 --> 00:04:47,350
+It's actually the answer.
+
+114
+00:04:47,470 --> 00:04:49,090
+Call the integral I.
+
+115
+00:04:49,150 --> 00:04:55,150
+Then I equals e to the x sine x,
+minus e to the x cosine x, minus I.
+
+116
+00:04:55,430 --> 00:04:56,930
+Move I across.
+
+117
+00:04:57,000 --> 00:05:01,350
+Two I equals e to the x,
+times sine x minus cosine x.
+
+118
+00:05:01,370 --> 00:05:02,550
+Divide by two.
+
+119
+00:05:02,550 --> 00:05:03,450
+Solved.
+
+120
+00:05:04,130 --> 00:05:07,230
+The first time I saw that, I
+thought the textbook had cheated.
+
+121
+00:05:07,300 --> 00:05:08,130
+It hadn't.
+
+122
+00:05:08,130 --> 00:05:10,500
+It just treated the
+integral as an unknown.
+
+123
+00:05:10,590 --> 00:05:14,450
+The product rule, run backwards,
+gave us integration by parts.
+
+124
+00:05:14,530 --> 00:05:17,450
+Run the chain rule backwards,
+and you get substitution.
+
+125
+00:05:17,540 --> 00:05:18,580
+That's the next picture.
+

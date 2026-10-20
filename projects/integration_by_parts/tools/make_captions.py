@@ -67,7 +67,8 @@ def main(src, out):
         for n, c in enumerate(cues, 1):
             end = c[-1]["e"]
             if n < len(cues):
-                end = min(end + 0.3, cues[n][0]["s"])   # linger a little, never overlap
+                # linger a little, never overlap the next cue or pass the cue length limit
+                end = min(end + 0.3, cues[n][0]["s"], max(end, c[0]["s"] + MAX_DUR))
             f.write(f"{n}\n{ts(c[0]['s'])} --> {ts(end)}\n{two_lines(' '.join(x['w'] for x in c))}\n\n")
     print(f"{len(cues)} cues -> {out}")
 
