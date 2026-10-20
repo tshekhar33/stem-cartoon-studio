@@ -203,7 +203,7 @@ def row_label(s, color, y):
     return txt(s, 26, color).move_to([0, y, 0]).align_to([0.75, 0, 0], LEFT)
 
 
-EQ_X = 1.9      # where the equations in the S07 lane start
+EQ_X = 1.75     # where the equations in the S07 lane start
 
 
 class S07Log(Film):
@@ -221,13 +221,13 @@ class S07Log(Film):
         # red = the integral of u dv
         y1, y2, y3 = 1.25, 0.2, -0.75
         rl = row_label("red", RED_TXT, y1)
-        re_ = tex(r"= \int u\,dv", size=42).move_to([0, y1, 0]).align_to([EQ_X, 0, 0], LEFT)
+        re_ = tex(r"= \int u\,dv", size=40).move_to([0, y1, 0]).align_to([EQ_X, 0, 0], LEFT)
         self.go(w("red area", after=146.0), FadeIn(rl), FillPulse(W.red), rt=0.4)
         self.go(w("integral of u d v", after=147.0), FadeIn(re_), rt=0.4)
 
         # grey = the integral of v du = the integral of x * (1/x) dx
         gl = row_label("grey", GREY_TXT, y2)
-        ge = tex(r"= \int v\,du", r"= \int", "x", r"\cdot", r"\frac{1}{x}", r"\,dx", size=42)
+        ge = tex(r"= \int v\,du", r"= \int", "x", r"\cdot", r"\frac{1}{x}", r"\,dx", size=40)
         ge.move_to([0, y2, 0]).align_to([EQ_X, 0, 0], LEFT)
         self.go(w("grey area", after=148.5), FadeIn(gl), FadeIn(W.grey), self.pose_anim(point=W.grey_c), rt=0.5)
         self.go(w("v d u:"), FadeIn(ge[0]), rt=0.35)
@@ -236,18 +236,18 @@ class S07Log(Film):
         self.go(w("d x.", after=152.0), FadeIn(ge[5]), rt=0.3)
         s1, s2 = strike(ge[2], color=CORNER), strike(ge[4], color=CORNER)
         self.go(w("cancel,"), Create(s1), Create(s2), rt=0.35)
-        g2 = tex(r"= \int_1^e dx", size=42).next_to(ge[0], RIGHT, 0.18)
+        g2 = tex(r"= \int_1^e dx", size=40).next_to(ge[0], RIGHT, 0.18)
         bar = Line(LOG.p(1, 0), LOG.p(E, 0), color=V_COL, stroke_width=10).set_z_index(5)
         barlab = txt("change in x", 22, V_COL).next_to(bar, DOWN, 0.62)
         self.go(w("change in x"), ReplacementTransform(VGroup(*ge[1:], s1, s2), g2), Create(bar), FadeIn(barlab),
                 rt=0.5)
         self.go(w("one to e,"), pulse(W.t1.label, 1.35), pulse(W.te.label, 1.35), rt=0.4)
-        g3 = tex(r"= e - 1", size=42).next_to(g2, RIGHT, 0.18)
+        g3 = tex(r"= e - 1", size=40).next_to(g2, RIGHT, 0.18)
         self.go(w("e minus one.", after=158.0), FadeIn(g3), rt=0.4)
 
         # red = e - (e - 1) = 1
         rl3 = row_label("red", RED_TXT, y3)
-        r3 = tex("=", "e", "-", "(e - 1)", "=", "1", size=42).move_to([0, y3, 0]).align_to([EQ_X, 0, 0], LEFT)
+        r3 = tex("=", "e", "-", "(e - 1)", "=", "1", size=40).move_to([0, y3, 0]).align_to([EQ_X, 0, 0], LEFT)
         ck = check_mark(r3.get_right() + RIGHT * 0.45)
         self.go(w("Rectangle,"), FadeIn(rl3), StrokePulse(W.big), self.pose_anim(point=W.big.get_right()), rt=0.5)
         self.go(w("e.", after=160.0), FadeIn(r3[0]), FadeIn(r3[1]), rt=0.3)

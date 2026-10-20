@@ -5,12 +5,13 @@ recording (voice "Liam") of `script_v2.txt`. It is drawn in the radians film's s
 the owner's request, with the studio's guide Delta. Every animation cue is an absolute time
 taken from the word-level alignment of that recording.
 
-**Status, 2026-10-20:** the 480p proof is rendered and has passed the automated checks and a
-still-by-still visual review. It is waiting for the owner's review. The 1080p upload master has
-not been rendered, and nothing has been published.
+**Status, 2026-10-20:** the owner approved the 480p proof, and the 1080p upload master and English
+captions are rendered and checked. Nothing has been published.
 
 | Item | Where |
 |---|---|
+| Master (1080p30, H.264 + AAC) | `/mnt/project-files/integration_by_parts/renders/ibp_master_v1_1080p.mp4`, video stream MD5 `9bb3b9fe4d1deaae63147cfccacfe2a4` (see `proof/QA-REPORT-v1.md`) |
+| Captions (English, 125 cues) | `packaging/ibp_captions_en.srt`, copy beside the master |
 | Proof (480p30, H.264 + AAC) | `/mnt/project-files/integration_by_parts/renders/ibp_preview_v1_480p.mp4`, SHA-256 `20c3595eacc2ddf23b46d7f243ac52d7099b6af52b16e6363c99a50351aeeb6c` (render outputs are not committed) |
 | Script (4,741 characters, 18 paragraphs) | `script_v2.txt` |
 | Voiceover as delivered | `public/audio/voiceover_elevenlabs_liam_v1.mp3` (315.951 s, mono 44.1 kHz, MD5 `d00e40e746f8d2ebf68f26b3ae99202f`) |
@@ -86,15 +87,12 @@ film times straight from the chapter clips.
 | 7 Resolved keyframes | Not done | layouts were checked on rendered stills, not drawn first |
 | 8 Implementation | Pass | all 12 chapters render with exact frame counts and zero cue overruns |
 | 9 Proof QA | Pass, items open | `proof/QA-REPORT-v1.md`. Open: audience comprehension is unverified; three holds of 2.6–3.0 s |
-| 10 Master | Not started | waits for the owner's approval of the proof |
+| 10 Master | Pass | `proof/QA-REPORT-v1.md` (master section); one layout change from the proof, recorded there |
 | 11 Postmortem | Not started | after publication |
 
-## Known limits of this proof
+## Known limits
 
-- 480p only. Thin strokes and small labels (the D-I table's down arrows, the 24-strip stacks)
-  should be checked again at 1080p.
 - Delta walks the loop in S11 radians-style, feet on the rim, so he is upside down on its lower
   half.
-- No captions file yet; it belongs to the master step (`tools/make_captions.py`).
 - The end-screen tail (5:18.8–5:30.7) shows only Delta waving at the lower left, leaving room for
   YouTube end-screen elements.
