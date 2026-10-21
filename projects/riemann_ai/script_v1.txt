@@ -1,0 +1,47 @@
+Up to one million, there are seventy-eight thousand, four hundred and ninety-eight prime numbers. As a teenager, Gauss guessed a formula for that count. So how far off is his guess at a million? About a thousand, about a hundred, or about ten? Lock it in.
+
+About a hundred and thirty. Out of seventy-eight thousand.
+
+So was that luck, or a pattern? It's a pattern. And this month, an AI narrowed down where that pattern can hide.
+
+By the end, you'll see why the primes need waves to explain them, and the wall an AI just built inside the strip those waves come from.
+
+Start with a sum Euler loved. One, plus one over two squared, plus one over three squared, and on forever. Ten terms give one point five five. A thousand give one point six four four. It settles on pi squared over six.
+
+Then Euler found something stranger. Swap the squares for any power s above one, and the same sum can be rebuilt from primes alone. One factor for two, one for three, one for five, one for every prime. Multiply them out, and every whole number appears exactly once. This is the zeta function, and it's made of primes.
+
+But primes jump, and this sum is smooth. How can something smooth see something that jumpy?
+
+Don't watch the primes. Watch the waves. Let s be a complex number, with imaginary part t. Then each term splits in two: a size and a turn. The real part of s sets the size. The imaginary part spins it, by t times the log of n, in radians. It's the same idea that makes i to the i a real number. Every term becomes a spinning arrow.
+
+Lay the arrows head to tail. Inside the strip the plain sum never settles, so we use its alternating version, which has the same zeros there. Now set s to one half, plus about fourteen point one three i. The arrows swing out, loop back, and curl in, to exactly zero.
+
+That's the first zero. The next ones sit at twenty-one point zero two, and twenty-five point zero one.
+
+So where are the rest? Scattered across the plane, or lined up? Make a guess.
+
+Lined up. Every zero ever found sits on one line, where the real part is exactly one half. Computers have checked more than twelve trillion of them.
+
+But what if one is off the line?
+
+Here's why that matters. Each zero adds one wave to Gauss's curve. Add ten waves, and the curve starts to wobble. Add a hundred, and it snaps into steps, right at two, three, five, seven, eleven. The zeros know where every prime is.
+
+And a zero's real part sets how fast its wave can grow. On the one-half line, waves grow like the square root of x. At a million, that's a thousand, and the real error of a hundred and thirty fits under it. But a single zero at zero point nine would let the error grow like x to the zero point nine. At a million, that's over two hundred and fifty thousand.
+
+So how far off the line could a zero be?
+
+Riemann proved they all live in a strip, between real part zero and real part one. In eighteen ninety-six, two mathematicians ruled out the edges themselves, and that gave us the prime number theorem. For a hundred and thirty years after that, nobody could push a straight wall in from either edge.
+
+Then, this month, OpenAI released seven hundred and twenty-two machine-written papers. Two of them do exactly that. They don't solve the Riemann hypothesis. They build a narrower prison. And it isn't brand-new mathematics. One expert called it a surprising synthesis of well-known ideas. One key piece is a formula from twenty twenty-one.
+
+Now the part most headlines skip. There are two walls.
+
+The first paper, dated September thirtieth, puts the walls at one eighth and seven eighths. It runs a hundred and ninety-nine pages, and a computer proof checker called Lean verified it. Five days later came a second paper, with looser walls, at one twelfth and eleven twelfths. Forty-nine pages, not machine-checked, and the only one of all seven hundred and twenty-two that a person edited. That's the one mathematicians are reading, because it's shorter. So the tighter wall is the one a machine checked.
+
+What does a wall at seven eighths buy? If it holds, the error can never grow faster than about x to the seven eighths. That's still far from the square root. But one mathematician studying it says that, in a sense, the vast majority of consequences of the Riemann hypothesis already follow.
+
+It isn't peer reviewed yet. The same mathematician called both papers horribly written. And Peter Sarnak at Princeton won't call it a theorem until people have checked every detail. When I first saw the headlines, I thought it was solved. It isn't.
+
+So did AI solve the Riemann hypothesis? No. Did it connect old ideas into a wall nobody had managed to build? It looks that way. And between seven eighths and one half, there's still a gap nobody has crossed.
+
+What's hiding in it?
