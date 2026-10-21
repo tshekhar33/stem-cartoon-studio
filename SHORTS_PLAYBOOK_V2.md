@@ -41,6 +41,8 @@ This file applies to **Shorts only**. Long videos follow `LONGFORM_PLAYBOOK.md`.
   - Use `MathTex` only for structure that needs TeX: fractions, roots and large operators.
 - **Two saturated accents per frame at most.** Yellow is the answer or claim. Red is the moving or attacked part.
 
+**Fonts.** Lexend is bundled in `assets/fonts/lexend/` (SIL OFL 1.1). Install it with `cp assets/fonts/lexend/*.ttf ~/.fonts/ && fc-cache -f` before rendering.
+
 ## 2. Safe zone (hard gate)
 
 - **Keep out of these strips:**
