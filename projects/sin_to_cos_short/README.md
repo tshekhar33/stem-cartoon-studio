@@ -37,4 +37,23 @@ Fonts: install the bundled Lexend first: `mkdir -p ~/.fonts && cp ../../assets/f
 
 ## QA
 
-QA_TABLE
+Upload master, 2026-10-21.
+
+| Check | Result |
+|---|---|
+| Container | 1080×1920, 60 fps, H.264; AAC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 32.317 s (1939 frames), loops to frame 0 |
+| Decode | 0 errors |
+| Loudness | −14.9 LUFS integrated, LRA 2.3 LU, true peak −1.5 dBFS |
+| Safe zone | `tools/safe_zone_check.py` **PASS** at 10 fps (no content in the top 10%, bottom 25%, left 5% or right 14%; nothing on the frame edge) |
+| Static holds | none ≥ 2.5 s |
+| Sync | worst lag 0.12 s (at 0:24) |
+| Captions | `captions.srt`, 10 cues |
+| SHA-256 | `output/upload-master.sha256` (`38a72662…`) |
+
+The safe-zone gate caught three faults on the proof, all fixed before the master:
+- Delta slid into the left margin as it faded out.
+- The payoff highlight box reached into the button strip.
+- A headline lift touched the top strip.
+
+Not verified: how viewers respond. Record stayed-to-watch at 48 h in `POSTMORTEM.md` (gates in SERIES_PLAN_2026-10-22.md).
