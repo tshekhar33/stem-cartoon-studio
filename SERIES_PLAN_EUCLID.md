@@ -20,6 +20,10 @@
 | Oct 26 | Viviani v2 | built, hook rework | Areas (pre-2023 NCERT 9; ICSE 9) | "This total should change. It doesn't." |
 | Oct 27 | Long video, 16:9: "7 Geometry Rules That Never Break" (built 2026-10-17, 5:17; `projects/geometry_rules_long`) | built | 9–10 | Compilation with bridging narration and chapters |
 
+## Owner decisions 2026-10-21
+
+- Shorts move to v2: the midnight palette with Lexend type, Delta only at the hook and the payoff, the safe-zone gate, and the new outline (`SHORTS_PLAYBOOK_V2.md`). Every remaining Short in this plan is built in v2. The pilot is the cyclic quadrilateral, `projects/cyclic_quad_short/script.md` (draft).
+
 ## Owner decisions 2026-10-17
 
 - **Build the long video first.** Then resume the circle Shorts: the Thales same-object follow-up (the 100K gate), cyclic quadrilateral, tangents.

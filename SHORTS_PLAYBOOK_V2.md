@@ -31,10 +31,11 @@ This file applies to **Shorts only**. Long videos follow `LONGFORM_PLAYBOOK.md`.
 
 ## 1. Look
 
-- **Dark background, a 3Blue1Brown-style palette** (`src/shorts_style.py`, `PALETTES`). The owner picks one of three:
-  - midnight: near-black with blue, yellow, red and teal, in the Lexend typeface;
-  - chalk: a green-black board in the handwritten Kalam typeface;
-  - blueprint: deep navy with cyan and amber, in Outfit.
+- **Palette (owner decision, 2026-10-21): "midnight", in the Lexend typeface.**
+  - Background #14161B; ink #ECEFF4; muted #8B93A1.
+  - Accents: blue #58C4DD, yellow #F9D65C, red #FC6255, teal #5CD0B3.
+  - The chalk and blueprint palettes stay in `src/shorts_style.py` only as references; the comparison frames are in `analysis/shorts_v2/style_options.png`.
+- **Delta (owner decision, 2026-10-21) appears only at the hook and the payoff:** small, for about 1 s each, inside the safe zone, using `delta_dark()`.
 - **No cream background and no default LaTeX type** for words or numbers.
   - Use `T()` (the brand typeface) for all words, numbers and simple equations ("90° + 90° = 180°").
   - Use `MathTex` only for structure that needs TeX: fractions, roots and large operators.

@@ -45,6 +45,7 @@ For future supplied narration, independently check every spoken numerical result
 ## Shorts hook rules: Thales data lesson, 2026-10-11
 
 > **Shorts only.** Long videos follow `LONGFORM_PLAYBOOK.md` for pace, sound and on-screen text (owner decision, 2026-10-18). Shorts keep these rules; they are working.
+> **Shorts v2 (2026-10-21):** look (midnight palette, Lexend), the safe-zone gate and the hook / B-roll / rehook / payoff outline are in `SHORTS_PLAYBOOK_V2.md`, which overrides these rules where they differ.
 
 Thales scored 58% stayed-to-watch but ≈83% average viewed. The swipe happened in the first 1–2 s, not in the explanation. Every Short now follows these rules:
 

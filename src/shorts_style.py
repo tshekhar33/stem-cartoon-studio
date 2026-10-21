@@ -16,6 +16,8 @@ SAFE_W = SAFE_R - SAFE_L
 CX = (SAFE_L + SAFE_R)/2           # horizontal centre of the safe zone (left of frame centre)
 HEAD_Y = SAFE_T - .9               # headline centre line
 
+DEFAULT = 'midnight'          # owner decision, 2026-10-21
+
 PALETTES = {
     # A: near-black with the blue/yellow/red/teal family popularised by 3Blue1Brown-style math channels
     'midnight':  dict(bg='#14161B', ink='#ECEFF4', mute='#8B93A1', a='#58C4DD', b='#F9D65C', c='#FC6255', d='#5CD0B3', font='Lexend'),
@@ -47,3 +49,21 @@ def headline(pal, *parts, y=HEAD_Y, buff=.3):
     T = make_T(pal)
     g = VGroup(*[T(s, size, pal.get(c, c)) for s, size, c in parts]).arrange(np.array([1, 0, 0]), buff=buff, aligned_edge=np.array([0, -1, 0]))
     return fit_safe(g).move_to([CX, y, 0])
+
+
+def delta_dark(pal=None, scale=1.):
+    """Delta for dark backgrounds: navy outlines and legs become the palette's muted tone, so the character
+    stays readable. Owner decision (2026-10-21): in Shorts Delta appears only at the hook and the payoff, small,
+    inside the safe zone."""
+    import sys, os
+    sys.path.insert(0, os.path.dirname(__file__))
+    from characters.delta import DeltaCharacter
+    pal = pal or PALETTES[DEFAULT]
+    d = DeltaCharacter().scale(scale)
+    navy = {'#16243A', '#1B2A44', '#14213A'}
+    for m in d.family_members_with_points():
+        if m.get_stroke_width() > 0 and ManimColor(m.get_stroke_color()).to_hex().upper() in navy:
+            m.set_stroke(color=pal['mute'])
+    d.legs.set_stroke(color=pal['mute'])
+    d.eyes.set_color('#16243A'); d.mouth.set_stroke(color='#16243A')
+    return d
