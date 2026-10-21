@@ -1,0 +1,84 @@
+# Shorts playbook v2 (owner review, 2026-10-21)
+
+This file applies to **Shorts only**. Long videos follow `LONGFORM_PLAYBOOK.md`. It replaces the look and the outline of the Euclid Shorts. The Shorts hook rules in `RETENTION_PLAYBOOK.md` still apply where this file does not override them.
+
+## Why (evidence)
+
+- **Owner verdict.** The first Short reached about 127K views. No later Short passed 10K except the second one. Stayed-to-watch stayed below 60% on almost all of them, so the owner calls the series a fail.
+- **Our numbers point at the first second.**
+  - The Euclid Shorts held 83–87% average viewed among viewers who stayed, so the bodies work.
+  - But only 51–64.5% stayed to watch. About half of viewers swiped in the first 1–2 s.
+  - Best hook: an impossible claim on its object ("This triangle has three right angles", 64.5% on day 1, then 62.2%).
+  - Worst hook: an observation ("These five angles look different", 51%).
+- **The first impression looked machine-made (owner observation).** Every Short used the same cream/grey palette and LaTeX's default Computer Modern type. Both are common in AI-made math videos, and viewers read them as a bot channel.
+- **Content sat under the Shorts UI (pixel audit, `tools/safe_zone_check.py`, 2026-10-21).** Every Euclid Short had content in the right 14% (like/comment/share buttons) in every sampled frame. Most also had headlines in the top 10% and diagrams or Delta in the bottom 25% (title and channel overlay). Several touched the frame edge, as the owner saw.
+- **Outside research.** It is practitioner advice, not controlled studies:
+  - The swipe decision happens in about 1–2 s.
+  - Show the result, not the setup.
+  - A concrete promise beats vague curiosity.
+  - One concept in 20–45 s.
+  - Aim for 70–80% viewed (vs swiped away).
+
+  Sources:
+  - [vidIQ hooks](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/)
+  - [influencers-time](https://www.influencers-time.com/youtube-shorts-discovery-structuring-hook-pacing-and-payoff/)
+  - [subscribr](https://subscribr.ai/youtube-strategy/youtube-shorts-analytics-metrics-viral)
+  - [reap safe zones](https://reap.video/blog/short-form-video-safe-zones)
+  - [socialync safe zones](https://www.socialync.io/tools/safe-zones/youtube-shorts)
+- **Still to do.**
+  - A competitor hook study with vidIQ, capped by the owner at 50 credits. It is blocked: the connected vidIQ account has 4 credits.
+  - A study of the owner's older Shorts that held up to 95% stayed-to-watch. It needs those files or links.
+
+## 1. Look
+
+- **Dark background, a 3Blue1Brown-style palette** (`src/shorts_style.py`, `PALETTES`). The owner picks one of three:
+  - midnight: near-black with blue, yellow, red and teal, in the Lexend typeface;
+  - chalk: a green-black board in the handwritten Kalam typeface;
+  - blueprint: deep navy with cyan and amber, in Outfit.
+- **No cream background and no default LaTeX type** for words or numbers.
+  - Use `T()` (the brand typeface) for all words, numbers and simple equations ("90° + 90° = 180°").
+  - Use `MathTex` only for structure that needs TeX: fractions, roots and large operators.
+- **Two saturated accents per frame at most.** Yellow is the answer or claim. Red is the moving or attacked part.
+
+## 2. Safe zone (hard gate)
+
+- **Keep out of these strips:**
+  - the right 14% (action buttons);
+  - the bottom 25% (title, channel, subscribe);
+  - the top 10%;
+  - the left 5%.
+
+  Safe box in scene units: x −4.05 … 3.24 and y −4.0 … 6.4. Centre x = −0.41.
+- **Fit every text item and every row of items** with `fit_safe()`. `headline()` already does this.
+- **Before any preview leaves the studio,** `python tools/safe_zone_check.py <render>` must print PASS.
+
+## 3. Outline (target 30–40 s, one concept)
+
+| Beat | Time | Job |
+|---|---|---|
+| **Hook** | 0.0–1.5 s | The result, in motion, on frame 0. The object is mid-action, with at most 4 big words stating the surprising claim. The voice starts on frame 0 with the claim, not an instruction. No fade-in from empty. |
+| **Lock** | 1.5–4 s | The question the viewer now needs answered ("So why does every textbook say 180?"), on the same object. |
+| **B-roll** | one cut at 4–8 s, one more mid-video; at most 1.5 s each | A real-world picture of the same shape: a pizza slice, a carpenter's square, a football pitch, a globe. Royalty-free or self-drawn only. It must show the same geometry, never decoration. It resets attention without changing the subject. |
+| **Build** | 8 s to the mid-roll | One move at a time, one sentence per move, with the drawing appearing as it is named. |
+| **Mid-roll rehook** | 45–55% of the runtime | A new visual state plus a falsifiable moment. Pick one: a viewer guess ("Guess before I show you: bigger or smaller?"), an attack ("Let's try to break it"), or a twist ("It also works backwards"). |
+| **Payoff** | 70–85% | The aha, visible with sound off: one change, the result in big type, one sentence of voice. |
+| **Loop** | last 1–2 s | The last line runs into the first line, and the last frame matches frame 0. |
+
+## 4. Hook formulas, ranked by our data
+
+1. **An impossible claim proved by the object on screen.** "This triangle has three right angles." (best, 62–64.5%)
+2. **An "always" claim with motion showing it holds.** "Put this point anywhere… always 90°." (54–58%)
+3. **Avoid observation and "same?" openers.** "These five angles look different" scored 51%. The "same area?" and "same marks?" openers also tested worst.
+
+Every hook must also pass owner rule 7 (RETENTION_PLAYBOOK.md): the title and thumbnail promise appears in the hook, and the aha is clear with sound off.
+
+## 5. Gates for every new Short
+
+- [ ] `safe_zone_check.py` prints PASS.
+- [ ] Frame 0 shows the object in motion and the claim in at most 4 words, in the brand typeface on the dark palette.
+- [ ] The hook claim is spoken in the first 3 words.
+- [ ] The question is locked by 4 s.
+- [ ] There is one B-roll cut between 4 and 8 s.
+- [ ] The rehook lands at 45–55%; the payoff at 70–85%; the video loops.
+- [ ] Muted review: the claim, the question and the aha can be read without sound.
+- [ ] After 48 h, record stayed-to-watch, average viewed and subscribers per 1,000 engaged views in the project's `POSTMORTEM.md`.
