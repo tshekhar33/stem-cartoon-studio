@@ -301,7 +301,7 @@ class S09Line(Film):
         dz = always_redraw(dots)
         labs = zero_labels()
         self.add(T, sw, dz, labs)
-        self.guide_at(GUIDE_LANE, point=STRIP.p(0.9, ZEROS[2]))
+        self.guide_at(GUIDE_LANE, point=STRIP.p(0.9, ZEROS[1]))   # S08 ends pointing here
         self.go(w("So where"), *[pulse(lb, 1.1) for lb in labs], rt=0.4)
 
         pl = Choice("PLANE", width=2.3, size=30, is_tex=False).move_to([LANE_X - 1.3, 1.9, 0])

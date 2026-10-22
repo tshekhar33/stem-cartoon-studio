@@ -5,11 +5,13 @@ recording (voice "Liam") of `script_v1.txt`. It is drawn in the radians and inte
 series style with the studio's guide Delta. Every animation cue is an absolute time taken from
 the word-level alignment of that recording.
 
-**Status, 2026-10-21:** 480p proof rendered and checked, waiting for the owner's review. No master,
-no captions, nothing published.
+**Status, 2026-10-22:** the owner approved the 480p proof ("thats great go ahead with hq"), and the
+1080p upload master and English captions are rendered and checked. Nothing has been published.
 
 | Item | Where |
 |---|---|
+| Master (1080p30, H.264 + AAC) | `/mnt/project-files/riemann_ai/renders/riemann_master_v1_1080p.mp4`, SHA-256 `a23cd5c962af0ecdb94aba4e6656d22b8b5b046824df67e3d4be0c86269fe1ee`, video stream MD5 `58202cc5262a4308914b714fde55affa` (see `proof/QA-REPORT-v1.md`) |
+| Captions (English, 104 cues) | `packaging/riemann_captions_en.srt`, copy beside the master |
 | Proof (480p30, H.264 + AAC) | `/mnt/project-files/riemann_ai/renders/riemann_preview_v1_480p.mp4`, SHA-256 `4b95c8a68c19340f41d82f43214e055b6b044430f6417bbd3a935293c24f2f16` (render outputs are not committed) |
 | Plan (approved 2026-10-21) | https://claude.ai/artifact/NNp7W2TdXMiP7JSd99jUyf |
 | Script (4,782 characters, 24 paragraphs) | `script_v1.txt` |
@@ -20,7 +22,7 @@ no captions, nothing published.
 | Scenes | `src/scenes_a.py` (S01–S05), `src/scenes_b.py` (S06–S09), `src/scenes_c.py` (S10–S13), `src/scenes_d.py` (S14–S17) |
 | Chapter clock, theme, shared parts | `src/chapter.py`, `src/timeline.py`, `src/theme.py`, `src/components.py`, `src/film.py` |
 | Visual system | `design/VISUAL-SYSTEM.md` |
-| Proof QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/contact_sheet_v1.jpg` |
+| Proof and master QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/qa_master_output_v1.txt`, `proof/contact_sheet_v1.jpg`, `proof/contact_sheet_master_v1.jpg` |
 | Fact check | `FACT-CHECK.md` |
 
 ## Chapters
@@ -78,7 +80,9 @@ RES=854,480 JOBS=4 tools/render_chapters.sh OUT/media
 ```
 
 For the upload master, run step 4 with `RES=1920,1080` into a new directory, then steps 5 and 6
-with a new output name. `tools/stills.py MEDIA_DIR OUT.png t1 t2 ...` grabs stills at absolute
+with a new output name (`OUT/media_1080`, `riemann_master_v1_1080p.mp4`; about 7 minutes with four
+jobs). Captions: `python3 tools/make_captions.py analysis/voiceover_v1_word_timings.json
+packaging/riemann_captions_en.srt`. `tools/stills.py MEDIA_DIR OUT.png t1 t2 ...` grabs stills at absolute
 film times straight from the chapter clips. Test renders use `RES=426,240` (libx264 needs an even
 width).
 
@@ -97,7 +101,7 @@ width).
 | 7 Resolved keyframes | Not done | layouts were checked on rendered stills, not drawn first |
 | 8 Implementation | Pass | all 17 chapters render with exact frame counts and zero cue overruns |
 | 9 Proof QA | Pass, items open | `proof/QA-REPORT-v1.md`. Open: audience comprehension unverified; two holds of 2.5–2.7 s |
-| 10 Master | Not started | after the owner approves the proof |
+| 10 Master | Pass | `proof/QA-REPORT-v1.md` (master section); one Delta pose fix at the S08→S09 cut since the proof |
 | 11 Postmortem | Not started | after publication |
 
 ## Known limits

@@ -38,3 +38,28 @@ items:
 
 - Audience comprehension is unverified (no viewer test).
 - The 1896 slivers are schematic (see README, Known limits).
+
+# Master QA: riemann_master_v1_1080p.mp4 (2026-10-22)
+
+The owner approved the proof on 2026-10-22. File:
+`/mnt/project-files/riemann_ai/renders/riemann_master_v1_1080p.mp4`, SHA-256
+`a23cd5c962af0ecdb94aba4e6656d22b8b5b046824df67e3d4be0c86269fe1ee`, video stream MD5
+`58202cc5262a4308914b714fde55affa`. Full tool output: `qa_master_output_v1.txt`; contact sheet:
+`contact_sheet_master_v1.jpg`.
+
+| Check | Result |
+|---|---|
+| Render | `RES=1920,1080 JOBS=4 tools/render_chapters.sh OUT/media_1080`: all 17 chapters exit 0, frame counts exact, no cue overruns |
+| Container | H.264 1920×1080 30 fps + AAC 48 kHz stereo, 309.200 s |
+| Frame count | 9,276 decoded = 9,276 on the film clock |
+| Loudness | -15.9 LUFS integrated, true peak -1.9 dBTP, LRA 3.7 LU; ffmpeg `ebur128` agrees (-15.9 LUFS, peak -1.9) |
+| Chapter cuts | all 16 pass both checks |
+| Holds | the same two as the proof (213.7 s + 2.7 s, 241.4 s + 2.5 s) |
+| End tail | the tool lists 299.6 s + 8.3 s as a freeze at its 320×180 sampling; frames at 299–306 s show Delta waving and the ambient waves moving, identical to the approved proof, so this is a measurement limit, not a frozen picture |
+
+Change from the proof: at the S08→S09 cut Delta's arm moved from pointing at the second zero to the
+third (the busiest-block check flagged it at 1080p, 21.9 against about 4 around it). S09 now opens
+in S08's last pose; after the fix the cut measures 0.05 against 0.02 around it.
+
+Captions: `packaging/riemann_captions_en.srt`, 104 cues from the word timings of the paused voice
+(the film's own audio from 0 s), at most two lines of 42 characters and 6 s per cue, no overlaps.
