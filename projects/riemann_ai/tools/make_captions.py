@@ -1,15 +1,16 @@
 """Write an SRT caption file from the word timings (the words are the script, as recorded).
 
-    python3 tools/make_captions.py analysis/voiceover_v1_word_timings.json packaging/radians_captions_en.srt
+    python3 tools/make_captions.py analysis/voiceover_v1_word_timings.json packaging/riemann_captions_en.srt
 
 Cues follow sentences (also broken at pauses of 0.6 s or more); a sentence too long for one
 cue (two lines of at most 42 characters, at most 6 seconds) is split into near-equal parts.
+A cue stays up at least 1 s when the next cue leaves room.
 """
 import json
 import math
 import sys
 
-MAX_CHARS, MAX_LINE, MAX_DUR, GAP = 84, 42, 6.0, 0.6
+MAX_CHARS, MAX_LINE, MAX_DUR, MIN_DUR, GAP = 84, 42, 6.0, 1.0, 0.6
 
 
 def ts(t):
@@ -67,8 +68,11 @@ def main(src, out):
         for n, c in enumerate(cues, 1):
             end = c[-1]["e"]
             if n < len(cues):
-                # linger a little, never overlap the next cue or pass the cue length limit
-                end = min(end + 0.3, cues[n][0]["s"], max(end, c[0]["s"] + MAX_DUR))
+                # linger a little (at least MIN_DUR on screen), never overlap the next cue or pass
+                # the cue length limit
+                end = min(max(end + 0.3, c[0]["s"] + MIN_DUR), cues[n][0]["s"], max(end, c[0]["s"] + MAX_DUR))
+            else:
+                end = max(end + 0.3, c[0]["s"] + MIN_DUR)
             f.write(f"{n}\n{ts(c[0]['s'])} --> {ts(end)}\n{two_lines(' '.join(x['w'] for x in c))}\n\n")
     print(f"{len(cues)} cues -> {out}")
 
