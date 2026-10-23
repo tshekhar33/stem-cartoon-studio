@@ -116,3 +116,59 @@ class ThumbC(_Thumb):
     def construct(self):
         rect, corner = grown_rect(7.4, 4.3, 1.9, 1.9, origin=[-4.65, -3.35, 0])
         self.add(rect)
+
+
+# --- v2 set (23 Oct): script v2 opens on the third term the product rule throws away -------------
+
+NIGHT = "#13222A"      # dark ground so the image separates from the white feed
+CHALK = "#F2F5F3"      # the familiar formula
+RED_HI = "#FF5A4E"     # the thrown-away term, brightened for the dark ground
+
+
+class _Dark(Scene):
+    def setup(self):
+        self.camera.background_color = NIGHT
+
+
+def product_rule(size=200):
+    return MathTex(r"(fg)'", "=", r"f'g", "+", r"fg'", font_size=size, color=CHALK)
+
+
+def thrown_term(size=230, angle=-14):
+    """The third term, red, tipped and flying out of the formula with motion streaks behind it."""
+    t = MathTex(r"+\,f'g'", font_size=size, color=RED_HI)
+    t.rotate(angle * DEGREES)
+    return t
+
+
+class ThumbD(_Dark):
+    """v2 recommended. The product rule every student knows, with a red third term flying out of it.
+
+    Only the right-hand side is drawn, so the glyphs can be large enough to read at 160 px."""
+
+    def construct(self):
+        f = MathTex(r"f'g", "+", r"fg'", font_size=200, color=CHALK).set_stroke(CHALK, width=5)
+        f.scale_to_fit_width(9.6).move_to([-1.6, 1.7, 0])
+        t = thrown_term(250).set_stroke(RED_HI, width=6)
+        t.scale_to_fit_height(3.0).move_to([3.55, -1.65, 0])
+        tail = t.get_left() + LEFT * 0.15
+        streaks = VGroup(*[
+            Line(tail + UP * dy, tail + UP * dy + np.array([-2.4 + abs(dy) * 1.2, 1.35 - abs(dy) * 0.6, 0]),
+                 color=RED_HI, stroke_width=w, stroke_opacity=op)
+            for dy, w, op in ((0.5, 8, 0.35), (0.0, 12, 0.6), (-0.5, 8, 0.35))])
+        halo = VGroup(*[t.copy().set_stroke(RED_HI, width=w, opacity=o).set_fill(opacity=0)
+                        for w, o in ((44, 0.06), (28, 0.12), (16, 0.2))])
+        self.add(f, streaks, halo, t)
+
+
+class ThumbE(_Dark):
+    """The same formula with the third term struck out in red: what the product rule drops."""
+
+    def construct(self):
+        f = MathTex(r"(fg)'", "=", r"f'g", "+", r"fg'", r"+\,f'g'", font_size=190, color=CHALK)
+        f[5].set_color(RED_HI)
+        f.scale_to_fit_width(12.4).move_to([0, 0.2, 0])
+        strike = Line(f[5].get_corner(DL) + LEFT * 0.1 + DOWN * 0.05, f[5].get_corner(UR) + RIGHT * 0.1 + UP * 0.05,
+                      color=RED_HI, stroke_width=26)
+        box = SurroundingRectangle(f[5], buff=0.25, color=RED_HI, stroke_width=10, corner_radius=0.12)
+        self.add(f, box, strike)
