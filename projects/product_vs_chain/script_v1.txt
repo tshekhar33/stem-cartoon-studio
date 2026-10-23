@@ -1,0 +1,39 @@
+Can you find this derivative just by multiplying? The derivative of x squared is two x. The derivative of x cubed is three x squared. So is the derivative of x squared times x cubed just two x times three x squared? Lock in yes or no.
+
+No. x squared times x cubed is x to the fifth, and its derivative is five x to the fourth. Try x equals one. Multiplying says six. The truth is five.
+
+Now put one inside the other instead. x squared, cubed, is x to the sixth. Its derivative is six x to the fifth. And this time, multiplying works. Three x to the fourth from the outside, times two x from the inside. Six x to the fifth. Exactly.
+
+So multiplying derivatives fails for a product, and works for a chain. Why? The multiplied term is still there in the product. It's hiding in a corner, and you can watch it vanish.
+
+Start with a rectangle, three wide and two tall. Its area is six. If you saw my integration by parts video, you know this rectangle. This time, watch the corner.
+
+Grow both sides by a tenth. The new area comes in three pieces. A strip up the side: two times a tenth, point two. A strip along the top: three times a tenth, point three. And a corner: a tenth times a tenth, one hundredth.
+
+Look at what that corner is. A change, times a change. The multiplying move, sitting right there in the picture.
+
+Now grow each side by a hundredth instead. The strips shrink ten times, to point oh two and point oh three. The corner shrinks a hundred times, to one ten-thousandth. Keep shrinking the nudge, and next to the strips, the corner disappears.
+
+A derivative keeps only what grows in step with the nudge. Divide the corner by the nudge, and you get the two derivatives multiplied together, times one more nudge. That leftover nudge goes to zero, and takes the product of derivatives with it. Strip plus strip is all that survives. That's why the product rule adds.
+
+Here's that corner with a price tag. A shop raises its price by two percent, and sells three percent more. Does its revenue rise by exactly five percent? Guess.
+
+A little more. One point oh two, times one point oh three, is one point oh five oh six. Revenue is price times quantity, a rectangle. The two percent and the three percent are the strips. The extra point oh six percent is the corner: two percent of three percent. Make the changes tiny, and the corner vanishes. Growth rates add. That's the product rule again, in percent.
+
+Now the chain. Here, nothing sits side by side. There's one change, passed through two stages. Picture a machine that doubles, feeding a machine that triples. Nudge the input a tiny step. After the first machine, the step is twice as long. After the second, six times. A stretch, stretched again. Stretches multiply.
+
+But x squared isn't a fixed machine. How much it stretches depends on where you stand. Go back to x squared, cubed, and stand at x equals three. Near three, squaring stretches a tiny step by six, because two x is six. The step lands near nine. Near nine, cubing stretches by three times nine squared, which is two hundred and forty-three. Six times two hundred and forty-three is one thousand, four hundred and fifty-eight.
+
+Check it against x to the sixth. Its derivative at three is six times three to the fifth. One thousand, four hundred and fifty-eight. Exactly.
+
+That's the chain rule. The outer stretch, measured where the inner function lands, times the inner stretch. And notice what's missing: a corner. In a chain, one stretch times the other is the whole change. Nothing is left over to drop, so the stretches multiply.
+
+Third bet. x squared times x squared. It's a product. It's also a chain: x squared, then squared again. Do the two rules give the same answer? Pick yes or no.
+
+Product rule. Two x times x squared, plus x squared times two x. Four x cubed. Just multiplying the derivatives would give two x times two x, four x squared. Wrong. That product belongs to the corner, and the corner vanishes. Chain rule. The outer stretch is two times x squared. The inner stretch is two x. Multiply. Four x cubed. They agree.
+
+And here's why. Draw x squared as the side of a square, and call the side u. Grow it, and you get two strips, u each, plus a corner. Drop the corner, and two u is left. That's the outer stretch in the chain rule. Then the side itself grows by two x for every step in x. Multiply. The product rule built the stretch. The chain rule passed it along.
+
+The first time I saw that corner vanish, I stopped memorising the product rule. I just drew it. One honest limit: the textbook proof of the chain rule has a fussy case, when the inner function stops moving. The picture skips it, and the answer doesn't change.
+
+So what about division? The quotient rule is a product and a chain, working at once. Can you find where its minus sign comes from?
