@@ -1,39 +1,35 @@
 1
-00:00:00,000 --> 00:00:02,293
-The speed of this shadow is the other shadow.
+00:00:00,000 --> 00:00:02,989
+The steepness of a sine wave is a cosine wave.
 
 2
-00:00:02,343 --> 00:00:04,742
-That's why the derivative of sine is cosine.
+00:00:03,039 --> 00:00:05,960
+That's no coincidence. The reason is a circle.
 
 3
-00:00:04,841 --> 00:00:07,391
-Ride a Ferris wheel. Your height is the sine.
+00:00:06,060 --> 00:00:09,664
+A sine wave is just the height of a point going round and round.
 
 4
-00:00:07,441 --> 00:00:11,332
-Your speed always points along the wheel, at a right angle to the spoke.
+00:00:09,714 --> 00:00:13,181
+And its motion always points a quarter turn away from the spoke.
 
 5
-00:00:11,332 --> 00:00:14,344
-Turn the spoke a quarter turn, and you get the speed arrow.
+00:00:13,281 --> 00:00:16,522
+So at the very top, how fast is it rising? Guess.
 
 6
-00:00:14,444 --> 00:00:18,119
-So at the very top, how fast is your height changing? Guess.
+00:00:17,072 --> 00:00:21,152
+Zero. It's moving sideways. That's why the wave is flat at its peak.
 
 7
-00:00:18,669 --> 00:00:23,163
-Zero. You're moving sideways, not up. And the floor shadow is at zero too.
+00:00:21,252 --> 00:00:28,061
+Now turn this triangle a quarter turn. Its flat side stands up, and that is exactly how fast the height grows.
 
 8
-00:00:23,263 --> 00:00:27,538
-The arrow's upward part is exactly the floor shadow, turned a quarter turn.
+00:00:28,161 --> 00:00:32,972
+And the flat side is the cosine. So the steepness of sine is cosine. Always.
 
 9
-00:00:27,588 --> 00:00:30,358
-So the speed of sine is cosine. Every time.
-
-10
-00:00:30,608 --> 00:00:32,408
+00:00:33,172 --> 00:00:34,972
 Follow, and remember.

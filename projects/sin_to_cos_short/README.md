@@ -56,7 +56,26 @@ Fonts: install the bundled Lexend first: `mkdir -p ~/.fonts && cp ../../assets/f
 
 ## QA
 
-QA_TABLE
+Upload master (v2), 2026-10-24.
+
+| Check | Result |
+|---|---|
+| Container | 1080×1920, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 34.883 s (2093 frames); the last frame matches frame 0 (loop) |
+| Decode | 0 errors |
+| Loudness | −15.0 LUFS integrated, LRA 1.9 LU, true peak −2.5 dBFS |
+| Safe zone | `tools/safe_zone_check.py --bg-image` **PASS** at 10 fps, on the proof and on the final master |
+| Static holds | none ≥ 2.5 s (`freezedetect n=0.00003 d=2.5`, master) |
+| Sync | every cue is set on a measured word start (`audio/word_onsets.json`, `audio/word_times.json`); the scene logged no drift |
+| Sound | 35 SFX events (Shorts mix) |
+| Captions | `captions.srt`, 9 cues |
+| SHA-256 | `output/upload-master.sha256` (`6669fab8…`); v1 in `output/upload-master-v1.sha256` |
+
+Gates caught on the proofs and fixed before the master:
+- **Late motion.** The point and the ski ran about 0.6 s late by 19 s. A dt-summed clock lost one frame per play; the clock now reads renderer time.
+- **Right margin.** The aha triangle and the ghost spoke crossed the right 14%. Both now turn about the centre first, then slide onto the point.
+- **Wave ends.** The ski's tangent bar poked past the safe box at the wave's two ends; the payoff sweep now stays 0.45 rad inside.
+- **Bottom and left strips.** Delta's fades and the two-line caption touched the bottom strip, and a scaled cross-fade touched the left strip. Delta now fades by scale, the caption moved up, and the cross-fade no longer scales.
 
 ## QA (v1, archived)
 
