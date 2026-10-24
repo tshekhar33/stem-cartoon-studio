@@ -5,12 +5,17 @@ recording (voice "Liam") of `script_v2.txt`. It is drawn in the radians, integra
 Riemann series style with the studio's guide Delta. Every animation cue is an absolute time taken
 from the word-level alignment of that recording.
 
-**Status, 2026-10-24:** 480p proof v1 rendered and checked, waiting for the owner's review. The
-1080p master is rendered only after the owner approves the proof. Nothing has been published.
+**Status, 2026-10-24:** the owner approved the 480p proof ("go ahead with hq render"), and the
+1080p upload master and English captions are rendered and checked. Nothing has been published.
+
+The shared folder re-muxes MP4 containers after a copy, so a file's SHA-256 there differs from the
+local render; the stream MD5s below are the stable identity (checked equal on both copies).
 
 | Item | Where |
 |---|---|
-| Proof (480p30, H.264 + AAC) | `/mnt/project-files/product_vs_chain/renders/pvc_preview_v1_480p.mp4`, SHA-256 `9119b252540f9aa1f6f1213e94c84f4e30944bde3b577bca3833b946917c4cbc` (render outputs are not committed) |
+| Master (1080p30, H.264 + AAC) | `/mnt/project-files/product_vs_chain/renders/pvc_master_v1_1080p.mp4`, video stream MD5 `d2717e589e3f94f6d51a2b39811be3bf`, audio stream MD5 `25d7df62ea507892afa81af44a25c826` |
+| Captions (English, 106 cues) | `packaging/pvc_captions_en.srt`, copy beside the master |
+| Proof (480p30, H.264 + AAC) | `/mnt/project-files/product_vs_chain/renders/pvc_preview_v1_480p.mp4`, video stream MD5 `e3652f3122817b87b62fa9118b0a62d4` (render outputs are not committed) |
 | Script (4,379 characters, 15 paragraphs) | `script_v2.txt`; `script_v1.txt` is superseded (its opening was obvious to this audience) |
 | Review and stronger version of the GPT package | https://claude.ai/artifact/2RRFvcNMGh1f8XdReErVZK |
 | Voiceover as delivered | `public/audio/voiceover_elevenlabs_liam_v2.mp3` (285.309 s, mono 44.1 kHz, -26.0 LUFS, MD5 `32bc481474846e4742b8141331c6ae55`) |
@@ -19,7 +24,7 @@ from the word-level alignment of that recording.
 | Scenes | `src/scenes_a.py` (S01–S04), `src/scenes_b.py` (S05–S07), `src/scenes_c.py` (S08–S10), `src/scenes_d.py` (S11–S13) |
 | Chapter clock, theme, shared parts | `src/chapter.py`, `src/timeline.py`, `src/theme.py`, `src/components.py`, `src/film.py` |
 | Visual system | `design/VISUAL-SYSTEM.md` |
-| Proof QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/contact_sheet_v1.jpg` |
+| Proof and master QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/qa_master_output_v1.txt`, `proof/contact_sheet_v1.jpg`, `proof/contact_sheet_master_v1.jpg` |
 | Fact check | `FACT-CHECK.md` |
 | Thumbnails (plan stage) | `packaging/` (A–E; D recommended with the title above) |
 
@@ -68,25 +73,26 @@ RES=854,480 JOBS=4 tools/render_chapters.sh OUT/media
 # 5. automated QA and a contact sheet every 8 s
 ~/.venv-manim/bin/python tools/qa_preview.py $PWD/OUT/pvc_preview_v1_480p.mp4 $PWD/OUT/contact_sheet.png
 
-# master (after approval): RES=1920,1080, then steps 4-5 with a _master_v1_1080p name, and
+# master: RES=1920,1080 JOBS=4 tools/render_chapters.sh OUT/media1080 (about 6 minutes),
+# then steps 4-5 on OUT/media1080 with a pvc_master_v1_1080p.mp4 name, and the captions:
 python3 tools/make_captions.py analysis/voiceover_v2_word_timings.json packaging/pvc_captions_en.srt
 ```
 
 `tools/stills.py MEDIA OUT.png t1 t2 ...` pulls stills at film times from the chapter clips.
 
-## Gates (proof v1)
+## Gates (proof v1 and master v1)
 
 | Gate | Result |
 |---|---|
-| Frames per chapter equal the narration clock | pass, 13/13, total 9,078 = 302.600 s |
+| Frames per chapter equal the narration clock | pass, 13/13, total 9,078 = 302.600 s (proof and master) |
 | Cues late by more than one frame | none |
 | Chapter cuts (whole frame and busiest 8×8 block) | 12/12 clean |
 | Holds of 2.5 s or more with only the ambient layer moving | 0 |
 | Loudness | -15.9 LUFS integrated, true peak -1.9 dBTP, LRA 2.9 LU |
-| Container | 854×480 30 fps H.264, AAC 48 kHz stereo, 302.600 s |
+| Container | proof 854×480, master 1920×1080; 30 fps H.264, AAC 48 kHz stereo, 302.600 s |
 | Bottom 12 % (platform UI) | only Delta and the ambient corners |
 | Maths on screen checked by computation | pass (`FACT-CHECK.md`) |
-| Owner review of the proof | pending |
+| Owner review of the proof | approved 2026-10-24 |
 
 ## Known limits
 

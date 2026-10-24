@@ -33,6 +33,19 @@ Full tool output: `qa_preview_output_v1.txt`; stills every 8 s: `contact_sheet_v
    denominator instead of a separate "÷Δx" label); S09 slope labels overlapped; S10 cut-out labels
    overlapped; the fg label sat behind the rectangle's fill.
 
-## Human review still needed
+## Master v1 (1080p)
 
-The owner's review of pacing, legibility at phone size and the S12 on-screen note.
+The owner approved the proof on 2026-10-24 ("go ahead with hq render"). The master is the same
+source rendered at 1920×1080 with no changes.
+
+| Gate | Result |
+|---|---|
+| Container | 1920×1080, 30 fps H.264; AAC 48 kHz stereo; 302.600 s |
+| Frames decoded vs film clock | 9,078 = 9,078; 13/13 chapters exact; no CUE-OVERRUN |
+| Chapter cuts (whole frame and busiest 8×8 block) | 12/12 ok |
+| Holds ≥ 2.5 s with only the ambient layer moving | 0 |
+| Loudness | -15.9 LUFS integrated, true peak -1.9 dBTP, LRA 2.9 LU |
+| Stream identity | video MD5 `d2717e589e3f94f6d51a2b39811be3bf`, audio MD5 `25d7df62ea507892afa81af44a25c826`, equal on the local render and the shared copy |
+
+Full output: `qa_master_output_v1.txt`; stills: `contact_sheet_master_v1.jpg`. Captions:
+`packaging/pvc_captions_en.srt` (106 cues, from the word timings of the recording).
