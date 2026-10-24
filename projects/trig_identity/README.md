@@ -6,7 +6,10 @@ https://claude.ai/artifact/3CXjyaBy13VgegBKZXjGfP
 
 **Status:** plan approved by the owner 2026-10-24 ("yeah lets build it"). The 16 chapters are
 built and render cleanly on estimated timings (`analysis/voiceover_est_word_timings.json`, 15.3
-characters per second, 330.7 s of voice) while the owner records script v1 as Liam. When the MP3
+characters per second, 333.8 s of voice) while the owner records **script v2** as Liam. v2 (2026-10-24,
+after the owner's vidIQ review) adds one closing line, "One rectangle, area one, four board
+questions.", shown as a recap row of the four board questions; the half-angle section is tagged
+"TOPPER BONUS" on screen. When the MP3
 arrives: copy it to `public/audio/voiceover_elevenlabs_liam_v1.mp3`, set `PAUSES` in
 `tools/insert_pauses.py` (about 5 s of silence before "Divide by sine A." for the countdown), align
 with `tools/align_voiceover.py`, re-check `CUE-OVERRUN` lines, then render the 480p proof.
@@ -27,6 +30,9 @@ with `tools/align_voiceover.py`, re-check `CUE-OVERRUN` lines, then render the 4
 |---|---|
 | Script v1 (4,877 characters, 16 paragraphs) | `script_v1.txt`, copied to `/mnt/project-files/trig_identity/script/trig_identity_script_v1.txt` |
 | Thumbnails A (recommended), B, C + feed check | `plan/ti_thumb_*_v1.png`, copied to `/mnt/project-files/trig_identity/plan/` |
+| Script v2 (4,924 characters; record this one) | `script_v2.txt`, copied to `/mnt/project-files/trig_identity/script/trig_identity_script_v2.txt` |
+| What is on screen per paragraph (review only, never recorded) | `script_v2_on_screen.md`, copied to `/mnt/project-files/trig_identity/script/trig_identity_v2_on_screen.md` |
+| Title, description, chapters (estimated), tags, pinned comment | `packaging/PACKAGING.md`, copied to `/mnt/project-files/trig_identity/publish/PACKAGING.md` |
 | Thumbnail source | `plan/thumbnails.py`, `plan/downsample.py` (commands in the docstring) |
 | Scenes (16 chapters, narration-locked clock) | `src/scenes_a.py` (S01–S06), `src/scenes_b.py` (S07–S11), `src/scenes_c.py` (S12–S16); shared parts in `src/components.py`, colours in `src/theme.py` |
 | Timing without audio | `tools/estimate_timings.py` writes `analysis/voiceover_est_word_timings.json`; `src/timeline.py` uses the aligned file instead once it exists |

@@ -179,7 +179,8 @@ class S15Half(Film):
         t, A, B, C, D = half_parts()
         lab = side_labels(t, size=38)
         thl = theta_label(t, size=38)
-        self.go(self.START + 0.1, FadeIn(VGroup(t, lab, thl)), rt=0.45)
+        bonus = chip("TOPPER BONUS", AMBER, 24).move_to([-6.85, 3.72, 0], aligned_edge=UL)
+        self.go(self.START + 0.1, FadeIn(VGroup(t, lab, thl)), FadeIn(bonus, shift=DOWN * 0.15), rt=0.45)
         self.go(w("hides one more"), pulse(VGroup(t, lab), 1.03), rt=0.45)
 
         hyp2 = t.hyp.copy()
@@ -250,14 +251,24 @@ class S16Close(Film):
         tag = chip("CBSE 2015", INK, 24)
         e = row(r"(\cot\theta-\cosec\theta)^2", "=", r"\tan^2\tfrac{\theta}{2}", "=",
                 frac(r"1-\cos\theta", r"1+\cos\theta", size=46), size=46)
-        at(e, -e.width / 2, 0.6)
+        at(e, -e.width / 2, 0.95)
         tag.next_to(e, UP, buff=0.45)
         self.go(w("So the twenty"), FadeIn(tag), FadeIn(e.items[0]), rt=0.45)
         self.go(w("tan squared"), FadeIn(VGroup(e.items[1], e.items[2])), rt=0.45)
         self.go(w("all along."), FadeIn(VGroup(*e.items[3:])), Create(result_box(e.items[2], buff=0.12)), rt=0.5)
 
+        # recap: one rectangle of area one, and the four board questions it solved, in the order solved
+        rr = area_rect(TH0, 0.9)
+        r1 = tex("1", size=32).move_to(rr)
+        yrs = VGroup(*[VGroup(chip(f"CBSE {y}", INK, 20), check_mark(ORIGIN, size=0.32)).arrange(RIGHT, buff=0.14)
+                       for y in (2016, 2015, 2019, 2015)]).arrange(RIGHT, buff=0.3)
+        recap = VGroup(VGroup(rr, r1), yrs).arrange(RIGHT, buff=0.55).move_to([-0.3, -0.95, 0])
+        self.go(w("One rectangle"), FadeIn(rr), FadeIn(r1), rt=0.4)
+        self.go(w("area one, four"), pulse(r1, 1.35), FillPulse(rr, 0.12), rt=0.35)
+        self.go(w("four board questions."), LaggedStart(*[FadeIn(y, scale=0.85) for y in yrs], lag_ratio=0.3), rt=0.9)
+
         # end-screen tail: the rectangle keeps its area through every angle while Delta waves
-        last = W("along.", self.START - 0.3, end=True)
+        last = W("questions.", self.START - 0.3, end=True)
         self.retire(last + 1.4, *[m for m in self.mobjects if m is not self.bg and m is not self.guide
                                   and not isinstance(m, ValueTracker)], rt=0.6)
         th = ValueTracker(TH0)

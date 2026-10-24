@@ -1,7 +1,7 @@
 """Provisional word timings from the script alone, so the scenes can be built and test-rendered
 before the owner's recording arrives.
 
-    python3 tools/estimate_timings.py script_v1.txt analysis/voiceover_est_word_timings.json
+    python3 tools/estimate_timings.py script_v2.txt analysis/voiceover_est_word_timings.json
 
 Same format as tools/align_voiceover.py. Pace is the owner's ElevenLabs "Liam" voice measured on
 the product-vs-chain recording (15.3 characters a second, spaces included); each word gets time in
