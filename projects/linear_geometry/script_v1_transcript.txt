@@ -1,0 +1,23 @@
+Two arrows can draw this entire pattern. Turn one, and the drawing collapses to a line. Both commands still work. So why did we lose an entire dimension?
+
+Choose the next target. Can longer moves reach it, or is an entire direction missing? Before we fix it, the harder test: could three arrows all point different ways, yet one still add no freedom? The point passes the target in both directions. The gap stays. More travel has not brought us any closer.
+
+Quick recap. Stretch a move, reverse it, then join the arrows tip to tail. The endpoint is the result.
+
+Make your prediction. If the second arrow is twice the first, can it take us anywhere genuinely new? One second command. Two first commands. They land at exactly the same point. Now replace it in the whole recipe. The destination does not move. Every use of the second command can be rewritten using the first.
+
+Longer, shorter, forward, backward, both commands stay on one line. Joining them cannot produce sideways movement. That is why the picture collapsed. We had two commands, but only one independent direction. The pair is linearly dependent. All the points you can reach form the span. Here, the span is this entire line, extending beyond the screen.
+
+Now the repair. Will this new tilted arrow open the whole surface, or just a wider strip? Take any target. Scale the tilted move until it reaches the correct height. Then slide along the original direction. It lands. Move the target above, below, or farther away. The same construction works.
+
+The two directions span the plane. This pair is linearly independent. Neither command can be rebuilt from the other. The useful change was a new direction.
+
+But a harder test remains. Here comes a third arrow, pointing along neither of the first two. Surely that adds something. Before the verdict: if several recipes can reach one point, could we choose a smaller set that gives each point one address? This third arrow equals one first move plus one tilted move. Compare the two journeys. They meet exactly.
+
+Remove that third command. Every destination is still reachable. It changed the number of recipes, but the span stayed the plane. So arrows can point different ways and still be redundant. The test is whether a command can be rebuilt from the others.
+
+That smallest complete set is a basis. Next, we'll turn it into a coordinate system: an address for every point. Subscribe for that visual explanation. Our printer is ideal: moves may have any real amount, including negative amounts. The picture shows only a window.
+
+Final prediction. Reverse the tilted arrow. Does the surface disappear again? Decide before the printer moves. The arrow points backward. We can also reverse its amount, recovering exactly the original move. Every previous recipe still works after that sign change. The reachable surface returns unchanged. Direction reversal alone did not remove an independent move.
+
+Two independent moves reach the plane. Repeat one direction however long or fast, and a printer stays on the line.
