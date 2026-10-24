@@ -1,6 +1,8 @@
 # Upload package: Why sin Turns Into cos
 
-Upload `renders/sin_to_cos_short_v2_1080x1920_60fps.mp4` (vertical Short, 34.9 s, loops). The v1 master (`..._v1_...mp4`) was rejected by the owner on 2026-10-24 and must not be uploaded.
+Upload `renders/sin_to_cos_short_v3_1080x1920_60fps.mp4` (vertical Short, 34.9 s, loops). It is the v2 picture with the new Shorts sound.
+- Do not upload v2, which has the old, louder mix.
+- Do not upload v1, which the owner rejected on 2026-10-24.
 
 ## Title (Shorts ≤ 50 characters; the promise is in the hook)
 **Why sin Turns Into cos** (22 characters)

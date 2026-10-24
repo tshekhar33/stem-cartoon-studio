@@ -1,0 +1,11 @@
+{"_note": "Curated Shorts cues (tools/shorts_sound.py, owner review 2026-10-24): only the moments that need a sound.",
+ "cues": [
+  [1.67, "tock", 1.0],
+  [6.64, "swish", 1.0],
+  [14.86, "tock", 0.9],
+  [20.35, "tick", 1.0],
+  [20.75, "tick", 1.0],
+  [21.08, "chime", 1.0],
+  [25.45, "swish", 0.8],
+  [33.42, "reveal", 1.0]
+ ]}

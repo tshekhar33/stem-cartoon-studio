@@ -1,6 +1,6 @@
 # Upload package: Why the Cube Roots of 1 Add Up to 0
 
-Upload `renders/omega_sum_short_v1_1080x1920_60fps.mp4` (vertical Short, 36.0 s, loops).
+Upload `renders/omega_sum_short_v2_1080x1920_60fps.mp4` (vertical Short, 36.0 s, loops). It has the new Shorts sound. Do not upload v1, which has the old, louder mix.
 
 Series: "Complex Numbers Are Geometry", episode 1 (`SERIES_PLAN_COMPLEX.md`).
 

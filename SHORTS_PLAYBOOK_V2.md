@@ -109,3 +109,15 @@ The owner's verdict on `sin_to_cos_short` v1 was "This is not good at all." The 
   - A clock that sums `dt` in an updater loses one frame per `play`/`wait`. That added up to about 0.6 s by 19 s, so motion schedules ran late.
   - Drive any time-based schedule from `self.renderer.time`, the timestamp of the frame being drawn.
 - **Word times.** `projects/sin_to_cos_short/tools/word_times.py` estimates every word's start without a speech recogniser, from Kokoro prefix and suffix lengths snapped to quiet frames. Cross-check them with the voiced-segment onsets after a sentence break.
+
+## 7. Sound (owner review, 2026-10-24: "sound effects are too hectic and loud")
+
+- **Use only the sounds a moment needs.** List them in the project's `audio/sfx_cues.json` and mix with `tools/shorts_sound.py`. The scene's own `self.hit()` log is not mixed.
+  - About one cue per 4 s or fewer: 8–9 per 35 s Short, down from about 30.
+  - Cue only these moments: a cut (swish), something landing or closing (tock), the guess pause (two quiet ticks), the answer (chime), and the payoff (reveal, once).
+  - No sound on headline swaps, labels or routine moves.
+- **The palette is soft and synthesized (no samples),** with a small stereo room reverb.
+  - Before the final loudness normalisation, the sounds peak 18–28 dB under the voice's peak.
+  - Measured on the final mix, the audio in narration pauses sits 15–23 dB under speech. The old mix sat only about 4 dB under.
+- **The bed is a calm pad** (slow chords, low-passed under 1.6 kHz, no drums): 9 dB lower under speech, faded in and out.
+- **Gain stays at 1.0 or below.** Never boost a cue to make a moment feel bigger; let the picture carry it.
