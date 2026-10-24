@@ -1,5 +1,7 @@
 # New Shorts series: "Trig Without Memorizing" (plan, 2026-10-24)
 
+> **Rejected by the owner on 2026-10-24 ("that's too basic").** It is replaced by `SERIES_PLAN_COMPLEX.md`. This file is kept for reference only. Its Season 3 (mensuration) is still an available backup.
+
 The owner asked for a brand-new series that helps viewers the way the Euclid geometry series did. This plan is a proposal for owner review. Nothing in it is built yet.
 
 ## Why trigonometry, and why this format

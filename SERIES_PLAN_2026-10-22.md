@@ -1,9 +1,11 @@
 # Two-week plan: Oct 22 – Nov 4, 2026
 
-> **Update 2026-10-24.** The owner asked for a new series. The proposal is in `SERIES_PLAN_TRIG.md` ("Trig Without Memorizing"). If the owner approves it:
-> - The built sin → cos Short keeps its Oct 30 slot.
-> - The unbuilt Shorts below and the i^i long video move to a bonus backlog.
-> - "Peel a circle" moves into the trig plan's Season 3.
+> **Update 2026-10-24.** The owner approved a new series, `SERIES_PLAN_COMPLEX.md` ("Complex Numbers Are Geometry"). The trig proposal was rejected as too basic.
+> - The built sin → cos Short keeps Oct 30.
+> - "Why e to the iπ Lands on −1" becomes complex episode 8 (Nov 10).
+> - The i^i long video becomes the series finale (Nov 14).
+> - "Why i × i Turns You Around" becomes the series' bonus foundation Short.
+> - The slide rule, cube, peel-the-circle and 1/0 Shorts move to a bonus backlog.
 
 The Euclid geometry series is closed (owner, 2026-10-21). The cyclic-quadrilateral pilot draft is parked.
 
