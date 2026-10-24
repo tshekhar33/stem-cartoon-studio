@@ -1,5 +1,10 @@
 # Two-week plan: Oct 22 – Nov 4, 2026
 
+> **Update 2026-10-24.** The owner asked for a new series. The proposal is in `SERIES_PLAN_TRIG.md` ("Trig Without Memorizing"). If the owner approves it:
+> - The built sin → cos Short keeps its Oct 30 slot.
+> - The unbuilt Shorts below and the i^i long video move to a bonus backlog.
+> - "Peel a circle" moves into the trig plan's Season 3.
+
 The Euclid geometry series is closed (owner, 2026-10-21). The cyclic-quadrilateral pilot draft is parked.
 
 ## Why these topics
