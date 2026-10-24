@@ -85,3 +85,27 @@ Every hook must also pass owner rule 7 (RETENTION_PLAYBOOK.md): the title and th
 - [ ] The rehook lands at 45–55%; the payoff at 70–85%; the video loops.
 - [ ] Muted review: the claim, the question and the aha can be read without sound.
 - [ ] After 48 h, record stayed-to-watch, average viewed and subscribers per 1,000 engaged views in the project's `POSTMORTEM.md`.
+
+## 6. Design lessons (owner rejected the first sin/cos cut, 2026-10-24)
+
+The owner's verdict on `sin_to_cos_short` v1 was "This is not good at all." The v2 rebuild set these rules. `projects/sin_to_cos_short/analysis/RETENTION-PLAN.md` has the before and after.
+
+- **One hero object per beat.** Frame 0 shows one thing in motion, not a full diagram.
+  - v1 opened on a circle, two shadows, an arrow, a floor segment, two graphs and Delta.
+  - v2 opens on one wave with a ski drawing its slope.
+- **One continuous object.**
+  - Every new picture grows out of the last one: the wave winds into the circle, the circle feeds the wave, and the payoff returns to the hook's waves.
+  - A hard cut is fine when the same object and angle carry across it (the Ferris wheel B-roll).
+- **The aha is one physical move that the viewer has already seen rehearsed.** In v2, a ghost spoke turns a quarter turn at 11 s; the whole triangle does the same at 22 s.
+- **Type sits on a shared baseline.**
+  - Mixed sizes aligned by their bottom edge put "=" low and made words touch.
+  - Use the baseline-aware `row()` in `projects/sin_to_cos_short/scene.py`: a word space between parts, a thin space around "=", and "=" at the middle of the x-height.
+- **Neon stroke and a vignette.**
+  - Strokes get layered halos (`glow()`).
+  - The background is `assets/backgrounds/midnight_vignette_1080x1920.png` (gradient plus grain), not a flat fill.
+  - Check it with `safe_zone_check.py --bg-image`.
+- **Long captions go on two lines** rather than shrinking to fit: "rising speed" over "= blue side".
+- **Clock bug (Manim CE 0.21).**
+  - A clock that sums `dt` in an updater loses one frame per `play`/`wait`. That added up to about 0.6 s by 19 s, so motion schedules ran late.
+  - Drive any time-based schedule from `self.renderer.time`, the timestamp of the frame being drawn.
+- **Word times.** `projects/sin_to_cos_short/tools/word_times.py` estimates every word's start without a speech recogniser, from Kokoro prefix and suffix lengths snapped to quiet frames. Cross-check them with the voiced-segment onsets after a sentence break.

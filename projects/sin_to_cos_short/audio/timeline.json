@@ -2,67 +2,61 @@
   "voice": "af_heart",
   "speed": 1.08,
   "sample_rate": 24000,
-  "duration": 32.008,
+  "duration": 34.572,
   "lines": [
     {
       "id": "h1",
-      "text": "The speed of this shadow is the other shadow.",
+      "text": "The steepness of a sine wave is a cosine wave.",
       "start": 0.0,
-      "end": 2.043
+      "end": 2.739
     },
     {
       "id": "l1",
-      "text": "That's why the derivative of sine is cosine.",
-      "start": 2.343,
-      "end": 4.492
+      "text": "That's no coincidence. The reason is a circle.",
+      "start": 3.039,
+      "end": 5.71
     },
     {
-      "id": "b1",
-      "text": "Ride a Ferris wheel. Your height is the sine.",
-      "start": 4.841,
-      "end": 7.141
+      "id": "c1",
+      "text": "A sine wave is just the height of a point going round and round.",
+      "start": 6.06,
+      "end": 9.414
     },
     {
-      "id": "k1",
-      "text": "Your speed always points along the wheel, at a right angle to the spoke.",
-      "start": 7.441,
-      "end": 11.082
-    },
-    {
-      "id": "k2",
-      "text": "Turn the spoke a quarter turn, and you get the speed arrow.",
-      "start": 11.332,
-      "end": 14.094
+      "id": "c2",
+      "text": "And its motion always points a quarter turn away from the spoke.",
+      "start": 9.714,
+      "end": 12.931
     },
     {
       "id": "r1",
-      "text": "So at the very top, how fast is your height changing? Guess.",
-      "start": 14.444,
-      "end": 17.869
+      "text": "So at the very top, how fast is it rising? Guess.",
+      "start": 13.281,
+      "end": 16.272
     },
     {
       "id": "r2",
-      "text": "Zero. You're moving sideways, not up. And the floor shadow is at zero too.",
-      "start": 18.669,
-      "end": 22.913
+      "text": "Zero. It's moving sideways. That's why the wave is flat at its peak.",
+      "start": 17.072,
+      "end": 20.902
     },
     {
       "id": "p1",
-      "text": "The arrow's upward part is exactly the floor shadow, turned a quarter turn.",
-      "start": 23.263,
-      "end": 27.288
+      "text": "Now turn this triangle a quarter turn. Its flat side stands up, and that is exactly how fast the height grows.",
+      "start": 21.252,
+      "end": 27.811
     },
     {
       "id": "p2",
-      "text": "So the speed of sine is cosine. Every time.",
-      "start": 27.588,
-      "end": 30.108
+      "text": "And the flat side is the cosine. So the steepness of sine is cosine. Always.",
+      "start": 28.161,
+      "end": 32.722
     },
     {
       "id": "cta",
       "text": "Follow, and remember.",
-      "start": 30.608,
-      "end": 31.808
+      "start": 33.172,
+      "end": 34.372
     }
   ]
 }

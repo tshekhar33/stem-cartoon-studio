@@ -20,20 +20,18 @@ AUDIO = HERE.parent / "audio"
 
 LEAD_IN = 0.0  # the voice hook starts on frame 0
 LINES = [
-    # hook (claim in the first words) and lock
-    ("h1", "The speed of this shadow is the other shadow.", 0.30),
-    ("l1", "That's why the derivative of sine is cosine.", 0.35),
-    # B-roll: the Ferris wheel
-    ("b1", "Ride a Ferris wheel. Your height is the sine.", 0.30),
-    # build
-    ("k1", "Your speed always points along the wheel, at a right angle to the spoke.", 0.25),
-    ("k2", "Turn the spoke a quarter turn, and you get the speed arrow.", 0.35),
+    # v2 (2026-10-24 redesign). Hook: the claim, on the moving wave, in the first words
+    ("h1", "The steepness of a sine wave is a cosine wave.", 0.30),
+    ("l1", "That's no coincidence. The reason is a circle.", 0.35),
+    # the circle (with a one-second Ferris-wheel B-roll on "round and round")
+    ("c1", "A sine wave is just the height of a point going round and round.", 0.30),
+    ("c2", "And its motion always points a quarter turn away from the spoke.", 0.35),
     # mid-roll rehook: a guess
-    ("r1", "So at the very top, how fast is your height changing? Guess.", 0.80),
-    ("r2", "Zero. You're moving sideways, not up. And the floor shadow is at zero too.", 0.35),
-    # proof and payoff
-    ("p1", "The arrow's upward part is exactly the floor shadow, turned a quarter turn.", 0.30),
-    ("p2", "So the speed of sine is cosine. Every time.", 0.50),
+    ("r1", "So at the very top, how fast is it rising? Guess.", 0.80),
+    ("r2", "Zero. It's moving sideways. That's why the wave is flat at its peak.", 0.35),
+    # the aha: turn the triangle a quarter turn
+    ("p1", "Now turn this triangle a quarter turn. Its flat side stands up, and that is exactly how fast the height grows.", 0.35),
+    ("p2", "And the flat side is the cosine. So the steepness of sine is cosine. Always.", 0.45),
     ("cta", "Follow, and remember.", 0.20),
 ]
 

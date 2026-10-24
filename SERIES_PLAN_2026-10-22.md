@@ -25,7 +25,7 @@ The Euclid geometry series is closed (owner, 2026-10-21). The cyclic-quadrilater
 | Fri Oct 24 | Short | logs (log 59K) | This Ruler Multiplies by Adding | Two rulers slide; 2 lines up with 1 and the scale reads 6 above 3. "This ruler multiplies by adding." |
 | Sun Oct 26 | Short | calculus (x³ cube 100K) | Why a Cube Grows on Only Three Faces | A cube swells by a hair and three thin slabs glow. "Grow a cube, and only three faces move." |
 | Tue Oct 28 | Short | complex (i^i 161K) | Why e to the iπ Lands on −1 | Tiny steps spiral and end exactly on −1. "Take e to the i pi in tiny steps, and you land on minus one." |
-| Thu Oct 30 | Short | calculus (derivative 112K) | Why sin Turns Into cos | A point circles; its shadow's speed traces a second wave. "The speed of this shadow is another shadow." |
+| Thu Oct 30 | Short | calculus (derivative 112K) | Why sin Turns Into cos | A ski rides a sine wave; its steepness draws a cosine wave. "The steepness of a sine wave is a cosine wave." (v2, 2026-10-24; v1 rejected) |
 | Sat Nov 1 | Short | geometry/calculus | Peel a Circle Into a Triangle | Rings peel off a circle and straighten into a triangle. "Peel a circle, and it becomes a triangle." |
 | Mon Nov 3 | Short | limits (0/0 54K) | Why 1/0 Isn't Infinity | The graph of 1/x shoots up on one side and down on the other. "One over zero is not infinity." |
 | Tue Nov 4 | Long (16:9, 6–8 min) | complex (i^i 161K) | Why i to the i Is a Real Number | i^i = 0.2078… on screen at 0:00. "i to the i is a real number, 0.2078. By the end, you'll see why it couldn't be anything else." |
@@ -82,17 +82,17 @@ The Oct 22 and Oct 28 Shorts are steps toward the long video (turning by i, then
 | Loop | "…take e to the i pi in tiny steps…" |
 | Fact check | (1 + iπ/n)ⁿ → e^{iπ} = −1; the polygon approaches the unit circle as n → ∞. |
 
-### 5. Why sin Turns Into cos (Oct 30)
+### 5. Why sin Turns Into cos (Oct 30). Built: v2, 2026-10-24 (v1 rejected by the owner)
 | Beat | Content |
 |---|---|
-| Hook | A point circles; beside it a graph of its shadow's speed draws a cos wave. On screen: "speed of sin = cos". |
-| Lock | "That's why the derivative of sine is cosine." |
-| B-roll | A drawn Ferris-wheel cabin rising and falling. |
-| Build | The velocity is tangent to the circle, 90° ahead; its vertical part is cos θ. |
-| Rehook | "At the very top, how fast is the height changing? Guess." Zero: cos 90° = 0. |
-| Payoff | Rotate the velocity arrow and it is the cos point: d/dθ sin θ = cos θ. |
-| Loop | "…the speed of this shadow is another shadow." |
-| Fact check | For a point (cos θ, sin θ) at unit angular speed, the velocity is (−sin θ, cos θ). |
+| Hook | A ski rides a glowing sine wave; its steepness draws a cosine wave below. On screen: "steepness of sin … = cos". |
+| Lock | "That's no coincidence. The reason is a circle." The wave's right half winds up into a circle that keeps feeding it. |
+| B-roll | Hard cut to a drawn Ferris wheel at the same angle; the red cabin's height is the sine. |
+| Build | The motion arrow is the spoke turned a quarter turn (a ghost spoke swings onto it). |
+| Rehook | "At the very top, how fast is it rising? Guess." Zero: the wave is flat at its peak. |
+| Payoff | The triangle turns a quarter turn and slides onto the point: its blue base stands up as the rising speed. Blue side = cos. |
+| Loop | Back to the two waves; the ski restarts, so the last frame is frame 0. |
+| Fact check | For a point (cos θ, sin θ) at unit angular speed, the velocity is (−sin θ, cos θ): the spoke turned +90°. See `projects/sin_to_cos_short/FACT-CHECK.md`. |
 
 ### 6. Peel a Circle Into a Triangle (Nov 1)
 | Beat | Content |
