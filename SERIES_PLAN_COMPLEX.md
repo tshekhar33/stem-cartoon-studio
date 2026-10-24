@@ -4,6 +4,39 @@
 
 **The idea.** Students meet complex numbers as algebra rules: ω, modulus, argument, locus questions, De Moivre. Each Short shows the shape hiding inside one rule, so the rule becomes impossible to forget. This is the help the Euclid series gave ("why the rules you already use are true"), one level up: Class 11–12 and JEE.
 
+## Series spine (revised 2026-10-24, after the owner asked "is this really a series?")
+
+The owner was right: the first draft was a playlist of topics with a shared look. A series needs one question that every episode moves forward. The fix: one spine and two seasons.
+
+**Season 1: "Multiplying is turning".** It ends in the payoff "i to the i is a real number". Each episode adds the one piece the next one needs:
+
+| # | Episode | The piece it adds | The question it leaves (pinned comment and description) |
+|---|---|---|---|
+| 1 | Why the Cube Roots of 1 Add Up to 0 (**built**, `projects/omega_sum_short`) | Multiplying by ω is a turn; equal turns cancel | "Same picture, seven arrows: what do their chords multiply to?" |
+| 2 | Multiply These 6 Chords: Exactly 7 | The same arrows, n of them; zⁿ − 1 factors into the arrows | "So what does multiplying by i do?" |
+| 3 | Why i × i Turns You Around | i is a quarter turn | "Turn and stretch together: what is (1 + i)⁸?" |
+| 4 | Why (1 + i)⁸ Is Exactly 16 | Powers are repeated turns (De Moivre) | "Turn by A, then by B: what formula falls out?" |
+| 5 | The sin(A + B) Formula Is Just Multiplication | Turns add, so trig formulas are multiplication | "Which number turns by exactly θ?" |
+| 6 | Why e to the iπ Lands on −1 | e^{iθ} is the turn by θ; i = e^{iπ/2} | "Then what is i to the i?" |
+| L | Long: Why i to the i Is a Real Number | The spine's payoff | — |
+
+**Season 2: "Equations are shapes".** Build it after the Season 1 data. It ends in the long video "Every complex locus is a line or a circle":
+- \|z − a\| = \|z − b\| is a line, and the Apollonius circle;
+- the arg arc (the inscribed angle and Thales);
+- the farthest point is 7;
+- roots come in mirror pairs.
+
+Series identity across episodes:
+- The same dial and colours.
+- The title family.
+- A playlist.
+- The description line "Episode n of Complex Numbers Are Geometry".
+- The pinned comment carries the next episode's question; the loop stays clean on screen.
+
+The planned on-screen "COMPLEX n/9" badge is dropped: frame 0 has no free corner inside the safe zone, because the kicker spans the top and Delta holds the bottom-left.
+
+The calendar below is the first draft. Re-date it to this order: episode 1 on Oct 27, then every two days.
+
 ## Why this direction
 
 ### Our own data
@@ -52,7 +85,7 @@ One Short every two days. The built sin → cos Short keeps Oct 30.
 
 | # | Date | Title (≤ 50) | Syllabus |
 |---|---|---|---|
-| 1 | Tue Oct 27 | Three Numbers, None Zero, That Add to Zero | JEE Advanced lists cube roots of unity; JEE Main unclear |
+| 1 | Tue Oct 27 | Why the Cube Roots of 1 Add Up to 0 (built; the first title, "Three Numbers, None Zero, That Add to Zero", was weak because 1 + 2 − 3 = 0 too) | JEE Advanced lists cube roots of unity; JEE Main unclear |
 | 2 | Thu Oct 29 | This Complex Equation Is a Straight Line | Modulus: JEE Main and Advanced |
 | — | Fri Oct 30 | Why sin Turns Into cos (built) | — |
 | 3 | Sat Oct 31 | Why (1 + i)⁸ Is Exactly 16 | De Moivre: JEE Advanced; not CBSE |
