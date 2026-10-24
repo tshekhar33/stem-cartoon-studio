@@ -6,14 +6,17 @@ the radians, integration-by-parts, Riemann and product-vs-chain series style wit
 guide Delta. Every animation cue is an absolute time taken from the word-level alignment of that
 recording. The working title above is a placeholder; title and thumbnail are not made yet.
 
-**Status, 2026-10-24:** 480p proof v1 rendered, checked and delivered for review. Nothing has been
-published and no master has been rendered.
+**Status, 2026-10-24:** the owner approved the 480p proof v1 ("excellent, render in hq"); the
+1080p master v1 and English captions are rendered, checked and delivered. Nothing has been
+published. Title, thumbnails and the description/chapters/tags packaging are not made yet.
 
 The shared folder re-muxes MP4 containers after a copy, so a file's SHA-256 there differs from the
 local render; the stream MD5s below are the stable identity (checked equal on both copies).
 
 | Item | Where |
 |---|---|
+| Master (1080p30, H.264 + AAC) | `/mnt/project-files/linear_geometry/renders/lg_master_v1_1080p.mp4`, video stream MD5 `585a5762e4454104970415c50d0849f2`, audio stream MD5 `833205b21015419002a0f59765d864f9` |
+| Captions (English, 73 cues) | `packaging/lg_captions_en.srt`, copied beside the master as `lg_captions_en.srt` |
 | Proof (480p30, H.264 + AAC) | `/mnt/project-files/linear_geometry/renders/lg_preview_v1_480p.mp4`, video stream MD5 `4081c9d75ca1c2de0d112e87247f412d`, audio stream MD5 `833205b21015419002a0f59765d864f9` (render outputs are not committed) |
 | Analysis of the recording and the plan | `ANALYSIS.md` |
 | Words (transcribed from the audio, no script was supplied) | `script_v1_transcript.txt` (3,037 characters, 12 paragraphs = 12 chapters) |
@@ -23,7 +26,7 @@ local render; the stream MD5s below are the stable identity (checked equal on bo
 | Scenes | `src/scenes_a.py` (S01–S04), `src/scenes_b.py` (S05–S08), `src/scenes_c.py` (S09–S12) |
 | Chapter clock, theme, shared parts | `src/chapter.py`, `src/timeline.py`, `src/theme.py`, `src/components.py`, `src/stage.py` (the standing set), `src/film.py` |
 | Visual system | `design/VISUAL-SYSTEM.md` |
-| Proof QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/contact_sheet_v1.jpg` |
+| Proof and master QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/contact_sheet_v1.jpg`, `proof/qa_master_output_v1.txt`, `proof/contact_sheet_master_v1.jpg` |
 | Fact check | `FACT-CHECK.md` |
 
 ## Chapters
@@ -70,15 +73,23 @@ RES=854,480 JOBS=4 tools/render_chapters.sh OUT/media
 # 5. automated QA and a contact sheet every 8 s
 ~/.venv-manim/bin/python tools/qa_preview.py $PWD/OUT/lg_preview_v1_480p.mp4 $PWD/OUT/contact_sheet.png
 
-# master (after approval): RES=1920,1080 JOBS=4 tools/render_chapters.sh OUT/media1080,
-# then steps 4-5 on OUT/media1080 with an lg_master_v1_1080p.mp4 name, and the captions:
+# master (after approval; about 2 minutes for the twelve chapters, four at a time)
+RES=1920,1080 JOBS=4 tools/render_chapters.sh OUT/media1080
+~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media1080 \
+    $PWD/public/audio/voiceover_liam_v1_paused.wav $PWD/OUT/lg_master_v1_1080p.mp4
+~/.venv-manim/bin/python tools/qa_preview.py $PWD/OUT/lg_master_v1_1080p.mp4 $PWD/OUT/contact_sheet_master.png
+
+# captions from the word timings
 python3 tools/make_captions.py analysis/voiceover_v1_word_timings.json packaging/lg_captions_en.srt
 ```
 
 `tools/stills.py MEDIA OUT.png t1 t2 ...` pulls stills at film times from the chapter clips.
 Test renders need an even width (`RES=640,360`); 427×240 fails in the encoder.
 
-## Gates (proof v1)
+## Gates (proof v1 and master v1)
+
+The master is the same source rendered at 1920×1080 with no changes; every gate below holds for
+both (master details in `proof/QA-REPORT-v1.md`).
 
 | Gate | Result |
 |---|---|
@@ -87,10 +98,10 @@ Test renders need an even width (`RES=640,360`); 427×240 fails in the encoder.
 | Chapter cuts (whole frame and busiest 8×8 block) | 11/11 clean |
 | Holds of 2.5 s or more with only the ambient layer moving | 0 |
 | Loudness | -15.9 LUFS integrated, true peak -2.0 dBTP, LRA 3.4 LU (voice gain +6.9 dB) |
-| Container | 854×480, 30 fps H.264, AAC 48 kHz stereo, 206.300 s |
+| Container | proof 854×480, master 1920×1080; 30 fps H.264, AAC 48 kHz stereo, 206.300 s |
 | Bottom 12 % (platform UI) | only Delta and the ambient arrows |
 | Maths on screen checked by computation | pass (`FACT-CHECK.md`) |
-| Owner review of the proof | pending |
+| Owner review of the proof | approved 2026-10-24 |
 
 ## Known limits
 

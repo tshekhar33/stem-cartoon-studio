@@ -37,3 +37,32 @@ arrows move, as in the earlier films.
    in S04 crowding Delta, journey arrows colliding with the u and v labels (lift 0.42 → 0.62),
    and the S11 question mark sitting on the PREDICT tag.
 5. The first head design read as a target; it is now a filled ink square with a nozzle dot.
+
+## Master v1 (1080p)
+
+The owner approved the proof on 2026-10-24 ("excellent, render in hq"). The master is the same
+source rendered at 1920×1080 with no changes.
+
+File: `/mnt/project-files/linear_geometry/renders/lg_master_v1_1080p.mp4`
+Local render SHA-256 `7873b98da8b4df3ed5d1b2ef22b221fcb77b1666482feb52a9eb8fcb09c9aca1`,
+12,077,826 bytes.
+
+| Gate | Result |
+|---|---|
+| Container | 1920×1080, 30 fps H.264; AAC 48 kHz stereo; 206.300 s |
+| Frames decoded vs film clock | 6,189 = 6,189; 12/12 chapters exact; no CUE-OVERRUN |
+| Chapter cuts (whole frame and busiest 8×8 block) | 11/11 ok |
+| Holds ≥ 2.5 s with only the ambient layer moving | 0 |
+| Loudness | -15.9 LUFS integrated, true peak -2.0 dBTP, LRA 3.4 LU (voice gain +6.9 dB) |
+| Stream identity | video MD5 `585a5762e4454104970415c50d0849f2`, audio MD5 `833205b21015419002a0f59765d864f9` (the same audio stream as the proof), equal on the local render and the shared copy |
+
+The coarse "true freezes ≥ 1 s" list has three more short entries than the proof (111.0 s,
+124.7 s, 131.1 s, each 1.1–1.2 s) and joins the two end-screen entries into one (197.9 s, 8.4 s).
+The source is unchanged, so this is the coarse detector reading the larger frames differently
+(inferred, not traced). The gate that counts,
+stretches with only the ambient layer moving, is 0, and the stills match the proof.
+
+Full output: `qa_master_output_v1.txt`; stills every 8 s: `contact_sheet_master_v1.jpg`.
+Captions: `packaging/lg_captions_en.srt` (73 cues, at most two lines of 42 characters, built
+from the word timings of the recording; the words were transcribed, so rebuild them if the
+owner's script text arrives).
