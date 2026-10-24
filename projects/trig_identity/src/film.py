@@ -147,3 +147,27 @@ class Film(Chapter):
         """Bring Delta to the pose the next chapter opens with, leaving everything else on screen
         (for chapters whose last frame is the next chapter's first)."""
         self.go(self.END - rt - 2 / FPS, self.pose_anim(guide_pos, **guide_kw), rt=rt)
+
+    def read_along(self, stmt, t0, t1, opacity=0.3, pad=0.08):
+        """A highlighter band grows under a question, left to right, while the voice reads it.
+        Returns the band so the caller can fade it when the working starts."""
+        band = Rectangle(width=stmt.width + 2 * pad, height=stmt.height + 2 * pad, stroke_width=0,
+                         fill_color=AREA, fill_opacity=opacity).move_to(stmt)
+        self.go(t0, GrowFromEdge(band, LEFT), rt=max(0.3, t1 - t0), rate_func=linear)
+        return band
+
+    def ask(self, card, stmt, t_in, t0, t1, t_next, hero_y=0.55, hero_w=12.4, beats=()):
+        """A question arrives large in the middle of the frame, is read with a highlighter, then
+        docks into its card slot before the working starts at t_next (card is built at its
+        docked size and place; stmt is the part of it that the voice reads)."""
+        k = next(i for i, m in enumerate(card.get_family()) if m is stmt)
+        hero = card.copy()
+        hero.scale(min(hero_w / card.width, 1.8)).move_to([0, hero_y, 0])
+        self.go(t_in, FadeIn(hero, shift=UP * 0.25, scale=0.94), rt=0.5)
+        fam = card.get_family()
+        for t, part, scale in beats:   # part: a submobject of card; its twin in the hero pulses
+            j = next(i for i, m in enumerate(fam) if m is part)
+            self.go(t, pulse(hero.get_family()[j], scale), rt=0.45)
+        band = self.read_along(hero.get_family()[k], t0, min(t1, t_next - 0.65))
+        self.go(self.now, FadeOut(band), ReplacementTransform(hero, card), rt=0.55)
+        return card

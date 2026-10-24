@@ -1,7 +1,7 @@
 """Word-level narration clock for the supplied ElevenLabs voiceover.
 
 Timings come from analysis/voiceover_v1_word_timings.json (pocketsphinx forced alignment of
-script_v1.txt against the owner's recording with the pauses added by tools/insert_pauses.py). Until
+script_v2.txt against the owner's recording with the pauses added by tools/insert_pauses.py). Until
 that recording exists, analysis/voiceover_est_word_timings.json (tools/estimate_timings.py) stands
 in, so every scene is written against phrases and relocks when the real timings arrive.
 """

@@ -34,7 +34,7 @@ def try_card(y=2.5):
     box = SurroundingRectangle(g, buff=0.2, corner_radius=0.14, stroke_color=CONTEXT, stroke_width=2,
                                fill_color=PANEL, fill_opacity=1)
     c = place_card(VGroup(box, g), 2.85)
-    c.stmt = stmt
+    c.stmt, c.tags = stmt, tag
     return c
 
 
@@ -49,8 +49,10 @@ class S12TryIt(Film):
         yt = txt("YOUR TURN", 40, AMBER, weight=BOLD).move_to([1.6, 0.6, 0])
         self.go(w("Your turn."), FadeIn(yt, scale=1.2), rt=0.4)
         tc = try_card()
-        self.go(w("This one is"), FadeIn(tc, shift=DOWN * 0.15), yt.animate.move_to([1.6, 1.15, 0]).scale(0.7), rt=0.5)
-        self.go(w("Cos A minus"), pulse(tc.stmt, 1.04), rt=0.45)
+        self.go(self.now + 0.1, yt.animate.move_to([1.6, 1.15, 0]).scale(0.7), rt=0.35)
+        t_q = w("Cos A minus")
+        self.ask(tc, tc.stmt, w("This one is"), t_q, w("cot A.", after=t_q, end=True), w("Same move"), hero_y=-0.55,
+                 beats=[(w("NCERT"), tc.tags[0], 1.12), (w("CBSE sample"), tc.tags[1], 1.12)])
         r = area_rect(TH0, 1.2, np.array([-1.0, -0.6, 0]))
         one = tex("1", size=34).move_to(r)
         lab = rect_labels(r, r"\cosec A+\cot A", r"\cosec A-\cot A", size=30, below=True)
@@ -60,7 +62,7 @@ class S12TryIt(Film):
         tk = ValueTracker(self.now)
         cd = always_redraw(lambda: countdown(tk.get_value()))
         pz = chip("PAUSE", AMBER, 26).next_to(CD_POS + UP * 0.62, UP, buff=0.2)
-        self.go(w("Pause"), FadeIn(pz, scale=0.8), rt=0.3)
+        self.go(w("Pause"), FadeIn(pz, scale=0.8), self.pose_anim(GUIDE_LANE), rt=0.3)
         self.at(CD_T0)
         tk.set_value(CD_T0)
         self.add(tk, cd)
@@ -104,15 +106,16 @@ class S13Solution(Film):
                 self.pose_anim(point=L2.get_right()), rt=0.6)
         n3 = frac([r"(\cosec A+\cot A)", r"(1-\cosec A+\cot A)"], [r"1-\cosec A+\cot A"], size=38)
         L3 = at(row("=", n3, size=38), x0, -2.05)
+        self.go(w("times cosec minus"), pulse(card, 1.08), pulse(n2.num[2], 1.05), rt=0.45)
         self.go(w("Take out"), FadeIn(VGroup(L3.items[0], n3)), rt=0.5)
         s1, s2 = strike(n3.num[1]), strike(n3.den)
-        self.go(w("cancels"), Create(s1), Create(s2), rt=0.35)
+        self.go(w("and the bracket"), Create(s1), Create(s2), rt=0.35)
         L4 = at(row("=", r"\cosec A+\cot A", size=38), x0, -2.05)
-        self.go(w("the bottom."), FadeOut(VGroup(n3.num[1], n3.den, n3.bar, s1, s2)),
+        self.go(w("cancels"), FadeOut(VGroup(n3.num[1], n3.den, n3.bar, s1, s2)),
                 ReplacementTransform(L3.items[0], L4.items[0]), ReplacementTransform(n3.num[0], L4.items[1]), rt=0.4)
         bx = result_box(L4.items[1], buff=0.1)
         ck = check_mark(bx.get_right() + RIGHT * 0.4, size=0.42)
-        self.go(self.now, Create(bx), Create(ck), rt=0.3)
+        self.go(w("the bottom."), Create(bx), Create(ck), rt=0.3)
         self.retire_all(rt=0.25, keep=(card, card2))
         self.finish()
 
@@ -131,8 +134,9 @@ class S14Board2015(Film):
         box = SurroundingRectangle(g, buff=0.18, corner_radius=0.14, stroke_color=CONTEXT, stroke_width=2,
                                    fill_color=PANEL, fill_opacity=1)
         qcard = place_card(VGroup(box, g), 2.85)
-        self.go(w("Board, twenty fifteen again"), FadeIn(qcard, shift=DOWN * 0.15), rt=0.45)
-        self.go(w("Prove that"), pulse(stmt, 1.04), rt=0.4)
+        t_q = w("Prove that")
+        self.ask(qcard, stmt, w("Board, twenty fifteen again"), t_q, w("cos theta.", after=t_q, end=True),
+                 w("The square is"))
 
         rc = np.array([-4.35, 0.35, 0])
         r = area_rect(TH0, 1.55, rc)
@@ -148,8 +152,10 @@ class S14Board2015(Film):
         self.go(w("one over the long"), Transform(e1, e1b), rt=0.6)
         e2 = at(row("=", frac(r"\cosec\theta-\cot\theta", r"\cosec\theta+\cot\theta", size=40), size=40), x0, -0.95)
         self.go(w("So it's"), FadeIn(e2), self.pose_anim(point=e2.get_right()), rt=0.5)
+        t_m = w("Multiply top")
+        b2 = self.read_along(e2.items[1], self.now, t_m - 0.1, opacity=0.2)
         m = chip("× sin θ", CONTEXT, 24).next_to(e2, RIGHT, buff=0.3)
-        self.go(w("Multiply top"), FadeIn(m, scale=0.8), rt=0.4)
+        self.go(t_m, FadeOut(b2), FadeIn(m, scale=0.8), rt=0.4)
         e3 = at(row("=", frac(r"1-\cos\theta", r"1+\cos\theta", size=40), size=40), x0, -2.35)
         t_ans = w("One minus cos theta, over", after=w("Multiply top"))
         self.go(t_ans, FadeIn(e3), rt=0.5)
@@ -188,7 +194,7 @@ class S15Half(Film):
                                    color=CONTEXT, stroke_width=3), num_dashes=24)
         ext = Line(D, A, color=CONTEXT, stroke_width=3)
         self.go(w("Swing"), Rotate(hyp2, PI - TH0, about_point=A), Create(trace), rt=1.1)
-        self.add(ext)
+        self.go(w("onto the line"), Create(ext), StrokePulse(t.leg, PURPLE), rt=0.6)
         br = Brace(Line(D, B), DOWN, buff=0.12, color=CONTEXT)
         bl = tex(r"\cosec\theta+\cot\theta", size=38).next_to(br, DOWN, buff=0.1)
         self.go(w("The line now runs"), GrowFromCenter(br), FadeIn(bl), FadeOut(lab.leg), rt=0.5)
@@ -217,15 +223,19 @@ class S15Half(Film):
         x0 = 0.55
         e1 = at(row(r"\cosec\theta+\cot\theta", "=", r"\cot\tfrac{\theta}{2}", size=42), x0, 2.9)
         self.go(w("So cosec theta plus"), FadeIn(e1), self.pose_anim(point=e1.get_bottom()), rt=0.5)
+        t_b1 = w("cot of half theta.")
+        k0 = self.read_along(e1, self.now, t_b1 - 0.1, opacity=0.2)
         b1 = result_box(e1, buff=0.12)
-        self.go(w("cot of half theta."), Create(b1), rt=0.4)
+        self.go(t_b1, Create(b1), FadeOut(k0), rt=0.4)
         tbl = chip("table check", CONTEXT, 22).move_to([x0 + 0.9, 2.05, 0])
         self.go(w("Check with the table"), FadeIn(tbl), rt=0.35)
         c1 = at(row(r"\cosec60^\circ+\cot60^\circ", "=", frac("2", r"\sqrt3", size=34), "+", frac("1", r"\sqrt3", size=34),
                     size=34), x0, 1.25)
         self.go(w("Cosec sixty plus"), FadeIn(c1), rt=0.5)
+        t_r3 = w("Root three. And cot")
+        k1 = self.read_along(c1, self.now, t_r3 - 0.1, opacity=0.2)
         c1b = at(row("=", r"\sqrt3", size=34), c1.get_right()[0] + 0.15, 1.25)
-        self.go(w("Root three."), FadeIn(c1b), rt=0.35)
+        self.go(t_r3, FadeIn(c1b), FadeOut(k1), rt=0.35)
         c2 = at(row(r"\cot30^\circ", "=", r"\sqrt3", size=34), x0, 0.4)
         ck1 = check_mark(c2.get_right() + RIGHT * 0.4, size=0.36)
         self.go(w("And cot thirty"), FadeIn(c2), rt=0.4)
@@ -236,9 +246,11 @@ class S15Half(Film):
         self.go(w("tan of half"), FadeIn(VGroup(*e2.items[1:])), rt=0.4)
         c3 = at(row(r"\cosec60^\circ-\cot60^\circ", "=", frac("1", r"\sqrt3", size=34), size=34), x0, -1.2)
         self.go(w("Cosec sixty minus"), FadeIn(c3), rt=0.5)
+        t_t30 = w("Tan thirty.")
+        k3 = self.read_along(c3, self.now, t_t30 - 0.1, opacity=0.2)
         c3b = at(row("=", r"\tan30^\circ", size=34), c3.get_right()[0] + 0.15, -1.2)
         ck2 = check_mark(c3b.get_right() + RIGHT * 0.4, size=0.36)
-        self.go(w("Tan thirty."), FadeIn(c3b), Create(ck2), rt=0.4)
+        self.go(t_t30, FadeIn(c3b), Create(ck2), FadeOut(k3), rt=0.4)
         self.retire_all()
         self.finish()
 

@@ -4,15 +4,12 @@ Plan stage, 2026-10-24. Built from vidIQ idea 3 ("the identity CBSE asks every y
 visually"), which the owner pasted and asked to build. Owner-facing plan (Claude Doc):
 https://claude.ai/artifact/3CXjyaBy13VgegBKZXjGfP
 
-**Status:** plan approved by the owner 2026-10-24 ("yeah lets build it"). The 16 chapters are
-built and render cleanly on estimated timings (`analysis/voiceover_est_word_timings.json`, 15.3
-characters per second, 333.8 s of voice) while the owner records **script v2** as Liam. v2 (2026-10-24,
-after the owner's vidIQ review) adds one closing line, "One rectangle, area one, four board
-questions.", shown as a recap row of the four board questions; the half-angle section is tagged
-"TOPPER BONUS" on screen. When the MP3
-arrives: copy it to `public/audio/voiceover_elevenlabs_liam_v1.mp3`, set `PAUSES` in
-`tools/insert_pauses.py` (about 5 s of silence before "Divide by sine A." for the countdown), align
-with `tools/align_voiceover.py`, re-check `CUE-OVERRUN` lines, then render the 480p proof.
+**Status:** 480p proof v1 delivered 2026-10-24
+(`/mnt/project-files/trig_identity/renders/ti_preview_v1_480p.mp4`, 6:03), built from the owner's
+Liam recording of **script v2**; QA in `proof/QA-REPORT-v1.md`. Waiting for the owner's review and
+for screenshots of the original question papers (the CBSE sites are blocked from the render box).
+The 1080p master comes only after approval:
+`RES=1920,1080 JOBS=4 tools/render_chapters.sh OUT/master`, then the same assemble and QA commands.
 
 ## Decisions
 

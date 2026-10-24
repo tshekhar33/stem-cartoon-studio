@@ -105,9 +105,12 @@ class S01Hook(Film):
         vals[1][0][:3].set_color(PURPLE)
         self.go(w("Those"), FadeIn(vals, shift=LEFT * 0.2), self.pose_anim(point=vals.get_bottom()), rt=0.45)
         ll2 = tex(r"\cosec 30^\circ+\cot 30^\circ", size=36).move_to(lab.ll)
-        self.go(w("cosec"), FadeTransform(lab.ll, ll2), rt=0.5)
+        self.go(w("cosec"), FadeTransform(lab.ll, ll2), pulse(vals[0], 1.12), rt=0.5)
+        self.go(w("plus cot thirty"), pulse(vals[1], 1.12), pulse(ll2, 1.06), rt=0.45)
         ls2 = tex(r"\cosec 30^\circ-\cot 30^\circ", size=36).next_to(lab.bs, RIGHT, buff=0.12)
         self.go(w("and cosec"), FadeTransform(lab.ls, ls2), rt=0.5)
+        self.go(w("minus cot thirty"), pulse(ls2, 1.12), pulse(vals[1], 1.12), rt=0.45)
+        self.go(w("degrees.", after=w("minus cot thirty")), FillPulse(r30, 0.1), pulse(one, 1.3), rt=0.45)
 
         # Forty-five degrees: the rectangle changes shape, the product does not
         rect = always_redraw(lambda: hook_rect(th.get_value()))
@@ -124,6 +127,7 @@ class S01Hook(Film):
         eq45 = tex(r"(\sqrt2+1)", r"(\sqrt2-1)", size=50).move_to([-1.6, EQ_Y, 0])
         self.go(w("Root two plus"), FadeIn(lab45), FadeIn(eq45), FadeIn(vals45), rt=0.5)
         eq45b = tex(r"(\sqrt2+1)", r"(\sqrt2-1)", "=2-1", "=1", size=50).move_to([-1.6, EQ_Y, 0])
+        self.go(w("times root two"), pulse(lab45.ls, 1.15), pulse(vals45[1], 1.1), rt=0.45)
         self.go(w("One again."), TransformMatchingTex(eq45, eq45b), FillPulse(rect, 0.1), rt=0.5)
 
         # Any angle: general labels ride on the moving rectangle
@@ -133,9 +137,9 @@ class S01Hook(Film):
         t0 = w("Any angle")
         self.go(t0, FadeOut(lab45), FadeOut(vals45), FadeTransform(eq45b, geq), FadeIn(glab), FadeIn(ro),
                 self.pose_anim(point=[1.5, 1.0, 0]), rt=0.5)
-        self.go(self.now, th.animate.set_value(70 * DEGREES), rt=0.7, rate_func=smooth)
-        self.go(self.now, th.animate.set_value(35 * DEGREES), rt=0.8, rate_func=smooth)
-        self.go(self.now, th.animate.set_value(50 * DEGREES), rt=0.5, rate_func=smooth)
+        span = min(2.0, w("exactly one.", after=t0) - self.now - 0.05)
+        for deg, share in ((70, 0.35), (35, 0.4), (50, 0.25)):
+            self.go(self.now, th.animate.set_value(deg * DEGREES), rt=span * share, rate_func=smooth)
         box = result_box(geq[3], buff=0.12)
         self.go(w("exactly one.", after=t0), Create(box), FillPulse(rect, 0.1), rt=0.45)
         self.settle()
@@ -161,17 +165,19 @@ class S02Stakes(Film):
         qs = [("CBSE 2015", r"\text{If }\sec\theta+\tan\theta=p,\ \ \sec\theta-\tan\theta=\tfrac1p"),
               ("CBSE 2016", r"\text{If }\cosec\theta+\cot\theta=p,\ \ \cos\theta=\frac{p^2-1}{p^2+1}"),
               ("CBSE 2019", r"\frac{\sin A-\cos A+1}{\sin A+\cos A-1}=\frac{1}{\sec A-\tan A}")]
+        self.go(w("CBSE board"), pulse(card, 1.1), self.pose_anim(point=card.get_right()), rt=0.45)
         cards = VGroup(*[board_card(tag, q, size=34, prefix=None, width=8.4) for tag, q in qs])
         for c, y in zip(cards, (1.55, 0.05, -1.7)):
             c.move_to([-0.6, y, 0])
         for c, cue in zip(cards, ("fifteen", "sixteen", "nineteen")):
             self.go(w(cue), FadeIn(c, shift=UP * 0.15), rt=0.35)
+        self.go(w("where the one"), pulse(card.icon, 1.35), rt=0.45)
         lines = VGroup(*[chip("2 lines", ACTIVE, 24).next_to(c, RIGHT, buff=0.25) for c in cards])
         self.go(w("two lines"), LaggedStart(*[FadeIn(l, scale=0.8) for l in lines], lag_ratio=0.25),
                 self.pose_anim(point=lines[2].get_right()), rt=0.6)
         self.go(w("picture"), FadeOut(cards), FadeOut(lines), card.animate.scale(1.12),
-                self.pose_anim(point=card.get_bottom()), rt=0.5)
-        self.retire_all()
+                self.pose_anim(point=card.get_bottom()), rt=0.45)
+        self.retire_all(rt=0.25)
         self.finish()
 
 
@@ -206,6 +212,8 @@ class S03Triangle(Film):
         l3b = tex("=", r"\text{adj}", size=44).next_to(l3, RIGHT, buff=0.2)
         self.go(w("so the side next"), FadeIn(l3b), self.pose_anim(point=tc.leg.get_center()), rt=0.4)
         self.go(w("is cot theta."), Transform(t.leg, tc.leg), FadeIn(lab.leg), rt=0.5)
+        self.go(w("In this triangle"), StrokePulse(VGroup(t.hyp, t.leg, t.unit)), self.pose_anim(point=t.get_right()),
+                rt=0.5)
         self.go(w("lengths"), LaggedStart(*[pulse(m, 1.18) for m in (lab.hyp, lab.leg, lab.unit)], lag_ratio=0.2),
                 rt=0.8)
         self.retire(self.END - 0.85, l1, l1b, l2, l2b, l3, l3b, rt=0.35)
@@ -254,11 +262,15 @@ class S04Pythagoras(Film):
         self.go(w("length one."), FadeIn(one_u), FadeIn(eq[4]), self.pose_anim(point=unit.get_right()), rt=0.4)
 
         self.go(w("Put the cot"), cot_sq.animate.move_to(sq.small), cl_b.animate.move_to(cl[1]), rt=1.0)
+        self.go(w("cosec square,"), StrokePulse(sq.big, TEAL), rt=0.5)
+        self.go(w("one corner."), StrokePulse(cot_sq, PURPLE), pulse(cl_b, 1.15), rt=0.5)
         self.snap(self.now, sq.small, cl[1], remove=[cot_sq, cl_b])
         L_outline = sq.L.copy().set_fill(opacity=0).set_stroke(AMBER, width=6)
         self.go(w("What's left"), Create(L_outline), self.pose_anim(point=sq.big.get_right()), rt=0.6)
         Lone = L_one(sq)
-        self.go(w("its area"), Transform(unit, sq.L), FadeOut(L_outline), Transform(one_u, Lone), rt=1.0)
+        t_L = w("strip")
+        self.go(t_L, Transform(unit, sq.L), FadeOut(L_outline), Transform(one_u, Lone),
+                rt=min(1.0, w("exactly one.", after=t_L) - t_L - 0.1))
         self.snap(self.now, sq.L, Lone, remove=[unit, one_u])
         self.remove(sq.small, cl[1])
         self.add(sq.small, cl[1])
@@ -317,10 +329,11 @@ class S05Cut(Film):
         chipm.arrange(DOWN, buff=0.15).move_to([eqx, -1.75, 0])
         self.go(w("Now it's"), FadeOut(sq.big), FadeOut(sq.small), FillPulse(rect, 0.1), rt=0.5)
         self.go(w("same cut"), FadeIn(chipm, shift=UP * 0.15), self.pose_anim(point=chipm.get_left()), rt=0.45)
+        self.go(w("a squared minus b squared"), pulse(chipm[1], 1.1), rt=0.45)
         lab = rect_labels(rect, r"\cosec\theta+\cot\theta", r"\cosec\theta-\cot\theta", size=40)
         self.go(w("One side"), GrowFromCenter(lab.bl), FadeIn(lab.ll), self.pose_anim(point=lab.ll.get_right()), rt=0.45)
         self.go(w("The other"), GrowFromCenter(lab.bs), FadeIn(lab.ls), rt=0.45)
-        self.go(w("Area, still"), FillPulse(rect, 0.12), pulse(Lone, 1.35), rt=0.6)
+        self.go(w("Area, still"), FillPulse(rect, 0.12), Transform(Lone, tex("1", size=56).move_to(rect)), rt=0.6)
         self.retire(self.END - 0.85, chipm, eq2, rt=0.35)
         self.settle()
         self.finish()
@@ -347,6 +360,8 @@ class S06Rule(Film):
         self.go(self.now, FadeIn(e1), self.pose_anim(point=e1.get_right()), rt=0.4)
         e2 = tex(r"\cosec\theta-\cot\theta", "=", r"{1\over\cosec\theta+\cot\theta}", size=42)
         e2.move_to([x0, -1.35, 0], aligned_edge=LEFT)
+        self.go(w("times cosec minus"), pulse(e1[1], 1.08), pulse(lab.ls, 1.1), rt=0.45)
+        self.go(w("is always one."), pulse(e1[2], 1.25), FillPulse(rect, 0.1), rt=0.45)
         self.go(w("Each side"), FadeIn(e2), rt=0.5)
         e3 = tex(r"{1\over\cosec\theta-\cot\theta}", "=", r"\cosec\theta+\cot\theta", size=46)
         e3.move_to([x0 + 0.1, -2.45, 0], aligned_edge=LEFT)

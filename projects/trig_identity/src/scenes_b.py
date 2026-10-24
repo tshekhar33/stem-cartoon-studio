@@ -49,11 +49,12 @@ class S07Searched(Film):
         at(q, -q.width / 2, 1.55)
         tag = txt("Prove", 28, CONTEXT, weight=MEDIUM).next_to(q, LEFT, buff=0.3)
         self.go(w("Prove that"), FadeOut(sb, shift=UP * 0.3), FadeIn(q), FadeIn(tag), rt=0.6)
+        band = self.read_along(q, self.now, w("plus cot.", after=w("Prove that"), end=True))
 
         # Flip with the rectangle
         L1 = row("\\text{LHS}", "=", r"(\cosec\theta+\cot\theta)", "-", frac("1", r"\sin\theta"), size=44)
         at(L1, -5.6, 0.0)
-        self.go(w("Flip"), pulse(card, 1.1), FadeIn(L1.items[0]), FadeIn(L1.items[1]),
+        self.go(w("Flip"), FadeOut(band), pulse(card, 1.1), FadeIn(L1.items[0]), FadeIn(L1.items[1]),
                 TransformFromCopy(q.items[0], L1.items[2]), self.pose_anim(point=card.get_bottom()), rt=0.7)
         self.go(w("and one over sine"), FadeIn(L1.items[3]), TransformFromCopy(q.items[2], L1.items[4]), rt=0.5)
         c1 = tex(r"\cosec\theta", size=44).move_to(L1.items[4])
@@ -85,7 +86,8 @@ class S08Board2016(Film):
         q = board_card("CBSE 2016", r"\text{If }\cosec\theta+\cot\theta=p,\ \text{ prove }\cos\theta=\frac{p^2-1}{p^2+1}",
                        size=40, prefix=None, width=9.4, y=2.35)
         place_card(q, 3.05)
-        self.go(w("Board"), FadeIn(q, shift=DOWN * 0.15), rt=0.45)
+        t_q = w("If cosec theta")
+        self.ask(q, q.q, w("Board"), t_q, w("plus one.", after=t_q, end=True), w("The long side"))
 
         rc = np.array([-4.55, 0.9, 0])
         r = area_rect(TH0, 1.55, rc)
@@ -103,10 +105,12 @@ class S08Board2016(Film):
         e3.items[0].set_color(TEAL)
         self.go(w("Add the sides"), FadeIn(e3.items[0]), rt=0.4)
         self.go(w("Cosec is half"), FadeIn(VGroup(*e3.items[1:])), rt=0.45)
+        self.go(w("p plus one over p."), pulse(lp.ll, 1.2), pulse(lp.ls, 1.2), rt=0.45)
         e4 = at(row(r"\cot\theta", "=", r"\tfrac12\left(p-\tfrac1p\right)", size=42), x0, -1.6)
         e4.items[0].set_color(PURPLE)
         self.go(w("Subtract them"), FadeIn(e4.items[0]), rt=0.4)
         self.go(w("cot is half"), FadeIn(VGroup(*e4.items[1:])), rt=0.45)
+        self.go(w("p minus one over p."), pulse(lp.ll, 1.2), pulse(lp.ls, 1.2), rt=0.45)
 
         # In our triangle: cos θ = cot θ / cosec θ
         t = triangle(TH0, np.array([-3.35, -2.55, 0]), 1.45, unit_w=7, side_w=5)
@@ -129,7 +133,8 @@ class S08Board2016(Film):
         self.go(w("Multiply top"), FadeIn(e7), rt=0.5)
         bx = result_box(e7, buff=0.1)
         ck = check_mark(bx.get_right() + RIGHT * 0.4, size=0.42)
-        self.go(w("you get"), Create(bx), Create(ck), self.pose_anim(point=bx.get_top()), rt=0.5)
+        self.go(w("you get"), Create(bx), Create(ck), self.pose_anim(point=bx.get_top()), rt=0.35)
+        self.go(w("p squared minus one,", after=w("you get")), pulse(f2, 1.12), pulse(q, 1.04), rt=0.5)
         self.retire_all(keep=(card,))
         self.finish()
 
@@ -161,16 +166,21 @@ class S09Twin(Film):
         lab = rect_labels(r, r"\sec\theta+\tan\theta", r"\sec\theta-\tan\theta", size=36)
         self.go(w("Same cut"), FadeIn(r), FadeIn(one), FadeIn(lab), self.pose_anim(point=r.get_bottom()), rt=0.6)
         eq = tex(r"(\sec\theta+\tan\theta)", r"(\sec\theta-\tan\theta)", "=1", size=40).move_to([2.3, -0.75, 0])
+        self.go(w("sec plus tan,"), pulse(lab.ll, 1.12), rt=0.4)
+        self.go(w("times sec minus"), pulse(lab.ls, 1.12), rt=0.4)
         self.go(w("is one."), FadeIn(eq), FillPulse(r, 0.1), rt=0.45)
         card2 = rule_card(which="sec").next_to(card, DOWN, buff=0.12, aligned_edge=LEFT)
 
         q = board_card("CBSE 2015", r"\text{If }\sec\theta+\tan\theta=p,\ \text{ show }\sec\theta-\tan\theta=\frac1p",
                        size=40, prefix=None, width=8.4, y=2.45)
         place_card(q, 2.95)
-        self.go(w("Board, twenty fifteen"), FadeIn(q, shift=DOWN * 0.15), rt=0.45)
+        self.go(w("Board, twenty fifteen"), FadeIn(q, shift=DOWN * 0.15), pulse(card, 1.06), rt=0.45)
+        t_q = w("if sec theta")
+        self.go(w("fifteen:"), pulse(q.chip, 1.18), rt=0.4)
+        band = self.read_along(q.q, t_q, w("one over p.", after=t_q, end=True))
         lp = tex("p", size=46).move_to(lab.ll)
         lq = tex(r"\frac1p", size=46).next_to(lab.bs, RIGHT, buff=0.12)
-        self.go(w("That's the whole"), FadeTransform(lab.ll, lp), rt=0.45)
+        self.go(w("That's the whole"), FadeOut(band), FadeTransform(lab.ll, lp), rt=0.45)
         ck = check_mark(lq.get_right() + RIGHT * 0.45, size=0.45)
         self.go(w("The other side"), FadeTransform(lab.ls, lq), Create(ck), StrokePulse(lab.bs, ACTIVE), rt=0.55)
         self.go(self.END - 1.2, TransformFromCopy(eq, card2), rt=0.5)
@@ -194,8 +204,8 @@ class S10Board2019(Film):
         box = SurroundingRectangle(stmt_g, buff=0.18, corner_radius=0.14, stroke_color=CONTEXT, stroke_width=2,
                                    fill_color=PANEL, fill_opacity=1)
         qcard = place_card(VGroup(box, stmt_g), 2.85)
-        self.go(w("Board, twenty nineteen"), FadeIn(qcard, shift=DOWN * 0.15), rt=0.5)
-        self.go(w("Prove that"), pulse(stmt, 1.04), rt=0.4)
+        t_q = w("Prove that")
+        self.ask(qcard, stmt, w("Board, twenty nineteen"), t_q, w("tan A.", after=t_q, end=True), w("Divide"))
 
         x0 = -5.9
         d1 = chip(r"÷ cos A", CONTEXT, 24).move_to([x0 + 0.7, 1.15, 0])
@@ -203,7 +213,11 @@ class S10Board2019(Film):
         n1 = frac([r"\tan A", "-", "1", "+", r"\sec A"], [r"\tan A", "+", "1", "-", r"\sec A"], size=42)
         L1 = at(row("=", n1, size=42), x0 + 1.6, 1.15)
         self.go(w("The top is"), FadeIn(L1.items[0]), FadeIn(n1.num), FadeIn(n1.bar), rt=0.45)
-        self.go(w("The bottom is"), FadeIn(n1.den), rt=0.45)
+        t_b = w("The bottom is")
+        bt = self.read_along(n1.num, self.now, t_b - 0.1, opacity=0.2)
+        self.go(t_b, FadeIn(n1.den), FadeOut(bt), rt=0.45)
+        bb = self.read_along(n1.den, self.now, w("Here's the move") - 0.1, opacity=0.2)
+        self.go(w("Here's the move"), FadeOut(bb), self.pose_anim(point=n1.num[2].get_top()), rt=0.45)
         h1 = hi(n1.num[2], AREA)
         self.go(w("That one on top"), FadeIn(h1), pulse(n1.num[2], 1.4), pulse(card2, 1.08),
                 self.pose_anim(point=card2.get_right()), rt=0.6)
@@ -215,11 +229,14 @@ class S10Board2019(Film):
         self.go(w("Write it as"), FadeIn(L2.items[0]), FadeIn(n2.num[0]), FadeIn(n2.num[1]),
                 TransformFromCopy(n1.num[2], n2.num[2]), FadeIn(h2), FadeIn(n2.bar), FadeIn(n2.den), rt=0.7)
 
+        self.go(w("times sec minus tan."), pulse(card2, 1.08), pulse(n2.num[2], 1.05), rt=0.45)
         n3 = frac([r"(\sec A+\tan A)", r"(1-\sec A+\tan A)"], [r"1-\sec A+\tan A"], size=40)
         L3 = at(row("=", n3, size=40), x0 + 1.6, -1.85)
         self.go(w("Now take"), FadeIn(L3.items[0]), FadeIn(n3.num[0]), FadeIn(n3.bar), rt=0.5)
+        self.go(w("out of the whole"), pulse(n2.num[0], 1.12), pulse(n2.num[2], 1.06), rt=0.5)
         h3 = hi(n3.num[1], RED)
         self.go(w("What's left"), FadeIn(n3.num[1]), FadeIn(h3), rt=0.5)
+        self.go(w("minus sec, plus tan."), pulse(n3.num[1], 1.08), self.pose_anim(point=n3.bar.get_bottom()), rt=0.45)
         h4 = hi(n3.den, RED)
         self.go(w("exactly the bottom"), FadeIn(n3.den), FadeIn(h4), rt=0.5)
         s1, s2 = strike(n3.num[1]), strike(n3.den)
@@ -247,6 +264,8 @@ class S11Rename(Film):
                       tex(r"\text{replace }1\text{ with }\sec^2A-\tan^2A", size=40, color=CONTEXT))
         note.arrange(DOWN, buff=0.2).move_to([-3.2, 0.6, 0])
         self.go(w("trick"), FadeIn(note, shift=UP * 0.15), rt=0.45)
+        t_r = w("replace one")
+        bn = self.read_along(note[1], t_r, w("tan squared,", after=t_r, end=True), opacity=0.22)
         r = area_rect(TH0, 1.35, np.array([2.4, 0.75, 0]), base_one=True)
         one = tex("1", size=40).move_to(r)
         lab = rect_labels(r, r"\sec A+\tan A", r"\sec A-\tan A", size=34, below=True)
@@ -254,7 +273,7 @@ class S11Rename(Film):
         eq[0].set_color(AMBER)
         arr = Arrow(note.get_right() + RIGHT * 0.1, r.get_left() + LEFT * 0.15, buff=0, color=CONTEXT,
                     stroke_width=5, tip_length=0.22)
-        self.go(w("is just this"), GrowArrow(arr), FadeIn(r), FadeIn(one), rt=0.5)
+        self.go(w("is just this"), FadeOut(bn), GrowArrow(arr), FadeIn(r), FadeIn(one), rt=0.5)
         self.go(w("write the one"), FadeIn(lab), FadeIn(eq), self.pose_anim(point=eq.get_right()), rt=0.5)
         self.go(w("rectangle."), FillPulse(r, 0.12), pulse(one, 1.35), rt=0.45)
         self.retire_all(keep=(card, card2))

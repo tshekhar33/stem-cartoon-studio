@@ -17,8 +17,13 @@ from pocketsphinx import Decoder
 
 SPOKEN = {}
 EXTRA = {   # words missing from the bundled dictionary
-    "gauss's": "G AW S IH Z", "openai": "OW P AH N EY AY", "radians": "R EY D IY AH N Z",
-    "sarnak": "S AA R N AE K", "twelfths": "T W EH L F TH S"}
+    "cbse": "S IY B IY EH S IY", "cosec": "K OW S EH K", "hypotenuse": "HH AY P AA T AH N UW S",
+    "memorises": "M EH M ER AY Z IH Z", "ncert": "EH N S IY IY AA R T IY",
+    "rationalising": "R AE SH AH N AH L AY Z IH NG",
+    # ElevenLabs sometimes expands the abbreviations it was given (trig film: "cosecant plus
+    # cotangent" in paragraph 13); the decoder picks whichever form was spoken
+    "cosec(2)": "K OW S IY K AH N T", "cot(2)": "K OW T AE N JH AH N T", "sec(2)": "S IY K AH N T",
+    "tan(2)": "T AE N JH AH N T"}
 FILLERS = ("<sil>", "<s>", "</s>", "[NOISE]")
 
 
@@ -57,6 +62,9 @@ def main(voice, script, out):
                 if got != w:
                     sys.exit(f"alignment mismatch at {tok!r}: decoded {got!r}, expected {w!r}")
             res.append({"w": tok, "s": round(segs[i][1], 2), "e": round(segs[i + len(parts) - 1][2], 2), "p": k})
+            if any("(" in segs[i + j][0] and segs[i + j][0].split("(")[0] in ("cosec", "cot", "sec", "tan")
+                   for j in range(len(parts))):
+                res[-1]["said"] = "expanded"
             i += len(parts)
     if i != len(segs):
         sys.exit(f"{len(segs) - i} decoded words left over")
