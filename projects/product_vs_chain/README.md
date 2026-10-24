@@ -1,29 +1,97 @@
-# Product rule vs chain rule (plan stage)
+# The Product Rule Throws Away a Term. The Chain Rule Doesn't.
 
-Working title: "Why Does the Product Rule Add but the Chain Rule Multiply?"
+Long-form 16:9 concept film for Neutron & Numbers, 5:02.6, locked to the owner's ElevenLabs
+recording (voice "Liam") of `script_v2.txt`. It is drawn in the radians, integration-by-parts and
+Riemann series style with the studio's guide Delta. Every animation cue is an absolute time taken
+from the word-level alignment of that recording.
 
-Status (23 Oct 2026): plan and script v2 written, waiting for the owner's approval and recording.
-Nothing is rendered yet. The owner supplied a GPT-written package; the review and the stronger
-version live in the Claude Doc "Product Rule vs Chain Rule: Review and Stronger Version"
-(https://claude.ai/artifact/2RRFvcNMGh1f8XdReErVZK).
+**Status, 2026-10-24:** 480p proof v1 rendered and checked, waiting for the owner's review. The
+1080p master is rendered only after the owner approves the proof. Nothing has been published.
 
-- `script_v2.txt` (current): narration for ElevenLabs, 4,379 characters, numbers spelled out,
-  every spoken number checked by computation. Shared copy:
-  `/mnt/project-files/product_vs_chain/script/product_vs_chain_script_v2.txt`.
-- `script_v1.txt`: superseded. The owner said its opening (a bet on x^2 * x^3) is obvious to their
-  viewers, who stay for things they don't know and leave when the screen shows what they know.
-- Packaging for v2 (owner reports a CTR drop): title "The Product Rule Throws Away a Term. The
-  Chain Rule Doesn't." with thumbnail D (dark: f'g + fg' with a red + f'g' flying out). Test &
-  Compare set D, A, B; E (term struck out) dropped as unreadable at 160 px.
-- `packaging/thumbnails.py`: ThumbA-C (v1 set, light) and ThumbD-E (v2 set, dark);
-  `packaging/downsample.py` makes the A-C feed check. Render ThumbD/E with the same manim command and
-  downsample with LANCZOS to 1280x720. Redraw from film frames once the film exists.
+| Item | Where |
+|---|---|
+| Proof (480p30, H.264 + AAC) | `/mnt/project-files/product_vs_chain/renders/pvc_preview_v1_480p.mp4`, SHA-256 `9119b252540f9aa1f6f1213e94c84f4e30944bde3b577bca3833b946917c4cbc` (render outputs are not committed) |
+| Script (4,379 characters, 15 paragraphs) | `script_v2.txt`; `script_v1.txt` is superseded (its opening was obvious to this audience) |
+| Review and stronger version of the GPT package | https://claude.ai/artifact/2RRFvcNMGh1f8XdReErVZK |
+| Voiceover as delivered | `public/audio/voiceover_elevenlabs_liam_v2.mp3` (285.309 s, mono 44.1 kHz, -26.0 LUFS, MD5 `32bc481474846e4742b8141331c6ae55`) |
+| Voiceover used in the film | `public/audio/voiceover_liam_v2_paused.wav` (290.609 s, rebuilt by `tools/insert_pauses.py`, not committed) |
+| Word timings | `analysis/voiceover_v2_word_timings.json` (832 words, aligned on the paused voice) |
+| Scenes | `src/scenes_a.py` (S01–S04), `src/scenes_b.py` (S05–S07), `src/scenes_c.py` (S08–S10), `src/scenes_d.py` (S11–S13) |
+| Chapter clock, theme, shared parts | `src/chapter.py`, `src/timeline.py`, `src/theme.py`, `src/components.py`, `src/film.py` |
+| Visual system | `design/VISUAL-SYSTEM.md` |
+| Proof QA | `proof/QA-REPORT-v1.md`, `proof/qa_preview_output_v1.txt`, `proof/contact_sheet_v1.jpg` |
+| Fact check | `FACT-CHECK.md` |
+| Thumbnails (plan stage) | `packaging/` (A–E; D recommended with the title above) |
 
-Story (v2): the exact change of a product has a third term, (df/dx)(dg/dx)*dx, which the product
-rule drops; checked at x = 1, step 0.1 (2.1 + 3.31 + 0.6951 = 6.1051); the chain rule's exact
-ratio form has no third term; the corner is that term (slope * slope * step^2); it returns doubled
-in the second derivative (x^5 at 1: 20 = 2 + 12 + 6); the product rule built from two chain rules
-via (f+g)^2 - (f-g)^2 = 4fg; logs make growth rates add; ends on the quotient rule's minus sign.
+## Chapters
 
-Overlap to respect: the integration-by-parts film (projects/integration_by_parts) already shows
-the growing rectangle and its vanishing corner; this film names it as a callback.
+| Chapter | Starts | Narration |
+|---|---|---|
+| S01Third | 0:00.0 | the familiar rule on screen at frame 0; the dropped third term; the exact change, term by term |
+| S02Check | 0:17.8 | "multiplying the derivatives"; x² · x³ at x = 1, step 0.1: 2.1 + 3.31 + 0.6951 = 6.1051, the true slope |
+| S03Shrink | 0:40.3 | steps 0.01 and 0.001; the third term falls tenfold; → 0 gives 5; inside it, 2 × 3 = 6 × Δx → 0 |
+| S04Thesis | 1:05.9 | product form with its third term against the chain's exact form with an empty slot |
+| S05Rect | 1:14.2 | the rectangle: strips g·Δf and f·Δg, corner Δf·Δg; integration-by-parts callback; the corner is the third term |
+| S06Dies | 1:38.5 | Δf ≈ f′Δx; corner f′g′Δx²; divide by Δx once: strips survive, corner dies; (fg)′ = f′g + fg′ |
+| S07Second | 1:58.5 | the corner returns in the second derivative: (fg)″ = f″g + 2f′g′ + fg″; x² · x³ at 1: 20 = 2 + 12 + 6 |
+| S08Chain | 2:25.9 | x → u → y on three number lines; one nudge handed down; Δy/Δx = Δy/Δu · Δu/Δx, exact while Δu ≠ 0 |
+| S09Stretch | 2:54.2 | ratios become slopes (outer at u(x), inner); stretched twice; in a product the overlap corner dies |
+| S10Squares | 3:14.5 | square of side f + g minus square of side f − g leaves four f × g rectangles |
+| S11Expand | 3:32.0 | two chain rules give fg′ + gf′; the sums inside the squares split into four pieces, two cancel, two are the strips |
+| S12Logs | 4:07.0 | ln(fg) = ln f + ln g; growth rates add; price +2 %, sales +3 %, revenue ≈ +5 % (the 0.06 % is the corner) |
+| S13Quotient | 4:36.2 | logs need f, g > 0, the rectangle does not; ln(f/g) gives the quotient rule's minus sign; 12 s end-screen tail with Delta waving |
+
+## Rebuild on Linux
+
+Dependencies as in `projects/radians_long/README.md` (Manim Community 0.21.0 in
+`~/.venv-manim`, pocketsphinx 5.1.1 in `~/.venv-align`, ffmpeg, TeX Live, IBM Plex fonts).
+
+From `projects/product_vs_chain/`:
+
+```bash
+# 1. the voice with the reveal pauses (lossless; the delivered MP3 is never modified)
+python3 tools/insert_pauses.py public/audio/voiceover_elevenlabs_liam_v2.mp3 \
+    public/audio/voiceover_liam_v2_paused.wav
+
+# 2. word timings (only when the recording or script changes)
+~/.venv-align/bin/python tools/align_voiceover.py public/audio/voiceover_liam_v2_paused.wav \
+    script_v2.txt analysis/voiceover_v2_word_timings.json
+
+# 3. render the thirteen chapters, four at a time (about 1.5 minutes at 480p)
+RES=854,480 JOBS=4 tools/render_chapters.sh OUT/media
+
+# 4. join them, master the voice to -16 LUFS / true peak <= -1.5 dBTP and mux
+#    (absolute paths: ffmpeg's concat list resolves relative paths against its temp folder)
+~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media \
+    $PWD/public/audio/voiceover_liam_v2_paused.wav $PWD/OUT/pvc_preview_v1_480p.mp4
+
+# 5. automated QA and a contact sheet every 8 s
+~/.venv-manim/bin/python tools/qa_preview.py $PWD/OUT/pvc_preview_v1_480p.mp4 $PWD/OUT/contact_sheet.png
+
+# master (after approval): RES=1920,1080, then steps 4-5 with a _master_v1_1080p name, and
+python3 tools/make_captions.py analysis/voiceover_v2_word_timings.json packaging/pvc_captions_en.srt
+```
+
+`tools/stills.py MEDIA OUT.png t1 t2 ...` pulls stills at film times from the chapter clips.
+
+## Gates (proof v1)
+
+| Gate | Result |
+|---|---|
+| Frames per chapter equal the narration clock | pass, 13/13, total 9,078 = 302.600 s |
+| Cues late by more than one frame | none |
+| Chapter cuts (whole frame and busiest 8×8 block) | 12/12 clean |
+| Holds of 2.5 s or more with only the ambient layer moving | 0 |
+| Loudness | -15.9 LUFS integrated, true peak -1.9 dBTP, LRA 2.9 LU |
+| Container | 854×480 30 fps H.264, AAC 48 kHz stereo, 302.600 s |
+| Bottom 12 % (platform UI) | only Delta and the ambient corners |
+| Maths on screen checked by computation | pass (`FACT-CHECK.md`) |
+| Owner review of the proof | pending |
+
+## Known limits
+
+- The rectangle's growth (Δf, Δg) is drawn exaggerated so the strips and corner can be seen; the
+  labels carry the algebra, not the proportions.
+- The table rounds to four decimals (0.0609 is 0.060905; 5.1010 is 5.101005).
+- In S12 the 0.06 % note ("the corner, 2 % × 3 %") is on screen but not narrated.
+- The thumbnails in `packaging/` are from the plan stage; redraw from film frames if wanted.

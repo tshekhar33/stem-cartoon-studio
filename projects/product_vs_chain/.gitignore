@@ -1,0 +1,8 @@
+# render outputs and caches stay out of git (see README: render outputs are not committed)
+__pycache__/
+src/media/
+output/
+OUT/
+*.mp4
+# the paused voice is rebuilt from the delivered MP3 by tools/insert_pauses.py
+public/audio/*_paused.wav
