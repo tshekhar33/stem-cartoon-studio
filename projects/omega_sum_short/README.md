@@ -45,6 +45,25 @@ Fonts: install the bundled fonts first: `mkdir -p ~/.fonts && cp ../../assets/fo
 
 ## QA
 
-QA_TABLE
+Upload master, 2026-10-24.
+
+| Check | Result |
+|---|---|
+| Container | 1080×1920, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 35.950 s (2157 frames); the last frame matches frame 0 (mean pixel difference 0.48 of 255) |
+| Decode | 0 errors |
+| Loudness | −15.0 LUFS integrated, LRA 1.7 LU, true peak −2.2 dBFS |
+| Safe zone | `tools/safe_zone_check.py --bg-image` **PASS** at 10 fps, on the proof and on the final master |
+| Static holds | none ≥ 2.5 s (`freezedetect n=0.00003 d=2.5`, master) |
+| Sync | every cue is set on a measured word start (`audio/word_onsets.json`, `audio/word_times.json`); the scene logged no drift |
+| Sound | 30 SFX events (Shorts mix) |
+| Captions | `captions.srt`, 10 cues ("centre" spelled as on screen) |
+| SHA-256 | `output/upload-master.sha256` (`26486a3a…`) |
+
+Gates caught on the proofs and fixed before the master:
+- **Stray dot.** A white dot sat at the centre of the frame from 16.4 s to the end. An `always_redraw` group that turns empty leaves a point at the origin in Manim CE 0.21; hidden rigs now return an invisible placeholder (`nil()`).
+- **Top strip.** Kickers with ascenders and descenders crossed the top 10% during their swap. `head()` now caps the kicker's top 0.18 under the safe edge.
+- **Overlaps.** The kicker overlapped the big headline, and the exam line ran under Delta. The headline lines were spaced apart, and the exam line now starts right of Delta.
+- **B-roll.** The first tug-of-war used rotated stick figures that didn't read as people. It is now upright pictograms on a ground ellipse, seen at an angle.
 
 Not verified: how viewers respond. Record stayed-to-watch, average viewed, subscribers per 1,000 engaged and the practice-question comments at 48 h in `POSTMORTEM.md`.

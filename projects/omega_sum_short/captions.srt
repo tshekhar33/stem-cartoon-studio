@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,569
+Each of these cubes to one. Together, they add up to zero.
+
+2
+00:00:03,619 --> 00:00:06,759
+They're the three cube roots of one. So how can they cancel?
+
+3
+00:00:06,859 --> 00:00:10,013
+Like three equal pulls on one knot. It never moves.
+
+4
+00:00:10,063 --> 00:00:13,604
+Multiplying by omega turns an arrow a third of a turn.
+
+5
+00:00:13,654 --> 00:00:17,257
+Three thirds bring you home. That's why omega cubed is one.
+
+6
+00:00:17,357 --> 00:00:20,521
+Now guess. Do the four fourth roots of one cancel too?
+
+7
+00:00:21,071 --> 00:00:24,993
+Yes. Equal steps around a circle always cancel. Here's why.
+
+8
+00:00:25,093 --> 00:00:29,745
+Turn all the arrows one step. They just swap places, so their total stays put.
+
+9
+00:00:29,845 --> 00:00:34,036
+But a turn moves every point except the centre. So the total is zero.
+
+10
+00:00:34,236 --> 00:00:36,036
+Follow, and remember.
