@@ -1,0 +1,16 @@
+S01Hook          223 frames (clock   223) 854x480 @ 30/1  ok
+S02Powers        551 frames (clock   551) 854x480 @ 30/1  ok
+S03Negative      202 frames (clock   202) 854x480 @ 30/1  ok
+S04Branches      864 frames (clock   864) 854x480 @ 30/1  ok
+S05Family       1105 frames (clock  1105) 854x480 @ 30/1  ok
+S06Principal     709 frames (clock   709) 854x480 @ 30/1  ok
+S07Rule          731 frames (clock   731) 854x480 @ 30/1  ok
+S08Summary       602 frames (clock   602) 854x480 @ 30/1  ok
+S09Oddity        651 frames (clock   651) 854x480 @ 30/1  ok
+total 5638 frames, film clock 5638 (187.9333 s)
+voiceover as delivered: -25.8 LUFS, true peak -3.9 dBTP, LRA 4.5 LU
+sound effects: 72 cues, -39.9 LUFS, peak -25.2 dBTP -> mop_preview_v1_480p_sfx.wav
+  gain +9.80 dB -> -14.3 LUFS, true peak -1.6 dBTP, LRA 3.4 LU
+  gain +8.10 dB -> -15.8 LUFS, true peak -2.0 dBTP, LRA 3.7 LU
+final mix: -15.8 LUFS integrated, true peak -2.0 dBTP, LRA 3.7 LU
+wrote OUT/proof/mop_preview_v1_480p.mp4

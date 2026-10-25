@@ -1,0 +1,234 @@
+1
+00:00:00,140 --> 00:00:04,090
+I'm going to try and figure
+out why minus one to the power
+
+2
+00:00:04,090 --> 00:00:07,220
+of pi is so much weirder
+than you might think.
+
+3
+00:00:07,930 --> 00:00:11,160
+Exponentiation is usually
+something we take for granted.
+
+4
+00:00:11,270 --> 00:00:14,340
+Multiply a base by itself a
+certain number of times, and when
+
+5
+00:00:14,340 --> 00:00:16,900
+the base is positive,
+everything behaves nicely.
+
+6
+00:00:17,140 --> 00:00:21,400
+With integers, two cubed is two times
+two times two, five to the half is the
+
+7
+00:00:21,400 --> 00:00:25,540
+square root of five, and we expect
+the rules to hold without surprises.
+
+8
+00:00:26,330 --> 00:00:29,570
+But as soon as the base goes
+negative, the intuition starts to
+
+9
+00:00:29,570 --> 00:00:32,500
+wobble, and the math gets
+a lot more interesting.
+
+10
+00:00:32,840 --> 00:00:36,500
+In the world of complex numbers,
+raising a non-positive real like
+
+11
+00:00:36,500 --> 00:00:40,570
+minus one to a real exponent
+isn't a single-valued operation.
+
+12
+00:00:40,790 --> 00:00:44,250
+The reason is that exponentiation
+relies on the logarithm, and the
+
+13
+00:00:44,250 --> 00:00:47,980
+logarithm of a negative number
+isn't unique in the complex plane.
+
+14
+00:00:48,820 --> 00:00:52,690
+Because the complex logarithm can
+take infinitely many values, minus
+
+15
+00:00:52,690 --> 00:00:56,410
+one to the power of pi doesn't
+settle on one real answer.
+
+16
+00:00:56,520 --> 00:00:59,060
+It actually has a whole
+family of possible results,
+
+17
+00:00:59,060 --> 00:01:01,370
+depending on which branch
+of the log you pick.
+
+18
+00:01:01,610 --> 00:01:03,880
+The source of that
+multivaluedness is the fact that
+
+19
+00:01:03,880 --> 00:01:07,500
+minus one has infinitely
+many complex logarithms.
+
+20
+00:01:07,650 --> 00:01:12,910
+With any integer k, we have log
+minus one equals i pi plus two k pi.
+
+21
+00:01:13,020 --> 00:01:16,680
+When you plug that into the definition
+a to the power of b equals e to
+
+22
+00:01:16,680 --> 00:01:21,020
+the power of b times log a, you end
+up with minus one to the power of
+
+23
+00:01:21,020 --> 00:01:26,010
+pi equals e to the power of
+pi times i pi plus two k pi.
+
+24
+00:01:26,240 --> 00:01:29,310
+Each k yields a different
+complex number, so without
+
+25
+00:01:29,310 --> 00:01:32,110
+further restrictions the
+expression is ambiguous.
+
+26
+00:01:32,780 --> 00:01:35,330
+It's only when we decide on
+a particular branch of the
+
+27
+00:01:35,330 --> 00:01:38,180
+logarithm that we can
+pin down a single value.
+
+28
+00:01:38,450 --> 00:01:41,130
+Mathematicians usually adopt
+the principal branch of the
+
+29
+00:01:41,130 --> 00:01:45,710
+logarithm, denoted Log, where
+Log minus one equals i pi.
+
+30
+00:01:45,890 --> 00:01:48,720
+Using that convention,
+minus one to the power of pi
+
+31
+00:01:48,720 --> 00:01:51,790
+becomes e to the power of pi times i pi,
+
+32
+00:01:54,810 --> 00:01:57,980
+Numerically, that's about
+minus zero point nine zero two
+
+33
+00:01:57,980 --> 00:02:01,600
+seven minus zero point
+four three zero three i.
+
+34
+00:02:02,310 --> 00:02:05,180
+Notice how the familiar rule
+b to the power of r to the
+
+35
+00:02:05,180 --> 00:02:08,990
+power of s equals b to the
+power of r s breaks down.
+
+36
+00:02:09,160 --> 00:02:12,630
+If you tried to first compute minus
+one to the power of pi as a real
+
+37
+00:02:12,630 --> 00:02:16,290
+number and then raise it to
+another power, you get nonsense.
+
+38
+00:02:16,780 --> 00:02:21,670
+The principal value gives us a concrete
+answer, but it also shows how the usual
+
+39
+00:02:21,670 --> 00:02:26,100
+exponent laws can fail when we step
+into negative or complex territory.
+
+40
+00:02:26,520 --> 00:02:31,370
+So the weirdness of minus one to the power
+of pi comes straight from the multivalued
+
+41
+00:02:31,370 --> 00:02:36,100
+nature of the complex logarithm and the
+necessity of picking the principal value.
+
+42
+00:02:36,340 --> 00:02:39,620
+It isn't a mystery waiting to be
+solved; it's a well-established
+
+43
+00:02:39,620 --> 00:02:42,970
+feature of how exponentiation
+works in the complex plane,
+
+44
+00:02:43,080 --> 00:02:46,330
+reminding us that some
+algebraic rules have limits.
+
+45
+00:02:46,430 --> 00:02:49,520
+If this sparked your curiosity,
+drop a comment with your thoughts
+
+46
+00:02:49,520 --> 00:02:52,880
+on this mathematical oddity, and
+don't forget to hit subscribe for
+
+47
+00:02:52,880 --> 00:02:56,010
+more deep dives into
+fascinating math concepts.
+

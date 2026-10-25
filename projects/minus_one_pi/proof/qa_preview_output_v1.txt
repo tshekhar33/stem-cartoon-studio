@@ -1,0 +1,26 @@
+container: {"duration": "187.933333"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "187.933333"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "187.933000"}
+frames decoded 5638, film clock 5638: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+     7.433s into S02Powers      cut   0.11  around  0.06  ok
+    25.800s into S03Negative    cut   0.11  around  0.05  ok
+    32.533s into S04Branches    cut   0.15  around  0.06  ok
+    61.333s into S05Family      cut   0.24  around  0.06  ok
+    98.167s into S06Principal   cut   0.15  around  0.07  ok
+   121.800s into S07Rule        cut   0.22  around  0.06  ok
+   146.167s into S08Summary     cut   0.19  around  0.06  ok
+   166.233s into S09Oddity      cut   0.20  around  0.06  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+     7.433s into S02Powers      cut    5.5 at x=368 y=200  around   3.6   3.4   3.2   3.3  ok
+    25.800s into S03Negative    cut    6.9 at x=480 y=224  around   3.3   3.3   4.5   3.6  ok
+    32.533s into S04Branches    cut    7.4 at x=136 y=360  around   3.2   3.6   3.8   3.2  ok
+    61.333s into S05Family      cut    6.1 at x=368 y=200  around   3.0   3.3   3.1   3.1  ok
+    98.167s into S06Principal   cut    8.4 at x=176 y=136  around  11.4   3.4   3.4   3.1  ok
+   121.800s into S07Rule        cut    4.9 at x=112 y=320  around   3.4   3.6   3.5   3.1  ok
+   146.167s into S08Summary     cut    6.9 at x=136 y=360  around   3.3   4.1   3.5   3.4  ok
+   166.233s into S09Oddity      cut    6.9 at x=136 y=360  around   2.9   3.6   3.4   3.1  ok
+largest frame-to-frame changes: 5.70s (1.3), 5.73s (1.5), 5.77s (1.7), 5.80s (1.7), 5.83s (1.7), 5.87s (1.7), 5.90s (1.5), 5.93s (1.3)
+contact sheet: proof/contact_sheet_v1.jpg (23 stills)
