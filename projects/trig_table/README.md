@@ -6,9 +6,10 @@ https://claude.ai/artifact/3KgZh8E4xTRTP9r14ioXDH
 
 **Status:** the owner recorded script v2 with the ElevenLabs voice "Puja" (uploaded 2026-10-25,
 10:05 UTC) and asked for the radians style, smooth motion and soft, pleasing sound effects. 480p
-proof v1 delivered to `/mnt/project-files/trig_table/renders/tt_preview_v1_480p.mp4` (5:43, every
-QA gate passes; see `proof/QA-REPORT-v1.md`). Waiting for the owner's review before the 1080p
-master.
+proof v1 delivered and approved the same day ("good go ahead with hq render"). 1080p master v1,
+captions and real chapter times delivered on 2026-10-25:
+`/mnt/project-files/trig_table/renders/tt_master_v1_1080p.mp4` (5:43) and `tt_captions_en.srt`.
+Every QA gate passes (`proof/QA-REPORT-v1.md`, `proof/QA-REPORT-master-v1.md`). Not published.
 
 ## Decisions
 
@@ -64,7 +65,8 @@ The export never overwrites a file that already exists.
 | Design contract: frame, rig, colour code, motion and sound rules | `design/VISUAL-SYSTEM.md` |
 | Scenes S01–S18, rig, docked table, chapter clock | `src/` |
 | Sound effects (synthesised, placed from the scenes' cue logs) | `tools/sfx.py` |
-| Proof v1: QA report, tool output, contact sheet | `proof/` |
+| Proof v1 and master v1: QA reports, tool output, contact sheets | `proof/` |
+| Captions (118 cues) and the upload package | `publish/tt_captions_en.srt`, `publish/PACKAGING.md` |
 
 Build the proof (from this folder):
 
@@ -75,4 +77,6 @@ Build the proof (from this folder):
     ~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media public/audio/voiceover_elevenlabs_puja_v1_paused.wav OUT/proof/tt_preview_v1_480p.mp4
     ~/.venv-manim/bin/python tools/qa_preview.py OUT/proof/tt_preview_v1_480p.mp4 OUT/proof/contact_sheet_v1.jpg
 
-Render outputs (`OUT/`, `*.mp4`) and the paused WAV are not committed.
+For the master, use `RES=1920,1080`, `OUT/master_media` and `OUT/master/tt_master_v1_1080p.mp4`
+(see `proof/QA-REPORT-master-v1.md`). Render outputs (`OUT/`, `*.mp4`) and the paused WAV are not
+committed.

@@ -1,0 +1,44 @@
+container: {"duration": "342.700000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 1920, "height": 1080, "r_frame_rate": "30/1", "duration": "342.700000"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "342.700000"}
+frames decoded 10281, film clock 10281: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    13.500s into S02Angles      cut   0.11  around  0.05  ok
+    26.367s into S03Memorised   cut   0.10  around  0.06  ok
+    38.767s into S04Thales      cut   0.10  around  0.05  ok
+    52.133s into S05Ratios      cut   0.11  around  0.13  ok
+    70.667s into S06Half        cut   0.11  around  0.06  ok
+    94.100s into S07Hexagon     cut   0.13  around  0.05  ok
+   105.100s into S08Shadows     cut   0.09  around  0.05  ok
+   132.500s into S09Quarters    cut   0.14  around  0.10  ok
+   154.433s into S10SinRow      cut   0.10  around  0.05  ok
+   177.367s into S11CosRow      cut   0.13  around  0.07  ok
+   192.967s into S12TanRow      cut   0.12  around  0.12  ok
+   220.333s into S13Marks       cut   0.11  around  0.05  ok
+   239.367s into S14Solve       cut   0.14  around  0.05  ok
+   265.333s into S15YourTurn    cut   0.11  around  0.06  ok
+   274.600s into S16Answer      cut   0.08  around  0.04  ok
+   285.167s into S17PiProof     cut   0.08  around  0.05  ok
+   302.500s into S18Archimedes  cut   0.10  around  0.06  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    13.500s into S02Angles      cut    8.0 at x=704 y=576  around   6.3   5.8   5.6   5.5  ok
+    26.367s into S03Memorised   cut    9.1 at x=752 y=320  around   8.0   5.9   5.9   5.6  ok
+    38.767s into S04Thales      cut    8.4 at x=320 y=280  around   8.5   6.1   5.7   6.4  ok
+    52.133s into S05Ratios      cut   10.8 at x=552 y=256  around  10.7   6.6   6.1   6.4  ok
+    70.667s into S06Half        cut    9.0 at x=232 y=360  around  10.9   5.8   5.9   6.8  ok
+    94.100s into S07Hexagon     cut   10.0 at x=272 y=536  around  52.6   6.4   6.2   6.4  ok
+   105.100s into S08Shadows     cut    7.8 at x= 40 y= 56  around   5.9   5.9   6.2   5.7  ok
+   132.500s into S09Quarters    cut   11.4 at x= 64 y= 40  around   8.4  10.6   6.0   5.6  ok
+   154.433s into S10SinRow      cut    8.2 at x=1040 y=736  around   5.9   6.0   7.5   7.7  ok
+   177.367s into S11CosRow      cut   11.6 at x=768 y=336  around   7.3  11.5   6.2   5.4  ok
+   192.967s into S12TanRow      cut   10.8 at x=1392 y=288  around   7.9  11.3   6.0   5.7  ok
+   220.333s into S13Marks       cut    9.3 at x=136 y=104  around 158.7   6.2   6.2   6.0  ok
+   239.367s into S14Solve       cut    9.0 at x=216 y= 64  around   6.8   6.7   8.5   8.9  ok
+   265.333s into S15YourTurn    cut    9.0 at x=1592 y=656  around  13.2   5.8   6.2   5.8  ok
+   274.600s into S16Answer      cut    6.1 at x=184 y= 48  around  47.5  78.3  50.3  76.4  ok
+   285.167s into S17PiProof     cut    8.4 at x=1632 y=728  around   6.4   6.3   5.6   5.6  ok
+   302.500s into S18Archimedes  cut   10.2 at x=176 y=584  around 159.6   6.0   5.6   5.6  ok
+largest frame-to-frame changes: 238.83s (7.4), 238.87s (8.6), 238.90s (9.9), 238.93s (10.9), 238.97s (11.1), 239.00s (10.3), 239.03s (9.0), 239.07s (7.6)
+contact sheet: OUT/master/contact_sheet_master_v1.jpg (43 stills)
