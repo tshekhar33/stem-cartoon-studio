@@ -232,3 +232,21 @@ def anchor_rule(plus_c=False):
     if plus_c:
         m[3].set_color(GOLD)
     return m
+
+
+# --------------------------------------------------------------------------
+# sound (v3): effect levels in dB against the trig-table film's levels (tools/sfx.py LEVEL).
+# v2 used -10 for everything and the owner heard nothing ("the sfx completely vanished"); v1's
+# 116 cues at -3 to -8 under a loud bed were too much. One sound per meaningful event, soft.
+# --------------------------------------------------------------------------
+FX_KEY = -6      # a result lands: bells and chimes
+FX_NOTE = -8     # a row or a value appears: marimba plucks
+FX_TICK = -8     # small marks and counts: wood and glass ticks
+FX_MOVE = -6     # something moves: swish and whoosh
+FX_BREAK = -9    # something breaks: a soft low thud
+
+
+def stagger(t0, n, rt, lag):
+    """Start times of the n parts of a LaggedStart(lag_ratio=lag) that runs rt seconds from t0."""
+    each = rt / (1 + lag * (n - 1))
+    return [t0 + i * lag * each for i in range(n)]

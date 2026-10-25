@@ -1,0 +1,16 @@
+S01Rule        CHAPTER-FRAMES S01Rule 435 expected 435 EXIT 0 after 41s 
+S02Except      CHAPTER-FRAMES S02Except 525 expected 525 EXIT 0 after 48s 
+S03Exists      CHAPTER-FRAMES S03Exists 296 expected 296 EXIT 0 after 32s 
+S04PinDown     CHAPTER-FRAMES S04PinDown 369 expected 369 EXIT 0 after 40s 
+S05Squash      CHAPTER-FRAMES S05Squash 707 expected 707 EXIT 0 after 71s 
+S06Doublings   CHAPTER-FRAMES S06Doublings 657 expected 657 EXIT 0 after 71s 
+S07AnyFactor   CHAPTER-FRAMES S07AnyFactor 572 expected 572 EXIT 0 after 60s 
+S08FindE       CHAPTER-FRAMES S08FindE 741 expected 741 EXIT 0 after 82s 
+S09PlusC       CHAPTER-FRAMES S09PlusC 376 expected 376 EXIT 0 after 39s 
+S10Slide       CHAPTER-FRAMES S10Slide 596 expected 596 EXIT 0 after 64s 
+S11Constant    CHAPTER-FRAMES S11Constant 498 expected 498 EXIT 0 after 46s 
+S12Gap         CHAPTER-FRAMES S12Gap 980 expected 980 EXIT 0 after 60s 
+
+real	2m10.562s
+user	6m50.377s
+sys	1m16.651s

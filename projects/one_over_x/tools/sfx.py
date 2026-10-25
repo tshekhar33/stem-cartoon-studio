@@ -9,8 +9,12 @@ frame-exact time, adds a short soft room reverb so nothing sounds dry or clicky,
 after the voice gain and before the limiter, so the levels below are final-mix levels.
 
 Kinds: pop, tick, click, swish, whoosh, rise, riffle, thud, count, shimmer, sparkle, chime,
-bell1-3 (C, E, G), n1.. (marimba plucks on C-major pentatonic from C5), k1.. (wood ticks from G5),
-t1.. (glass ticks from E6).
+bell1-3 (D, F#, A), n1.. (marimba plucks on D-major pentatonic from D5), k1.. (wood ticks on the
+same scale from F#5), t1.. (glass ticks from E6).
+
+Every pitch is on the D-major pentatonic (D E F# A B). The 1/x film keeps the live upload's music
+bed, which sits in G and D major and ends in A major; those five notes belong to all three keys,
+so no effect clashes with the bed. (The trig-table film had no bed and used C-major pentatonic.)
 """
 import pathlib
 import re
@@ -25,6 +29,7 @@ sys.path.insert(0, str(HERE.parent / "src"))
 
 SR = 48000
 PENTA = [0, 2, 4, 7, 9]
+D5 = 587.33
 RNG = np.random.default_rng(7)
 
 # peak level of each kind in the final mix (dBFS), before the cue's own gain
@@ -112,16 +117,16 @@ def synth(kind):
     m = re.match(r"([a-z]+)(\d*)$", kind)
     name, idx = m.group(1), int(m.group(2) or 1)
     if name == "n":
-        return mono(marimba(penta(523.25, idx)), 0.08 * ((idx % 3) - 1))
+        return mono(marimba(penta(D5, idx)), 0.08 * ((idx % 3) - 1))
     if name == "k":
-        return mono(wood(penta(783.99, idx)), -0.1)
+        return mono(wood(penta(D5, idx + 2)), -0.1)
     if name == "t":
-        return mono(glass(penta(1318.5, idx)), 0.15)
+        return mono(glass(penta(2 * D5, idx + 1)), 0.15)
     if name == "bell":
-        return mono(bell(penta(523.25, {1: 1, 2: 3, 3: 4}.get(idx, idx))), 0.0)
+        return mono(bell(penta(D5, {1: 1, 2: 3, 3: 4}.get(idx, idx))), 0.0)
     if name == "chime":
-        a = bell(783.99)
-        b = bell(1046.5)
+        a = bell(880.0)
+        b = bell(2 * D5)
         x = np.zeros(len(a) + int(0.07 * SR))
         x[:len(a)] += a
         x[int(0.07 * SR):] += 0.8 * b
@@ -129,14 +134,14 @@ def synth(kind):
     if name == "sparkle":
         out = np.zeros((int(0.9 * SR), 2))
         for i, k in enumerate((6, 8, 9, 10, 11)):
-            g = glass(penta(1046.5, k - 5), 0.45) * (0.85 ** i)
+            g = glass(penta(2 * D5, k - 5), 0.45) * (0.85 ** i)
             s = int(i * 0.05 * SR)
             out[s:s + len(g)] += mono(g, -0.6 + 0.3 * i)
         return out / np.max(np.abs(out))
     if name == "shimmer":
         out = np.zeros((int(1.2 * SR), 2))
         for i, k in enumerate((1, 3, 4, 6)):
-            g = glass(penta(1046.5, k), 0.7) * 0.8
+            g = glass(penta(2 * D5, k), 0.7) * 0.8
             s = int(i * 0.07 * SR)
             out[s:s + len(g)] += mono(g, -0.4 + 0.27 * i)
         t = t_axis(1.2)
@@ -152,7 +157,7 @@ def synth(kind):
         return mono(glass(1760.0, 0.12) * 0.9, 0.05)
     if name == "click":
         t = t_axis(0.06)
-        x = sine(t, 2093.0) * env(t, 0.0008, 0.012) + 0.4 * hp(RNG.standard_normal(len(t)), 3000) * env(t, 0.0003, 0.002)
+        x = sine(t, 4 * D5) * env(t, 0.0008, 0.012) + 0.4 * hp(RNG.standard_normal(len(t)), 3000) * env(t, 0.0003, 0.002)
         return mono(norm(x), 0.0)
     if name == "riffle":
         t = t_axis(0.03)

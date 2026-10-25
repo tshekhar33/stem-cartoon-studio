@@ -8,11 +8,12 @@ Diagnosis, title options, thumbnails, chapters and the upload checklist:
 `/mnt/project-files/one_over_x/ANALYSIS.md` (owner-facing).
 
 **Status:** the owner rejected proof v1 (overlaps, a figure in the hook, loud music and effects).
-480p proof v2 delivered 2026-10-25:
-`/mnt/project-files/one_over_x/renders/ox_preview_v2_480p.mp4` (3:45), rebuilt in the radians
-film's grammar with the music bed turned down. Every QA gate passes (`proof/QA-REPORT-v2.md`).
-Waiting on the owner's review before the 1080p master. Not published. Proof v1 is kept
-(`proof/QA-REPORT-v1.md`).
+480p proof v2 (2026-10-25) rebuilt it in the radians film's grammar with the music bed turned
+down; the owner then found the effects had vanished and asked for soft, relevant ones in HQ.
+**1080p master v1 delivered 2026-10-25:**
+`/mnt/project-files/one_over_x/renders/ox_master_v1_1080p.mp4` (3:45) with 88 soft effects, plus
+captions `ox_captions_en.srt`. Every QA gate passes (`proof/QA-REPORT-master-v1.md`). Not
+published. Proofs v1 and v2 are kept (`proof/QA-REPORT-v1.md`, `proof/QA-REPORT-v2.md`).
 
 ## Decisions
 
@@ -28,7 +29,8 @@ Waiting on the owner's review before the 1080p master. Not published. Proof v1 i
   (`design/VISUAL-SYSTEM.md`). Since v2 the hook is text only, the lane holds one anchor and at
   most three rows, and there are no boxes, chips or stickers.
 - **Soft synthesised sound effects** from the trig-table film, mixed under the original voice and
-  music: 12 cues in v2 (116 in v1).
+  music: 116 cues in v1 (too loud), 12 in v2 (inaudible), 88 in the master, each kind set between
+  the two and pitched to the bed's key.
 - **Quieter music (v2).** `tools/reduce_music.py` turns the bed down inside the original track:
   pauses are about 8.6 dB quieter and the voice is unchanged. A clean voice file from the owner
   would allow the bed to be replaced or removed outright.
@@ -54,7 +56,9 @@ Waiting on the owner's review before the 1080p master. Not published. Proof v1 i
     ~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media_v2 public/audio/narration_cut_v2.wav OUT/proof/ox_preview_v2_480p.mp4
     ~/.venv-manim/bin/python tools/qa_preview.py OUT/proof/ox_preview_v2_480p.mp4 OUT/proof/contact_sheet_v2.jpg
 
-For the master, use `RES=1920,1080`, `OUT/master_media` and `OUT/master/ox_master_v1_1080p.mp4`.
+For the master, use `RES=1920,1080`, `OUT/master_media` and `OUT/master/ox_master_v1_1080p.mp4`;
+captions: `tools/make_captions.py` on the word timings cut at `VOICE_CUT` (see
+`proof/QA-REPORT-master-v1.md`), written to `publish/ox_captions_en.srt`.
 Render outputs (`OUT/`, `*.mp4`) and the derived soundtrack WAVs are not committed. Proof v1 was
 built from the v1 scenes (commit 683ea85) with `make_soundtrack.py` on `original_mix.m4a`
 directly.

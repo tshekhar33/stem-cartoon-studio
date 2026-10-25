@@ -13,7 +13,6 @@ from theme import *
 from film import *
 
 PL = PLOT
-SOFT = -10          # every sound effect sits this far under the trig-table film's levels
 
 # ---------------------------------------------------------------- the hook
 HOOK = [("2", r"\frac{x^{3}}{3}", 2, "x squared", "you get", "over three"),
@@ -50,7 +49,8 @@ class S01Rule(OX):
             if i > 0:
                 self.go(w(say_in), FadeIn(m[0], shift=RIGHT * 0.2), rt=0.45)
             t_res = w(say_res, after=w(say_in))
-            self.go(t_res, FadeIn(m[1]), FadeIn(m[2][:k], shift=LEFT * 0.15), rt=0.45)
+            self.go(t_res, FadeIn(m[1]), FadeIn(m[2][:k], shift=LEFT * 0.15), rt=0.45, sfx=f"n{i + 1}",
+                    gain=FX_NOTE)
             self.go(w(say_den, after=t_res), FadeIn(m[2][k:], shift=UP * 0.12), rt=0.4)
         # "Add one to the power, divide by the new power."
         self.go(w("Add one to the power"),
@@ -60,7 +60,8 @@ class S01Rule(OX):
                 LaggedStart(*[pulse(m[2][k + 1:], 1.25) for (_, _, k, *_), m in zip(HOOK, rows)], lag_ratio=0.3),
                 rt=0.9)
         # the three examples fold into the rule
-        self.go(w("divide by the new power") + 0.95, FadeTransform(VGroup(*rows), big_rule()), rt=0.5)
+        self.go(w("divide by the new power") + 0.95, FadeTransform(VGroup(*rows), big_rule()), rt=0.5,
+                sfx="bell1", gain=FX_KEY)
         self.finish()
 
 
@@ -114,8 +115,11 @@ class S02Except(OX):
             else:
                 dots.add(Dot([NL_X[n], NL_Y, 0], radius=0.1, color=GREEN))
         self.go(w("works"), LaggedStart(*[FadeIn(d, scale=1.6) for d in dots], lag_ratio=0.6), rt=1.3)
+        for i, t in enumerate(stagger(w("works"), 7, 1.3, 0.6)):
+            if i != 4:                              # every power that works ticks; the ring at -1 is silent
+                self.sfx(t + 0.05, f"k{7 - i}", FX_TICK - 3)
         self.go(w("except one"), ring.animate.set_stroke(RED, width=5).scale(1.3),
-                labs[-1].animate.set_color(RED).scale(1.25), rt=0.45)
+                labs[-1].animate.set_color(RED).scale(1.25), rt=0.45, sfx="thud", gain=FX_BREAK)
         self.go(w("One over x") - 0.4, FadeOut(VGroup(nlg, dots)), rt=0.35)
         # "One over x. Add one to minus one, you get zero. Now divide by that zero."
         bad = bad_row(72)
@@ -124,21 +128,23 @@ class S02Except(OX):
         self.go(w("Add one to minus one"), pulse(bad[0][2:4], 1.2), pulse(rl[2][1:4], 1.12), rt=0.6)
         self.go(w("you get zero"), FadeIn(bad[1]), FadeIn(bad[2][:2], shift=LEFT * 0.15), rt=0.45)
         self.go(w("divide by that zero"), FadeIn(bad[2][2:], shift=UP * 0.12), rt=0.4)
-        self.go(self.now + 0.05, pulse(bad[2][3], 1.5), rt=0.5)
+        self.go(self.now + 0.05, pulse(bad[2][3], 1.5), rt=0.5, sfx="thud", gain=FX_BREAK)
 
         # "So is the area under one over x infinite? No."
         an = anchor_rule()
         self.go(w("So is the area"), ReplacementTransform(rl, an),
-                bad.animate.scale(LANE_SIZE / 72).move_to([LANE_X, SLOT_Y[1], 0]), rt=0.5)
+                bad.animate.scale(LANE_SIZE / 72).move_to([LANE_X, SLOT_Y[1], 0]), rt=0.5, sfx="swish",
+                gain=FX_MOVE)
         ax, cv = plot_parts(teal=())
-        self.go(w("area under", after=w("So is the area") - 0.1), FadeIn(ax), Create(cv), rt=1.1)
+        self.go(w("area under", after=w("So is the area") - 0.1), FadeIn(ax), Create(cv), rt=1.1, sfx="whoosh",
+                gain=FX_MOVE)
         self.go(w("infinite"), StrokePulse(cv[1], CHALK, 1.8), rt=0.6)
         # "Look at it between one and two. It fits inside a one by one square."
         reg = slab(1, 2, TEAL, 0.42)
         self.go(w("between one and two"), FadeIn(reg),
                 ax.tick_labels[1].animate.set_color(TEAL).scale(1.3),
-                ax.tick_labels[2].animate.set_color(TEAL).scale(1.3), rt=0.6, sfx="n1", gain=SOFT)
-        self.go(w("It fits inside"), Create(square()), rt=0.9)
+                ax.tick_labels[2].animate.set_color(TEAL).scale(1.3), rt=0.6, sfx="n1", gain=FX_NOTE)
+        self.go(w("It fits inside"), Create(square()), rt=0.9, sfx="k3", gain=FX_TICK)
         self.finish()
 
 
@@ -153,12 +159,12 @@ class S03Exists(OX):
         self.add(ax, cv, reg, sq, an, bad)
 
         # "So the formula fails on an area that clearly exists."
-        self.go(w("formula fails"), pulse(bad[2][3], 1.5), rt=0.5)
+        self.go(w("formula fails"), pulse(bad[2][3], 1.5), rt=0.5, sfx="thud", gain=FX_BREAK - 2)
         self.go(w("clearly exists"), FillPulse(reg[0], 0.3), rt=0.6)
         # "By the end, you'll see what that area is, and why the power rule never really broke."
         self.go(w("By the end"), FadeOut(sq), rt=0.6)
         qm = MathTex("?", font_size=72, color=CHALK).move_to(PL.p(1.5, 0.36))
-        self.go(w("what that area is"), FadeIn(qm, scale=1.3), rt=0.5)
+        self.go(w("what that area is"), FadeIn(qm, scale=1.3), rt=0.5, sfx="t3", gain=FX_TICK)
         self.go(w("power rule never"), pulse(an, 1.12), rt=0.6)
         self.go(w("broke", after=w("power rule never")), FadeOut(bad), rt=0.4)
         self.finish()
@@ -189,19 +195,21 @@ class S04PinDown(OX):
         under = PL.rect(1, 2, 0, 0.5, stroke_color=TEAL, stroke_width=3, fill_color=TEAL_D, fill_opacity=0.55)
         r1 = slot(MathTex(r"1\times\tfrac12=\tfrac12", font_size=LANE_SIZE, color=CHALK), 1)
         self.go(w("The rectangle under"), GrowFromEdge(under, DOWN), rt=0.6)
-        self.go(w("has area one half"), FadeIn(r1, shift=UP * 0.1), rt=0.4)
+        self.go(w("has area one half"), FadeIn(r1, shift=UP * 0.1), rt=0.4, sfx="n1", gain=FX_NOTE)
         # "The rectangle over it has area one."
         over = PL.rect(1, 2, 0, 1, stroke_color=CHALK, stroke_width=3)
         r2 = slot(MathTex(r"1\times1=1", font_size=LANE_SIZE, color=CHALK), 2)
         self.go(w("The rectangle over"), Create(over), rt=0.6)
-        self.go(w("has area one", after=w("The rectangle over")), FadeIn(r2, shift=UP * 0.1), rt=0.4)
+        self.go(w("has area one", after=w("The rectangle over")), FadeIn(r2, shift=UP * 0.1), rt=0.4, sfx="n2",
+                gain=FX_NOTE)
         # "So the area is somewhere in between. Call it A."
         r3 = slot(MathTex(r"\tfrac12", r"<", r"A", r"<", r"1", font_size=60, color=CHALK), 3)
         r3[2].set_color(TEAL)
-        self.go(w("somewhere in between"), FadeIn(r3, shift=UP * 0.1), FillPulse(reg[0], 0.25), rt=0.5)
+        self.go(w("somewhere in between"), FadeIn(r3, shift=UP * 0.1), FillPulse(reg[0], 0.25), rt=0.5, sfx="n3",
+                gain=FX_NOTE)
         A = MathTex("A", font_size=64, color=CHALK).move_to(PL.p(1.5, 0.36)).set_z_index(3)
         self.go(w("Call it A"), FadeIn(A, scale=1.4), pulse(r3[2], 1.3), FadeOut(under), FadeOut(over), rt=0.45,
-                sfx="bell1", gain=SOFT)
+                sfx="bell1", gain=FX_KEY)                      # the A motif
         self.retire_all(keep=(ax, cv, reg, A, an))
         self.finish()
 
@@ -225,18 +233,21 @@ class S05Squash(OX):
         flat = scale_about_axis(slab(1, 2, TEAL_D, 0.5), 2, 0.5).set_z_index(2)
         r1 = slot(MathTex(r"\text{width}\times 2", font_size=LANE_SIZE, color=CHALK), 1)
         r2 = slot(MathTex(r"\text{height}\times\tfrac12", font_size=LANE_SIZE, color=CHALK), 2)
-        self.go(w("Stretch it"), Transform(cp, wide), FadeIn(r1, shift=UP * 0.1), rt=1.0)
-        self.go(w("squash it"), Transform(cp, flat), FadeIn(r2, shift=UP * 0.1), rt=1.0)
+        self.go(w("Stretch it"), Transform(cp, wide), FadeIn(r1, shift=UP * 0.1), rt=1.0, sfx="swish",
+                gain=FX_MOVE)
+        self.go(w("squash it"), Transform(cp, flat), FadeIn(r2, shift=UP * 0.1), rt=1.0, sfx="swish",
+                gain=FX_MOVE)
         # "Twice as wide and half as tall, the area hasn't changed."
         r3 = slot(MathTex(r"2\times\tfrac12", r"=", r"1", font_size=LANE_SIZE, color=CHALK), 3)
         r3[2].set_color(TEAL)
         self.go(w("Twice as wide"), FadeIn(r3, shift=UP * 0.1), rt=0.4)
         A2 = mid_label(2, 4, "A", size=56, frac=0.5).set_z_index(3)
-        self.go(w("area hasn't changed"), FadeIn(A2, scale=1.4), pulse(r3[2], 1.3), rt=0.45, sfx="n2", gain=SOFT)
+        self.go(w("area hasn't changed"), FadeIn(A2, scale=1.4), pulse(r3[2], 1.3), rt=0.45, sfx="bell1",
+                gain=FX_KEY)
         # "And look where it lands. It sits on the curve exactly, from two to four."
         top = PL.curve(2, 4, color=TEAL, width=8).set_z_index(4)
         self.go(w("look where it lands"), Create(top), rt=0.7)
-        self.go(w("on the curve exactly"), StrokePulse(top, CHALK, 1.6), rt=0.7)
+        self.go(w("on the curve exactly"), StrokePulse(top, CHALK, 1.6), rt=0.7, sfx="t3", gain=FX_TICK)
         self.go(w("from two to four"), ax.tick_labels[4].animate.set_color(TEAL).scale(1.3),
                 pulse(ax.tick_labels[2], 1.25), rt=0.5)
         # "That's the special thing about one over x."
@@ -252,7 +263,7 @@ class S05Squash(OX):
         ghost = PL.curve(0.53, 4.45).set_stroke(GOLD, 4, opacity=0.8).set_z_index(4)
         self.add(ghost)
         self.go(w("maps onto itself"), Transform(ghost, scale_about_axis(ghost.copy(), 2, 0.5)), rt=0.9,
-                sfx="chime", gain=SOFT)
+                sfx="chime", gain=FX_KEY)
         self.retire_all(keep=(ax, cv, reg, A, cp, A2, an))
         self.finish()
 
@@ -279,11 +290,11 @@ class S06Doublings(OX):
         self.add(cp)
         tall = scale_about_axis(slab(2, 4, TEAL, 0.42), 2, 1).set_z_index(2)
         flat = slab(4, 8, TEAL, 0.42).set_z_index(2)
-        self.go(w("do it again"), Transform(cp, tall), rt=0.7)
+        self.go(w("do it again"), Transform(cp, tall), rt=0.7, sfx="swish", gain=FX_MOVE)
         self.go(w("four to eight"), Transform(cp, flat), ax.tick_labels[8].animate.set_color(TEAL).scale(1.3),
                 rt=0.6)
         A3 = mid_label(4, 8, "A", size=52, frac=0.5).set_z_index(3)
-        self.go(self.now, FadeIn(A3, scale=1.4), rt=0.3)
+        self.go(self.now, FadeIn(A3, scale=1.4), rt=0.3, sfx="bell1", gain=FX_KEY - 2)
         far = slab(8, 8.9, TEAL_D, 0.5).set_z_index(2)
         arrow = Arrow(PL.p(8.9, 0), PL.p(8.9, 0) + RIGHT * 0.95, buff=0, color=TEAL, stroke_width=4,
                       max_tip_length_to_length_ratio=0.3)
@@ -293,7 +304,7 @@ class S06Doublings(OX):
         # "Every doubling adds the same area."
         t0 = w("Every doubling")
         for i, (s, lab) in enumerate(((reg, A), (s2, A2), (cp, A3))):
-            self.go(t0 + i * 0.5, FillPulse(s[0], 0.3), pulse(lab, 1.3), rt=0.45)
+            self.go(t0 + i * 0.5, FillPulse(s[0], 0.3), pulse(lab, 1.3), rt=0.45, sfx=f"k{i + 1}", gain=FX_TICK)
         # "And from one to eight is three doublings, so three A."
         chain = MathTex("1", r"\xrightarrow{\times2}", "2", r"\xrightarrow{\times2}", "4", r"\xrightarrow{\times2}",
                         "8", font_size=LANE_SIZE, color=CHALK)
@@ -303,16 +314,18 @@ class S06Doublings(OX):
         self.go(w("from one to eight"), FadeIn(chain, shift=UP * 0.1), rt=0.5)
         self.go(w("three doublings"), LaggedStart(*[pulse(chain[k], 1.3) for k in (1, 3, 5)], lag_ratio=0.4),
                 rt=0.7)
+        for i, t in enumerate(stagger(w("three doublings"), 3, 0.7, 0.4)):
+            self.sfx(t, f"t{i + 1}", FX_TICK)
         three = slot(MathTex(r"\text{area}", "=", "3A", font_size=LANE_SIZE, color=CHALK), 2)
         three[2].set_color(TEAL)
-        self.go(w("so three A"), FadeIn(three, shift=UP * 0.1), rt=0.45, sfx="bell2", gain=SOFT)
+        self.go(w("so three A"), FadeIn(three, shift=UP * 0.1), rt=0.45, sfx="bell2", gain=FX_KEY)
         # "This area isn't measuring how far you go. It counts how many times you double."
         far_t = slot(MathTex(r"8-1=7", font_size=LANE_SIZE, color=DIM), 3)
         ruler = Line(PL.p(1, 0) + UP * 0.03, PL.p(8, 0) + UP * 0.03, color=DIM, stroke_width=7)
         self.go(w("isn't measuring"), FadeIn(far_t, shift=UP * 0.1), rt=0.4)
         self.go(w("how far you go"), Create(ruler), rt=0.6)
         st = cross(far_t)
-        self.go(self.now + 0.1, Create(st), FadeOut(ruler), rt=0.35)
+        self.go(self.now + 0.1, Create(st), FadeOut(ruler), rt=0.35, sfx="thud", gain=FX_BREAK)
         t2 = w("counts how many")
         for i, k in enumerate((1, 3, 5)):
             self.go(t2 + 0.33 * i, pulse(chain[k], 1.4), rt=0.3)
@@ -320,7 +333,7 @@ class S06Doublings(OX):
         self.go(w("counting multiplications"), FadeOut(VGroup(far_t, st)), rt=0.35)
         self.go(w("is exactly"), FillPulse(VGroup(reg[0], s2[0], cp[0]), 0.2), pulse(three[2], 1.2), rt=0.6)
         lg = slot(MathTex(r"\log_2 8", "=", "3", font_size=LANE_SIZE, color=GOLD), 3)
-        self.go(w("logarithm does") - 0.2, FadeIn(lg, shift=UP * 0.1), rt=0.5, sfx="chime", gain=SOFT)
+        self.go(w("logarithm does") - 0.2, FadeIn(lg, shift=UP * 0.1), rt=0.5, sfx="chime", gain=FX_KEY)
         l4, l8 = ax.tick_labels[4], ax.tick_labels[8]
         self.retire_all(keep=(ax, cv, reg, A, an), extra=(l4.animate.set_color(DIM).scale(1 / 1.3),
                                                           l8.animate.set_color(DIM).scale(1 / 1.3)))

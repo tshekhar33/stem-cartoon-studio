@@ -43,9 +43,18 @@ too much". v2 follows the radians film's grammar:
   marks drawn over maths are short strike lines.
 - **One anchor and three rows** in the lane (see The frame). Labels on the plot sit inside or
   beside what they measure.
-- **Twelve effect cues**, all at `SOFT` (−10 dB under the trig-table film's levels): one per
-  result (A, the doubling, A(ab) = A(a) + A(b), e, ln x, the +C, the constant, ln|x|), none on
-  ordinary moves.
+- **Effects (v3).** v2 had twelve cues at −10 dB and the owner heard none ("the sfx completely
+  vanished, include soft and most relevant and professional SFXs"). v3 has 88 cues, one per
+  meaningful event and none on ordinary fades, at four levels (`film.FX_*`, dB against the
+  trig-table film's levels):
+  - results land on bells and chimes (`FX_KEY`, −6): the same bell every time an area equals A,
+    a higher bell for e and ln, a chime for each rule, a glass shimmer for the +C;
+  - rows and values appear on marimba plucks (`FX_NOTE`, −8), rising through a sequence;
+  - counts and small marks are wood and glass ticks (`FX_TICK`, −8): the powers that work, the
+    three doublings, the area passing each quarter as the endpoint slides to e, n stepping down
+    toward −1 (descending ticks), the five table rows;
+  - moves are swishes and whooshes (`FX_MOVE`, −6), and what breaks (the zero, the strike) is a
+    soft low thud (`FX_BREAK`, −9). Pops and the sine riser are not used.
 
 ## Motion rules
 
@@ -62,8 +71,10 @@ too much". v2 follows the radians film's grammar:
 ## Sound
 
 `tools/sfx.py` (the trig-table system) synthesises marimba plucks, wood and glass ticks, bells,
-chimes, whooshes, pops and thuds from each scene's `SFX-CUE` log. In v2 the effects track (12
-cues) sits about 28 LU under the voice-and-music track and is mixed before the limiter.
+chimes, whooshes, pops and thuds from each scene's `SFX-CUE` log. Every pitch is on the D-major
+pentatonic (D E F# A B), which belongs to the bed's keys (G and D major, ending in A major), so no
+effect clashes with the music. In v3 the effects track (88 cues) measures −38.5 LUFS against
+the voice-and-music track's −14.2, and is mixed before the limiter.
 
 **The music bed (v2).** No clean voice file exists, so the bed is turned down inside the mixed
 track by `tools/reduce_music.py`. The bed is a mono pad of sustained chords below about 1.2 kHz.
