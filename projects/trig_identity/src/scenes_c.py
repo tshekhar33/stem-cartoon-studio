@@ -101,7 +101,7 @@ class S13Solution(Film):
         L2 = at(row("=", n2, size=38), x0, -0.6)
         # the rectangle lands on the 1 again, then unfolds into its two sides
         t_u = w("cosec plus cot, times")
-        fly = card.rect.copy()
+        fly = card.rect.copy().set_z_index(-1)
         h1 = land_box(n1.num[2])
         self.go(w("Write the one"), Transform(fly, h1, path_arc=-1.0), pulse(n1.num[2], 1.4),
                 FillPulse(card.rect, 0.1), rt=min(0.7, t_u - w("Write the one") - 0.05))

@@ -4,12 +4,13 @@ Plan stage, 2026-10-24. Built from vidIQ idea 3 ("the identity CBSE asks every y
 visually"), which the owner pasted and asked to build. Owner-facing plan (Claude Doc):
 https://claude.ai/artifact/3CXjyaBy13VgegBKZXjGfP
 
-**Status:** 480p proof v1 delivered 2026-10-24
-(`/mnt/project-files/trig_identity/renders/ti_preview_v1_480p.mp4`, 6:03), built from the owner's
-Liam recording of **script v2**; QA in `proof/QA-REPORT-v1.md`. Waiting for the owner's review and
-for screenshots of the original question papers (the CBSE sites are blocked from the render box).
-The 1080p master comes only after approval:
-`RES=1920,1080 JOBS=4 tools/render_chapters.sh OUT/master`, then the same assemble and QA commands.
+**Status:** 1080p master delivered 2026-10-25
+(`/mnt/project-files/trig_identity/renders/ti_master_v1_1080p.mp4`, 6:03, with
+`ti_captions_en.srt`), after the owner rated proof v1 below the radians film and asked for a
+self-evaluation and an HQ render. v2 changes and the gap table: `design/VISUAL-SYSTEM.md`; QA in
+`proof/QA-REPORT-v2.md` (480p check `ti_preview_v2_480p.mp4` and the master pass every gate).
+Still waiting for screenshots of the original question papers (the CBSE sites are blocked from
+the render box). Proof v1 (`ti_preview_v1_480p.mp4`, `proof/QA-REPORT-v1.md`) is kept as it was.
 
 ## Decisions
 

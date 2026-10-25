@@ -57,7 +57,8 @@ class S07Searched(Film):
         at(L1, -5.6, 0.0)
         # one over the short side is the long side: the long side's label comes straight off the rectangle
         hq = land_box(q.items[0])
-        self.go(w("Flip"), FadeOut(band), TransformFromCopy(card.rect, hq, path_arc=-0.8), pulse(card.ls, 1.2), rt=0.55)
+        fq = card.rect.copy().set_z_index(-1)     # flies under the formula, so the text stays on top
+        self.go(w("Flip"), FadeOut(band), Transform(fq, hq, path_arc=-0.8), pulse(card.ls, 1.2), rt=0.55)
         self.go(self.now, FadeIn(L1.items[0]), FadeIn(L1.items[1]), TransformFromCopy(card.ll, L1.items[2], path_arc=0.6),
                 self.pose_anim(point=L1.items[2].get_top()), rt=0.5)
         self.go(w("and one over sine"), FadeIn(L1.items[3]), TransformFromCopy(q.items[2], L1.items[4]), rt=0.5)
@@ -71,7 +72,8 @@ class S07Searched(Film):
         R1 = row("\\text{RHS}", "=", r"\cosec\theta", "-", r"(\cosec\theta-\cot\theta)", "=", r"\cot\theta", size=46)
         at(R1, -5.6, -1.5)
         hq2 = land_box(q.items[6])
-        self.go(w("The right side"), FadeIn(VGroup(*R1.items[:3])), FadeOut(hq), TransformFromCopy(card.rect, hq2, path_arc=0.8),
+        fq2 = card.rect.copy().set_z_index(-1)
+        self.go(w("The right side"), FadeIn(VGroup(*R1.items[:3])), FadeOut(fq), Transform(fq2, hq2, path_arc=0.8),
                 rt=0.45)
         self.go(w("take away cosec minus"), FadeIn(R1.items[3]), TransformFromCopy(card.ls, R1.items[4], path_arc=0.6),
                 rt=0.6)
@@ -231,7 +233,7 @@ class S10Board2019(Film):
         self.go(w("Here's the move"), FadeOut(bb), self.pose_anim(point=n1.num[2].get_top()), rt=0.45)
         # the rectangle leaves its dock and lands on the 1, then unfolds into its two sides
         t_w = w("Write it as")
-        fly = card2.rect.copy()
+        fly = card2.rect.copy().set_z_index(-1)
         h1 = land_box(n1.num[2])
         self.go(w("That one on top"), Transform(fly, h1, path_arc=-1.0), pulse(n1.num[2], 1.4),
                 FillPulse(card2.rect, 0.1), self.pose_anim(point=n1.num[2].get_top()),
