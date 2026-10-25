@@ -1,6 +1,6 @@
 # Upload package: trig-table film (draft, 25 Oct 2026)
 
-Built from script v2 (`/mnt/project-files/trig_table/script/trig_table_script_v2.txt`) and the owner's vidIQ review. Chapter times are estimated at the Liam pace of 15.3 characters a second. Fix them to the real recording before upload.
+Built from script v2 (`/mnt/project-files/trig_table/script/trig_table_script_v2.txt`) and the owner's vidIQ review. Chapter and card times are taken from the film itself: the owner's "Puja" recording, the scene cuts in `src/chapter.py` and the word timings in `analysis/voiceover_v1_word_timings.json` (fixed 25 Oct, for the 1080p master). Captions: `tt_captions_en.srt`.
 
 ## Title
 
@@ -36,13 +36,13 @@ For Class 10 maths (Introduction to Trigonometry, NCERT / CBSE) board-exam revis
 Chapters
 0:00 Four equal cuts give 60°, 45°, 30°
 0:38 The circle that turns sides into sin and cos
-1:09 Why sin 30° is exactly 1/2
-1:44 Two shadows: sin² and cos² on one line
-2:11 The whole sin row (the 0-to-4 trick explained)
-2:53 The cos row and the tan row
-3:35 NCERT Ex 8.2 Q1(v) with no roots
-4:20 Your turn
-4:36 How the hexagon traps π
+1:10 Why sin 30° is exactly 1/2
+1:45 Two shadows: sin² and cos² on one line
+2:12 The whole sin row (the 0-to-4 trick explained)
+2:57 The cos row and the tan row
+3:40 NCERT Ex 8.2 Q1(v) with no roots
+4:25 Your turn
+4:45 How the hexagon traps π
 
 Why this angle is always 90° (Thales): https://www.youtube.com/shorts/YMJqaN6Eam0
 Rebuild trig identities from one circle: https://www.youtube.com/watch?v=mOBWUJwaJ9k
@@ -70,6 +70,6 @@ vidIQ's closing question ("Which visual should we break next?") moved here from 
 
 | Time | Card |
 |---|---|
-| ~0:38 | Thales Short (YMJqaN6Eam0) |
-| ~1:44 | "You Can Rebuild All of Trig From This One Circle" (mOBWUJwaJ9k) |
-| ~4:20 | Trig identities film, once it is live |
+| 0:50 | Thales Short (YMJqaN6Eam0), as the voice says "Thales' theorem, from my Short" |
+| 1:45 | "You Can Rebuild All of Trig From This One Circle" (mOBWUJwaJ9k) |
+| 4:25 | Trig identities film, once it is live |
