@@ -1,11 +1,12 @@
-# Why sin 30° = ½: The Whole Trig Table From One Circle
+# The Whole Trig Table From One Line (Why sin 30° = ½)
 
 Plan stage, 2026-10-25. The owner picked this topic by decision card ("WHY ½? trig table") after
 rejecting four other ideas that day. Owner-facing plan (Claude Doc):
 https://claude.ai/artifact/3KgZh8E4xTRTP9r14ioXDH
 
-**Status:** plan, thumbnail mocks and script v1 delivered 2026-10-25. Waiting for the owner's
-approval and a Liam recording of script v1.
+**Status:** plan, thumbnail mocks A–C, script v2 and the upload package delivered 2026-10-25,
+after the owner pasted vidIQ's review of script v1. Waiting for the owner's approval and a Liam
+recording of script v2.
 
 ## Decisions
 
@@ -21,18 +22,33 @@ approval and a Liam recording of script v1.
 - Board payoff: NCERT Ex 8.2 Q1(v) = 67/12 with no square roots. Ending: the hexagon of ½ chords
   gives π > 3, then Archimedes' 96-gon (3.14103; 3 10/71 < π < 3 1/7).
 - Thumbnail: the owner's "WHY ___?" structure. Mock A ("WHY ½?") recommended because it reads at
-  168 px; mock B ("WHY sin 30° = ½?") for Test & Compare.
+  168 px; mock B ("WHY sin 30° = ½?") and mock C (vidIQ's dark "TRIG TABLE / ONE LINE" concept,
+  drawn from the opening frame, no face) for Test & Compare.
+- vidIQ review (25 Oct), taken into v2: payoff named in the first sentence, a memorisation "enemy"
+  line, the finger trick planted at 0:13 and paid at 2:32, the hexagon loop named ("comes back to
+  trap pi"), and the NCERT question framed as saving marks. Not taken: a recap-and-question ending
+  (signals the end; moved to the pinned comment), "unit circle explained" in the voiceover (the
+  circle has diameter 1), padding to 6 minutes, a sine wave on the thumbnail, a cream thumbnail,
+  and a Short cut.
+- Title: "The Whole Trig Table From One Line (Why sin 30° = ½)". vidIQ's #1 ("You Can Rebuild the
+  Entire Trig Table From One Line") copies "You Can Rebuild All of Trig From This One Circle"
+  (27 Sep, 3,657 views on 25 Oct), which vidIQ wrongly called a winner. The real long-form winner
+  is "This Visualization Makes Calculus Click 😱" (18 Jul, 245,721 views).
 
 ## Files
 
 | Item | Where |
 |---|---|
 | Script v1 (4,915 characters, 18 paragraphs, about 5:21 at 15.3 chars/s) | `script_v1.txt`, copied to `/mnt/project-files/trig_table/script/trig_table_script_v1.txt` |
-| Thumbnail mocks A and B, transparent layers, feed check | `plan/thumb_mock.py`, `plan/export_mock.py`; exported to `/mnt/project-files/trig_table/plan/tt_thumb_*_v1*.png` |
+| Script v2 (4,944 characters, 18 paragraphs, about 5:23), the one to record | `script_v2.txt`, copied to `/mnt/project-files/trig_table/script/trig_table_script_v2.txt` |
+| Upload package (title, description, chapters, tags, pinned comment, cards) | `publish/PACKAGING.md`, copied to `/mnt/project-files/trig_table/publish/PACKAGING.md` |
+| Thumbnail mocks A, B and C, transparent layers, feed checks v1 (A, B) and v2 (A, B, C) | `plan/thumb_mock.py`, `plan/export_mock.py`; exported to `/mnt/project-files/trig_table/plan/tt_thumb_*_v1*.png` |
 
 Render the mocks:
 
     cd projects/trig_table/plan
-    ~/.venv-manim/bin/manim -s -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py MockA MockB
-    ~/.venv-manim/bin/manim -s -t -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py LayerA LayerB
-    ~/.venv-manim/bin/python export_mock.py /tmp/tt_thumbs /mnt/project-files/trig_table/plan
+    ~/.venv-manim/bin/manim -s -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py MockA MockB MockC
+    ~/.venv-manim/bin/manim -s -t -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py LayerA LayerB LayerC
+    ~/.venv-manim/bin/python export_mock.py /tmp/tt_thumbs /mnt/project-files/trig_table/plan C tt_thumb_feed_check_v2.png
+
+The export never overwrites a file that already exists.

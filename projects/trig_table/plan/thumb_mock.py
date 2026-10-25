@@ -9,9 +9,15 @@ chords of length ½ (half a hexagon), and the tinted triangle POB is equilateral
 flat so every angle on screen is its true size.
 
     cd projects/trig_table/plan
-    ~/.venv-manim/bin/manim -s -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py MockA MockB
-    ~/.venv-manim/bin/manim -s -t -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py LayerA LayerB
-    ~/.venv-manim/bin/python export_mock.py /tmp/tt_thumbs OUT_DIR
+Mock C (added after the owner's vidIQ review, 2026-10-25) follows vidIQ's "dark glowing" concept:
+TRIG TABLE / ONE LINE over the film's opening picture. The diameter is cut into four equal parts;
+the perpendiculars at the cuts meet the circle where the chords from A make exactly 60°, 45° and 30°
+with the diameter (AF = cos²θ = ¼, ½, ¾). It has no face slot.
+
+    cd projects/trig_table/plan
+    ~/.venv-manim/bin/manim -s -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py MockA MockB MockC
+    ~/.venv-manim/bin/manim -s -t -r 2560,1440 --disable_caching --media_dir /tmp/tt_thumbs thumb_mock.py LayerA LayerB LayerC
+    ~/.venv-manim/bin/python export_mock.py /tmp/tt_thumbs OUT_DIR KEYS FEED_NAME
 """
 from manim import *
 import numpy as np
@@ -124,3 +130,54 @@ class LayerA(MockA):
 
 class LayerB(MockB):
     slot = False
+
+
+def cuts_diagram(O, R):
+    """The opening picture: quarter cuts, perpendiculars to the circle, chords from A at 60°, 45°, 30°."""
+    O = np.array(O)
+    A, B = O + LEFT * R, O + RIGHT * R
+    D = 2 * R
+    semi = Arc(radius=R, start_angle=0, angle=PI, arc_center=O).set_stroke(LINE, width=6, opacity=0.9)
+    dia = Line(A, B, color=CHALK, stroke_width=7)
+    parts = VGroup()
+    pts, chords, ups, labels = [], VGroup(), VGroup(), VGroup()
+    for k, deg in ((1, 60), (2, 45), (3, 30)):
+        F = A + RIGHT * D * k / 4
+        th = deg * DEGREES
+        P = A + D * np.cos(th) * np.array([np.cos(th), np.sin(th), 0])   # AP = cos θ, so AF = cos²θ = k/4
+        assert abs(P[0] - F[0]) < 1e-9
+        pts.append(P)
+        ups.add(DashedLine(F, P, dash_length=0.13, color=CHALK, stroke_width=5, stroke_opacity=0.8))
+        chords.add(Line(A, P, color=YEL, stroke_width=11))
+        lab = Text(f"{deg}°", font=SANS, weight=BOLD, font_size=60, color=YEL)
+        labels.add(lab.move_to(P + 0.62 * np.array([np.cos(th), np.sin(th), 0])))
+    ticks = VGroup(*[Line(A + RIGHT * D * k / 4 + DOWN * 0.17, A + RIGHT * D * k / 4 + UP * 0.17,
+                          color=CHALK, stroke_width=6) for k in range(1, 4)])
+    fr = VGroup(*[Text(t, font=SANS, weight=BOLD, font_size=40, color="#B9BEC7").move_to(A + RIGHT * D * k / 4 + DOWN * 0.5)
+                  for k, t in enumerate(("0", "¼", "½", "¾", "1"))])
+    dots = VGroup(*[Dot(X, radius=0.1, color=CHALK) for X in [A, B] + pts])
+    floor = VGroup(*[Ellipse(width=2.4 * r, height=0.55 * r, stroke_width=0, fill_color="#3A3D44",
+                             fill_opacity=op).move_to(O + DOWN * 0.05) for r, op in ((4.0, 0.06), (2.9, 0.07))])
+    return VGroup(floor, glow(semi, LINE, ((24, 0.05), (12, 0.1))), semi, ups, dia, ticks, fr,
+                  glow(chords, YEL, ((48, 0.07), (28, 0.14), (16, 0.28))), chords, dots, labels)
+
+
+def two_lines(size=150):
+    a = Text("TRIG TABLE", font=SANS, weight=BOLD, font_size=size, color=CHALK).set_stroke(CHALK, width=7)
+    b = Text("ONE LINE", font=SANS, weight=BOLD, font_size=size, color=YEL).set_stroke(YEL, width=7)
+    return VGroup(a, b).arrange(DOWN, buff=0.22, aligned_edge=LEFT)
+
+
+class MockC(Scene):
+    """TRIG TABLE / ONE LINE: vidIQ's dark concept, drawn from the film's opening frame."""
+
+    def setup(self):
+        self.camera.background_color = FLOOR
+
+    def construct(self):
+        self.add(cuts_diagram(O=[1.7, -2.95, 0], R=2.95))
+        self.add(two_lines(size=125).to_corner(UL, buff=0.45))
+
+
+class LayerC(MockC):
+    pass
