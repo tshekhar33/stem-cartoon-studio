@@ -298,19 +298,22 @@ def delta_tracked(pos_fn, scale=0.55, point_fn=None, walk_fn=None, wave_fn=None,
 
 
 # --------------------------------------------------------------------------
-# Ambient layer: small rectangles of fixed area breathing in the bottom band (absolute time)
+# Ambient layer: curves of equal area sweeping across the frame (absolute time)
 # --------------------------------------------------------------------------
-class AmbientRects(VGroup):
-    """Faint small rectangles in the platform-UI band. Each one stretches while it thins, so its
-    area never changes: this film's version of the radians ripples and the linear-geometry arrows.
-    Driven by absolute time, so consecutive chapter renders join without a jump."""
+class IsoAreaField(VGroup):
+    """Faint curves x·y = k measured from a point just off the bottom-left corner: every point on one
+    curve is the far corner of a rectangle with the same area, the film's idea as a background. Four
+    curves leave the corner one after another, sweep out to the top-right and fade, one cycle every
+    `period` seconds (this film's version of the radians ripples). Driven by absolute film time, so
+    consecutive chapter renders join without a jump."""
 
-    def __init__(self, t0, y=-3.62, n=9, peak=0.12, area=0.045, **kw):
+    def __init__(self, t0, origin=(-7.55, -4.35, 0), n=4, period=16.0, kmin=0.45, kmax=125.0, peak=0.09,
+                 **kw):
         super().__init__(**kw)
         self.t = t0
-        self.y, self.peak, self.area = y, peak, area
-        self.xs = np.linspace(-6.6, 6.5, n)
-        self.parts = VGroup(*[VMobject(stroke_color=INK, stroke_width=2.2) for _ in range(n)])
+        self.o = np.array(origin, dtype=float)
+        self.n, self.period, self.kmin, self.kmax, self.peak = n, period, kmin, kmax, peak
+        self.parts = VGroup(*[VMobject(stroke_color=INK, stroke_width=2.4) for _ in range(n)])
         self.add(self.parts)
         self._apply()
         self.add_updater(lambda m, dt: m._tick(dt))
@@ -321,15 +324,60 @@ class AmbientRects(VGroup):
         self._apply()
 
     def _apply(self):
-        for i, (m, x) in enumerate(zip(self.parts, self.xs)):
-            k = 0.9 * np.sin(self.t * (0.21 + 0.027 * (i % 5)) + i * 1.7)
-            w = np.sqrt(self.area) * np.exp(k)
-            h = self.area / w
-            a = 0.5 + 0.5 * np.sin(self.t * (0.31 + 0.029 * (i % 3)) + i * 2.3)
-            c = np.array([x, self.y, 0])
-            m.set_points_as_corners([c + [-w / 2, -h / 2, 0], c + [w / 2, -h / 2, 0], c + [w / 2, h / 2, 0],
-                                     c + [-w / 2, h / 2, 0], c + [-w / 2, -h / 2, 0]])
-            m.set_stroke(opacity=self.peak * (0.35 + 0.65 * a))
+        for i, m in enumerate(self.parts):
+            ph = (self.t / self.period + i / self.n) % 1.0
+            k = self.kmin * (self.kmax / self.kmin) ** ph
+            xs = np.geomspace(k / 9.0, 15.5, 72)
+            m.set_points_smoothly([self.o + np.array([x, k / x, 0]) for x in xs])
+            m.set_stroke(opacity=self.peak * np.sin(np.pi * ph) ** 1.5)
+
+
+# --------------------------------------------------------------------------
+# The rule as an instrument: the rectangle itself, docked in the top-left corner and reused
+# --------------------------------------------------------------------------
+DOCK_UL = np.array([-6.85, 3.78, 0])
+
+
+def rule_rect(which="cosec", u=1.05, var=r"\theta", size=32, ul=DOCK_UL, labels=None):
+    """The area-1 rectangle with its two side labels. Docked (the default) it replaces the rule card;
+    at a larger u it is the working rectangle. Parts: .rect .one .lab (.bl .ll .bs .ls)."""
+    a, b = (sec(TH0), tan(TH0)) if which == "sec" else (csc(TH0), cot(TH0))
+    f, g = (r"\sec", r"\tan") if which == "sec" else (r"\cosec", r"\cot")
+    long_s, short_s = labels or (f"{f} {var}+{g} {var}", f"{f} {var}-{g} {var}")
+    r = Rectangle(width=(a + b) * u, height=(a - b) * u, stroke_color=INK, stroke_width=3.5, fill_color=AREA,
+                  fill_opacity=0.9)
+    one = tex("1", size=size + 4).move_to(r)
+    lab = rect_labels(r, long_s, short_s, size=size)
+    gp = VGroup(r, one, lab)
+    gp.move_to(np.array(ul), aligned_edge=UL)
+    gp.rect, gp.one, gp.lab, gp.ll, gp.ls = r, one, lab, lab.ll, lab.ls
+    gp.which = which
+    return gp
+
+
+def land_box(m, color=AREA, buff=0.08):
+    """Where a flying rectangle lands on a formula: a soft amber box behind the part."""
+    r = SurroundingRectangle(m, buff=buff, corner_radius=0.06, stroke_color=AMBER, stroke_width=2.5,
+                             fill_color=color, fill_opacity=0.32)
+    r.set_z_index(-1)
+    return r
+
+
+# --------------------------------------------------------------------------
+# Measured readouts: live values beside the geometry they measure
+# --------------------------------------------------------------------------
+def product_readout(a, b, size=40, colors=(INK, INK, AMBER), op=r"\times", center=None, digits=3):
+    """'a × b = 1.000' (or 'a − b = …' with op='-') from two live values, every number a DecimalNumber."""
+    va = DecimalNumber(a, num_decimal_places=digits, font_size=size, color=colors[0])
+    vb = DecimalNumber(b, num_decimal_places=digits, font_size=size, color=colors[1])
+    res = a * b if op == r"\times" else a - b
+    vr = DecimalNumber(res, num_decimal_places=digits, font_size=size, color=colors[2])
+    g = VGroup(va, tex(op, size=size, color=CONTEXT), vb, tex("=", size=size, color=CONTEXT), vr)
+    g.arrange(RIGHT, buff=0.18)
+    if center is not None:
+        g.move_to(np.array(center, dtype=float))
+    g.a, g.b, g.res = va, vb, vr
+    return g
 
 
 # --------------------------------------------------------------------------

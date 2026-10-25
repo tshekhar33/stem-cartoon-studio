@@ -10,7 +10,7 @@ from manim import *
 
 from theme import *
 from timeline import w as _w, paragraph_bounds, AUDIO_DURATION
-from components import AmbientRects
+from components import IsoAreaField
 
 _PB = paragraph_bounds()
 
@@ -62,7 +62,7 @@ class Chapter(Scene):
         self.camera.background_color = BG
         self.f = round(self.START * FPS)
         self.f_end = round(self.END * FPS)
-        self.bg = AmbientRects(self.START)
+        self.bg = IsoAreaField(self.START)
         self.paper = VMobject()       # no standing sheet in this film; kept so film.py's retire_all skips it
         self.add(self.bg)
         self.overruns = []

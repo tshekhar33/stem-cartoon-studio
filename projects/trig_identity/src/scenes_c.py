@@ -6,8 +6,8 @@ import numpy as np
 from theme import *
 from film import Film, StrokePulse, FillPulse, pulse
 from timeline import w as W
-from components import (TH0, csc, cot, triangle, theta_label, side_labels, area_rect, rect_labels, rule_card,
-                        place_card, frac, row, check_mark, strike, result_box, chip, delta)
+from components import (TH0, csc, cot, triangle, theta_label, side_labels, area_rect, rect_labels, rule_rect,
+                        land_box, place_card, frac, row, check_mark, strike, result_box, chip, delta, product_readout)
 from scenes_b import at, hi
 
 # the countdown runs from the end of "try it." to the first word of the answer, across the cut
@@ -38,14 +38,20 @@ def try_card(y=2.5):
     return c
 
 
+def try_rect():
+    """The cosec rectangle the viewer is asked to use, out of its dock in the middle of the frame."""
+    st = rule_rect("cosec", u=1.25, var="A", size=32)
+    return st.shift(np.array([-1.4, -0.75, 0]) - st.rect.get_center())
+
+
 # ---------------------------------------------------------------- S12: your turn
 class S12TryIt(Film):
     def construct(self):
         w = self.w
         self.guide_at(GUIDE_LANE)
-        card = rule_card()
-        card2 = rule_card(which="sec").next_to(card, DOWN, buff=0.12, aligned_edge=LEFT)
-        self.add(card, card2)
+        card = rule_rect()
+        card2 = rule_rect("sec")
+        self.add(card2)
         yt = txt("YOUR TURN", 40, AMBER, weight=BOLD).move_to([1.6, 0.6, 0])
         self.go(w("Your turn."), FadeIn(yt, scale=1.2), rt=0.4)
         tc = try_card()
@@ -53,12 +59,10 @@ class S12TryIt(Film):
         t_q = w("Cos A minus")
         self.ask(tc, tc.stmt, w("This one is"), t_q, w("cot A.", after=t_q, end=True), w("Same move"), hero_y=-0.55,
                  beats=[(w("NCERT"), tc.tags[0], 1.12), (w("CBSE sample"), tc.tags[1], 1.12)])
-        r = area_rect(TH0, 1.2, np.array([-1.0, -0.6, 0]))
-        one = tex("1", size=34).move_to(r)
-        lab = rect_labels(r, r"\cosec A+\cot A", r"\cosec A-\cot A", size=30, below=True)
-        self.go(w("Same move"), FadeIn(VGroup(r, one, lab)), pulse(card, 1.08), self.pose_anim(point=r.get_right()),
-                rt=0.5)
-        self.go(w("other rectangle."), FillPulse(r, 0.12), rt=0.4)
+        st = try_rect()
+        self.go(w("Same move"), FadeIn(st, shift=UP * 0.15), self.pose_anim(point=st.get_right()), rt=0.5)
+        # the dock swaps to the other rectangle
+        self.go(w("other rectangle."), ReplacementTransform(card2, card), FillPulse(st.rect, 0.12), rt=0.5)
         tk = ValueTracker(self.now)
         cd = always_redraw(lambda: countdown(tk.get_value()))
         pz = chip("PAUSE", AMBER, 26).next_to(CD_POS + UP * 0.62, UP, buff=0.2)
@@ -75,48 +79,50 @@ class S13Solution(Film):
     def construct(self):
         w = self.w
         self.guide_at(GUIDE_LANE)
-        card = rule_card()
-        card2 = rule_card(which="sec").next_to(card, DOWN, buff=0.12, aligned_edge=LEFT)
+        card = rule_rect()
         tc = try_card()
         yt = txt("YOUR TURN", 40, AMBER, weight=BOLD).move_to([1.6, 1.15, 0]).scale(0.7)
-        r = area_rect(TH0, 1.2, np.array([-1.0, -0.6, 0]))
-        one = tex("1", size=34).move_to(r)
-        lab = rect_labels(r, r"\cosec A+\cot A", r"\cosec A-\cot A", size=30, below=True)
+        st = try_rect()
         pz = chip("PAUSE", AMBER, 26).next_to(CD_POS + UP * 0.62, UP, buff=0.2)
         tk = ValueTracker(self.START)
         cd = always_redraw(lambda: countdown(tk.get_value()))
-        self.add(card, card2, tc, yt, r, one, lab, pz, tk, cd)
+        self.add(card, tc, yt, st, pz, tk, cd)
         self.go(self.START, tk.animate.set_value(CD_T1), rt=CD_T1 - self.START, rate_func=linear)
         cd.clear_updaters()
-        self.go(CD_T1, FadeOut(VGroup(cd, pz, yt, r, one, lab)), rt=0.35)
+        self.go(CD_T1, FadeOut(VGroup(cd, pz, yt, st)), rt=0.35)
 
         x0 = -4.7
         n1 = frac([r"\cot A", "-", "1", "+", r"\cosec A"], [r"\cot A", "+", "1", "-", r"\cosec A"], size=40)
         L1 = at(row("=", n1, size=40), x0, 0.85)
         d1 = chip("÷ sin A", CONTEXT, 24).next_to(L1, LEFT, buff=0.2)
         self.go(self.now + 0.05, FadeIn(d1), FadeIn(L1), rt=0.45)
-        h1 = hi(n1.num[2], AREA)
-        n2 = frac([r"(\cosec A+\cot A)", "-", r"(\cosec A+\cot A)(\cosec A-\cot A)"],
+        n2 = frac([r"(\cosec A+\cot A)", "-", r"(\cosec A+\cot A)", r"(\cosec A-\cot A)"],
                   [r"\cot A", "+", "1", "-", r"\cosec A"], size=38)
         L2 = at(row("=", n2, size=38), x0, -0.6)
-        self.go(w("Write the one"), FadeIn(h1), pulse(card, 1.08), rt=0.4)
-        h2 = hi(n2.num[2], AREA)
-        self.go(w("cosec plus cot, times"), FadeIn(L2.items[0]), FadeIn(n2.num[0]), FadeIn(n2.num[1]), FadeIn(n2.bar),
-                FadeIn(n2.den), TransformFromCopy(n1.num[2], n2.num[2]), FadeIn(h2),
-                self.pose_anim(point=L2.get_right()), rt=0.6)
+        # the rectangle lands on the 1 again, then unfolds into its two sides
+        t_u = w("cosec plus cot, times")
+        fly = card.rect.copy()
+        h1 = land_box(n1.num[2])
+        self.go(w("Write the one"), Transform(fly, h1, path_arc=-1.0), pulse(n1.num[2], 1.4),
+                FillPulse(card.rect, 0.1), rt=min(0.7, t_u - w("Write the one") - 0.05))
+        h2 = land_box(VGroup(n2.num[2], n2.num[3]))
+        self.go(t_u, FadeIn(L2.items[0]), FadeIn(n2.num[0]), FadeIn(n2.num[1]), FadeIn(n2.bar), FadeIn(n2.den),
+                TransformFromCopy(card.ll, n2.num[2], path_arc=0.5), TransformFromCopy(card.ls, n2.num[3], path_arc=0.5),
+                TransformFromCopy(fly, h2), self.pose_anim(point=L2.get_right()), rt=0.7)
         n3 = frac([r"(\cosec A+\cot A)", r"(1-\cosec A+\cot A)"], [r"1-\cosec A+\cot A"], size=38)
         L3 = at(row("=", n3, size=38), x0, -2.05)
-        self.go(w("times cosec minus"), pulse(card, 1.08), pulse(n2.num[2], 1.05), rt=0.45)
-        self.go(w("Take out"), FadeIn(VGroup(L3.items[0], n3)), rt=0.5)
+        self.go(w("times cosec minus"), pulse(card.ls, 1.15), pulse(n2.num[3], 1.08), rt=0.45)
+        self.go(w("Take out"), FadeIn(VGroup(L3.items[0], n3)), FadeOut(fly), L1.animate.set_color(GHOST), d1.animate.set_opacity(0.35),
+                rt=0.5)
         s1, s2 = strike(n3.num[1]), strike(n3.den)
         self.go(w("and the bracket"), Create(s1), Create(s2), rt=0.35)
         L4 = at(row("=", r"\cosec A+\cot A", size=38), x0, -2.05)
-        self.go(w("cancels"), FadeOut(VGroup(n3.num[1], n3.den, n3.bar, s1, s2)),
+        self.go(w("cancels"), FadeOut(VGroup(n3.num[1], n3.den, n3.bar, s1, s2, h2)), L2.animate.set_color(GHOST),
                 ReplacementTransform(L3.items[0], L4.items[0]), ReplacementTransform(n3.num[0], L4.items[1]), rt=0.4)
         bx = result_box(L4.items[1], buff=0.1)
         ck = check_mark(bx.get_right() + RIGHT * 0.4, size=0.42)
         self.go(w("the bottom."), Create(bx), Create(ck), rt=0.3)
-        self.retire_all(rt=0.25, keep=(card, card2))
+        self.retire_all(rt=0.25, keep=(card,))
         self.finish()
 
 
@@ -125,9 +131,8 @@ class S14Board2015(Film):
     def construct(self):
         w = self.w
         self.guide_at(GUIDE_LANE)
-        card = rule_card()
-        card2 = rule_card(which="sec").next_to(card, DOWN, buff=0.12, aligned_edge=LEFT)
-        self.add(card, card2)
+        card = rule_rect()
+        self.add(card)
         stmt = row(r"(\cot\theta-\cosec\theta)^2", "=", frac(r"1-\cos\theta", r"1+\cos\theta", size=40), size=40)
         tag = chip("CBSE 2015", INK, 22)
         g = VGroup(tag, stmt).arrange(RIGHT, buff=0.3)
@@ -138,11 +143,10 @@ class S14Board2015(Film):
         self.ask(qcard, stmt, w("Board, twenty fifteen again"), t_q, w("cos theta.", after=t_q, end=True),
                  w("The square is"))
 
-        rc = np.array([-4.35, 0.35, 0])
-        r = area_rect(TH0, 1.55, rc)
-        one = tex("1", size=38).move_to(r)
-        lab = rect_labels(r, r"\cosec\theta+\cot\theta", r"\cosec\theta-\cot\theta", size=32)
-        self.go(w("The square is"), FadeIn(VGroup(r, one, lab)), rt=0.45)
+        st = rule_rect(u=1.55, size=32)
+        st.shift(np.array([-4.6, 0.35, 0]) - st.rect.get_center())
+        r, one, lab = st.rect, st.one, st.lab
+        self.go(w("The square is"), TransformFromCopy(card, st, path_arc=-0.4), rt=0.6)
         x0 = 0.1
         e1 = at(row(r"(\cosec\theta-\cot\theta)", r"(\cosec\theta-\cot\theta)", buff=0.05, size=40), x0, 0.6)
         self.go(w("times the short side"), FadeIn(e1), StrokePulse(lab.bs, PURPLE), rt=0.45)
@@ -260,9 +264,9 @@ class S16Close(Film):
     def construct(self):
         w = self.w
         self.guide_at(GUIDE_LANE)
-        tag = chip("CBSE 2015", INK, 24)
+        tag = chip("CBSE 2015", INK, 26)
         e = row(r"(\cot\theta-\cosec\theta)^2", "=", r"\tan^2\tfrac{\theta}{2}", "=",
-                frac(r"1-\cos\theta", r"1+\cos\theta", size=46), size=46)
+                frac(r"1-\cos\theta", r"1+\cos\theta", size=54), size=54)
         at(e, -e.width / 2, 0.95)
         tag.next_to(e, UP, buff=0.45)
         self.go(w("So the twenty"), FadeIn(tag), FadeIn(e.items[0]), rt=0.45)
@@ -270,11 +274,12 @@ class S16Close(Film):
         self.go(w("all along."), FadeIn(VGroup(*e.items[3:])), Create(result_box(e.items[2], buff=0.12)), rt=0.5)
 
         # recap: one rectangle of area one, and the four board questions it solved, in the order solved
-        rr = area_rect(TH0, 0.9)
-        r1 = tex("1", size=32).move_to(rr)
-        yrs = VGroup(*[VGroup(chip(f"CBSE {y}", INK, 20), check_mark(ORIGIN, size=0.32)).arrange(RIGHT, buff=0.14)
-                       for y in (2016, 2015, 2019, 2015)]).arrange(RIGHT, buff=0.3)
-        recap = VGroup(VGroup(rr, r1), yrs).arrange(RIGHT, buff=0.55).move_to([-0.3, -0.95, 0])
+        rr = area_rect(TH0, 1.1)
+        r1 = tex("1", size=38).move_to(rr)
+        yrs = VGroup(*[VGroup(chip(f"CBSE {y}", INK, 24), check_mark(ORIGIN, size=0.36)).arrange(RIGHT, buff=0.14)
+                       for y in (2016, 2015, 2019, 2015)]).arrange(RIGHT, buff=0.28)
+        recap = VGroup(VGroup(rr, r1), yrs).arrange(RIGHT, buff=0.5)
+        recap.scale_to_fit_width(min(recap.width, 11.6)).move_to([-0.45, -1.05, 0])
         self.go(w("One rectangle"), FadeIn(rr), FadeIn(r1), rt=0.4)
         self.go(w("area one, four"), pulse(r1, 1.35), FillPulse(rr, 0.12), rt=0.35)
         self.go(w("four board questions."), LaggedStart(*[FadeIn(y, scale=0.85) for y in yrs], lag_ratio=0.3), rt=0.9)
@@ -284,10 +289,14 @@ class S16Close(Film):
         self.retire(last + 1.4, *[m for m in self.mobjects if m is not self.bg and m is not self.guide
                                   and not isinstance(m, ValueTracker)], rt=0.6)
         th = ValueTracker(TH0)
-        anchor = np.array([-6.4, 1.2, 0])
-        rect = always_redraw(lambda: area_rect(th.get_value(), 1.25).move_to(anchor, aligned_edge=DL))
-        one = always_redraw(lambda: tex("1", size=34).move_to(rect))
-        self.go(self.now + 0.1, FadeIn(rect), FadeIn(one), self.pose_anim(GUIDE_LANE + LEFT * 0.2), rt=0.5)
+        anchor = np.array([-6.4, 1.3, 0])
+        rect = always_redraw(lambda: area_rect(th.get_value(), 1.6).move_to(anchor, aligned_edge=DL))
+        one = always_redraw(lambda: tex("1", size=40).move_to(rect))
+        meas = always_redraw(lambda: product_readout(csc(th.get_value()) + cot(th.get_value()),
+                                                     csc(th.get_value()) - cot(th.get_value()), size=40,
+                                                     center=(-4.3, 0.55, 0)))
+        self.go(self.now + 0.1, FadeIn(rect), FadeIn(one), FadeIn(meas), self.pose_anim(GUIDE_LANE + LEFT * 0.2),
+                rt=0.5)
         sweep_end = self.END - 0.6
         self.add(th)
         self.wave(self.now, rt=1.6)
