@@ -5,4 +5,6 @@ output/
 OUT/
 *.mp4
 # the cut soundtrack is rebuilt from original_mix.m4a by tools/make_soundtrack.py
-public/audio/narration_cut_v1.wav
+public/audio/narration_cut_v*.wav
+# tools/reduce_music.py rebuilds the reduced mix from original_mix.m4a
+public/audio/mix_reduced_v*.wav

@@ -211,3 +211,24 @@ class OX(Chapter):
         self.cv = hyper()
         self.add(self.ax, self.cv)
         return self.ax, self.cv
+
+
+# --------------------------------------------------------------------------
+# the lane (v2): a small anchor formula at the top and three fixed rows under it
+# --------------------------------------------------------------------------
+ANCHOR = np.array([LANE_X, 3.12, 0])
+SLOT_Y = {1: 1.8, 2: 0.7, 3: -0.4}
+LANE_SIZE = 50
+ANCHOR_SIZE = 44
+
+
+def slot(m, k, x=LANE_X):
+    """Put m on lane row k (1-3), centred on the lane."""
+    return m.move_to([x, SLOT_Y[k], 0])
+
+
+def anchor_rule(plus_c=False):
+    m = rule(ANCHOR_SIZE, plus_c=plus_c).move_to(ANCHOR)
+    if plus_c:
+        m[3].set_color(GOLD)
+    return m

@@ -7,9 +7,12 @@ and make the current upload private or unlisted, without losing retention, with 
 Diagnosis, title options, thumbnails, chapters and the upload checklist:
 `/mnt/project-files/one_over_x/ANALYSIS.md` (owner-facing).
 
-**Status:** 480p proof v1 delivered 2026-10-25:
-`/mnt/project-files/one_over_x/renders/ox_preview_v1_480p.mp4` (3:45). Every QA gate passes
-(`proof/QA-REPORT-v1.md`). Waiting on the owner's review before the 1080p master. Not published.
+**Status:** the owner rejected proof v1 (overlaps, a figure in the hook, loud music and effects).
+480p proof v2 delivered 2026-10-25:
+`/mnt/project-files/one_over_x/renders/ox_preview_v2_480p.mp4` (3:45), rebuilt in the radians
+film's grammar with the music bed turned down. Every QA gate passes (`proof/QA-REPORT-v2.md`).
+Waiting on the owner's review before the 1080p master. Not published. Proof v1 is kept
+(`proof/QA-REPORT-v1.md`).
 
 ## Decisions
 
@@ -22,10 +25,13 @@ Diagnosis, title options, thumbnails, chapters and the upload checklist:
   crossfade and runs the music tail to 225.07 s for the end screen (`tools/make_soundtrack.py`).
 - **New picture, black.** Twelve narration-locked chapters on a pure black frame with one plot
   shared by every chapter, one colour per idea and motion on every sentence
-  (`design/VISUAL-SYSTEM.md`). Frame 0 is the thumbnail's picture: the curve, the area from 1 to
-  2 marked "?", and the power-rule card.
+  (`design/VISUAL-SYSTEM.md`). Since v2 the hook is text only, the lane holds one anchor and at
+  most three rows, and there are no boxes, chips or stickers.
 - **Soft synthesised sound effects** from the trig-table film, mixed under the original voice and
-  music.
+  music: 12 cues in v2 (116 in v1).
+- **Quieter music (v2).** `tools/reduce_music.py` turns the bed down inside the original track:
+  pauses are about 8.6 dB quieter and the voice is unchanged. A clean voice file from the owner
+  would allow the bed to be replaced or removed outright.
 
 ## Files
 
@@ -37,15 +43,18 @@ Diagnosis, title options, thumbnails, chapters and the upload checklist:
 | Design contract | `design/VISUAL-SYSTEM.md` |
 | Theme, plot, chapter clock, scenes S01–S12 | `src/` |
 | Thumbnail mocks A, B, C and the feed check | `plan/thumb_mock.py`, `plan/export_mock.py`; exported to `/mnt/project-files/one_over_x/plan/` |
-| Proof v1: QA report, tool output, contact sheet | `proof/` |
+| Proofs v1 and v2: QA reports, tool output, contact sheets | `proof/` |
 
 ## Build the proof (from this folder)
 
     ~/.venv-align/bin/python tools/align_voiceover.py public/audio/original_mix.m4a analysis/transcript_v1.txt analysis/word_timings_v1.json
-    ~/.venv-manim/bin/python tools/make_soundtrack.py public/audio/original_mix.m4a public/audio/narration_cut_v1.wav
-    RES=854,480 JOBS=4 tools/render_chapters.sh OUT/media
-    ~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media public/audio/narration_cut_v1.wav OUT/proof/ox_preview_v1_480p.mp4
-    ~/.venv-manim/bin/python tools/qa_preview.py OUT/proof/ox_preview_v1_480p.mp4 OUT/proof/contact_sheet_v1.jpg
+    ~/.venv-manim/bin/python tools/reduce_music.py public/audio/original_mix.m4a public/audio/mix_reduced_v2.wav
+    ~/.venv-manim/bin/python tools/make_soundtrack.py public/audio/mix_reduced_v2.wav public/audio/narration_cut_v2.wav --tail public/audio/original_mix.m4a --tail-db -12
+    RES=854,480 JOBS=6 tools/render_chapters.sh OUT/media_v2
+    ~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media_v2 public/audio/narration_cut_v2.wav OUT/proof/ox_preview_v2_480p.mp4
+    ~/.venv-manim/bin/python tools/qa_preview.py OUT/proof/ox_preview_v2_480p.mp4 OUT/proof/contact_sheet_v2.jpg
 
 For the master, use `RES=1920,1080`, `OUT/master_media` and `OUT/master/ox_master_v1_1080p.mp4`.
-Render outputs (`OUT/`, `*.mp4`) and the derived soundtrack WAV are not committed.
+Render outputs (`OUT/`, `*.mp4`) and the derived soundtrack WAVs are not committed. Proof v1 was
+built from the v1 scenes (commit 683ea85) with `make_soundtrack.py` on `original_mix.m4a`
+directly.

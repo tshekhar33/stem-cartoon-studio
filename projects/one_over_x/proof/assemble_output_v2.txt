@@ -1,0 +1,18 @@
+S01Rule          435 frames (clock   435) 854x480 @ 30/1  ok
+S02Except        525 frames (clock   525) 854x480 @ 30/1  ok
+S03Exists        296 frames (clock   296) 854x480 @ 30/1  ok
+S04PinDown       369 frames (clock   369) 854x480 @ 30/1  ok
+S05Squash        707 frames (clock   707) 854x480 @ 30/1  ok
+S06Doublings     657 frames (clock   657) 854x480 @ 30/1  ok
+S07AnyFactor     572 frames (clock   572) 854x480 @ 30/1  ok
+S08FindE         741 frames (clock   741) 854x480 @ 30/1  ok
+S09PlusC         376 frames (clock   376) 854x480 @ 30/1  ok
+S10Slide         596 frames (clock   596) 854x480 @ 30/1  ok
+S11Constant      498 frames (clock   498) 854x480 @ 30/1  ok
+S12Gap           980 frames (clock   980) 854x480 @ 30/1  ok
+total 6752 frames, film clock 6752 (225.0667 s)
+soundtrack as delivered: -14.2 LUFS, true peak -1.2 dBTP, LRA 2.1 LU
+sound effects: 12 cues, -42.0 LUFS, peak -30.0 dBTP -> ox_preview_v2_480p_sfx.wav
+  gain -1.80 dB -> -16.0 LUFS, true peak -2.9 dBTP, LRA 2.1 LU
+final mix: -16.0 LUFS integrated, true peak -2.9 dBTP, LRA 2.1 LU
+wrote OUT/proof/ox_preview_v2_480p.mp4
