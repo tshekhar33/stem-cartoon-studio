@@ -1,12 +1,14 @@
 # The Whole Trig Table From One Line (Why sin 30° = ½)
 
-Plan stage, 2026-10-25. The owner picked this topic by decision card ("WHY ½? trig table") after
+Production, 2026-10-25. The owner picked this topic by decision card ("WHY ½? trig table") after
 rejecting four other ideas that day. Owner-facing plan (Claude Doc):
 https://claude.ai/artifact/3KgZh8E4xTRTP9r14ioXDH
 
-**Status:** plan, thumbnail mocks A–C, script v2 and the upload package delivered 2026-10-25,
-after the owner pasted vidIQ's review of script v1. Waiting for the owner's approval and a Liam
-recording of script v2.
+**Status:** the owner recorded script v2 with the ElevenLabs voice "Puja" (uploaded 2026-10-25,
+10:05 UTC) and asked for the radians style, smooth motion and soft, pleasing sound effects. 480p
+proof v1 delivered to `/mnt/project-files/trig_table/renders/tt_preview_v1_480p.mp4` (5:43, every
+QA gate passes; see `proof/QA-REPORT-v1.md`). Waiting for the owner's review before the 1080p
+master.
 
 ## Decisions
 
@@ -52,3 +54,25 @@ Render the mocks:
     ~/.venv-manim/bin/python export_mock.py /tmp/tt_thumbs /mnt/project-files/trig_table/plan C tt_thumb_feed_check_v2.png
 
 The export never overwrites a file that already exists.
+
+## Production
+
+| Item | Where |
+|---|---|
+| Delivered recording (unmodified) | `public/audio/voiceover_elevenlabs_puja_v1.mp3`, also at `/mnt/project-files/trig_table/audio/` |
+| Word timings (pocketsphinx), raw and with the added pauses | `analysis/voiceover_raw_word_timings.json`, `analysis/voiceover_v1_word_timings.json` |
+| Design contract: frame, rig, colour code, motion and sound rules | `design/VISUAL-SYSTEM.md` |
+| Scenes S01–S18, rig, docked table, chapter clock | `src/` |
+| Sound effects (synthesised, placed from the scenes' cue logs) | `tools/sfx.py` |
+| Proof v1: QA report, tool output, contact sheet | `proof/` |
+
+Build the proof (from this folder):
+
+    ~/.venv-align/bin/python tools/align_voiceover.py public/audio/voiceover_elevenlabs_puja_v1.mp3 script_v2.txt analysis/voiceover_raw_word_timings.json
+    python3 tools/insert_pauses.py public/audio/voiceover_elevenlabs_puja_v1.mp3 public/audio/voiceover_elevenlabs_puja_v1_paused.wav
+    python3 tools/insert_pauses.py --timings analysis/voiceover_raw_word_timings.json analysis/voiceover_v1_word_timings.json
+    RES=854,480 JOBS=4 tools/render_chapters.sh OUT/media
+    ~/.venv-manim/bin/python tools/assemble_preview.py $PWD/OUT/media public/audio/voiceover_elevenlabs_puja_v1_paused.wav OUT/proof/tt_preview_v1_480p.mp4
+    ~/.venv-manim/bin/python tools/qa_preview.py OUT/proof/tt_preview_v1_480p.mp4 OUT/proof/contact_sheet_v1.jpg
+
+Render outputs (`OUT/`, `*.mp4`) and the paused WAV are not committed.
