@@ -1,0 +1,9 @@
+S01Hook        CHAPTER-FRAMES S01Hook 223 expected 223 EXIT 0 after 47s 
+S02Powers      CHAPTER-FRAMES S02Powers 551 expected 551 EXIT 0 after 75s 
+S03Negative    CHAPTER-FRAMES S03Negative 202 expected 202 EXIT 0 after 49s 
+S04Branches    CHAPTER-FRAMES S04Branches 864 expected 864 EXIT 0 after 99s 
+S05Family      CHAPTER-FRAMES S05Family 1105 expected 1105 EXIT 0 after 106s 
+S06Principal   CHAPTER-FRAMES S06Principal 709 expected 709 EXIT 0 after 64s 
+S07Rule        CHAPTER-FRAMES S07Rule 731 expected 731 EXIT 0 after 65s 
+S08Summary     CHAPTER-FRAMES S08Summary 602 expected 602 EXIT 0 after 52s 
+S09Oddity      CHAPTER-FRAMES S09Oddity 651 expected 651 EXIT 0 after 54s 

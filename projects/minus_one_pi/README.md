@@ -4,10 +4,11 @@ Production, 2026-10-25. The owner supplied the narration (ElevenLabs voice "Puja
 outline, the title "Why (-1)^π is weirder than you think" and two vidIQ thumbnails. They asked
 for an engaging film on that audio.
 
-**Status:** 480p proof v1 delivered on 2026-10-25:
-`/mnt/project-files/minus_one_pi/renders/mop_preview_v1_480p.mp4` (3:08). Every QA gate passes
-(`proof/QA-REPORT-v1.md`). It is waiting on the owner's review. No master has been made, and
-nothing is published.
+**Status:** 480p proof v1 delivered on 2026-10-25 and approved by the owner on 2026-10-26 ("yeah
+good render it in hq"). The 1080p master v1 and captions were delivered on 2026-10-26:
+`/mnt/project-files/minus_one_pi/renders/mop_master_v1_1080p.mp4` (3:08) and `mop_captions_en.srt`.
+Every QA gate passes (`proof/QA-REPORT-v1.md`, `proof/QA-REPORT-master-v1.md`). Nothing is
+published, and no packaging has been made.
 
 ## Decisions
 
@@ -42,5 +43,5 @@ nothing is published.
 | Proof v1: QA report, tool output, contact sheet | `proof/` |
 | Captions (47 cues, from the edited timings) | `publish/mop_captions_en.srt` |
 
-`proof/QA-REPORT-v1.md` has the build commands. For the master, use `RES=1920,1080`,
-`OUT/master_media` and `OUT/master/mop_master_v1_1080p.mp4`.
+`proof/QA-REPORT-v1.md` has the build commands for the proof, and `proof/QA-REPORT-master-v1.md`
+has them for the master.
