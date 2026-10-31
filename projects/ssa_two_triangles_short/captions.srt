@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,461
+Same two sides. Same angle. Two different triangles.
+
+2
+00:00:03,511 --> 00:00:07,015
+Take a 30° angle, and a side of 10 up one arm.
+
+3
+00:00:07,015 --> 00:00:10,459
+Now hinge a side of 6 at the top, and swing it like a compass.
+
+4
+00:00:10,459 --> 00:00:13,159
+It hits the bottom arm twice. Here, and here.
+
+5
+00:00:13,259 --> 00:00:16,826
+I always thought two sides and an angle locked a triangle in.
+
+6
+00:00:16,926 --> 00:00:20,949
+Same 10. Same 6. Same 30°. Two different shapes.
+
+7
+00:00:21,049 --> 00:00:23,742
+The catch: the angle isn't between the two sides.
+
+8
+00:00:23,742 --> 00:00:28,666
+Put it between them, and there's no choice left. Side, angle, side: one triangle.
+
+9
+00:00:28,866 --> 00:00:30,045
+And a right angle?
+
+10
+00:00:30,045 --> 00:00:36,784
+Swing the longest side from the top. It reaches the arm only once. Right angle, hypotenuse, side works.
+
+11
+00:00:36,934 --> 00:00:38,734
+Follow, and remember.

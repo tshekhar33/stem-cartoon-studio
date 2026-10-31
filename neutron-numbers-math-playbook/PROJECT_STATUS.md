@@ -81,3 +81,4 @@
   - sound v2.
 - The `best3/` renders are parked. `04_VISUAL_AND_AUDIO_STYLE_GUIDE.md` still describes the midnight palette and needs a revision to match.
 - First build: **P05, the sine rule**, as `projects/sine_rule_circle_short`. Master: `renders/sine_rule_circle_short_v1_1080x1920_60fps.mp4` (42.6 s). Math 15/15 PASS; safe zone, freeze, decode, loudness and loop all pass; not uploaded.
+- Second build: **P12, side-side-angle**, as `projects/ssa_two_triangles_short`. Master: `renders/ssa_two_triangles_short_v1_1080x1920_60fps.mp4` (38.6 s). Math 13/13 PASS; safe zone, freeze, decode, loudness and loop all pass; not uploaded.

@@ -1,0 +1,74 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 38.334,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Same two sides. Same angle. Two different triangles.",
+      "start": 0.0,
+      "end": 3.211
+    },
+    {
+      "id": "h2",
+      "text": "Take a thirty-degree angle, and a side of ten up one arm.",
+      "start": 3.511,
+      "end": 6.765
+    },
+    {
+      "id": "h3",
+      "text": "Now hinge a side of six at the top, and swing it like a compass.",
+      "start": 7.015,
+      "end": 10.209
+    },
+    {
+      "id": "b1",
+      "text": "It hits the bottom arm twice. Here, and here.",
+      "start": 10.459,
+      "end": 12.909
+    },
+    {
+      "id": "l1",
+      "text": "I always thought two sides and an angle locked a triangle in.",
+      "start": 13.259,
+      "end": 16.576
+    },
+    {
+      "id": "b2",
+      "text": "Same ten. Same six. Same thirty degrees. Two different shapes.",
+      "start": 16.926,
+      "end": 20.699
+    },
+    {
+      "id": "b3",
+      "text": "The catch: the angle isn't between the two sides.",
+      "start": 21.049,
+      "end": 23.492
+    },
+    {
+      "id": "b4",
+      "text": "Put it between them, and there's no choice left. Side, angle, side: one triangle.",
+      "start": 23.742,
+      "end": 28.416
+    },
+    {
+      "id": "r1",
+      "text": "And a right angle?",
+      "start": 28.866,
+      "end": 29.795
+    },
+    {
+      "id": "b5",
+      "text": "Swing the longest side from the top. It reaches the arm only once. Right angle, hypotenuse, side works.",
+      "start": 30.045,
+      "end": 36.534
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 36.934,
+      "end": 38.134
+    }
+  ]
+}
