@@ -406,9 +406,21 @@ These are ranked by the strength of the underlying evidence, not by expected eff
 
 ---
 
-## Appendix: verification summary
+## Appendix: verification summary and register legend
 
-The verification counts are kept in the source register. Count them with:
+**Register tiers** (column `tier` in `learning_sources.csv`):
+- **T1:** peer-reviewed meta-analysis or systematic review.
+- **T2:** peer-reviewed primary study or journal review.
+- **T3:** book, handbook chapter, conference proceedings, or a recognised professional body (EEF, NCETM, APA).
+- **T4:** preprint, thesis, industry report, blog, teaching resource, or low-tier venue.
+
+**Counts as of 2026-10-31:** 179 register rows (106 learning-science LS-xxx, 73 misconception MC-xxx).
+- 137 are **verified**: authors, year and venue confirmed by search.
+- 41 are **partly verified**: existence confirmed, but some details (DOI, pages, co-authors, or the exact finding) come from citing papers or memory. The `evidence_quality` column says which.
+- 1 is **model-knowledge-unverified**: Paivio's 1971/1986 books.
+- 11 further inline details in the two markdown files are tagged model-knowledge-unverified (several DOIs, YouTube's synthetic-content policy, two teacher-reported misconceptions, and similar). Re-check any number before quoting it on screen or in a description.
+
+Recompute the counts from the playbook root with:
 
 ```
 python3 -c "import csv;r=list(csv.DictReader(open('research/source_register/learning_sources.csv')));import collections;print(collections.Counter(x['evidence_quality'].split(';')[1].strip().split(' ')[0] for x in r))"

@@ -80,6 +80,7 @@ Read each pattern from at least two Shorts, or one Short with an extreme value, 
 | E8 | A practice-question ending (exam line, then a pinned question) beats a pure loop ending | Ending | Subs per 1K engaged; comments | ABAB | — |
 | E9 | Delta at the hook has no effect, or hurts, vs no character | Character | Stayed to watch | ABAB | Drop Delta if it is worse or no better |
 | E10 | Sound v2 (sparse cues) vs voice and pad only | Sound | Average viewed | ABAB | Keep the simpler option if it is not worse |
+| E11 | Removing the pad bed (voice and sparse cues only) does not lower average viewed. The learning evidence favours no music under narration (LS §15 rule 1, A) | Bed | Average viewed; retention at 15 s | ABAB, 4 + 4 | Drop the pad if voice-only is not worse |
 
 Run **at most one experiment at a time per series**. The 12-week roadmap (`09`) assigns one primary experiment per week.
 
