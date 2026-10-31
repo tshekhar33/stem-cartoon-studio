@@ -6,7 +6,7 @@
 | Structure | S4 two formulas, one object (the sine rule + Thales + the inscribed angle) |
 | Alignment | CCSS HSG-SRT.D.10, D.11 (Geometry, plus standards) · GCSE G22 (Higher only) · NCERT: none (sine rule not in Class 10) |
 | Misconception evidence | Not a misconception Short. The gap is that the sine rule is memorised without meaning. Thurm 2025 [LS-122] found popular videos weak on conceptual meaning (B) |
-| Estimated length | 48 s (122 words) |
+| Estimated length | 48 s (124 words) |
 | Experiment arms | E1: reveal arm |
 | Series value | Same object as the channel's Thales Short (9.3 subs per 1K engaged, the best on record) and the inscribed-angle Short: the "same-object follow-up" rule (`08` §5) |
 

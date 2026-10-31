@@ -6,7 +6,7 @@
 | Structure | S1 impossible result (an invariant that sounds too strong) |
 | Alignment | CCSS HSG-CO.C.10 (Geometry; triangle angle sum; the polygon extension is a common Geometry task) · GCSE G3 (Foundation and Higher) · NCERT: none in Class 10 (Class 8 prerequisite) |
 | Misconception evidence | "The exterior sum depends on the number of sides": **C** (teacher experience; no research source in `misconceptions.md`) |
-| Estimated length | 40 s (103 words) |
+| Estimated length | 40 s (91 words) |
 | Experiment arms | E1: reveal arm · E8: exam-line ending |
 
 ## Hooks

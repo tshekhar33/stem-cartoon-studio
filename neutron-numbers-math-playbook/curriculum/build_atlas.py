@@ -136,7 +136,7 @@ def main():
             learning_payoff=k['pay'], research_status=research_status(k),
             working_title=k['title'], hook_seed=k['hook'], est_duration_s=k['dur'], content_family=k['fam'],
             **{f'score_{c}': x for c, x in zip(CRIT, k['s'])}, weighted_score=sc, priority=priority(k, sc),
-            math_gate='PASS (pilot review)' if k['id'] in PILOT_PASS else 'not yet reviewed'))
+            math_gate='PASS (script stage; pilot review)' if k['id'] in PILOT_PASS else 'not yet reviewed'))
     cols = list(rows[0])
     with open(ROOT/'curriculum/curriculum_matrix.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)

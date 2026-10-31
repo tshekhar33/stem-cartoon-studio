@@ -6,7 +6,7 @@
 | Structure | S3 prediction → transformation |
 | Alignment | CCSS HSG-MG.A.1 (Geometry), 7.G.A.1 (prerequisite) · GCSE G19, R12 · NCERT: none |
 | Misconception evidence | Linear scaling of area and volume (the illusion of linearity): **A** (De Bock et al. 2007 [MC-015]; Van Dooren et al. 2008 [MC-014]; `misconceptions.md` 4.4) |
-| Estimated length | 34 s (85 words) |
+| Estimated length | 34 s (76 words) |
 | Experiment arms | E1: prediction arm · E8: loop ending |
 
 ## Hooks

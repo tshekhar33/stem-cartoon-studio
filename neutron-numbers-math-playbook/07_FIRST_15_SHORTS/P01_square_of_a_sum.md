@@ -13,11 +13,11 @@
 
 | # | Type | Frame 0 / first line | Scores | Total |
 |---|---|---|---|---|
-| 1 | H5 misconception | Square with two dashed empty rectangles; headline "(a + b)² ≠ a² + b²" (≠ in RED). "Most people write a plus b, squared, as a squared plus b squared." | 2-2-2-2-2-2-1 | **13** |
+| 1 | H5 misconception | Square with two dashed empty rectangles; headline "(a + b)² = a² + b²" in RED (the myth colour), struck to ≠ at 0.5 s. "Most people write a plus b, squared, as a squared plus b squared." | 2-2-2-2-2-2-1 | **13** |
 | 2 | H1 impossible claim | Same square; headline "Two pieces are missing". "This square is missing two pieces." | 2-2-1-2-2-1-2 | 12 |
 | 3 | H8 speed | "(a + b)² in one picture" | 2-0-1-2-1-2-1 | 9 |
 
-**Selected: hook 1.** It names the error students make most confidently, which suits hypercorrection (LS §4.4). Frame 0 already shows the *correct* relation (≠), so the myth is never shown alone (LS §7 hard rule).
+**Selected: hook 1.** It names the error students make most confidently, which suits hypercorrection (LS §4.4). Frame 0 shows the myth only in the myth colour (RED), with empty RED gaps beside it, and it is struck within 0.5 s. So the myth is never shown unmarked, and it is never the last text (LS §7 hard rule; changed after the PoC review, see `best3/P01_square_of_a_sum/production_pack.md`).
 
 ## Script (exact narration)
 
@@ -32,7 +32,7 @@
 
 | t (s) | Beat | On screen | Motion | Narration | Cue |
 |---|---|---|---|---|---|
-| 0.0–4.6 | Visual question | Square side a+b (BLUE outline, 4.6 u); a² (BLUE fill) and b² (BLUE fill) placed on the diagonal; 2 dashed RED gaps. Kicker "MOST PEOPLE WRITE". Headline "(a + b)² ≠ a² + b²" | The square draws in from the corner in 0.4 s; the ≠ slash strikes at 1.2 s | "Most people… shows why." | tock at the ≠ |
+| 0.0–4.6 | Visual question | Square side a+b (BLUE outline, 5.0 u); a² (BLUE fill) and b² (BLUE fill) placed on the diagonal; 2 dashed RED gaps. Kicker "MOST PEOPLE WRITE" → "IT'S WRONG". Headline "(a + b)² = a² + b²" in RED | The square is complete on frame 0; the ≠ slash strikes at 0.5 s; the gaps pulse | "Most people… shows why." | tock at the ≠ |
 | 4.6–11.0 | Experiment | Caption: "(2 + 3)² = 25" then "2² + 3² = 13", then "25 − 13 = 12" in YELLOW | Each row fades up on its word | "Try two and three… Twelve are missing." | tick, tick |
 | 11.0–20.6 | Transformation | The same square with a = 2, b = 3 grid lines; the a² and b² squares light up; the two ab rectangles fill YELLOW, labelled "ab" | One fill at a time; 6 squares appear in each rectangle (2×3) and are counted: "12" | "Build a square… each a by b." | chime when the 2nd rectangle fills |
 | 20.6–24.6 | Discovery (generality) | Labels switch from numbers to letters a, b | a morphs 2 → 3.4 → 1.2; b morphs 3 → 1.5 → 2.6; the rectangles stretch and the gaps never close | "Change a and b… never close." | none |

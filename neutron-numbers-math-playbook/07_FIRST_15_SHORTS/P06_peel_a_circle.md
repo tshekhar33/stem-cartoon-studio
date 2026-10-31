@@ -6,7 +6,7 @@
 | Structure | S4 two formulas, one object (2πr and πr²) |
 | Alignment | CCSS HSG-GMD.A.1 (Geometry), 7.G.B.4 (prerequisite) · GCSE G17 · NCERT 11.1 (retained) |
 | Misconception evidence | Confusing πr² with 2πr: **C** (no source in `misconceptions.md`; common teacher report) |
-| Estimated length | 42 s (100 words) |
+| Estimated length | 42 s (96 words) |
 | Experiment arms | E1: reveal arm |
 
 ## Hooks

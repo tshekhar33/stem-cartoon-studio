@@ -6,7 +6,7 @@
 | Structure | S3 prediction → transformation |
 | Alignment | CCSS HSS-CP.A.1 · GCSE P4 (Foundation and Higher) · NCERT 14.1 (retained) |
 | Misconception evidence | "6 × 1/6 = 1, so a six is certain" (adding probabilities of events that are not mutually exclusive): **C**. No study was found; it is related to `misconceptions.md` 6.5 (B) |
-| Estimated length | 40 s (102 words) |
+| Estimated length | 40 s (99 words) |
 | Experiment arms | E1: prediction arm · E2: question arm (matched with P13) |
 
 ## Hooks
