@@ -1,0 +1,24 @@
+container: {"duration": "220.300000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "220.300000"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "220.300000"}
+frames decoded 6609, film clock 6609: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    13.133s into S02Fold        cut   0.13  around  0.08  ok
+    31.300s into S03Graph       cut   0.17  around  0.08  ok
+    62.200s into S04Shift       cut   0.17  around  0.09  ok
+    95.967s into S05Steps       cut   0.15  around  0.08  ok
+   123.900s into S06Circle      cut   0.18  around  0.05  ok
+   151.100s into S07Triangle    cut   0.26  around  0.08  ok
+   185.100s into S08Ruler       cut   0.10  around  0.05  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    13.133s into S02Fold        cut    4.8 at x=576 y=280  around   4.9   4.8   4.8   5.5  ok
+    31.300s into S03Graph       cut    5.9 at x=544 y=440  around   4.5   4.8   4.8   4.9  ok
+    62.200s into S04Shift       cut    8.1 at x=160 y=168  around   5.6   6.7   5.0   5.3  ok
+    95.967s into S05Steps       cut   10.4 at x=344 y=272  around   6.5   6.5   7.8   4.6  ok
+   123.900s into S06Circle      cut    7.7 at x=304 y=376  around   4.4   4.2   4.5   4.5  ok
+   151.100s into S07Triangle    cut    7.1 at x=264 y= 48  around   4.5   4.6   5.5   5.1  ok
+   185.100s into S08Ruler       cut    6.6 at x=248 y=304  around   4.7   5.6   5.3   5.1  ok
+largest frame-to-frame changes: 151.60s (2.2), 151.63s (2.2), 151.67s (2.1), 151.70s (2.3), 151.73s (2.3), 151.77s (2.3), 151.80s (2.2), 151.83s (2.2)
+contact sheet: proof/contact_sheet_v1.jpg (28 stills)

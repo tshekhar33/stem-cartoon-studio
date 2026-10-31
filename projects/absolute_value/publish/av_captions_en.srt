@@ -1,0 +1,310 @@
+1
+00:00:00,000 --> 00:00:04,300
+How can two completely different
+numbers have exactly the same size?
+
+2
+00:00:05,620 --> 00:00:08,030
+What happens when we fold the number line?
+
+3
+00:00:08,340 --> 00:00:13,190
+Keep zero fixed and slowly fold the
+negative half onto the positive half.
+
+4
+00:00:13,390 --> 00:00:15,670
+Negative one lands on positive one.
+
+5
+00:00:15,720 --> 00:00:18,160
+Negative two lands on positive two.
+
+6
+00:00:18,210 --> 00:00:22,110
+And negative three lands
+exactly on positive three.
+
+7
+00:00:22,300 --> 00:00:26,210
+Now you can see, those bars are not
+actually measuring the direction.
+
+8
+00:00:26,260 --> 00:00:31,390
+It measures just how far it is from zero,
+and that's what the absolute value is.
+
+9
+00:00:31,530 --> 00:00:32,350
+No, wait.
+
+10
+00:00:32,350 --> 00:00:36,100
+This simple line can reveal
+something even more interesting.
+
+11
+00:00:36,100 --> 00:00:38,350
+Come, just try to imagine with me.
+
+12
+00:00:38,520 --> 00:00:40,920
+Draw the graph of y equals x.
+
+13
+00:00:40,920 --> 00:00:43,200
+It's just a straight line
+passing through zero.
+
+14
+00:00:43,350 --> 00:00:44,700
+Now watch carefully.
+
+15
+00:00:44,800 --> 00:00:47,630
+Take the absolute value of every output.
+
+16
+00:00:47,720 --> 00:00:48,500
+Look here:
+
+17
+00:00:48,500 --> 00:00:53,090
+this part of the line above zero stays
+exactly where it is, but the part below
+
+18
+00:00:53,090 --> 00:00:58,460
+zero flips upward, and suddenly our
+straight line becomes a perfect V.
+
+19
+00:00:58,550 --> 00:01:02,350
+That's the graph of y equals
+the absolute value of x.
+
+20
+00:01:02,380 --> 00:01:05,080
+And this V is hiding something useful.
+
+21
+00:01:05,210 --> 00:01:07,030
+Suppose I give you this equation:
+
+22
+00:01:07,070 --> 00:01:10,370
+the absolute value of x
+minus two equals three.
+
+23
+00:01:10,520 --> 00:01:13,370
+Most of us solve that by
+moving symbols around.
+
+24
+00:01:13,400 --> 00:01:14,800
+We don't need to do that.
+
+25
+00:01:14,820 --> 00:01:17,420
+Just place a point at
+two on our number line.
+
+26
+00:01:17,480 --> 00:01:19,440
+Now ask yourself one question:
+
+27
+00:01:19,470 --> 00:01:22,860
+which numbers are exactly
+three units away from two?
+
+28
+00:01:23,590 --> 00:01:26,480
+Move three steps to the
+right, you land on five.
+
+29
+00:01:26,480 --> 00:01:30,140
+But move three steps to the left,
+and you land on negative one.
+
+30
+00:01:30,200 --> 00:01:33,270
+Two different answers, one simple idea:
+
+31
+00:01:33,300 --> 00:01:36,050
+distance doesn't care which
+direction you traveled.
+
+32
+00:01:36,170 --> 00:01:39,000
+But so far we've only been
+moving left and right.
+
+33
+00:01:39,010 --> 00:01:41,610
+What happens when we can
+move up and down too?
+
+34
+00:01:41,660 --> 00:01:43,270
+Let's add another direction.
+
+35
+00:01:43,310 --> 00:01:47,160
+Now imagine moving three steps to
+the right and four steps upward.
+
+36
+00:01:47,200 --> 00:01:49,420
+You've traveled seven units in total.
+
+37
+00:01:49,420 --> 00:01:51,550
+But look at where you actually ended up.
+
+38
+00:01:51,590 --> 00:01:54,700
+What if we measure the distance
+straight back to the starting point?
+
+39
+00:01:54,770 --> 00:01:56,480
+A right triangle appears.
+
+40
+00:01:56,490 --> 00:02:00,100
+One side is three, the other
+is four, and Pythagoras tells
+
+41
+00:02:00,100 --> 00:02:03,620
+us the straight-line
+distance is five, not seven.
+
+42
+00:02:04,450 --> 00:02:06,230
+And here's something beautiful:
+
+43
+00:02:06,230 --> 00:02:08,750
+that exact same distance
+is what mathematicians
+
+44
+00:02:08,750 --> 00:02:11,220
+call the magnitude of the complex number.
+
+45
+00:02:11,220 --> 00:02:14,360
+The number three plus four
+i represents the point three
+
+46
+00:02:14,360 --> 00:02:18,130
+across and four up, and
+its magnitude is five.
+
+47
+00:02:18,250 --> 00:02:22,880
+Now imagine every possible point that
+is exactly five units away from zero.
+
+48
+00:02:22,900 --> 00:02:24,640
+What shape would those points make?
+
+49
+00:02:25,300 --> 00:02:26,330
+A circle.
+
+50
+00:02:26,330 --> 00:02:31,250
+We've gone from a folded number line to
+a V-shaped graph, and now to a circle.
+
+51
+00:02:31,250 --> 00:02:33,890
+But remember something
+strange about our triangle.
+
+52
+00:02:33,970 --> 00:02:37,360
+We traveled seven units by
+moving right and then up,
+
+53
+00:02:37,470 --> 00:02:39,990
+yet the straight-line
+distance was only five.
+
+54
+00:02:40,080 --> 00:02:43,810
+Could the straight path ever be longer
+than the two movements combined?
+
+55
+00:02:44,450 --> 00:02:45,450
+Think about it.
+
+56
+00:02:45,460 --> 00:02:48,830
+The straight line is the shortest
+route between two points.
+
+57
+00:02:48,860 --> 00:02:52,880
+So no matter which two movements you
+combine, the final displacement can
+
+58
+00:02:52,880 --> 00:02:56,230
+never be longer than their
+individual lengths added together.
+
+59
+00:02:56,300 --> 00:03:01,310
+And that's the triangle inequality, one
+of the most important rules in geometry.
+
+60
+00:03:01,410 --> 00:03:05,190
+It works for ordinary numbers,
+complex numbers and vectors.
+
+61
+00:03:05,310 --> 00:03:08,690
+And all of this began with a
+surprisingly simple question:
+
+62
+00:03:08,850 --> 00:03:12,550
+why does the absolute value
+of negative three equal three?
+
+63
+00:03:12,660 --> 00:03:16,370
+Because negative three never lost
+its position on the number line.
+
+64
+00:03:16,460 --> 00:03:19,300
+We simply stopped asking
+which direction it pointed
+
+65
+00:03:19,360 --> 00:03:21,930
+and started asking how far away it was.
+
+66
+00:03:22,020 --> 00:03:24,540
+That's what absolute value really is:
+
+67
+00:03:24,600 --> 00:03:28,450
+a ruler that measures distance
+without caring about direction.
+

@@ -1,0 +1,8 @@
+S01Hook        CHAPTER-FRAMES S01Hook 394 expected 394 EXIT 0 after 10s 
+S02Fold        CHAPTER-FRAMES S02Fold 545 expected 545 EXIT 0 after 12s 
+S03Graph       CHAPTER-FRAMES S03Graph 927 expected 927 EXIT 0 after 18s 
+S04Shift       CHAPTER-FRAMES S04Shift 1013 expected 1013 EXIT 0 after 24s 
+S05Steps       CHAPTER-FRAMES S05Steps 838 expected 838 EXIT 0 after 18s 
+S06Circle      CHAPTER-FRAMES S06Circle 816 expected 816 EXIT 0 after 17s 
+S07Triangle    CHAPTER-FRAMES S07Triangle 1020 expected 1020 EXIT 0 after 30s 
+S08Ruler       CHAPTER-FRAMES S08Ruler 1056 expected 1056 EXIT 0 after 21s 
