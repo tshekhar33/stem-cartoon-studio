@@ -193,14 +193,24 @@ def main():
     report(back)
 
 
+def top_split(s, sep='; '):
+    """Split on sep only outside parentheses: '7.NS.A.2 (Grade 7 (prerequisite); missing); N2' -> two items."""
+    out, depth, cur, i = [], 0, '', 0
+    while i < len(s):
+        if s.startswith(sep, i) and depth == 0:
+            out.append(cur); cur = ''; i += len(sep); continue
+        depth += (s[i] == '(') - (s[i] == ')'); cur += s[i]; i += 1
+    return out + [cur] if cur else out
+
+
 def tables(rows):
     by = defaultdict(list)
     for r in rows: by[r['domain']].append(r)
     for d, rs in by.items():
         print(f'\n### {d}\n\n| ID | Micro-concept | US | UK | NCERT 10 | Class | Status |\n|---|---|---|---|---|---|---|')
         for r in rs:
-            us = ', '.join(x.split(' (')[0] for x in r['us_alignment'].split('; ') if x) or '—'
-            uk = ', '.join(x.split(' (')[0] for x in r['uk_alignment'].split('; ') if x) or '—'
+            us = ', '.join(x.split(' (')[0] for x in top_split(r['us_alignment']) if x) or '—'
+            uk = ', '.join(x.split(' (')[0] for x in top_split(r['uk_alignment']) if x) or '—'
             nc = ', '.join(x.split(' ')[0] for x in r['ncert_alignment'].split('; ') if x) or '—'
             print(f"| {r['concept_id']} | {r['micro_concept']} | {us} | {uk} | {nc} | {r['alignment_class']} | {r['research_status'].split(' ')[0]} |")
 
