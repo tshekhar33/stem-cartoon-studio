@@ -69,3 +69,15 @@
 3. Export retention curves and geography for all published Shorts (E0).
 4. Optionally: allow the blocked hosts; reconnect vidIQ; watch 20 competitor openings and fill the empty CSV columns.
 5. Then a production session can take P01, P02 and P05 to masters: narration with Kokoro af_heart, sound v2, master 60 fps, all gates, and layer 3 on the master.
+
+## 7. Owner decision, 2026-10-31
+
+- The owner rejected the playbook's dark proof-of-concept visuals: "keep our geometry Thales theorem workflow intact".
+- Geometry Shorts are built in the Euclid-series house workflow, as in `projects/thales_converse_circle_short`:
+  - cream background, serif MathTex headlines, Delta;
+  - one big object, a one-move proof, a loop.
+- Two playbook rules are added on top:
+  - the Shorts safe zone;
+  - sound v2.
+- The `best3/` renders are parked. `04_VISUAL_AND_AUDIO_STYLE_GUIDE.md` still describes the midnight palette and needs a revision to match.
+- First build: **P05, the sine rule**, as `projects/sine_rule_circle_short`. Master: `renders/sine_rule_circle_short_v1_1080x1920_60fps.mp4` (42.6 s). Math 15/15 PASS; safe zone, freeze, decode, loudness and loop all pass; not uploaded.

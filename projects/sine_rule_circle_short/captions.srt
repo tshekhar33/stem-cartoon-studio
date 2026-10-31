@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,154
+The sine rule is just one circle.
+
+2
+00:00:02,154 --> 00:00:07,283
+Divide any side by the sine of the angle across from it. You always get the circle's width.
+
+3
+00:00:07,383 --> 00:00:10,331
+I used that rule for years, and never saw the circle.
+
+4
+00:00:10,431 --> 00:00:13,093
+Here's why. Slide this corner along the circle.
+
+5
+00:00:13,093 --> 00:00:17,222
+The triangle changes. The angle doesn't. Same arc, same angle.
+
+6
+00:00:17,272 --> 00:00:20,101
+Keep going, until this side runs straight through the middle.
+
+7
+00:00:20,101 --> 00:00:24,423
+Now it's a diameter, so the angle here is 90°. That's Thales.
+
+8
+00:00:24,523 --> 00:00:30,018
+In a right triangle, sine is opposite over the longest side. This side, over the diameter.
+
+9
+00:00:30,068 --> 00:00:34,239
+So side over sine is the diameter. Same move, at every corner.
+
+10
+00:00:34,438 --> 00:00:36,452
+And a wide corner, past 90°?
+
+11
+00:00:36,452 --> 00:00:40,752
+Its sine equals the sine of 180° minus it. Still the diameter.
+
+12
+00:00:40,902 --> 00:00:42,702
+Follow, and remember.

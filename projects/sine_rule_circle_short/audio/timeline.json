@@ -1,0 +1,80 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 42.302,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "The sine rule is just one circle.",
+      "start": 0.0,
+      "end": 1.904
+    },
+    {
+      "id": "h2",
+      "text": "Divide any side by the sine of the angle across from it. You always get the circle's width.",
+      "start": 2.154,
+      "end": 7.033
+    },
+    {
+      "id": "l1",
+      "text": "I used that rule for years, and never saw the circle.",
+      "start": 7.383,
+      "end": 10.081
+    },
+    {
+      "id": "b1a",
+      "text": "Here's why. Slide this corner along the circle.",
+      "start": 10.431,
+      "end": 12.893
+    },
+    {
+      "id": "b1b",
+      "text": "The triangle changes. The angle doesn't. Same arc, same angle.",
+      "start": 13.093,
+      "end": 16.972
+    },
+    {
+      "id": "b1c",
+      "text": "Keep going, until this side runs straight through the middle.",
+      "start": 17.272,
+      "end": 19.851
+    },
+    {
+      "id": "b1d",
+      "text": "Now it's a diameter, so the angle here is ninety degrees. That's Thales.",
+      "start": 20.101,
+      "end": 24.173
+    },
+    {
+      "id": "b1e",
+      "text": "In a right triangle, sine is opposite over the longest side. This side, over the diameter.",
+      "start": 24.523,
+      "end": 29.768
+    },
+    {
+      "id": "b1f",
+      "text": "So side over sine is the diameter. Same move, at every corner.",
+      "start": 30.068,
+      "end": 33.989
+    },
+    {
+      "id": "r1",
+      "text": "And a wide corner, past ninety?",
+      "start": 34.438,
+      "end": 36.202
+    },
+    {
+      "id": "b2",
+      "text": "Its sine equals the sine of one-eighty minus it. Still the diameter.",
+      "start": 36.452,
+      "end": 40.502
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 40.902,
+      "end": 42.102
+    }
+  ]
+}
