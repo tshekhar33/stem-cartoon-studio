@@ -1,0 +1,15 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2): equal, believe, 90, join, fold, lands, match, both 4, shrink, loop.",
+ "cues": [
+  [4.45, "chime", 1.0],
+  [5.85, "tock", 0.8],
+  [11.59, "tick", 0.7],
+  [14.49, "swish", 0.6],
+  [19.52, "swish", 0.6],
+  [21.37, "chime", 0.9],
+  [25.45, "tock", 0.8],
+  [29.72, "reveal", 1.0],
+  [33.8, "chime", 0.9],
+  [35.0, "swish", 0.6]
+ ]
+}

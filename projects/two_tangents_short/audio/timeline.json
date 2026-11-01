@@ -1,0 +1,56 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 35.94,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Pick any point outside a circle. Draw both tangents. They're always exactly the same length.",
+      "start": 0.0,
+      "end": 5.23
+    },
+    {
+      "id": "l1",
+      "text": "I didn't believe that, until I saw why.",
+      "start": 5.53,
+      "end": 7.541
+    },
+    {
+      "id": "b1",
+      "text": "Here's why. Join each touching point to the centre. Both make ninety degrees. That's the tangent rule.",
+      "start": 7.891,
+      "end": 13.915
+    },
+    {
+      "id": "b2",
+      "text": "Now join the point to the centre. Two right triangles, sharing the same long side.",
+      "start": 14.215,
+      "end": 18.913
+    },
+    {
+      "id": "b3",
+      "text": "Fold along that line. One triangle lands exactly on the other.",
+      "start": 19.213,
+      "end": 23.005
+    },
+    {
+      "id": "b4",
+      "text": "Same long side, same radius, so the tangents must match. Radius three, distance five: both tangents are four.",
+      "start": 23.355,
+      "end": 30.335
+    },
+    {
+      "id": "r1",
+      "text": "Slide the point onto the circle, and both shrink to nothing, together.",
+      "start": 30.735,
+      "end": 34.19
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 34.54,
+      "end": 35.74
+    }
+  ]
+}
