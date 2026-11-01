@@ -1,0 +1,62 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 38.114,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Touch a circle with a straight line, anywhere. The angle is always ninety degrees.",
+      "start": 0.0,
+      "end": 4.496
+    },
+    {
+      "id": "h2",
+      "text": "A line that only touches is called a tangent.",
+      "start": 4.796,
+      "end": 7.279
+    },
+    {
+      "id": "l1",
+      "text": "I learned that as a rule, and never asked why.",
+      "start": 7.579,
+      "end": 9.839
+    },
+    {
+      "id": "b1",
+      "text": "Here's why. Walk along the tangent, and keep a string to the centre.",
+      "start": 10.189,
+      "end": 13.816
+    },
+    {
+      "id": "b2",
+      "text": "Everywhere else, you're outside the circle, so the string is longer than the radius. The touching point is the closest.",
+      "start": 14.066,
+      "end": 20.231
+    },
+    {
+      "id": "b3",
+      "text": "And the shortest path from a point to a line always hits it at ninety degrees. Any slant is the long side of a right triangle.",
+      "start": 20.581,
+      "end": 27.928
+    },
+    {
+      "id": "b4",
+      "text": "So the radius meets the tangent at ninety. Every time.",
+      "start": 28.328,
+      "end": 31.404
+    },
+    {
+      "id": "r1",
+      "text": "It works backwards too. Square off the end of a radius, and that line is a tangent.",
+      "start": 31.754,
+      "end": 36.364
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 36.714,
+      "end": 37.914
+    }
+  ]
+}

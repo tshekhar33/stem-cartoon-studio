@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,746
+Touch a circle with a straight line, anywhere. The angle is always 90°.
+
+2
+00:00:04,796 --> 00:00:07,529
+A line that only touches is called a tangent.
+
+3
+00:00:07,579 --> 00:00:10,089
+I learned that as a rule, and never asked why.
+
+4
+00:00:10,189 --> 00:00:14,066
+Here's why. Walk along the tangent, and keep a string to the centre.
+
+5
+00:00:14,066 --> 00:00:20,481
+Everywhere else, you're outside the circle, so the string is longer than the radius. The touching point is the closest.
+
+6
+00:00:20,581 --> 00:00:28,178
+And the shortest path from a point to a line always hits it at 90°. Any slant is the long side of a right triangle.
+
+7
+00:00:28,328 --> 00:00:31,654
+So the radius meets the tangent at 90°. Every time.
+
+8
+00:00:31,754 --> 00:00:36,614
+It works backwards too. Square off the end of a radius, and that line is a tangent.
+
+9
+00:00:36,714 --> 00:00:38,514
+Follow, and remember.
