@@ -1,0 +1,25 @@
+What is e to the power i? A computer says it's zero point five four zero three, plus zero point eight four one five i. Neither number looks anything like e. So where do they come from?
+
+A viewer asked me this under my i to the i video, so let's get those digits by hand. One hint. The answer sits at fifty-seven point three degrees. Why that angle, of all angles?
+
+Raising e to the power i can't mean multiplying e by itself i times. But e has another definition. One plus one over n, to the power n, as n grows. And e to the x is one plus x over n, to the power n. So e to the i is one plus i over n, to the power n. Let's build it.
+
+Start with n equals one. That's just one plus i. On this plane, one is here. And here's the only rule you need. Multiplying by i turns an arrow a quarter turn. So i is one step straight up, and one plus i sits at forty-five degrees, a little outside the circle. Too crude. But notice, it already turned.
+
+Now n equals two. One plus i over two, squared. Multiplying by one plus i over two keeps your arrow, and adds half of it, turned a quarter turn. That's a short sideways step. It turns you, and stretches you a little. Take that step twice, and you land at zero point seven five plus i. Fifty-three degrees, and closer to the circle.
+
+Four smaller steps. Fifty-six degrees. Ten steps. Fifty-seven point one. Each time the path hugs the circle more tightly, and the overshoot shrinks. So where does the angle stop? Make a guess.
+
+A thousand steps. Fifty-seven point three degrees, and the distance from zero is one point zero zero zero five. In the limit, the distance is exactly one, and the angle is fifty-seven point two nine five eight degrees. That's one radian, the angle whose arc is exactly as long as the radius. So e to the i is the point one radian around the unit circle. Its coordinates are cos one and sin one. Zero point five four zero three, and zero point eight four one five. The computer's digits.
+
+Check it on your calculator, but switch it to radians first. In degree mode, cos one gives zero point nine nine nine eight. That's the cosine of one tiny degree, not one radian.
+
+But why one radian, exactly? Look at a single step. Wherever you stand, you step sideways by one n-th of your distance from zero. That's a thin right triangle, so you turn by about one over n radians. n steps, n turns. One radian in total.
+
+And the stretch? Each step makes you longer by the square root of one plus one over n squared. With a thousand steps, that's half a millionth per step. Multiply a thousand of them, and you get one point zero zero zero five. In the limit, nothing at all. So every step is a pure turn, and they add up to exactly one radian.
+
+Still, that was one definition of e to the x. If the answer is right, a completely different definition has to land on the very same point. So let's test it. e to the x is also one, plus x, plus x squared over two, plus x cubed over six, and so on. Put in i. Each term is the one before, turned a quarter turn and shrunk. One step right. One step up. Half a step left. A sixth down. A twenty-fourth right. The steps spiral inward, and after five of them, you're within a hundredth of the very same point.
+
+Nothing here was special about the number one. e to the i t is the point t radians around the circle. Two radians, three radians. Go pi radians, half a turn, and you land on minus one. That's all e to the i pi equals minus one says. Half a turn.
+
+And a quarter turn, pi over two radians, lands on i itself. So i is e to the i pi over two. Now raise both sides to the power i. The two i's multiply to minus one, and the turn disappears. i to the i is e to the minus pi over two. Zero point two zero eight. A plain real number, and it comes from this same circle.
