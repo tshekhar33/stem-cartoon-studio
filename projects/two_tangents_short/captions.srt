@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,480
+Pick any point outside a circle. Draw both tangents. They're always exactly the same length.
+
+2
+00:00:05,530 --> 00:00:07,791
+I didn't believe that, until I saw why.
+
+3
+00:00:07,891 --> 00:00:14,165
+Here's why. Join each touching point to the centre. Both make 90°. That's the tangent rule.
+
+4
+00:00:14,215 --> 00:00:19,163
+Now join the point to the centre. Two right triangles, sharing the same long side.
+
+5
+00:00:19,213 --> 00:00:23,255
+Fold along that line. One triangle lands exactly on the other.
+
+6
+00:00:23,355 --> 00:00:30,585
+Same long side, same radius, so the tangents must match. Radius 3, distance 5: both tangents are 4.
+
+7
+00:00:30,735 --> 00:00:34,440
+Slide the point onto the circle, and both shrink to nothing, together.
+
+8
+00:00:34,540 --> 00:00:36,340
+Follow, and remember.
