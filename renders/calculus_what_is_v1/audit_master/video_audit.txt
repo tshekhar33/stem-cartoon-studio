@@ -1,0 +1,59 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '434.900000', 'nb_frames': '13047'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 13047; motion density mean 0.566 median 0.404 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.101): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 52 of 118
+  nodist     12.10s  pre 0.61  post 0.34
+  wobble     27.19s  pre 0.49  post 0.41
+  sits       53.57s  pre 0.35  post 0.40
+  when       58.78s  pre 0.39  post 0.44
+  taxis      80.87s  pre 0.27  post 0.28
+  saxis      82.07s  pre 0.34  post 0.38
+  bends      86.50s  pre 0.39  post 0.35
+  quarter    89.09s  pre 0.35  post 0.31
+  at40       92.16s  pre 0.38  post 0.40
+  m400       96.52s  pre 0.36  post 0.34
+  w1        101.79s  pre 1.01  post 0.42
+  r1        105.57s  pre 0.38  post 0.41
+  r01       111.89s  pre 0.27  post 0.31
+  w001      113.88s  pre 0.36  post 0.35
+  r001      115.23s  pre 0.40  post 0.38
+  w0001     118.19s  pre 0.38  post 0.37
+  r0001     120.06s  pre 0.39  post 0.38
+  nozero    125.70s  pre 0.31  post 0.34
+  k72       134.97s  pre 0.39  post 0.43
+  heading   145.11s  pre 0.41  post 0.37
+  limit     147.84s  pre 0.35  post 0.38
+  secant    152.04s  pre 0.45  post 0.37
+  touch     155.84s  pre 0.40  post 0.38
+  cant      160.97s  pre 0.29  post 0.30
+  steep     162.83s  pre 0.54  post 0.43
+  anyh      170.06s  pre 0.44  post 0.32
+  t20h      172.52s  pre 0.39  post 0.42
+  melts     176.29s  pre 0.40  post 0.42
+  rule      183.33s  pre 0.41  post 0.40
+  every     186.67s  pre 0.43  post 0.42
+  howfar    193.39s  pre 0.30  post 0.35
+  climbs    202.60s  pre 0.88  post 0.45
+  four      209.39s  pre 0.37  post 0.39
+  u300      215.37s  pre 0.67  post 0.39
+  o500      219.67s  pre 0.36  post 0.33
+  f400      233.54s  pre 0.33  post 0.31
+  agree     238.06s  pre 0.40  post 0.27
+  talls     248.61s  pre 0.43  post 0.39
+  triangle  252.91s  pre 0.43  post 0.39
+  wob       262.90s  pre 0.38  post 0.40
+  area      276.23s  pre 0.34  post 0.39
+  top       282.94s  pre 0.58  post 0.31
+  bottom    283.95s  pre 0.34  post 0.36
+  clock     285.56s  pre 0.33  post 0.34
+  lantern   287.04s  pre 0.44  post 0.36
+  height    296.56s  pre 0.40  post 0.34
+  step      298.83s  pre 0.38  post 0.31
+  sliver    302.84s  pre 0.40  post 0.38
+  slopetop  312.04s  pre 0.46  post 0.43
+  undo      321.58s  pre 0.47  post 0.42
+  shortcut  330.75s  pre 2.30  post 0.32
+  back      379.28s  pre 0.39  post 0.31

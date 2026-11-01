@@ -7,7 +7,9 @@ It takes Median's format: a calculus overview with a character guide, layered pa
 - **Look:** the "Dusk Railway" world.
 - **Character:** Pip as loco pilot, on the new rig v3.
 
-**Status:** film v1 is built on the owner's ElevenLabs narration (Liam, 7:03 of voice, 7:15 with the end screen). A 540p proof is rendered for review; see "Film v1" below. Nothing is published.
+**Status:** film v1 is built on the owner's ElevenLabs narration (Liam, 7:03 of voice, 7:15 with the end screen).
+- The 1080p master and the review copies are rendered and audited; see `FINAL-QA-REPORT.md`.
+- Nothing is published. It is waiting for the owner's review.
 
 ## Files
 
@@ -109,8 +111,16 @@ python3 projects/calculus_what_is/tools/captions_from_timing.py
     --audio projects/calculus_what_is/audio/final_mix.wav --out renders/calculus_what_is_v1/calculus_proof_540p.mp4
 ```
 
+**Renders (film v1).**
+
+| File | Notes |
+|---|---|
+| `renders/calculus_what_is_v1/calculus_upload_master_v1.mp4` | 1080p CRF 18 master, 219 MB. Git-ignored; checksum in the QA report. |
+| `renders/calculus_what_is_v1/calculus_review_1080p_crf24_v1.mp4` | 1080p review copy |
+| `renders/calculus_what_is_v1/calculus_review_720p_v1.mp4` | 720p review copy |
+| `renders/calculus_what_is_v1/calculus_proof_540p.mp4` | 540p proof (before two near-freeze fixes) |
+
 ## Next
 
-1. The owner watches the 540p proof and notes any changes.
-2. Apply those notes, then render the 1080p master, run the final audits and write the QA report.
-3. Packaging: thumbnail and title, from the Median teardown rules.
+1. The owner watches the film and notes any changes; apply them and re-render.
+2. Packaging: thumbnail and title, from the Median teardown rules.
