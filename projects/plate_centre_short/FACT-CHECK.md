@@ -1,0 +1,17 @@
+# Fact check
+
+Checked with `tools/verify_geometry.py`: 11 of 11 checks pass, using the shard, pins, probe and lines that `scene.py` draws.
+
+| Claim (narration or screen) | Status |
+|---|---|
+| "This is all that's left of a plate. I can find exactly where its centre was." | True for a round plate, given any three distinct points on its rim. The shard is a 120° piece of the rim. In the hook the three pins move along it and the two fair lines always cross at the same point. Checked on 2,000 random pin triples (largest miss 8.5 × 10⁻¹⁴ scene units). The crossing is computed from the pins every frame, not placed by hand |
+| "I did this with a compass at school, and never knew why it works." | First-person line (channel voice). The school construction is the compass-and-ruler perpendicular bisector (GCSE G2, CCSS HSG-CO.D.12) |
+| "The centre is the same distance from every point on the edge." | The definition of a circle. The five dashed spokes from the "?" to the rim carry equal tick marks |
+| "Pin two points. Every spot that's equally far from both lies on one straight line." | True: the set of points equidistant from two points is their perpendicular bisector. Checked along the drawn line (difference below 10⁻¹² at 500 positions); a step of 0.05 off the line makes the strings unequal. The probe starts off the line (strings 5.5 and 10.7), joins it (equal), and slides along it; the string lengths are measured every frame |
+| "Call it the fair line." | Our name for the perpendicular bisector; the screen shows the standard term in brackets |
+| "Pin a third point, and you get a second fair line." | True: the perpendicular bisector of the second and third pins |
+| "The centre has to be fair to all three, so it's where the lines cross." | True: the centre is equidistant from all three pins, so it lies on both lines; two non-parallel lines meet in exactly one point. The three strings from the crossing read 12, 12, 12 (the plate's radius, in the scene's units). Classification: **proof** (each step follows from the definition of a circle and the equidistance property of the perpendicular bisector) |
+| "And there's the whole plate." | The compass sweeps a full circle of radius 12 about the crossing; it runs exactly along the shard's rim |
+| "One catch. Flatten the edge, and the lines turn parallel. The centre runs off to infinity." | True (the honest limit): with the shard bent to radius 1/k, the crossing sits 1/k above the edge (checked at 2.6, 5, 20 and 80 scene units). For a straight edge the two fair lines are parallel and there is no crossing: three points on a line lie on no circle. "Runs off to infinity" is informal: the radius grows without bound as the edge flattens. The scene flattens to radius 80, then shows an arrow at the top of the frame once the crossing has left it |
+| Layout | The shard at every flatness, the moving hook pins (kept at least 0.9 apart), the probe and its string labels on both probe paths, and the whole plate stay inside the safe box x −3.95…3.15, y −1.75…4.05. The fair lines are clipped to the same box |
+| Curriculum | Description only: atlas concepts GEO-CIR-CHORDBISECT ("Find the Centre of Any Circle"; GCSE G10, CCSS HSG-C.A.2) and GEO-CONSTRUCT-BISECT (constructions and loci; GCSE G2, CCSS HSG-CO.D.12). The atlas's misconception for the construction, "constructions are recipes with no reason", is the one this Short answers |

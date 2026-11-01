@@ -1,17 +1,51 @@
 {
- "_note": "Curated cues for tools/shorts_sound.py (sound v2): compass sweep, never, the five equal spokes, pins, on the fair line, the fair line, second line, cross, whole plate, flatten, infinity, loop. voice_rms_db levels the voice to the earlier Shorts.",
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2): compass sweep, never, the five equal spokes, on the fair line, the fair line, second line, cross, infinity, loop. voice_rms_db levels the voice to the earlier Shorts.",
  "voice_rms_db": -20.8,
  "cues": [
-  [3.2, "swish", 0.6],
-  [6.02, "tock", 0.8],
-  [9.6, "tick", 0.7],
-  [12.29, "tock", 0.7],
-  [15.44, "chime", 0.8],
-  [17.67, "reveal", 0.9],
-  [20.31, "tock", 0.8],
-  [24.6, "chime", 1.0],
-  [25.55, "swish", 0.6],
-  [30.37, "tock", 0.8],
-  [32.5, "swish", 0.6]
+  [
+   3.2,
+   "swish",
+   0.6
+  ],
+  [
+   6.02,
+   "tock",
+   0.8
+  ],
+  [
+   9.6,
+   "tick",
+   0.7
+  ],
+  [
+   15.44,
+   "chime",
+   0.8
+  ],
+  [
+   17.67,
+   "reveal",
+   0.9
+  ],
+  [
+   20.31,
+   "tock",
+   0.8
+  ],
+  [
+   24.6,
+   "chime",
+   1.0
+  ],
+  [
+   30.37,
+   "tock",
+   0.8
+  ],
+  [
+   32.5,
+   "swish",
+   0.6
+  ]
  ]
 }

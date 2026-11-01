@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:04,154
+This is all that's left of a plate. I can find exactly where its centre was.
+
+2
+00:00:04,204 --> 00:00:07,633
+I did this with a compass at school, and never knew why it works.
+
+3
+00:00:07,733 --> 00:00:12,285
+Here's the idea. The centre is the same distance from every point on the edge.
+
+4
+00:00:12,335 --> 00:00:18,680
+Pin two points. Every spot that's equally far from both lies on one straight line. Call it the fair line.
+
+5
+00:00:18,730 --> 00:00:21,468
+Pin a third point, and you get a second fair line.
+
+6
+00:00:21,518 --> 00:00:26,597
+The centre has to be fair to all three, so it's where the lines cross. And there's the whole plate.
+
+7
+00:00:26,747 --> 00:00:31,985
+One catch. Flatten the edge, and the lines turn parallel. The centre runs off to infinity.
+
+8
+00:00:32,085 --> 00:00:33,885
+Follow, and remember.
