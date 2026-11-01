@@ -1,0 +1,62 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 42.137,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Open the right angle, and Pythagoras breaks.",
+      "start": 0.0,
+      "end": 2.47
+    },
+    {
+      "id": "h2",
+      "text": "Twenty-five plus sixteen was forty-one. Now the big square is sixty-one. Twenty is missing.",
+      "start": 2.77,
+      "end": 8.189
+    },
+    {
+      "id": "l1",
+      "text": "I always thought the fix was a whole new rule. It's one extra piece.",
+      "start": 8.539,
+      "end": 12.34
+    },
+    {
+      "id": "b1",
+      "text": "Drop a shadow from the top corner, straight down to the bottom line.",
+      "start": 12.69,
+      "end": 16.118
+    },
+    {
+      "id": "b2",
+      "text": "This side is five. Its shadow is two. Five times two, twice, is twenty. That's the missing piece.",
+      "start": 16.368,
+      "end": 21.954
+    },
+    {
+      "id": "b3",
+      "text": "Close the angle, and the shadow falls inside. Now you take the twenty away. Twenty-one.",
+      "start": 22.354,
+      "end": 27.196
+    },
+    {
+      "id": "b4",
+      "text": "At ninety degrees, there's no shadow at all. That's Pythagoras.",
+      "start": 27.546,
+      "end": 30.9
+    },
+    {
+      "id": "b5",
+      "text": "The shadow is always four times the cosine of the angle. So the big square is a squared, plus b squared, minus two a b cos C.",
+      "start": 31.25,
+      "end": 39.03
+    },
+    {
+      "id": "cta",
+      "text": "That's the cosine rule. Follow, and remember.",
+      "start": 39.43,
+      "end": 41.937
+    }
+  ]
+}

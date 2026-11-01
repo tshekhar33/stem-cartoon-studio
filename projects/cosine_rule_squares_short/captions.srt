@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:02,720
+Open the right angle, and Pythagoras breaks.
+
+2
+00:00:02,770 --> 00:00:08,439
+25 + 16 was 41. Now the big square is 61. 20 is missing.
+
+3
+00:00:08,539 --> 00:00:12,590
+I always thought the fix was a whole new rule. It's one extra piece.
+
+4
+00:00:12,690 --> 00:00:16,368
+Drop a shadow from the top corner, straight down to the bottom line.
+
+5
+00:00:16,368 --> 00:00:22,204
+This side is 5. Its shadow is 2. 5 × 2, twice, is 20. That's the missing piece.
+
+6
+00:00:22,354 --> 00:00:27,446
+Close the angle, and the shadow falls inside. Now you take the 20 away. 21.
+
+7
+00:00:27,546 --> 00:00:31,150
+At 90°, there's no shadow at all. That's Pythagoras.
+
+8
+00:00:31,250 --> 00:00:39,280
+The shadow is always 4 × the cosine of the angle. So the big square is a² + b² − 2ab cos C.
+
+9
+00:00:39,430 --> 00:00:42,537
+That's the cosine rule. Follow, and remember.

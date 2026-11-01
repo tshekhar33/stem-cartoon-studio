@@ -1,0 +1,55 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2): breaks, 61, drop, shadow 2, 20, close, 21, Pythagoras, the rule, loop.",
+ "cues": [
+  [
+   1.99,
+   "tock",
+   1.0
+  ],
+  [
+   6.45,
+   "tock",
+   0.9
+  ],
+  [
+   14.58,
+   "swish",
+   0.7
+  ],
+  [
+   18.25,
+   "tick",
+   0.8
+  ],
+  [
+   20.24,
+   "chime",
+   1.0
+  ],
+  [
+   22.35,
+   "swish",
+   0.7
+  ],
+  [
+   26.5,
+   "tock",
+   0.9
+  ],
+  [
+   29.84,
+   "chime",
+   0.9
+  ],
+  [
+   34.54,
+   "reveal",
+   1.0
+  ],
+  [
+   41.7,
+   "swish",
+   0.6
+  ]
+ ]
+}
