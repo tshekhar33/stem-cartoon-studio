@@ -1,0 +1,16 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2): 180, never, far arc, gold arc, whole circle, 360 at the centre, half, 180 every time, 80, breaks, loop.",
+ "cues": [
+  [3.73, "chime", 1.0],
+  [6.09, "tock", 0.8],
+  [10.6, "swish", 0.6],
+  [15.09, "swish", 0.6],
+  [18.26, "tock", 0.8],
+  [23.0, "tick", 0.7],
+  [26.69, "chime", 0.9],
+  [31.45, "reveal", 1.0],
+  [34.21, "tock", 0.9],
+  [35.19, "chime", 0.8],
+  [37.6, "swish", 0.6]
+ ]
+}
