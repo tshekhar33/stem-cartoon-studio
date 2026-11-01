@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:04,818
+This angle stays 50°, even when its triangle collapses into a tangent.
+
+2
+00:00:04,868 --> 00:00:09,304
+It's the alternate segment theorem. I hated it at school, until I saw why.
+
+3
+00:00:09,404 --> 00:00:15,379
+Here's why. Draw the diameter from the touching point, and slide the point to its far end. Still 50°.
+
+4
+00:00:15,429 --> 00:00:21,761
+Thales says this corner is 90°. And the tangent rule says the tangent meets the diameter at 90° too.
+
+5
+00:00:21,811 --> 00:00:26,740
+So both 50° angles are 90°, minus the same 40°. They have to match.
+
+6
+00:00:26,890 --> 00:00:32,164
+One catch. On the near side, the angle is 130°. That's why it's the opposite segment.
+
+7
+00:00:32,264 --> 00:00:34,064
+Follow, and remember.

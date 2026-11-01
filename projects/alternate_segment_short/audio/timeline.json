@@ -1,0 +1,50 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 33.664,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "This angle stays fifty degrees, even when its triangle collapses into a tangent.",
+      "start": 0.0,
+      "end": 4.568
+    },
+    {
+      "id": "l1",
+      "text": "It's the alternate segment theorem. I hated it at school, until I saw why.",
+      "start": 4.868,
+      "end": 9.054
+    },
+    {
+      "id": "b1",
+      "text": "Here's why. Draw the diameter from the touching point, and slide the point to its far end. Still fifty.",
+      "start": 9.404,
+      "end": 15.129
+    },
+    {
+      "id": "b2",
+      "text": "Thales says this corner is ninety. And the tangent rule says the tangent meets the diameter at ninety too.",
+      "start": 15.429,
+      "end": 21.511
+    },
+    {
+      "id": "b3",
+      "text": "So both fifty-degree angles are ninety, minus the same forty. They have to match.",
+      "start": 21.811,
+      "end": 26.49
+    },
+    {
+      "id": "r1",
+      "text": "One catch. On the near side, the angle is one thirty. That's why it's the opposite segment.",
+      "start": 26.89,
+      "end": 31.914
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 32.264,
+      "end": 33.464
+    }
+  ]
+}

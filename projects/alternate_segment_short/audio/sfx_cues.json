@@ -1,0 +1,15 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2): still 50 on the tangent, hated, diameter, still 50 at the far end, tangent rule, match, near side, opposite segment, loop. voice_rms_db levels the voice to the earlier Shorts (this take peaks at -2.9 dBFS).",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [4.09, "chime", 1.0],
+  [6.82, "tock", 0.8],
+  [10.58, "swish", 0.6],
+  [14.26, "chime", 0.9],
+  [17.76, "tock", 0.8],
+  [25.87, "reveal", 1.0],
+  [27.77, "tock", 0.8],
+  [30.84, "chime", 0.7],
+  [32.66, "swish", 0.6]
+ ]
+}
