@@ -60,4 +60,20 @@ ffmpeg -i <master> -i audio/mix_premaster.wav -map 0:v -map 1:a -vf "tmix=frames
 
 ## QA (final master)
 
-Filled in from the measured master below.
+| Check | Result |
+|---|---|
+| Container | 1080×1920, 60 fps, H.264 High, yuv420p; AAC-LC 48 kHz stereo, 192 kb/s; faststart |
+| Duration | 42.433 s (2,546 frames) |
+| Decode | 0 errors |
+| Loudness | −14.5 LUFS integrated, LRA 1.6 LU, true peak −3.2 dBFS |
+| Safe zone | `tools/safe_zone_check.py --bg '#F7F3E8' --fps 10`: **PASS** on the proof and on the master |
+| Static holds | none ≥ 2.5 s (`freezedetect n=0.00003 d=2.5`, master) |
+| Timing drift | 0 (the first proof drifted up to 4.2 s because of the word-lookup bug; fixed) |
+| Loop | last frame vs frame 0: mean absolute difference 0.24 of 255 |
+| Math | `tools/verify_geometry.py`: 15 of 15 PASS (41/61/21 exact, shadow ±2 and 0, 20 = 2·5·2, shadow = 4 cos for 1°–179°, the two-Pythagoras reason, 1,000 random triangles, layout inside the safe box for every angle 60°–120°); `FACT-CHECK.md` |
+| Layer 3 (frames) | 1 fps contact sheet of the master reviewed (`output/contact_sheet_1fps.png`): no stale outlines, the right-angle mark only at 90°, the shadow behind the corner at 120° and inside at 60° |
+| Captions | `captions.srt`, 9 cues (numbers as numerals; the formula as a² + b² − 2ab cos C) |
+| Sound | 10 cues (about 1 per 4.2 s); voice RMS −22.6 dBFS, cue peak −20.6 dBFS, pad −45.9 dBFS before normalisation |
+| SHA-256 | `output/upload-master.sha256` |
+
+Not checked: the narration was not checked by speech recognition or a human listener. Word times are estimates (about ±0.1–0.2 s).
