@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,389
+Any four points on a circle. Opposite corners always add up to 180°.
+
+2
+00:00:04,439 --> 00:00:07,698
+I memorised that for exams, and never once asked why.
+
+3
+00:00:07,798 --> 00:00:12,150
+Here's why. Each corner looks across the shape, at an arc on the far side.
+
+4
+00:00:12,200 --> 00:00:17,834
+This corner sees the teal arc. Its opposite sees the gold arc. Together, they're the whole circle.
+
+5
+00:00:17,884 --> 00:00:24,205
+At the centre, the whole circle is 360°. And an angle on the edge is always half the angle at the centre.
+
+6
+00:00:24,305 --> 00:00:28,406
+So the two corners share half of 360°. 180°, every time.
+
+7
+00:00:28,556 --> 00:00:32,312
+If one corner is 100°, the opposite corner must be 80°.
+
+8
+00:00:32,412 --> 00:00:37,054
+Pull one corner off the circle, and the rule breaks. The circle does all the work.
+
+9
+00:00:37,154 --> 00:00:38,954
+Follow, and remember.

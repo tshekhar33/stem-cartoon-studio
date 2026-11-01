@@ -126,8 +126,12 @@ def mix(project):
     v, vsr = sf.read(A / 'narration.wav')
     if v.ndim > 1: v = v.mean(1)
     if vsr != SR: v = np.interp(np.arange(int(len(v) * SR / vsr)) * vsr / SR, np.arange(len(v)), v)
-    v = v / np.abs(v).max() * db(-3)
-    cues = json.loads((A / 'sfx_cues.json').read_text())['cues']
+    sheet = json.loads((A / 'sfx_cues.json').read_text()); cues = sheet['cues']
+    if 'voice_rms_db' in sheet:          # optional: level the voice by RMS (for a take with one stray peak); the final
+        nz = v[np.abs(v) > 1e-4]          # peak guard below scales the whole mix, so voice/cue/pad ratios are kept
+        v = v / np.sqrt(np.mean(nz ** 2)) * db(sheet['voice_rms_db'])
+    else:
+        v = v / np.abs(v).max() * db(-3)
     ev = json.loads((A / 'sfx_events.json').read_text()) if (A / 'sfx_events.json').exists() else {}
     dur = max(len(v) / SR, ev.get('end', 0)) + .3; N = int(dur * SR)
     fx = np.zeros(N)
