@@ -303,6 +303,12 @@ for k in range(5):
     pip_e.key(T_EC + 1.0 + 0.42 * k, POSES["wave_b"] if k % 2 == 0 else POSES["wave_a"])
 pip_e.key(T_EC + 3.4, POSES["stand"])
 pip_e.look(T_EC + 4.0, T_EC + 12, (900.0, 500.0))
+pip_e.key(T_EC + 6.2, POSES["point"], hold=1.0)
+pip_e.key(T_EC + 7.8, POSES["stand"])
+pip_e.key(T_EC + 8.6, POSES["wave_a"], hold=0.1)
+for k in range(4):
+    pip_e.key(T_EC + 9.0 + 0.42 * k, POSES["wave_b"] if k % 2 == 0 else POSES["wave_a"])
+pip_e.key(T_EC + 11.0, POSES["stand"])
 pip_e.bake(t_end=C.duration + 1)
 
 
@@ -324,8 +330,9 @@ def draw_SIGNOFF(ctx, t):
             p = paint(CREAM, 0.35 * e, 2.5); p.setPathEffect(skia.DashPathEffect.Make([14, 10], 0))
             c.drawRRect(r, p)
             text(ctx, lab, x + 350, 480, 30, CREAM, 0.45 * e, "c", "disp_m")
-        c.drawCircle(960, 860, 92, paint(CORAL, 0.15 * e)); c.drawCircle(960, 860, 92, paint(CORAL, 0.7 * e, 3))
+        br = 1.0 + 0.04 * math.sin(2 * math.pi * t / 1.7)
+        c.drawCircle(960, 860, 92 * br, paint(CORAL, 0.15 * e)); c.drawCircle(960, 860, 92 * br, paint(CORAL, 0.7 * e, 3))
         text(ctx, "subscribe", 960, 870, 28, CREAM, 0.8 * e, "c", "disp_sb")
         c.drawLine(80, 1000, 1840, 1000, paint(CREAM, 0.25 * e, 2))
         pip_e.draw(c, t, alpha=e)
-        kit.speed_dial(ctx, 1640, 870, 80, 72.0, e)
+        kit.speed_dial(ctx, 1640, 870, 80, 72.0 + 6.0 * math.sin(2 * math.pi * (t - T_EC) / 5.0), e)

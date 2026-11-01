@@ -103,17 +103,19 @@ def draw_ICONS(ctx, t):
 # ---------------------------------------------------------------------------------------------- f2-f7: the stack
 def draw_STACK(ctx, t):
     c = ctx.c
-    ta = smooth(clamp((t - C("top") + 0.3) / 0.6))
-    ba = smooth(clamp((t - C("bottom") + 0.3) / 0.6))
-    rise_t = (1 - smoother(clamp((t - C("top") + 0.3) / 0.8))) * 60
+    ta = smooth(clamp((t - C("f2") + 0.1) / 0.6))
+    ba = smooth(clamp((t - C("f2") - 0.5) / 0.6))
+    rise_t = (1 - smoother(clamp((t - C("f2") + 0.1) / 0.8))) * 60
     with kit.cam(ctx, W / 2, H / 2, W / 2, H / 2 + rise_t, 1.0):
         PT.axes(ctx, ta, "", "", xticks=(0, 10, 20, 30, 40, 50), yticks=(0, 200, 400, 600))
-        text(ctx, "distance (m)", PT.ox + 18, PT.oy - PT.h - 22, 28, GREEN, ta, "l", "disp_sb")
+        text(ctx, "distance (m)", PT.ox + 18, PT.oy - PT.h - 22, 28, GREEN, ta, "l", "disp_sb",
+             glow=0.9 * there_and_back(clamp((t - C("top") + 0.2) / 0.9)))
         PT.curve(ctx, s, 0, 50, CREAM, ta, 4.5, 0.25)
-    rise_b = (1 - smoother(clamp((t - C("bottom") + 0.3) / 0.8))) * -60
+    rise_b = (1 - smoother(clamp((t - C("f2") - 0.5) / 0.8))) * -60
     with kit.cam(ctx, W / 2, H / 2, W / 2, H / 2 + rise_b, 1.0):
         PB.axes(ctx, ba, "", "", xticks=(0, 10, 20, 30, 40, 50), yticks=(0, 10, 20))
-        text(ctx, "speed (m/s)", PB.ox + 18, PB.oy - PB.h - 22, 28, TEAL, ba, "l", "disp_sb")
+        text(ctx, "speed (m/s)", PB.ox + 18, PB.oy - PB.h - 22, 28, TEAL, ba, "l", "disp_sb",
+             glow=0.9 * there_and_back(clamp((t - C("bottom") + 0.2) / 0.9)))
         PB.curve(ctx, v, 0, 50, CREAM, ba, 4.5, 0.25)
     text(ctx, "time (s)", PB.ox + PB.w + 30, PB.oy + 80, 26, CREAM, 0.8 * ba, "r", "disp_m")
     # the shared clock (the lantern's light)
