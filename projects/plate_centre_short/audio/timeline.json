@@ -1,0 +1,56 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "sample_rate": 24000,
+  "duration": 33.485,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "This is all that's left of a plate. I can find exactly where its centre was.",
+      "start": 0.0,
+      "end": 3.904
+    },
+    {
+      "id": "l1",
+      "text": "I did this with a compass at school, and never knew why it works.",
+      "start": 4.204,
+      "end": 7.383
+    },
+    {
+      "id": "b1",
+      "text": "Here's the idea. The centre is the same distance from every point on the edge.",
+      "start": 7.733,
+      "end": 12.035
+    },
+    {
+      "id": "b2",
+      "text": "Pin two points. Every spot that's equally far from both lies on one straight line. Call it the fair line.",
+      "start": 12.335,
+      "end": 18.43
+    },
+    {
+      "id": "b3",
+      "text": "Pin a third point, and you get a second fair line.",
+      "start": 18.73,
+      "end": 21.218
+    },
+    {
+      "id": "b4",
+      "text": "The centre has to be fair to all three, so it's where the lines cross. And there's the whole plate.",
+      "start": 21.518,
+      "end": 26.347
+    },
+    {
+      "id": "r1",
+      "text": "One catch. Flatten the edge, and the lines turn parallel. The centre runs off to infinity.",
+      "start": 26.747,
+      "end": 31.735
+    },
+    {
+      "id": "cta",
+      "text": "Follow, and remember.",
+      "start": 32.085,
+      "end": 33.285
+    }
+  ]
+}
