@@ -1,14 +1,15 @@
 # Fact check: What Is Calculus, Really?
 
-**Arithmetic.** `tools/verify_math.py` checks every spoken and displayed number (28 checks, all pass). It covers:
+**Arithmetic.** `tools/verify_math.py` checks every spoken and displayed number (38 checks, all pass). It covers:
 - 20 m/s × 3.6 = 72 km/h;
 - the window averages 20.25, 20.025, 20.0025 and 20.00025;
 - average = 20 + h/4;
 - the strip sums 300/500, 360/440 and 396/404;
 - the 400 m;
-- the 2 km run (the wobble is zero-mean and only during the cruise);
+- the 2 km run. The film draws two zero-mean wobbles: one in the cruise, one across the whole run ("real speed wobbles all the way"). Both are whole sine periods, so they add no distance. The strip totals shown on screen (1,904, 1,970, 1,983, 1,999 and 2,000 m) are checked too;
 - the area under t/2 equals t²/4;
-- the 2.5 cm/s footnote.
+- the 2.5 cm/s footnote;
+- the close's window readings in km/h (72.9, 72.09, 72.009, 72.0009) and the 200 m over 10 s slope triangle.
 
 **Model.** The model is a suburban train starting from rest at a steady 0.5 m/s². Suburban electric multiple units accelerate at roughly 0.5–1 m/s², so 0.5 is a modest, realistic value. The script never claims a specific train class.
 
@@ -24,4 +25,4 @@
 | "A real speedometer … counts wheel turns over a short window … and divides" | Electronic speedometers derive speed from the pulse rate of a wheel or axle sensor, measured over a sampling window or as the time between pulses. Stated generally; no device-specific window is claimed. | General vehicle-electronics practice |
 | "One reason a needle can trail a little behind a hard brake" | Hedged as "one reason … can". Averaging and filtering add lag. | As above |
 
-**Captions.** Captions will be built from the owner's recorded words after forced alignment, not from this text.
+**Captions.** `captions.srt` is built from the recorded narration's measured word times (`tools/captions_from_timing.py`). It has 122 cues of at most two 42-character lines.

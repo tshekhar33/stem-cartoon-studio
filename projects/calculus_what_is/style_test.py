@@ -100,7 +100,7 @@ pip.look(T_FREEZE + 0.35, T_FREEZE + 1.15, (1040.0, 250.0))           # the spar
 pip.key(T_FREEZE + 0.9, POSES["look_up"], hold=0.4)
 DIAL0, DIAL1 = (1500.0, 250.0), (1532.0, 640.0)
 pip.look(T_FREEZE + 1.3, 11.4, lambda t: dial_center(t))
-t_arrive = pip.walk(4.45, 1440.0, cadence=114)
+t_arrive = pip.walk(4.45, 1440.0, pace="walk")
 pip.key(t_arrive + 0.35, POSES["stand"])
 TAP_T = t_arrive + 0.55
 pip.key(TAP_T + 0.25, POSES["tap"], hold=0.55)
@@ -123,10 +123,10 @@ CMP_H = 300.0
 SLOW = 0.6
 v2 = R2.Actor("v2", PIP, H=CMP_H, gy=520.0, x=0.0)
 v2.key(0.0, R2.STAND)
-v2.walk(0.2, 30.0, 0.69 * CMP_H * 29.8, style="walk")
+v2.walk(0.2, 30.0, 1.33 * CMP_H * 29.8, style="brisk")
 v3 = Actor3(H=CMP_H, x=0.0, ground=990.0, face=1.0, color=PIP, cap=True)
 v3.key(0.0, POSES["stand"])
-v3.walk(0.2, 0.69 * CMP_H * 29.8, cadence=110)
+v3.walk(0.2, 1.33 * CMP_H * 29.8, pace="walk")
 v3.bake(t_end=32.0)
 
 

@@ -5,7 +5,7 @@ What is new against rig v2 (stickrig.py, kept unchanged for the films already ma
     sagittal plane), fitted with a short Fourier series, instead of a sine-arc foot path.
   - Feet with heel-toe roll. The pelvis height comes from the ground contact of the lowest sole point (so the body
     bobs because the legs do), and the forward motion comes from a pivot lock on that contact point (no foot slide).
-  - Walk duration comes from distance and cadence (steps per minute); the stride is tuned so the figure arrives
+  - Walk duration comes from distance and pace (steps per minute, step length); the stride is tuned so the figure arrives
     exactly at the target x. Start: a weight shift before the first step. Stop: knees absorb and settle.
   - Poses are authored as angles; feet stay flat and planted while the body moves between poses.
   - Drawing: tapered limbs, feet and hands, darker far limbs, a rim light on the lit side, contact shadows, an
@@ -83,18 +83,18 @@ def gait_frame(phase, amp=1.0, stride=1.0):
     out = dict(st)
     for leg, ph in (("N", phase), ("F", phase + 0.5)):
         hip = (HIP_F(ph) - 8.5) * stride + 8.5 - PELVIC_TILT
-        knee = KNEE_F(ph) * (0.75 + 0.25 * stride)
+        knee = KNEE_F(ph) * (0.70 + 0.30 * stride)
         ankle = ANKLE_F(ph)
         out["h" + leg] = lerp(st["h" + leg], hip, amp)
         out["k" + leg] = lerp(st["k" + leg], knee, amp)
         out["a" + leg] = lerp(st["a" + leg], ankle, amp)
         # the arm on this side swings against this leg, lagging a little
         hip_l = HIP_F(ph - 0.04)
-        sh = -0.62 * (hip_l - 11.0) * (0.8 + 0.2 * stride)
+        sh = -0.62 * (hip_l - 11.0) * (0.65 + 0.35 * stride)
         el = 16.0 + 0.45 * max(0.0, sh) + 4.0 * math.sin(2 * math.pi * (ph - 0.1))
         out["s" + leg] = lerp(st["s" + leg], sh, amp)
         out["e" + leg] = lerp(st["e" + leg], el, amp)
-    out["lean"] = lerp(st["lean"], 4.0 + 1.0 * math.cos(4 * math.pi * phase), amp)
+    out["lean"] = lerp(st["lean"], 4.0 + 3.0 * max(0.0, stride - 1.0) + 1.0 * math.cos(4 * math.pi * phase), amp)
     out["head"] = lerp(st["head"], -2.0 - 0.6 * math.cos(4 * math.pi * phase), amp)   # head steadier than the body
     out["idle"] = 1.0 - amp
     return out
@@ -111,6 +111,10 @@ def P(**kw):
             d["a" + leg] = -(d["h" + leg] - d["k" + leg])
     return d
 
+
+# Pace presets: (steps a minute, step length in H). Calibrated on the reference figure, which walks at about
+# 190 steps a minute and 1.3 body heights a second (a stylised brisk walk; real adults ~110 and 0.75 H/s).
+PACES = {"stroll": (120.0, 0.36), "walk": (165.0, 0.44), "brisk": (185.0, 0.48), "scurry": (215.0, 0.40)}
 
 POSES = {}
 POSES["stand"] = P()
@@ -171,6 +175,31 @@ class _Seg:
         self.t0, self.t1, self.kind, self.fn, self.ease, self.anchor = t0, t1, kind, fn, ease, anchor
 
 
+# Optional on-disk cache of solved walks (step count and stride for a distance, height and pace). Set
+# WALK_CACHE_PATH before authoring; the solve is deterministic, so the cache only saves start-up time.
+WALK_CACHE_PATH = None
+_WC = {}
+
+
+def _walk_cache():
+    if WALK_CACHE_PATH and not _WC.get("_loaded"):
+        import json, os
+        if os.path.exists(WALK_CACHE_PATH):
+            try:
+                _WC.update(json.load(open(WALK_CACHE_PATH)))
+            except ValueError:
+                pass
+        _WC["_loaded"] = True
+    return _WC
+
+
+def _walk_cache_store(key, n, stride):
+    _WC[key] = [n, stride]
+    if WALK_CACHE_PATH:
+        import json
+        json.dump({k: v for k, v in _WC.items() if k != "_loaded"}, open(WALK_CACHE_PATH, "w"))
+
+
 class Actor3:
     def __init__(self, H=300.0, x=400.0, ground=880.0, face=1.0, color=(1.0, 0.62, 0.41), cap=False,
                  cap_color=(0.11, 0.16, 0.26), band_color=(0.957, 0.773, 0.259), far_shade=0.70,
@@ -197,8 +226,9 @@ class Actor3:
         self.faces.append((t, face))
         return self
 
-    def walk(self, t0, x1, cadence=110.0, x0=None):
-        """Walk from the current x (or x0) to x1 starting at t0, at `cadence` steps a minute. Returns arrival time.
+    def walk(self, t0, x1, pace="walk", cadence=None, x0=None):
+        """Walk from the current x (or x0) to x1 starting at t0. Returns arrival time.
+        pace: "stroll" | "walk" | "brisk" | "scurry" (steps a minute and step length, see PACES), or give cadence.
         The number of steps and the stride scale are chosen so the arrival is exact; the facing turns to x1."""
         H = self.H
         start_x = self._x_at_authoring() if x0 is None else x0
@@ -206,7 +236,9 @@ class Actor3:
         face = 1.0 if x1 >= start_x else -1.0
         if face != self._face_at(t0):
             self.turn(t0 - 0.30, face)
-        nominal = 0.355 * H
+        pc, step_h = PACES[pace]
+        cadence = pc if cadence is None else cadence
+        nominal = step_h * H
         n = max(2, int(round(D / nominal)))
         sps = cadence / 60.0
         dur = n / sps
@@ -227,21 +259,28 @@ class Actor3:
                 prev_ch = ch
             return x
 
+        key = f"{H:.3f}|{D:.3f}|{cadence:.3f}|{step_h:.4f}"
+        cached = _walk_cache().get(key)
         lo, hi = 0.45, 1.6
-        for _ in range(3):                                # widen the step count if the stride is out of range
+        if cached:
+            n, lo = int(cached[0]), float(cached[1])
+            hi = lo
+        for _ in range(0 if cached else 3):               # widen the step count if the stride is out of range
             if dist(lo, n) > D:
                 n = max(1, n - 1)
             elif dist(hi, n) < D:
                 n += 1
             else:
                 break
-        for _ in range(28):
+        for _ in range(0 if cached else 28):
             mid = 0.5 * (lo + hi)
             if dist(mid, n) < D:
                 lo = mid
             else:
                 hi = mid
         stride = 0.5 * (lo + hi)
+        if not cached:
+            _walk_cache_store(key, n, stride)
         dur = n / sps
         self.segs.append(_Seg(t0, t0 + dur, "walk",
                               lambda tt, t0=t0, dur=dur, stride=stride, n=n: pose_vec(

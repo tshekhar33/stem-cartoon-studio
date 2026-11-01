@@ -7,7 +7,7 @@ It takes Median's format: a calculus overview with a character guide, layered pa
 - **Look:** the "Dusk Railway" world.
 - **Character:** Pip as loco pilot, on the new rig v3.
 
-**Status:** the script is waiting for the owner's recording. Nothing is published.
+**Status:** film v1 is built on the owner's ElevenLabs narration (Liam, 7:03 of voice, 7:15 with the end screen). A 540p proof is rendered for review; see "Film v1" below. Nothing is published.
 
 ## Files
 
@@ -18,7 +18,7 @@ It takes Median's format: a calculus overview with a character guide, layered pa
 | `script.md` | The recording script for the owner (exported from `script_source.py`). |
 | `design/VISUAL-BIBLE.md` | World, colour roles, type, character, motion rules, camera, effects, sound, packaging. |
 | `design/SHOT-LIST.md` | Every beat keyed to the script's line ids and tags. |
-| `FACT-CHECK.md`, `tools/verify_math.py` | History sources, and 28 numeric checks (all pass). |
+| `FACT-CHECK.md`, `tools/verify_math.py` | History sources, and 38 numeric checks (all pass). |
 | `style_test.py` | A 21 s style test: the Dusk Railway, the freeze, and Pip on rig v3; then a v2-against-v3 gait comparison. |
 | `../../src/mograph/stickrig3.py` | Rig v3. Rig v2 (`stickrig.py`) is unchanged, so earlier films still rebuild. |
 
@@ -63,11 +63,54 @@ python3 projects/calculus_what_is/tools/export_script.py
 - **No run yet.** Rig v3 has only a measured walk. Running would need its own gait curves; until then it falls back to rig v2's run.
 - **Silent.** The style test has no sound; the sound design is planned in the visual bible.
 
+## Film v1 (built on the ElevenLabs narration)
+
+**Source audio.**
+- File: `audio/narration_v1.mp3` (git-ignored).
+- Specs: 423.1 s, mono, −26.0 LUFS, −2.7 dBTP.
+- Speaking rate: 177 words a minute, faster than the 140 planned, so the film runs 7:15 rather than about 11 min.
+
+**Alignment.**
+- Method: pocketsphinx anchors plus forced alignment (`tools/align_anchor.py`).
+- Result: 59 of 59 lines forced, 86 % anchored, 0 out-of-order words (`audio/alignment_report.txt`).
+- Every `[[tag]]` cue fires on its measured word (`audio/timing.json`).
+
+**Picture.** `film.py` plus six scene modules:
+
+| Module | Covers |
+|---|---|
+| `sh_hook` | the cab dial, the train, the freeze, 0 m and 0 s, Error against 72, the two dials, the promise |
+| `sh_strange` | Zeno's stoa and frozen arrow, Newton and Leibniz across the Channel, "walk up to the instant" |
+| `sh_zoom` | the graph, the window table, the limit, the secant into the tangent, the magnifier, the derivative, 20 + h/4, t/2, d/dt t² |
+| `sh_odo` | the rectangle, Pip laying strips, 300/500 → 400, the integral and ∫, the triangle that cracks, the whole run, 2 km |
+| `sh_onedial` | one dial read two ways, the stacked graphs, Pip's lantern walk, the sliver, the fundamental theorem, the shortcut |
+| `sh_end` | the wheel-sensor objection, the honest footnote, h/4, back to the freeze, the unfreeze, the comment question, the end screen |
+
+- Shared world and maths kit: `kit.py`. Timing helpers: `film_base.py`.
+- Shots are joined by pans, a rise into the stars and dissolves; there are no hard cuts.
+- Pip walks at the retuned rig v3 pace (`pace="walk"`, 165 steps a minute, 1.33 body heights a second), matching the reference figure's natural pace.
+
+**Sound.** `tools/make_audio.py` builds the mix:
+- **Voice chain:** high-pass, then 3:1 peak compression, then +15.3 dB, then a limiter.
+- **Pad:** a quiet synthesised pad that changes chord per act, ducked 7 dB under the voice.
+- **Effects:** 439 synthesised SFX keyed to the cues: train rumble and clacks, the freeze, ticks, bells, strips landing, footsteps from the rig's own step times. They are ducked 10 dB under the voice.
+- **Result:** −14.6 LUFS integrated, −4.6 dBTP (gate: −15 to −13 LUFS, ≤ −1 dBTP).
+- `--no-pad` builds a version without the pad.
+
+**Captions.** `captions.srt` has 122 cues from the measured word times, at most two lines of 42 characters.
+
+**Commands:**
+```
+export PYTHONPATH=src
+python3 projects/calculus_what_is/tools/verify_math.py
+.venv/bin/python projects/calculus_what_is/tools/make_audio.py
+python3 projects/calculus_what_is/tools/captions_from_timing.py
+.venv/bin/python -m mograph.render --film projects/calculus_what_is/film.py --scale 0.5 --crf 23 --preset veryfast \
+    --audio projects/calculus_what_is/audio/final_mix.wav --out renders/calculus_what_is_v1/calculus_proof_540p.mp4
+```
+
 ## Next
 
-1. **The owner records** `script.md`, act by act.
-2. Then the build:
-   - forced alignment to measured word times;
-   - build the scenes to the shot list;
-   - effects under the voice;
-   - preview, audits, then the master.
+1. The owner watches the 540p proof and notes any changes.
+2. Apply those notes, then render the 1080p master, run the final audits and write the QA report.
+3. Packaging: thumbnail and title, from the Median teardown rules.

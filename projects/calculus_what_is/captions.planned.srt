@@ -1,0 +1,235 @@
+1
+00:00:00,000 --> 00:00:05,265
+A train's speedometer claims something impossible: your speed at one single instant.
+
+2
+00:00:05,615 --> 00:00:09,505
+Freeze that instant, and you hit the question that started calculus.
+
+3
+00:00:09,755 --> 00:00:15,530
+In a frozen instant, the train covers no distance in no time. And speed is distance over time.
+
+4
+00:00:15,730 --> 00:00:21,820
+Nothing over nothing. Your calculator calls that an error. The needle says seventy-two.
+
+5
+00:00:22,070 --> 00:00:24,550
+So why does it get a number at all?
+
+6
+00:00:24,900 --> 00:00:30,905
+And the odometer adds up kilometres, though the speed never holds still. What is it adding?
+
+7
+00:00:31,255 --> 00:00:43,730
+Both dials run on one idea: calculus. By the end, you'll see where the seventy-two comes from, how the odometer adds up a speed that never stops changing, and why both dials are secretly one dial.
+
+8
+00:00:44,480 --> 00:00:46,890
+This frozen instant is older than trains.
+
+9
+00:00:47,140 --> 00:01:02,695
+Nearly two and a half thousand years ago, the Greek thinker Zeno froze an arrow in flight. At any single instant, he said, the arrow just sits in one place. It isn't moving. And time is made of instants. So when does the arrow ever move?
+
+10
+00:01:03,045 --> 00:01:07,105
+For two thousand years, nobody could turn that into mathematics.
+
+11
+00:01:07,355 --> 00:01:17,390
+Then Isaac Newton in England, and a few years later Gottfried Leibniz in Paris, found the same answer independently, and spent years arguing about who found it first.
+
+12
+00:01:17,740 --> 00:01:22,670
+Their answer starts with a trick. Never stand on the instant. Walk up to it.
+
+13
+00:01:23,420 --> 00:01:29,140
+Here's the journey as a picture: time along the bottom, distance from the platform going up.
+
+14
+00:01:29,390 --> 00:01:35,945
+The train speeds up steadily, so the curve bends upward. This one is distance equals a quarter of t squared.
+
+15
+00:01:36,195 --> 00:01:44,495
+The instant we froze was forty seconds after leaving, with the needle on seventy-two. By then the train is four hundred metres out.
+
+16
+00:01:44,845 --> 00:01:57,065
+We can't measure speed at the instant. But we can measure it over one second. From forty to forty-one seconds, the train covers twenty point two five metres: twenty point two five metres per second.
+
+17
+00:01:57,315 --> 00:02:01,830
+Shrink the window to a tenth of a second: twenty point zero two five.
+
+18
+00:02:02,080 --> 00:02:06,080
+A hundredth of a second: twenty point zero zero two five.
+
+19
+00:02:06,430 --> 00:02:08,875
+What will a thousandth of a second give?
+
+20
+00:02:09,725 --> 00:02:12,340
+Twenty point zero zero zero two five.
+
+21
+00:02:12,690 --> 00:02:21,570
+Every window is a real division. No zeros anywhere. And the answers are closing in on one number: twenty metres per second.
+
+22
+00:02:21,820 --> 00:02:28,550
+Twenty metres per second, times three point six, is seventy-two kilometres an hour. That's the needle.
+
+23
+00:02:29,100 --> 00:02:39,650
+Here's the part textbooks rush past. We never divided by zero. We asked where the honest divisions are heading. That destination has a name: a limit.
+
+24
+00:02:40,100 --> 00:02:49,115
+Now watch the picture while the window shrinks. The line through two points swings round and settles into the one line that just touches the curve at forty seconds.
+
+25
+00:02:49,365 --> 00:02:54,320
+Zoom in on that point, and the curve straightens out until you can't tell it from the line.
+
+26
+00:02:54,670 --> 00:02:59,880
+Its steepness is the speed at that instant. That steepness is called the derivative.
+
+27
+00:03:00,330 --> 00:03:10,830
+You can do every window at once. Over any window h, the average speed works out to twenty, plus h over four. Shrink h, and the extra part melts away.
+
+28
+00:03:11,080 --> 00:03:15,280
+Do it for any time t, and you get speed equals t over two.
+
+29
+00:03:15,630 --> 00:03:23,955
+And the rule you memorised, that the derivative of t squared is two t? It's this zoom, done once, for every point at the same time.
+
+30
+00:03:24,805 --> 00:03:31,790
+Now turn the question around. Suppose all you have is the speedometer. Can you work out how far the train went?
+
+31
+00:03:32,140 --> 00:03:39,975
+If the speed stayed fixed, it's one multiplication. On a speed graph, that's a rectangle, and its area is the distance.
+
+32
+00:03:40,225 --> 00:03:46,700
+But our train's speed climbs the whole time: a straight line, up to twenty metres per second at forty seconds.
+
+33
+00:03:47,050 --> 00:03:57,990
+So cut the forty seconds into four strips, and pretend the speed is frozen inside each one. Use the speed at the start of each strip, and you get three hundred metres. Too little.
+
+34
+00:03:58,240 --> 00:04:02,200
+Use the speed at the end of each strip: five hundred. Too much.
+
+35
+00:04:02,550 --> 00:04:09,590
+The truth is trapped between them. Cut thinner. Ten strips: three hundred and sixty, and four hundred and forty.
+
+36
+00:04:09,840 --> 00:04:14,395
+A hundred strips: three hundred and ninety-six, and four hundred and four.
+
+37
+00:04:15,045 --> 00:04:18,440
+The gap closes on one number. Four hundred metres.
+
+38
+00:04:18,790 --> 00:04:26,295
+And four hundred is exactly where the distance curve put the train at forty seconds. The strips agree with the odometer.
+
+39
+00:04:26,745 --> 00:04:35,170
+Adding thinner and thinner strips is the second half of calculus: the integral. Leibniz wrote it as a tall, stretched S, for sum.
+
+40
+00:04:35,720 --> 00:04:42,070
+For a straight speed line, a triangle would have done. Calculus earns its keep when there's no triangle at all.
+
+41
+00:04:42,420 --> 00:04:48,655
+Here's the whole run to the next station: speed up, cruise, brake. And real speed wobbles all the way.
+
+42
+00:04:49,005 --> 00:04:58,510
+No shape from geometry fits that. The strips still do. Thinner and thinner, and the total settles on two kilometres: the distance between the stations.
+
+43
+00:04:59,360 --> 00:05:06,520
+So one dial is a slope, and the other is an area. Here's the surprise: they're the same dial, read two ways.
+
+44
+00:05:06,870 --> 00:05:10,885
+Stack the two graphs: distance above, speed below, sharing one clock.
+
+45
+00:05:11,235 --> 00:05:14,870
+Carry a lantern along the clock. The lantern is now.
+
+46
+00:05:15,220 --> 00:05:25,040
+Below, the area behind the lantern is everything the train has covered so far. That's the odometer reading: the height of the distance curve above.
+
+47
+00:05:25,390 --> 00:05:34,670
+Now step the lantern forward, just a little. The area grows by one thin sliver. Its height is the speed right now. Its width is the tiny step.
+
+48
+00:05:35,120 --> 00:05:43,140
+So the odometer turns at exactly the rate the speedometer shows. The slope of the top graph is the height of the bottom one.
+
+49
+00:05:43,590 --> 00:05:51,975
+Slope of the distance is the speed. Area under the speed is the distance. Differentiation and integration undo each other.
+
+50
+00:05:52,425 --> 00:05:59,620
+That's the fundamental theorem of calculus. Your textbook gives it two chapters. On a train, it's one dashboard.
+
+51
+00:06:00,070 --> 00:06:15,035
+It also hands you a shortcut. To add up the speed t over two from zero to forty seconds, you don't need a single strip. Ask which distance has t over two as its slope. A quarter t squared. At forty: four hundred. Done.
+
+52
+00:06:15,885 --> 00:06:27,060
+Now, a fair objection. A real speedometer doesn't take a limit. It counts wheel turns over a short window, a fraction of a second, and divides. That's an average!
+
+53
+00:06:27,410 --> 00:06:36,465
+You're right, and that's the honest footnote. One reason a needle can trail a little behind a hard brake is that it's always reporting the last window.
+
+54
+00:06:36,815 --> 00:06:55,905
+Calculus is why that average is worth trusting. It says exactly what the averages approach, and how far off any window can be. For our train, a window of h seconds is off by h over four metres per second. A tenth of a second is off by just two and a half centimetres per second.
+
+55
+00:06:56,755 --> 00:07:09,360
+So, back to the frozen instant. At that instant, the train really does move zero metres in zero seconds. Seventy-two isn't a division at all. It's where every honest division is heading.
+
+56
+00:07:09,910 --> 00:07:21,115
+I used to think calculus was two chapters of formulas. It's one idea, asked in two directions. How fast is it changing right now? And how much has it added up so far?
+
+57
+00:07:21,565 --> 00:07:28,735
+Next time: if speed is the slope of distance, what's the slope of speed, and why does your stomach feel it when the train brakes?
+
+58
+00:07:29,085 --> 00:07:38,890
+Tell me in the comments: when the train brakes to a stop at the next station, what does the speedometer read, and what is the odometer doing at that moment?
+
+59
+00:07:39,540 --> 00:07:43,020
+Neutron and Numbers. Making the complex, simple.

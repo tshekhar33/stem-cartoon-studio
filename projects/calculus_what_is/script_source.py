@@ -91,7 +91,7 @@ ACTS = [
         ("i9", "And four hundred is exactly where the [[agree]]distance curve put the train at forty seconds. The "
                "strips agree with the odometer.", 0.5, "payoff"),
         ("i10", "Adding thinner and thinner strips is the second half of calculus: the [[integral]]integral. Leibniz "
-                "wrote it as a [[tallS]]tall, stretched S, for sum.", 0.6, "payoff"),
+                "wrote it as a [[talls]]tall, stretched S, for sum.", 0.6, "payoff"),
         ("i11", "For a straight speed line, a [[triangle]]triangle would have done. Calculus earns its keep when there's "
                 "[[notri]]no triangle at all.", 0.7, "build"),
         ("i12", "Here's the [[run]]whole run to the next station: speed up, cruise, brake. And real speed "

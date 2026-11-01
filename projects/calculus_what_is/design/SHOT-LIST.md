@@ -58,7 +58,7 @@ Shots are keyed to the line ids and `[[tags]]` in `script_source.py`. Times are 
 | i7 | `hundred` A hundred sleepers ripple in by themselves, too many to lay by hand, and Pip steps back to watch: 396 and 404. |
 | i8 | `f400` The two numbers converge on 400, with the yellow underline. Silent hold. |
 | i9 | `agree` A split-second callback to Act 3's 400 m on the distance curve, and the two 400s link with a dotted line. |
-| i10 | `integral` The strips melt into one smooth green area; "integral" in green. `tallS` A long cream S stretches out of the word "sum". |
+| i10 | `integral` The strips melt into one smooth green area; "integral" in green. `talls` A long cream S stretches out of the word "sum". |
 | i11 | `triangle` The area is outlined as a triangle. `notri` The triangle outline cracks and falls away. |
 | i12 | `run` The camera pulls out to the whole run, 0–140 s: up, cruise, down. `wob` The cruise flattens into a gentle real wobble. |
 | i13 | `strips2` Fine strips sweep across the whole run. `km2` "2 km", and the second station appears at the end of the graph's ground line. |
