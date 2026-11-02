@@ -23,7 +23,7 @@ Script: `covers_v2.py`. Files: `renders/calculus_what_is_v1/covers_v2/` (the v1 
 | Rank | Cover | Title | Copies the reference's... | Where the film pays it off |
 |---|---|---|---|---|
 | **1 (lead)** | This is wrong... / **0/0 = 72** / ...or is it? | **Something out of Nothing** | "This is wrong... x⁰/0 ...or is it?" with "Beauty out of Nonsense" (307K, 7×) | the hook, 0:00–0:42, then 1:19–2:28 |
-| 2 | **The Fundamental Theorem**: Why do these undo each other? / The Simplest Proof* / huge red ∫ ⇄ d/dx / *requires one train | **The Fundamental Theorem of Calculus: the Simplest Proof** | "Why is π irrational? The Simplest Proof* *requires some Calculus" with "Pi is Irrational: The Simplest Proof" | the lantern and sliver, 4:34–5:44 |
+| 2 | Why do these undo each other? / The Simplest Proof* / huge red ∫ ⇄ d/dx / *requires one train | **The Fundamental Theorem of Calculus: the Simplest Proof** | "Why is π irrational? The Simplest Proof* *requires some Calculus" with "Pi is Irrational: The Simplest Proof" | the lantern and sliver, 4:34–5:44 |
 | 3 | Where does this come from? / **f′(x) = lim h→0 (f(x+h) − f(x))/h** in blue / film still / *no dividing by zero | **The Derivative from a Speedometer (Limit Definition)** | "Where does this come from? π/4 = 1 − 1/3 + …" with "π/4 as an Infinite Series (Leibniz series)" | the shrinking windows, 1:38–2:28 |
 | 4 (backup or Short) | Motion is impossible.* / a frozen arrow / *Zeno, 450 BC / ...calculus disagrees | **Zeno's Arrow: the Paradox Calculus Was Built to Solve** | the asterisk twist | 0:42–1:19 |
 
