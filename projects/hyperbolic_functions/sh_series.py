@@ -23,10 +23,10 @@ def term(n):
     return Frac(Sup(v("x"), r(str(n))), r(f"{n}!"))
 
 
-S = 72
+S = 88
 PLUS = op("+")
 DOTS = Row(op("+"), T("⋯", "lmm"))
-Y1, Y2, Y3 = 250.0, 470.0, 650.0
+Y1, Y2, Y3 = 290.0, 545.0, 770.0
 
 
 def layout(prefix, ns, x_center):
@@ -76,12 +76,14 @@ def draw_SERIES(ctx, t):
     sky_panel(ctx, t, 1.0)
     c = ctx.c
     # chips: "if you know Taylor series", "skip ahead"
-    kit.label(ctx, "if you know Taylor series: a cool fact", 120, 120, t, C("taylor"), 40, CREAM, "disp_sb", "l",
+    kit.label(ctx, "if you know Taylor series: a cool fact", 100, 120, t, C("taylor"), 42, CREAM, "disp_sb", "l",
               vis(t, C("taylor"), C("split") + 0.5, 0.3, 0.5))
     ka = vis(t, C("skip") - 0.05, C("series") + 1.5, 0.3, 0.5)
     if ka > 0:
-        kit.card(ctx, 1460, 70, 360, 76, ka, border=YELLOW, r=38)
-        text(ctx, "skip to 3:31  ▸", 1640, 120, 38, YELLOW, ka, "c", "disp_sb")
+        kit.card(ctx, 1440, 70, 380, 76, ka, border=YELLOW, r=38)
+        text(ctx, "skip to 3:31", 1610, 120, 38, YELLOW, ka, "c", "disp_sb")
+        tri = skia.Path(); tri.moveTo(1736, 94); tri.lineTo(1736, 130); tri.lineTo(1766, 112); tri.close()
+        c.drawPath(tri, paint(YELLOW, ka))
     sp = in_out_cubic(clamp((t - C("split")) / 1.3))
     lab = smooth(clamp((t - C("split") - 0.6) / 0.6))
     row1 = 1.0 - sp
@@ -108,8 +110,10 @@ def draw_SERIES(ctx, t):
             mdraw(ctx, PLUS, x, yy, S, rgb, lab)
         mdraw(ctx, DOTS, L["dots"], yy, S, rgb, lab)
         mdraw(ctx, pre, L["prefix"], yy, S, rgb, smooth(clamp((t - C(tg) + 0.2) / 0.4)))
-    kit.label(ctx, "even powers", 1780, Y2 - 6, t, C("evenpow"), 40, TEAL, "disp_sb", "r", 1.0 - sp * 0.0)
-    kit.label(ctx, "odd powers", 1780, Y3 - 6, t, C("oddpow"), 40, CORAL, "disp_sb", "r")
+    # the parity labels appear under the full row, then ride the split to their own rows
+    mv = in_out_cubic(clamp((t - C("split") - 0.2) / 1.2))
+    kit.label(ctx, "even powers", lerp(720, 1660, mv), lerp(445, Y2 - 6, mv), t, C("evenpow"), 44, TEAL, "disp_sb", "c")
+    kit.label(ctx, "odd powers", lerp(1200, 1660, mv), lerp(445, Y3 - 6, mv), t, C("oddpow"), 44, CORAL, "disp_sb", "c")
 
 
 # ================================================================================================ DERIV
@@ -117,7 +121,7 @@ def draw_DERIV(ctx, t):
     sky_panel(ctx, t, 1.0)
     c = ctx.c
     fin = smooth(clamp((t - C("dcosh") + 0.3) / 0.5))
-    rows_a = 1.0 - 0.75 * fin
+    rows_a = 1.0 - fin
     # the two rows stay (from SERIES)
     for L, yy, rgb, pre, ns in ((L2, Y2, TEAL, PRE2, [0, 2, 4]), (L3, Y3, CORAL, PRE3, [1, 3, 5])):
         mdraw(ctx, pre, L["prefix"], yy, S, rgb, rows_a)
@@ -129,16 +133,16 @@ def draw_DERIV(ctx, t):
             mdraw(ctx, term(n), L[n], yy, S, rgb, rows_a)
             if hi > 0:
                 w = mwidth(term(n), S)
-                kit.glow_ring(ctx, L[n] + w / 2, yy - 25, 70, YELLOW, hi)
+                kit.glow_ring(ctx, L[n] + w / 2, yy - 28, 84, YELLOW, hi)
     da = smooth(clamp((t - C("diffr")) / 0.4)) * rows_a
     mdraw(ctx, Frac(v("d"), Row(v("d"), v("x"))), L2["prefix"] - 20, Y2, S, YELLOW, da, "r")
     # the demonstration on one term, at the top
     dm = vis(t, C("diffr") + 0.2, C("dcosh") - 0.2, 0.4, 0.4)
     if dm > 0:
-        y = 250.0
+        y = 215.0
         drop = in_out_cubic(clamp((t - C("powdown")) / 0.8))
         canc = smooth(clamp((t - C("cancels")) / 0.6))
-        x0 = 520.0
+        x0 = 800.0
         # d/dx  x^4/4!  =  4 x^3 / 4!  =  x^3 / 3!
         mdraw(ctx, Row(Frac(v("d"), Row(v("d"), v("x"))), Sp(0.1), term(4)), x0, y, 80, TEAL, dm, "r")
         mdraw(ctx, op("="), x0 + 10, y, 80, CREAM, dm * smooth(clamp((t - C("powdown") + 0.2) / 0.3)))
@@ -158,19 +162,21 @@ def draw_DERIV(ctx, t):
                 rx = lerp(xs + wf + 20 + mwidth(op("="), 80), L3[3], fly)
                 ry = lerp(y, Y3, fly)
                 mdraw(ctx, op("="), xs + wf + 20, y, 80, CREAM, dm * res)
+                if fly > 0:  # a ghost stays behind so the line still reads
+                    mdraw(ctx, term(3), xs + wf + 20 + mwidth(op("="), 80), y, 80, CORAL, 0.3 * dm * res)
                 mdraw(ctx, term(3), rx, ry, lerp(80, S, fly), CORAL, dm * res)
-        text(ctx, "the power comes down, the factorial cancels", 960, 400, 40, CREAM, dm * smooth(clamp((t - C("powdown")) / 0.4)),
+        text(ctx, "the power comes down, the factorial cancels", 960, 905, 46, CREAM, dm * smooth(clamp((t - C("powdown")) / 0.4)),
              "c", "disp_sb")
     # the results and the loop
     if fin > 0:
-        y1, y2 = 330.0, 540.0
+        y1, y2 = 390.0, 640.0
         d_ = Frac(v("d"), Row(v("d"), v("x")))
-        mdraw(ctx, Row(d_, Sp(0.1), r("cosh"), Sp(0.17), v("x"), op("="), Row(r("sinh"), Sp(0.17), v("x"), rgb=CORAL)), 900, y1,
-              92, TEAL, fin, "c")
+        mdraw(ctx, Row(d_, Sp(0.1), r("cosh"), Sp(0.17), v("x"), op("="), Row(r("sinh"), Sp(0.17), v("x"), rgb=CORAL)), 860, y1,
+              112, TEAL, fin, "c")
         f2 = smooth(clamp((t - C("dsinh") + 0.2) / 0.5))
-        mdraw(ctx, Row(d_, Sp(0.1), r("sinh"), Sp(0.17), v("x"), op("="), Row(r("cosh"), Sp(0.17), v("x"), rgb=TEAL)), 900, y2,
-              92, CORAL, f2, "c")
+        mdraw(ctx, Row(d_, Sp(0.1), r("sinh"), Sp(0.17), v("x"), op("="), Row(r("cosh"), Sp(0.17), v("x"), rgb=TEAL)), 860, y2,
+              112, CORAL, f2, "c")
         if f2 > 0:
-            kit.arrow(ctx, (1420, y1 - 30), (1420, y2 - 40), CORAL, f2, 6, 22, glow=0.4, bend=-0.35)
-            kit.arrow(ctx, (1500, y2 - 40), (1500, y1 - 30), TEAL, f2, 6, 22, glow=0.4, bend=-0.35)
-            text(ctx, "a loop of two", 1460, 700, 40, CREAM, f2, "c", "disp_sb")
+            kit.arrow(ctx, (1470, y1 - 40), (1470, y2 - 50), CORAL, f2, 7, 26, glow=0.4, bend=-0.4)
+            kit.arrow(ctx, (1570, y2 - 50), (1570, y1 - 40), TEAL, f2, 7, 26, glow=0.4, bend=-0.4)
+            text(ctx, "a loop of two", 1520, 820, 50, CREAM, f2, "c", "disp_sb")

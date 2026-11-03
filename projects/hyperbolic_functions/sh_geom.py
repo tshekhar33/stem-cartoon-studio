@@ -13,7 +13,7 @@ from hk import (T, Row, Sup, Frac, Sp, v, r, op, ex, fn, mdraw, mwidth, TEAL, LI
 from kit import paint, text
 from mograph.stickrig3 import POSES, P
 
-GG = hk.Graph(960.0, 560.0, 160.0, 160.0)
+GG = hk.Graph(960.0, 560.0, 175.0, 175.0)
 TH = None
 
 
@@ -36,6 +36,8 @@ def hyper_pts(G, u0, u1, sign=1.0, n=200):
 def conic_pts(G, k, n=240, ymax=3.4):
     """x^2 + k y^2 = 1, right and left halves; k > 0 ellipse, k = 0 two lines, k < 0 hyperbola"""
     right, left = [], []
+    if k > 1e-6:  # a closed ellipse: sample exactly to its top and bottom so the halves meet
+        ymax = min(ymax, 1 / math.sqrt(k))
     for i in range(n + 1):
         y = -ymax + 2 * ymax * i / n
         s = 1 - k * y * y
@@ -88,7 +90,9 @@ def draw_geometry(ctx, t, dim=1.0):
         al = vis(t, C("onesign") + 0.1, C("onesign") + 2.6, 0.2, 0.5) * dim
         hk.draw_pts(ctx, right, CREAM, al, 3.5, 0.4, dash=[12, 8])
         hk.draw_pts(ctx, left, CREAM, al, 3.5, 0.4, dash=[12, 8])
-        text(ctx, f"k = {k:+.2f}", GG.ox + 40, GG.Y(-2.6), 36, CREAM, al, "l", "disp_sb")
+        # the honest dial: x^2 + k y^2 = 1 with k sliding from +1 (circle) to -1 (hyperbola)
+        mdraw(ctx, Row(Sup(v("x"), r("2")), op("+"), v("k"), Sup(v("y"), r("2")), op("="), r("1")), 960, 830, 60, CREAM, al, "c")
+        text(ctx, f"k = {k:+.2f}".replace("-", "−"), 960, 905, 42, YELLOW, al, "c", "disp_sb")
 
 
 def eq_with_sign(ctx, x, y, sign, rgb, a, glow, align):
@@ -108,12 +112,13 @@ def draw_GEOM(ctx, t):
     draw_geometry(ctx, t, dim)
     kit.label(ctx, "hyperbola?", 960, 200, t, C("nohyp"), 72, GOLD, "disp_sb", "c", vis(t, C("nohyp"), C("circle") - 0.2, 0.3, 0.4))
     sg = there_and_back(clamp((t - C("onesign") + 0.1) / 1.6))
-    eq_with_sign(ctx, 330, 140, "+", SKY, dim * smooth(clamp((t - C("circle") - 0.4) / 0.4)), sg, "c")
-    eq_with_sign(ctx, 1640, 140, "−", GOLD, dim * smooth(clamp((t - C("hyper") - 0.4) / 0.4)), sg, "c")
-    kit.label(ctx, "one sign", 960, 140, t, C("onesign"), 60, YELLOW, "disp_sb", "c", vis(t, C("onesign"), C("pyth"), 0.3, 0.4))
+    # the two equations side by side between the branches: one sign apart
+    eq_with_sign(ctx, 760, 150, "+", SKY, dim * smooth(clamp((t - C("circle") - 0.4) / 0.4)), sg, "c")
+    eq_with_sign(ctx, 1160, 150, "−", GOLD, dim * smooth(clamp((t - C("hyper") - 0.4) / 0.4)), sg, "c")
+    kit.label(ctx, "one sign", 960, 250, t, C("onesign"), 56, YELLOW, "disp_sb", "c", vis(t, C("onesign"), C("pyth"), 0.3, 0.4))
     # cos^2 + sin^2 = 1 and the point on the circle
     pa = smooth(clamp((t - C("pyth")) / 0.4)) * dim
-    mdraw(ctx, Row(fn("cos", th(), sq=True), op("+"), fn("sin", th(), sq=True), op("="), r("1")), 330, 230, 58, SKY, pa, "c")
+    mdraw(ctx, Row(fn("cos", th(), sq=True), op("+"), fn("sin", th(), sq=True), op("="), r("1")), 330, 310, 58, SKY, pa, "c")
     cp = vis(t, C("cpoint") - 0.1, C("dsq") - 0.3, 0.3, 0.4) * dim
     if cp > 0:
         thv = 0.75 + 0.35 * math.sin(0.9 * (t - C("cpoint")))
@@ -124,7 +129,7 @@ def draw_GEOM(ctx, t):
         mdraw(ctx, Row(r("("), r("cos"), Sp(0.15), th(), r(","), Sp(0.2), r("sin"), Sp(0.15), th(), r(")")), q[0] - 20, q[1] - 30,
               46, SKY, cp, "r")
     hp = vis(t, C("hpoint") - 0.1, C("dsq") - 0.3, 0.3, 0.4) * dim
-    mdraw(ctx, Row(v("x"), op("="), ch(), r(","), Sp(0.5), v("y"), op("="), sh()), 1640, 230, 54, GOLD,
+    mdraw(ctx, Row(v("x"), op("="), ch(), r(","), Sp(0.5), v("y"), op("="), sh()), 1580, 670, 52, GOLD,
           smooth(clamp((t - C("hpoint")) / 0.4)) * dim, "c")
     if hp > 0:
         a = 0.85 + 0.45 * math.sin(0.8 * (t - C("hpoint")))
@@ -148,14 +153,15 @@ def draw_GEOM(ctx, t):
         if e > 0:
             offs = l2.offsets(S)
             w1 = mwidth(f1, S)
-            mdraw(ctx, ex("a"), xa + offs[1] + w1 / 2, 590, 52, YELLOW, chain_on * e, "c")
-            mdraw(ctx, ex(Row(T("−", "lmm"), v("a"))), xa + offs[2] + mwidth(f2, S) / 2, 590, 52, VIOLET, chain_on * e, "c")
-            mdraw(ctx, Row(op("="), ex("a", YELLOW), op("·"), ex(Row(T("−", "lmm"), v("a")), VIOLET)), x0 - 60, 710, S, CREAM,
-                  chain_on * e, "c")
+            mdraw(ctx, ex("a"), xa + offs[1] + w1 / 2, 596, 58, YELLOW, chain_on * e, "c")
+            mdraw(ctx, ex(Row(T("−", "lmm"), v("a"))), xa + offs[2] + mwidth(f2, S) / 2, 596, 58, VIOLET, chain_on * e, "c")
         o = smooth(clamp((t - C("one1")) / 0.35))
-        if o > 0:
-            mdraw(ctx, Row(op("="), r("1")), x0 + 300, 710, S + 10, YELLOW, chain_on * o)
-            kit.underline(ctx, x0 + 360, x0 + 440, 732, chain_on * o)
+        # third line: = e^a · e^-a = 1, centred with a slot for the "= 1" so nothing jumps when it lands
+        l3 = Row(op("="), ex("a", YELLOW), op("·"), ex(Row(T("−", "lmm"), v("a")), VIOLET), Row(op("="), r("1", YELLOW), a=o))
+        if e > 0:
+            xa3, xb3 = mdraw(ctx, l3, x0, 720, S, CREAM, chain_on * e, "c")
+            if o > 0:
+                kit.underline(ctx, xb3 - 0.62 * S, xb3 + 6, 744, chain_on * o)
     # always on the hyperbola; the asymptote
     oh = vis(t, C("onhyp") - 0.2, C("a1") + 1, 0.3, 0.4)
     if oh > 0:
@@ -170,14 +176,21 @@ def draw_GEOM(ctx, t):
             la = smooth(clamp((t - C("differ") + 0.2) / 0.5)) * oh
             hk.draw_pts(ctx, [GG.P(0, 0), GG.P(3.3, 3.3)], CREAM, 0.8 * la, 3, 0.2, dash=[14, 10])
             hk.draw_pts(ctx, [GG.P(0, 0), GG.P(3.3, -3.3)], CREAM, 0.4 * la, 3, 0.1, dash=[14, 10])
-            a = 0.6 + 1.25 * smoother(clamp((t - C("shrinks") + 0.8) / 4.0))
+            a = 0.6 + 1.0 * smoother(clamp((t - C("shrinks") + 0.8) / 4.0))
             q = GG.P(math.cosh(a), math.sinh(a))
             lp_ = GG.P(math.sinh(a), math.sinh(a))
             c.drawLine(*lp_, *q, paint(CORAL, la, 6)); ctx.g.drawLine(*lp_, *q, paint(CORAL, 0.7 * la, 8))
             _hpoint(ctx, a, la)
-            mdraw(ctx, Row(v("x"), op("−"), v("y"), op("="), ex(Row(T("−", "lmm"), v("a")))), 330, 380, 64, CORAL, la, "c")
-            text(ctx, f"= {math.exp(-a):.3f}", 330, 460, 46, CORAL, la, "c", "disp_sb")
-            kit.label(ctx, "asymptote", GG.X(2.35) + 30, GG.Y(2.35) + 10, t, C("asym"), 54, CREAM, "disp_sb", "l", la, glow=0.2)
+            mdraw(ctx, Row(v("x"), op("−"), v("y"), op("="), ex(Row(T("−", "lmm"), v("a")))), 1580, 780, 60, CORAL, la, "c")
+            text(ctx, f"= {math.exp(-a):.3f}", 1580, 855, 46, CORAL, la, "c", "disp_sb")
+            # "asymptote" written along the line y = x, on the side away from the branch
+            aa_ = smooth(clamp((t - C("asym")) / 0.4)) * la
+            if aa_ > 0:
+                px, py = GG.P(1.35, 1.35)
+                for cv in (ctx.c, ctx.g):
+                    cv.save(); cv.translate(px - 24, py - 24); cv.rotate(-45)
+                text(ctx, "asymptote", 0, 0, 52, CREAM, aa_, "c", "disp_sb", glow=0.2)
+                ctx.c.restore(); ctx.g.restore()
             kit.label(ctx, "closer and closer to y = x", 960, 860, t, C("closer"), 44, CREAM, "disp_sb", "c",
                       vis(t, C("closer"), C("asym") + 0.2, 0.3, 0.3) * la)
     pip_g.draw(c, t, alpha=dim)

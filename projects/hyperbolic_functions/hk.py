@@ -182,12 +182,13 @@ def mwidth(node, S):
 _MOON = (1610.0, 170.0, 46.0)
 
 
-def lake(ctx, wl=640.0, t=0.0, a=1.0, moon=True, stars=1.0):
+def lake(ctx, wl=640.0, t=0.0, a=1.0, moon=True, stars=1.0, moon_xy=None):
     """sky down to the waterline wl, the water band below it, the moon and its broken reflection"""
     c = ctx.c
+    mxy = _MOON if moon_xy is None else (moon_xy[0], moon_xy[1], _MOON[2])
     kit.sky(c, wl, 0.10, stars, t)
     if moon:
-        mx, my, mr = _MOON
+        mx, my, mr = mxy
         c.drawCircle(mx, my, mr, paint(CREAM, 0.92 * a))
         c.drawCircle(mx - 14, my - 8, mr * 0.9, paint(hx("#DDE3EA"), 0.25 * a))
         ctx.g.drawCircle(mx, my, mr * 1.4, paint(CREAM, 0.35 * a))
@@ -201,7 +202,7 @@ def lake(ctx, wl=640.0, t=0.0, a=1.0, moon=True, stars=1.0):
         ln = 40 + 140 * rng.random()
         c.drawLine(x, y, x + ln, y, paint(CREAM, 0.035 + 0.04 * rng.random(), 1.5))
     if moon:
-        mx = _MOON[0]
+        mx = mxy[0]
         for k in range(16):
             y = wl + 18 + k * 22
             wob = 10 * math.sin(t * 1.3 + k * 0.9)

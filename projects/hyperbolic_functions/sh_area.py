@@ -59,8 +59,8 @@ def draw_TRAVEL(ctx, t):
         q = G.P(x, y)
         c.drawCircle(*q, 12, paint(rgb, al * end)); ctx.g.drawCircle(*q, 28, paint(rgb, 0.8 * al * end))
     if trav:
-        text(ctx, "x = sec 𝜃,  y = tan 𝜃", 1640, 330, 46, CORAL, trav[0][2] * end, "c", "lmm")
-        kit.label(ctx, "lots of ways to travel along a hyperbola", 960, 860, t, C("lots"), 44, CREAM, "disp_sb", "c",
+        text(ctx, "x = sec 𝜃,  y = tan 𝜃", 1580, 670, 50, CORAL, trav[0][2] * end, "c", "lmm")
+        kit.label(ctx, "lots of ways to travel along a hyperbola", 960, 110, t, C("lots"), 44, CREAM, "disp_sb", "c",
                   vis(t, C("lots"), C("special") - 0.1, 0.3, 0.3))
     qa = smooth(clamp((t - C("special")) / 0.35))
     if qa > 0:
@@ -79,7 +79,7 @@ pip_a.key(C("area") - 0.4, P(sN=30, eN=50, head=6))
 t_lan = pip_a.walk(C("area") - 0.3, GC.ox - 70.0, pace="walk")
 pip_a.key(t_lan + 0.2, POSES["crouch"], hold=0.5)
 pip_a.key(t_lan + 1.2, POSES["stand"])
-pip_a.walk(t_lan + 1.3, GC.ox - 150.0, pace="stroll")
+pip_a.walk(t_lan + 1.3, GC.ox - 340.0, pace="stroll")
 pip_a.look(t_lan + 1.6, C("carries"), (GC.ox + 150, GC.oy - 150))
 pip_a.bake(t_end=C("x1") + 2)
 LANTERN_ON = t_lan + 0.4
@@ -104,6 +104,16 @@ def circ_pts(th_, n=120, sign=1.0):
 def draw_CIRC(ctx, t):
     c = ctx.c
     hk.boardwalk(c, GC.oy)
+    # "let's go back": a rewind chip and the circle waiting as a ghost until the narration names it
+    rw = vis(t, C("a4") - 0.1, C("regtrig") + 0.6, 0.3, 0.4)
+    if rw > 0:
+        gh = [GC.P(math.cos(2 * math.pi * i / 160), math.sin(2 * math.pi * i / 160)) for i in range(161)]
+        hk.draw_pts(ctx, gh, SKY, 0.35 * rw, 3, 0.15, dash=[14, 10])
+        for k in range(2):
+            tri = skia.Path(); x_ = 760 + 34 * k
+            tri.moveTo(x_, 160); tri.lineTo(x_ + 32, 140); tri.lineTo(x_ + 32, 180); tri.close()
+            c.drawPath(tri, paint(SKY, rw * (0.6 + 0.4 * math.sin(6 * t + k))))
+        text(ctx, "back to regular trig", 850, 175, 52, SKY, rw, "l", "disp_sb")
     morph = in_out_cubic(clamp((t - C("carries")) / 1.6))
     if morph < 1:
         ca = smoother(clamp((t - C("regtrig")) / 0.9))
@@ -187,7 +197,7 @@ def a_now(t):
     if t < C("givea"):
         return 1.0
     return lerp(1.0, 0.45, smooth(clamp((t - C("givea")) / 0.5))) if t < C("givea") + 0.5 else \
-        0.45 + 0.95 * smoother(clamp((t - C("givea") - 0.5) / 3.6))
+        0.45 + 0.8 * smoother(clamp((t - C("givea") - 0.5) / 3.6))
 
 
 def draw_HAREA(ctx, t):
@@ -207,9 +217,10 @@ def draw_HAREA(ctx, t):
         c.drawLine(GC.ox, GC.oy, q[0], GC.oy, paint(TEAL, legs, 6)); c.drawLine(q[0], GC.oy, *q, paint(CORAL, legv, 6))
         c.drawCircle(*q, 12, paint(GOLD, lit)); ctx.g.drawCircle(*q, 28, paint(GOLD, 0.8 * lit))
         mdraw(ctx, fn("cosh", "a"), (GC.ox + q[0]) / 2, GC.oy + 66, 50, TEAL, legs, "c")
-        mdraw(ctx, fn("sinh", "a"), q[0] + 26, (GC.oy + q[1]) / 2 + 16, 50, CORAL, legv)
+        gd_ = smooth(clamp((t - C("geodef")) / 0.5))
+        mdraw(ctx, fn("sinh", "a"), q[0] + 26, (GC.oy + q[1]) / 2 + 16, 50, CORAL, legv * (1 - gd_))
     kit.lantern(ctx, GC.ox - 2, GC.oy - 46, 1.0, 1.0)
-    X = 1520
+    X = 1560
     st = vis(t, C("region") + 0.3, C("geodef") - 0.1, 0.3, 0.4)
     if st > 0:
         mdraw(ctx, Row(r("total area"), op("="), v("a")), X, 230, 60, YELLOW, smooth(clamp((t - C("totala")) / 0.4)) * st, "c")
@@ -218,14 +229,17 @@ def draw_HAREA(ctx, t):
         if ga > 0:
             mdraw(ctx, Row(v("a"), op("="), r(f"{a:.2f}")), X, 520, 64, GOLD, ga, "c")
         pa = smooth(clamp((t - C("hcosh")) / 0.4)) * st
-        mdraw(ctx, Row(r("point"), op("="), r("("), r("cosh"), Sp(0.15), v("a"), r(","), Sp(0.2), r("sinh"), Sp(0.15), v("a"), r(")")),
-              X, 660, 52, GOLD, pa, "c")
+        text(ctx, "the point:", X, 640, 42, GOLD, pa, "c", "disp_sb")
+        mdraw(ctx, Row(r("("), r("cosh"), Sp(0.15), v("a"), r(","), Sp(0.2), r("sinh"), Sp(0.15), v("a"), r(")")), X, 720, 56, GOLD,
+              pa, "c")
     gd = smooth(clamp((t - C("geodef")) / 0.5))
     if gd > 0:
-        kit.card(ctx, X - 340, 150, 680, 640, gd, border=GOLD)
-        text(ctx, "the geometric definition", X, 230, 46, GOLD, gd, "c", "disp_sb")
+        kit.card(ctx, X - 275, 150, 550, 680, gd, border=GOLD)
+        text(ctx, "the geometric", X, 220, 46, GOLD, gd, "c", "disp_sb")
+        text(ctx, "definition", X, 272, 46, GOLD, gd, "c", "disp_sb")
         mdraw(ctx, Row(r("area"), Sp(0.3), Frac(v("a"), r("2"))), X, 380, 62, YELLOW, gd, "c")
         text(ctx, "↓", X, 470, 60, CREAM, gd, "c", "lmm")
         mdraw(ctx, Row(r("("), r("cosh"), Sp(0.15), v("a"), r(","), Sp(0.2), r("sinh"), Sp(0.15), v("a"), r(")")), X, 580, 60, GOLD, gd, "c")
-        text(ctx, "just as area θ/2 gives (cos θ, sin θ)", X, 700, 34, SKY, gd, "c", "disp_m")
+        text(ctx, "just as area θ/2", X, 712, 38, SKY, gd, "c", "disp_m")
+        text(ctx, "gives (cos θ, sin θ)", X, 764, 38, SKY, gd, "c", "disp_m")
     pip_a.draw(c, t)

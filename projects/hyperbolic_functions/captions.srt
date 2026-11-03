@@ -1,0 +1,723 @@
+1
+00:00:00,600 --> 00:00:03,160
+This video is about hyperbolic functions,
+
+2
+00:00:03,210 --> 00:00:07,620
+and all of us usually get introduced
+to them in the worst possible way.
+
+3
+00:00:07,810 --> 00:00:11,630
+Someone writes e to the power of x
+plus e to the power of negative x,
+
+4
+00:00:11,680 --> 00:00:16,440
+all divided by two, on the board and
+says, this is hyperbolic cosine.
+
+5
+00:00:16,560 --> 00:00:17,420
+Why?
+
+6
+00:00:17,470 --> 00:00:20,280
+I mean, why we call this
+function hyperbolic cosine?
+
+7
+00:00:20,330 --> 00:00:23,390
+And what's it got to do with
+the cosine we already know?
+
+8
+00:00:23,440 --> 00:00:25,860
+And what does it have
+to do with a hyperbola?
+
+9
+00:00:26,147 --> 00:00:30,177
+Let's start with the formulas, and then
+we'll find the geometry hiding behind them.
+
+10
+00:00:30,257 --> 00:00:32,337
+This is e to the power of x.
+
+11
+00:00:32,387 --> 00:00:36,297
+If I flip it over the y-axis, I
+get e to the power of negative x.
+
+12
+00:00:36,377 --> 00:00:41,517
+If I then flip that over the x-axis, I get
+negative e to the power of negative x.
+
+13
+00:00:41,567 --> 00:00:43,807
+Three curves, all from one.
+
+14
+00:00:43,859 --> 00:00:45,879
+But now look at this graph.
+
+15
+00:00:45,929 --> 00:00:47,759
+This is cosine of x.
+
+16
+00:00:47,809 --> 00:00:51,199
+Flip it over the y-axis and
+you get cosine of negative x,
+
+17
+00:00:51,249 --> 00:00:53,449
+which is exactly the same graph.
+
+18
+00:00:53,499 --> 00:00:56,899
+You can see cosine of x survives
+this flip without changing.
+
+19
+00:00:56,949 --> 00:00:58,729
+That's why it is called even.
+
+20
+00:00:58,779 --> 00:01:01,579
+And an odd function is one
+that doesn't survive it.
+
+21
+00:01:01,659 --> 00:01:04,219
+A trick I actually like
+very much. Watch it.
+
+22
+00:01:04,269 --> 00:01:05,999
+Just take any function f.
+
+23
+00:01:06,049 --> 00:01:09,939
+Now mirror it across the y-axis,
+and you get f of negative x.
+
+24
+00:01:09,999 --> 00:01:15,209
+Now take the point exactly halfway
+between f of x and f of negative x.
+
+25
+00:01:15,259 --> 00:01:16,719
+That's the even part.
+
+26
+00:01:16,769 --> 00:01:20,549
+The sum of f of x and f of
+negative x, divided by two.
+
+27
+00:01:20,599 --> 00:01:23,579
+And on the other hand, the
+halfway point between f of x
+
+28
+00:01:23,629 --> 00:01:27,159
+and negative f of negative x
+is nothing but the odd part.
+
+29
+00:01:27,209 --> 00:01:31,179
+The difference between f of x and
+f of negative x, divided by two.
+
+30
+00:01:31,249 --> 00:01:33,939
+These aren't made-up names;
+you can prove them as well.
+
+31
+00:01:33,989 --> 00:01:37,989
+I mean, in the even part, putting
+in negative x swaps the two terms,
+
+32
+00:01:38,039 --> 00:01:39,929
+and see, nothing changes at all.
+
+33
+00:01:39,979 --> 00:01:42,979
+But in the odd part, swapping
+them flips the sign.
+
+34
+00:01:43,118 --> 00:01:47,818
+If you add both even and odd parts,
+the f of negative x terms cancel out,
+
+35
+00:01:47,868 --> 00:01:49,888
+and you'll get your f of x back again.
+
+36
+00:01:49,968 --> 00:01:55,138
+So we can conclude from here that every
+function is an even part plus an odd part.
+
+37
+00:01:56,578 --> 00:01:59,238
+Now let's do it with e to the power of x.
+
+38
+00:02:00,305 --> 00:02:04,655
+The even part will be e to the power of
+x plus e to the power of negative x,
+
+39
+00:02:04,705 --> 00:02:06,075
+all divided by two.
+
+40
+00:02:06,155 --> 00:02:10,345
+The odd part will be e to the power of
+x minus e to the power of negative x,
+
+41
+00:02:10,395 --> 00:02:11,665
+all divided by two.
+
+42
+00:02:11,755 --> 00:02:15,015
+We call them hyperbolic
+cosine and hyperbolic sine.
+
+43
+00:02:15,150 --> 00:02:18,140
+So now you can see that
+hyperbolic cosine and hyperbolic
+
+44
+00:02:18,190 --> 00:02:21,750
+sine are simply the two halves
+of the exponential function.
+
+45
+00:02:21,921 --> 00:02:24,180
+And if you graph hyperbolic cosine,
+
+46
+00:02:24,230 --> 00:02:28,621
+just take the e to the power of x and
+e to the power of negative x graphs,
+
+47
+00:02:28,671 --> 00:02:31,400
+and at each x, mark the halfway point.
+
+48
+00:02:31,670 --> 00:02:33,660
+You'll get this smooth U.
+
+49
+00:02:33,886 --> 00:02:36,696
+Notice it's symmetric,
+and at x equals zero,
+
+50
+00:02:36,746 --> 00:02:40,686
+it's exactly at one, because
+both curves are one there.
+
+51
+00:02:40,767 --> 00:02:42,127
+For hyperbolic sine,
+
+52
+00:02:42,177 --> 00:02:45,617
+do it with the e to the power of
+x curve and the negative e to the
+
+53
+00:02:45,667 --> 00:02:48,226
+power of negative x
+curve we got by flipping
+
+54
+00:02:48,276 --> 00:02:51,207
+e to the power of negative
+x over the x-axis.
+
+55
+00:02:51,406 --> 00:02:54,916
+The halfway point makes this
+S-shaped curve through the origin.
+
+56
+00:02:55,107 --> 00:02:58,847
+Look, the hyperbolic cosine is
+symmetrical about the y-axis,
+
+57
+00:02:58,897 --> 00:03:02,227
+while hyperbolic sine is
+symmetrical about the origin.
+
+58
+00:03:02,377 --> 00:03:04,837
+If you know Taylor series,
+here's a cool fact.
+
+59
+00:03:04,887 --> 00:03:06,287
+If not, skip ahead.
+
+60
+00:03:06,437 --> 00:03:11,097
+e to the power of x equals one
+plus x plus x squared divided by
+
+61
+00:03:11,147 --> 00:03:15,817
+two factorial plus x cubed divided
+by three factorial, and so on.
+
+62
+00:03:15,964 --> 00:03:18,514
+In this series, even
+powers behave like even
+
+63
+00:03:18,564 --> 00:03:21,885
+functions and odd powers
+behave like odd functions.
+
+64
+00:03:21,985 --> 00:03:25,885
+So split the series by parity, and
+you'll get the even power terms,
+
+65
+00:03:25,935 --> 00:03:31,014
+which are hyperbolic cosine, and hyperbolic
+sine through the odd power terms.
+
+66
+00:03:31,165 --> 00:03:32,764
+Now let's differentiate.
+
+67
+00:03:32,865 --> 00:03:36,725
+If you take a term of hyperbolic
+cosine, the power comes down,
+
+68
+00:03:36,775 --> 00:03:39,005
+cancels one factor in the factorial,
+
+69
+00:03:39,055 --> 00:03:42,894
+and out comes the exact previous
+term of hyperbolic sine.
+
+70
+00:03:43,025 --> 00:03:45,735
+So the derivative of
+hyperbolic cosine of x
+
+71
+00:03:45,785 --> 00:03:48,934
+with respect to x equals
+hyperbolic sine of x,
+
+72
+00:03:48,984 --> 00:03:49,934
+and in the same way,
+
+73
+00:03:49,984 --> 00:03:54,625
+the derivative of hyperbolic sine
+of x equals hyperbolic cosine of x.
+
+74
+00:03:55,048 --> 00:03:57,998
+But we still haven't
+seen any hyperbola here.
+
+75
+00:03:58,048 --> 00:04:00,808
+Then why are these functions
+called hyperbolic?
+
+76
+00:04:00,958 --> 00:04:02,368
+Let's see the geometry.
+
+77
+00:04:02,518 --> 00:04:05,998
+Here's a circle: x squared
+plus y squared equals one.
+
+78
+00:04:06,118 --> 00:04:10,188
+And here's a hyperbola: x squared
+minus y squared equals one.
+
+79
+00:04:10,388 --> 00:04:12,588
+All that changed is one sign.
+
+80
+00:04:12,708 --> 00:04:15,118
+For the circle, we know
+sine squared of theta
+
+81
+00:04:15,168 --> 00:04:17,798
+plus cosine squared of theta equals one.
+
+82
+00:04:17,888 --> 00:04:20,418
+It's just saying that the point
+with coordinates cosine of
+
+83
+00:04:20,468 --> 00:04:24,148
+theta and sine of theta lies
+on the circle of radius one.
+
+84
+00:04:24,281 --> 00:04:26,570
+So let's try the same
+thing on the hyperbola,
+
+85
+00:04:26,620 --> 00:04:31,781
+with x equals hyperbolic cosine of a
+and y equals hyperbolic sine of a.
+
+86
+00:04:31,890 --> 00:04:34,841
+You could expand the squares
+and see everything cancel,
+
+87
+00:04:34,921 --> 00:04:36,870
+but we already have the shortcut.
+
+88
+00:04:36,990 --> 00:04:40,720
+Hyperbolic cosine squared of a
+minus hyperbolic sine squared
+
+89
+00:04:40,770 --> 00:04:45,240
+of a equals hyperbolic cosine
+of a plus hyperbolic sine of a,
+
+90
+00:04:45,370 --> 00:04:49,861
+multiplied by hyperbolic cosine
+of a minus hyperbolic sine of a,
+
+91
+00:04:49,970 --> 00:04:52,780
+which equals e to the
+power of a multiplied by
+
+92
+00:04:52,830 --> 00:04:55,830
+e to the power of negative
+a, which equals one.
+
+93
+00:04:55,890 --> 00:04:59,070
+So the point with coordinates
+hyperbolic cosine of a
+
+94
+00:04:59,120 --> 00:05:02,850
+and hyperbolic sine of a is
+always on the hyperbola.
+
+95
+00:05:03,320 --> 00:05:04,630
+One more thing you can see:
+
+96
+00:05:04,869 --> 00:05:09,669
+x and y differ by hyperbolic cosine
+of a minus hyperbolic sine of a,
+
+97
+00:05:09,719 --> 00:05:13,700
+which equals e to the power of
+negative a, which shrinks to zero.
+
+98
+00:05:13,889 --> 00:05:17,869
+So the point gets closer and
+closer to the line y equals x.
+
+99
+00:05:17,969 --> 00:05:20,039
+That line is the asymptote.
+
+100
+00:05:20,305 --> 00:05:24,705
+Now, satisfying, but I'd be fooling
+you if I said that proves something.
+
+101
+00:05:24,865 --> 00:05:30,145
+Plenty of other pairs, like x equals secant
+of theta and y equals tangent of theta,
+
+102
+00:05:30,295 --> 00:05:33,095
+there are lots of ways to
+travel along a hyperbola.
+
+103
+00:05:33,145 --> 00:05:35,225
+So why is this one special?
+
+104
+00:05:35,421 --> 00:05:37,931
+To answer that, let's go
+back and look closely
+
+105
+00:05:37,981 --> 00:05:40,560
+at how we define the
+regular trig functions.
+
+106
+00:05:40,800 --> 00:05:45,020
+Put a point on the unit circle at
+angle theta from the positive x-axis.
+
+107
+00:05:45,160 --> 00:05:47,650
+Its horizontal coordinate
+is cosine of theta,
+
+108
+00:05:47,700 --> 00:05:50,210
+and its vertical coordinate
+is sine of theta.
+
+109
+00:05:50,457 --> 00:05:53,467
+And if you track the horizontal
+coordinate as theta grows,
+
+110
+00:05:53,517 --> 00:05:57,697
+you trace the cosine wave; the
+vertical coordinate traces sine.
+
+111
+00:05:57,966 --> 00:06:01,466
+There's also a different way to
+say the same thing, using area.
+
+112
+00:06:01,687 --> 00:06:06,027
+The slice from the origin to that point
+is theta over two pi of the circle,
+
+113
+00:06:06,077 --> 00:06:08,077
+and the circle has area pi.
+
+114
+00:06:08,147 --> 00:06:11,186
+So the slice has area
+theta divided by two.
+
+115
+00:06:11,425 --> 00:06:16,695
+If we count the region above and below
+the x-axis, the area is exactly theta.
+
+116
+00:06:16,935 --> 00:06:19,725
+So I can redefine cosine and sine:
+
+117
+00:06:19,795 --> 00:06:23,885
+find a point on the circle where the
+swept area is theta divided by two,
+
+118
+00:06:23,935 --> 00:06:25,575
+and read off its coordinates.
+
+119
+00:06:25,785 --> 00:06:29,785
+Angle and area are two ways to
+name the same point on the circle.
+
+120
+00:06:29,990 --> 00:06:32,110
+I'm doing this because the area version is
+
+121
+00:06:32,160 --> 00:06:34,350
+the one that carries
+over to the hyperbola.
+
+122
+00:06:34,570 --> 00:06:36,870
+On the hyperbola, we do the same thing.
+
+123
+00:06:36,930 --> 00:06:40,420
+Take a point on the curve, and look
+at the region between the x-axis,
+
+124
+00:06:40,470 --> 00:06:43,390
+the line from the origin to
+the point, and the curve.
+
+125
+00:06:43,570 --> 00:06:48,050
+Count it above and below the
+x-axis, and call the total area a.
+
+126
+00:06:48,200 --> 00:06:50,550
+Each side is a divided by two.
+
+127
+00:06:50,766 --> 00:06:54,926
+So now, give me an area a: that
+fixes a point on the hyperbola.
+
+128
+00:06:55,106 --> 00:06:57,956
+Its horizontal coordinate
+is hyperbolic cosine of a,
+
+129
+00:06:58,006 --> 00:07:01,126
+and its vertical coordinate
+is hyperbolic sine of a.
+
+130
+00:07:01,286 --> 00:07:04,736
+That's the geometric definition
+of these hyperbolic functions.
+
+131
+00:07:04,937 --> 00:07:07,596
+One more connection,
+using complex numbers.
+
+132
+00:07:07,776 --> 00:07:09,486
+You may know Euler's formula:
+
+133
+00:07:09,536 --> 00:07:14,476
+e to the power of i x equals cosine
+of x plus i times sine of x.
+
+134
+00:07:14,644 --> 00:07:16,144
+Put that next to ours:
+
+135
+00:07:16,214 --> 00:07:21,364
+e to the power of x equals hyperbolic
+cosine of x plus hyperbolic sine of x.
+
+136
+00:07:21,554 --> 00:07:25,164
+For Euler, it's a theorem.
+For us, it was a definition.
+
+137
+00:07:25,364 --> 00:07:28,234
+But they look so alike,
+it can't be an accident.
+
+138
+00:07:28,433 --> 00:07:30,682
+Replace x with i x in ours,
+
+139
+00:07:30,732 --> 00:07:34,782
+and the left side becomes e to the
+power of i x, matching Euler's.
+
+140
+00:07:34,832 --> 00:07:37,052
+Compare real and imaginary parts,
+
+141
+00:07:37,102 --> 00:07:41,272
+and you get cosine of x equals
+hyperbolic cosine of i x,
+
+142
+00:07:41,342 --> 00:07:45,752
+and sine of x equals hyperbolic
+sine of i x divided by i.
+
+143
+00:07:45,952 --> 00:07:47,762
+You can check the first one directly.
+
+144
+00:07:47,899 --> 00:07:50,799
+Hyperbolic cosine of i x is e to the power
+
+145
+00:07:50,849 --> 00:07:54,229
+of i x plus e to the
+power of negative i x,
+
+146
+00:07:54,279 --> 00:07:58,049
+all divided by two, and that's
+exactly the formula for cosine.
+
+147
+00:07:58,279 --> 00:08:02,139
+And remember the sign we flipped at the
+start, turning the circle into a hyperbola?
+
+148
+00:08:02,429 --> 00:08:07,139
+Replace y with i times y in x
+squared minus y squared equals one,
+
+149
+00:08:07,189 --> 00:08:09,399
+and the minus becomes a plus.
+
+150
+00:08:09,526 --> 00:08:11,526
+The hyperbola becomes the circle.
+
+151
+00:08:11,776 --> 00:08:15,336
+Trig and hyperbolic trig are
+two sides of the same coin.
+
+152
+00:08:15,596 --> 00:08:17,085
+I hope you enjoyed this video.
+
+153
+00:08:17,175 --> 00:08:19,415
+If you have any questions,
+leave them in the comments,
+
+154
+00:08:19,465 --> 00:08:21,025
+and I'll see you in the next one.

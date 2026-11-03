@@ -34,7 +34,7 @@ def paren(node):
     return Row(r("("), node, r(")"))
 
 
-EQX = 860.0        # where the "=" signs line up
+EQX = 760.0        # where the "=" signs line up
 S = 78
 
 
@@ -48,6 +48,13 @@ def draw_COMPLEX(ctx, t):
     c = ctx.c
     clear = smooth(clamp((t - C("check") + 0.1) / 0.5))
     A = 1.0 - clear
+    # "complex numbers": the i arrives before Euler does
+    ia = vis(t, C("complex") - 0.1, wt("x2", "e") - 0.1, 0.3, 0.4)
+    if ia > 0:
+        sc, al_ = kit.pop(t, C("complex") - 0.1)
+        mdraw(ctx, T("𝑖", "lmm", VIOLET), 960, 600, 260 * sc, VIOLET, ia * al_, "c")
+        ctx.g.drawCircle(960, 520, 120, paint(VIOLET, 0.5 * ia))
+        mdraw(ctx, Row(Sup(iv(), r("2")), op("="), T("−", "lmm"), r("1")), 960, 780, 64, CREAM, ia * smooth(clamp((t - C("complex") - 0.4) / 0.4)), "c")
     y1, y2, y3, y4 = 260.0, 420.0, 600.0, 770.0
     # Euler
     e1 = smooth(clamp((t - wt("x2", "e") + 0.15) / 0.4)) * A
@@ -72,20 +79,20 @@ def draw_COMPLEX(ctx, t):
             lx = EQX - 120
             kit.glow_ring(ctx, lx, y1 - 30, 60, YELLOW, mt * there_and_back(clamp((t - C("matching")) / 1.4)))
             kit.glow_ring(ctx, lx, y2 - 30, 60, YELLOW, mt * there_and_back(clamp((t - C("matching")) / 1.4)))
-            text(ctx, "same left side", 300, (y1 + y2) / 2 - 10, 42, YELLOW, mt, "c", "disp_sb")
+            text(ctx, "same left side", lx - 90, (y1 + y2) / 2 - 10, 44, YELLOW, mt, "r", "disp_sb")
     tg = smooth(clamp((t - C("theorem")) / 0.4)) * A
     if tg > 0:
-        kit.card(ctx, 1500, y1 - 62, 280, 76, tg, border=SKY, r=38)
-        text(ctx, "theorem", 1640, y1 - 12, 40, SKY, tg, "c", "disp_sb")
+        kit.card(ctx, 1530, y1 - 62, 270, 76, tg, border=SKY, r=38)
+        text(ctx, "theorem", 1665, y1 - 12, 40, SKY, tg, "c", "disp_sb")
     td = smooth(clamp((t - C("defn")) / 0.4)) * A
     if td > 0:
-        kit.card(ctx, 1500, y2 - 62, 280, 76, td, border=TEAL, r=38)
-        text(ctx, "definition", 1640, y2 - 12, 40, TEAL, td, "c", "disp_sb")
+        kit.card(ctx, 1530, y2 - 62, 270, 76, td, border=TEAL, r=38)
+        text(ctx, "definition", 1665, y2 - 12, 40, TEAL, td, "c", "disp_sb")
     al = vis(t, C("alike") - 0.1, C("repl") - 0.1, 0.3, 0.4) * A
     if al > 0:
         for dx in (-120, 160, 470):
             kit.dashed(c, EQX + dx, y1 + 30, EQX + dx, y2 - 80, YELLOW, 0.8 * al, 3, 10, 8)
-        text(ctx, "they look alike", 300, (y1 + y2) / 2 - 10, 42, YELLOW, al, "c", "disp_sb")
+        text(ctx, "they look alike", EQX - 210, (y1 + y2) / 2 - 10, 44, YELLOW, al, "r", "disp_sb")
     # real and imaginary parts
     rr = smooth(clamp((t - C("reim")) / 0.4)) * A
     if rr > 0:
@@ -136,7 +143,7 @@ def draw_SIGN(ctx, t):
     if pm > 0:
         mdraw(ctx, SG.x2("y", "+"), 960, y, 80, SKY, pm, "c")
         text(ctx, "the minus becomes a plus", 960, 245, 44, YELLOW, pm * (1 - mk), "c", "disp_sb")
-    kit.label(ctx, "y → iy", 300, 150, t, C("yiy"), 60, VIOLET, "lmm", "c", vis(t, C("yiy"), C("coin"), 0.3, 0.3))
+    mdraw(ctx, Row(v("y"), op("→"), iv(), v("y")), 300, 150, 70, VIOLET, vis(t, C("yiy"), C("coin"), 0.3, 0.3), "c")
 
 
 # ================================================================================================ COIN
@@ -173,6 +180,7 @@ for k in range(5):
 pip_o.key(C("enjoy") + 2.7, POSES["stand"])
 pip_o.key(C("comments") + 0.2, POSES["point"], hold=1.2)
 pip_o.key(C("comments") + 2.0, POSES["stand"])
+pip_o.walk(C.narration_end + 0.4, 960.0, pace="walk")   # between the end-screen slots, clear of both
 pip_o.key(T_END + 4.0, POSES["wave_a"], hold=0.1)
 for k in range(4):
     pip_o.key(T_END + 4.4 + 0.42 * k, POSES["wave_b"] if k % 2 == 0 else POSES["wave_a"])
@@ -183,11 +191,11 @@ pip_o.bake(t_end=C.duration + 1)
 def draw_OUTRO(ctx, t):
     c = ctx.c
     hk.boardwalk(c, 640.0)
-    G = hk.Graph(1260.0, 640.0, 120.0, 120.0)
-    hk.draw_pts(ctx, [G.P(math.cosh(-1.5 + 3 * i / 100), math.sinh(-1.5 + 3 * i / 100)) for i in range(101)], GOLD, 0.6, 5, 0.3)
-    hk.draw_pts(ctx, [G.P(math.cos(2 * math.pi * i / 120), math.sin(2 * math.pi * i / 120)) for i in range(121)], SKY, 0.6, 5, 0.3)
-    kit.lantern(ctx, G.ox - 2, G.oy - 46, 1.0, 1.0)
     e = smooth(clamp((t - T_END) / 0.6))
+    G = hk.Graph(1260.0, 640.0, 120.0, 120.0)
+    hk.draw_pts(ctx, [G.P(math.cosh(-1.5 + 3 * i / 100), math.sinh(-1.5 + 3 * i / 100)) for i in range(101)], GOLD, 0.6 * (1 - e), 5, 0.3)
+    hk.draw_pts(ctx, [G.P(math.cos(2 * math.pi * i / 120), math.sin(2 * math.pi * i / 120)) for i in range(121)], SKY, 0.6 * (1 - e), 5, 0.3)
+    kit.lantern(ctx, G.ox - 2, G.oy - 46, 1.0 - e, 1.0)
     ca = vis(t, C("comments") - 0.1, T_END + 0.2, 0.3, 0.4)
     if ca > 0:
         sc, al = kit.pop(t, C("comments"))

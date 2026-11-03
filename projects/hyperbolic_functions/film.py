@@ -91,5 +91,5 @@ class Film:
                 with kit.layer(ctx, alpha):
                     wl = WATERLINE.get(name)
                     if wl is not None:
-                        hk.lake(ctx, wl, t, moon=(name == "OUTRO"))
+                        hk.lake(ctx, wl, t, moon=(name == "OUTRO"), moon_xy=(1800.0, 110.0) if name == "OUTRO" else None)
                     DRAW[name](ctx, t)
