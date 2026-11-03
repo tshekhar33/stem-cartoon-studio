@@ -130,7 +130,7 @@ def draw_GEOM(ctx, t):
               46, SKY, cp, "r")
     hp = vis(t, C("hpoint") - 0.1, C("dsq") - 0.3, 0.3, 0.4) * dim
     mdraw(ctx, Row(v("x"), op("="), ch(), r(","), Sp(0.5), v("y"), op("="), sh()), 1580, 670, 52, GOLD,
-          smooth(clamp((t - C("hpoint")) / 0.4)) * dim, "c")
+          smooth(clamp((t - C("hpoint")) / 0.4)) * dim * (1 - vis(t, C("onhyp") - 0.3, C("differ") - 0.2, 0.3, 0.4)), "c")
     if hp > 0:
         a = 0.85 + 0.45 * math.sin(0.8 * (t - C("hpoint")))
         _hpoint(ctx, a, hp)
