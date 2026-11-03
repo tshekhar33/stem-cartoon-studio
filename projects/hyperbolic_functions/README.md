@@ -4,7 +4,7 @@ A long video built on 3 Nov 2026 on the owner's ElevenLabs narration (`audio/nar
 8:21 of voice, 8:33 with the end screen). It follows the calculus film's house style and adds what that film's
 stills review and audits taught us (`research/EDITING-NOTES.md`).
 
-**Status:** see `FINAL-QA-REPORT.md` for the renders and gates. **Nothing is published.** It is waiting for the
+**Status:** film v1 is rendered and audited (master 0 black, 0 freezes, 0 low-motion runs; −14.7 LUFS). See `FINAL-QA-REPORT.md`. **Nothing is published.** It is waiting for the
 owner's review.
 
 ## The idea: "Lantern Lake"
