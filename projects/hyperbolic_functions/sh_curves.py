@@ -85,7 +85,7 @@ def draw_EVEN(ctx, t):
     odd_on = smooth(clamp((t - C("odd") + 0.1) / 0.4))
     cos_a = 1.0 - 0.75 * odd_on
     cpts = GE.pts(math.cos, -4.3, 4.3, 300)
-    du = smoother(clamp((t - C("cosg") + 0.3) / 1.1))
+    du = smoother(clamp((t - C.start("e1") + 0.1) / max(1.0, C("cos") - C.start("e1"))))
     hk.draw_pts(ctx, hk.grown(cpts, du), TEAL, cos_a, 5.5, 0.35, tip=du < 1)
     if t > C("cosflip") - 0.05:
         ph = flip_phase(t, C("cosflip"), 1.0)
@@ -138,10 +138,11 @@ def odd(x):
 
 
 XL, XR = -2.85, 2.85
-pip_t = hk.pip_at(150.0, GT.X(XL) - 130, GT.oy, 1.0)
-pip_t.key(-1.0, POSES["stand"])
-pip_t.key(C("trick") + 0.2, POSES["wave_a"], hold=0.2)
-pip_t.key(C("trick") + 0.7, POSES["stand"])
+pip_t = hk.pip_at(150.0, -90.0, GT.oy, 1.0)
+pip_t.key(C("trick") - 1.0, POSES["stand"])
+t_in = pip_t.walk(C("trick") - 0.6, GT.X(XL) - 34.0, pace="walk")     # walks on as the trick is announced
+pip_t.key(t_in + 0.2, POSES["wave_a"], hold=0.2)
+pip_t.key(t_in + 0.7, POSES["stand"])
 T_WALK = C("halfway") - 0.3
 HOLD_R = P(sN=150, eN=10, sF=-4, eF=12, head=-14)            # an arm raised to the elastic
 pip_t.key(T_WALK - 0.2, HOLD_R)
@@ -165,6 +166,13 @@ def draw_TRICK_layer(ctx, t, dim=1.0):
     c = ctx.c
     hk.boardwalk(c, GT.oy)
     hk.mirror(ctx, GT.ox, 300, GT.oy, dim, glint=math.sin(flip_phase(t, C("mirror"), 0.9)) ** 2)
+    tk = vis(t, C("trick") - 0.1, C("f") + 0.8, 0.3, 0.5) * dim
+    if tk > 0:
+        sc, al = kit.pop(t, C("trick") - 0.1)
+        text(ctx, "the halfway trick", 960, 300, 84 * sc, YELLOW, tk * al, "c", "disp_sb", glow=0.25)
+        # the elastic and its bead, waiting to be used
+        bx, by0, by1 = 960, 380, 520
+        hk.elastic(ctx, bx, by0 + 10 * math.sin(2.1 * t), by1 + 8 * math.sin(1.7 * t + 1), tk, TEAL)
     fpts = GT.pts(f, XL, XR, 280)
     du = smoother(clamp((t - C("f") + 0.2) / 1.1))
     hk.draw_pts(ctx, hk.grown(fpts, du), CREAM, dim, 5, 0.3, tip=du < 1)

@@ -39,7 +39,9 @@ S = 78
 
 
 def side_by_side(ctx, lhs, rhs, y, a, rgb=CREAM):
-    mdraw(ctx, Row(lhs, op("=")), EQX + mwidth(op("="), S) / 2, y, S, rgb, a, "r")
+    """lhs = rhs with the "=" centred on EQX; lhs None draws only the right side"""
+    if lhs is not None:
+        mdraw(ctx, Row(lhs, op("=")), EQX + mwidth(op("="), S) / 2, y, S, rgb, a, "r")
     mdraw(ctx, rhs, EQX + mwidth(op("="), S) / 2, y, S, rgb, a)
 
 
@@ -48,19 +50,40 @@ def draw_COMPLEX(ctx, t):
     c = ctx.c
     clear = smooth(clamp((t - C("check") + 0.1) / 0.5))
     A = 1.0 - clear
-    # "complex numbers": the i arrives before Euler does
-    ia = vis(t, C("complex") - 0.1, wt("x2", "e") - 0.1, 0.3, 0.4)
+    # "complex numbers": the i arrives before Euler does, then flies into the exponent of e^{ix} on the word "i"
+    y1 = 260.0
+    t_e, t_i, t_x, t_eq = wt("x2", "e"), wt("x2", "i"), wt("x2", "x"), wt("x2", "equals")
+    lhs_w = mwidth(Row(ex(ix()), op("=")), S)
+    exp_x = EQX + mwidth(op("="), S) / 2 - lhs_w + mwidth(v("e"), S) + 0.02 * S   # left edge of the exponent i
+    exp_y, exp_s = y1 - 0.42 * S, 0.64 * S
+    ia = smooth(clamp((t - C("complex") + 0.1) / 0.3)) * (1.0 - smooth(clamp((t - t_i - 0.05) / 0.1)))
     if ia > 0:
         sc, al_ = kit.pop(t, C("complex") - 0.1)
-        mdraw(ctx, T("𝑖", "lmm", VIOLET), 960, 600, 260 * sc, VIOLET, ia * al_, "c")
-        ctx.g.drawCircle(960, 520, 120, paint(VIOLET, 0.5 * ia))
-        mdraw(ctx, Row(Sup(iv(), r("2")), op("="), T("−", "lmm"), r("1")), 960, 780, 64, CREAM, ia * smooth(clamp((t - C("complex") - 0.4) / 0.4)), "c")
+        fl = in_out_cubic(clamp((t - (t_i - 0.85)) / 0.85))
+        big = 260 * sc
+        size = lerp(big, exp_s, fl)
+        wbig = mwidth(T("𝑖", "lmm"), big)
+        x = lerp(960 - wbig / 2, exp_x, fl)
+        y = lerp(600, exp_y, fl)
+        mdraw(ctx, T("𝑖", "lmm", VIOLET), x, y, size, VIOLET, ia * al_)
+        ctx.g.drawCircle(x + mwidth(T("𝑖", "lmm"), size) / 2, y - 0.3 * size, 0.45 * size, paint(VIOLET, 0.5 * ia))
+        ia2 = 1.0 - smooth(clamp((t - t_e + 0.6) / 0.4))
+        mdraw(ctx, Row(Sup(iv(), r("2")), op("="), T("−", "lmm"), r("1")), 960, 780, 64, CREAM,
+              ia2 * smooth(clamp((t - C("complex") - 0.4) / 0.4)), "c")
+    eu = vis(t, C("euler") - 0.05, C("theorem") - 0.1, 0.3, 0.4) * (1.0 - smooth(clamp((t - C("check") + 0.1) / 0.5)))
+    if eu > 0:
+        text(ctx, "Euler's formula", EQX, 140, 46, SKY, eu, "c", "disp_sb")
     y1, y2, y3, y4 = 260.0, 420.0, 600.0, 770.0
-    # Euler
-    e1 = smooth(clamp((t - wt("x2", "e") + 0.15) / 0.4)) * A
+    # Euler, written word by word: e, then the i lands in the exponent, x, =, cos x, + i sin x
+    e1 = smooth(clamp((t - t_e + 0.15) / 0.4)) * A
     e1r = smooth(clamp((t - wt("x2", "cosine") + 0.1) / 0.4)) * A
     e1i = smooth(clamp((t - wt("x2", "plus") + 0.1) / 0.4)) * A
-    side_by_side(ctx, ex(ix()), Row(Row(r("cos"), Sp(0.17), v("x"), rgb=SKY, a=e1r / max(e1, 1e-3) if e1 > 0 else 0),
+    a_i = lambda tt: 1.0 if tt >= t_i - 0.02 else 0.0
+    a_x = lambda tt: smooth(clamp((tt - t_x + 0.1) / 0.25))
+    a_q = lambda tt: smooth(clamp((tt - t_eq + 0.1) / 0.25))
+    euler_lhs = Sup(v("e"), Row(Row(iv(), a=a_i), Row(v("x"), a=a_x)))
+    mdraw(ctx, Row(euler_lhs, Row(op("="), a=a_q)), EQX + mwidth(op("="), S) / 2, y1, S, CREAM, e1, "r")
+    side_by_side(ctx, None, Row(Row(r("cos"), Sp(0.17), v("x"), rgb=SKY, a=e1r / max(e1, 1e-3) if e1 > 0 else 0),
                                     Row(op("+"), iv(), Sp(0.1), r("sin"), Sp(0.17), v("x"), rgb=PINK, a=e1i / max(e1, 1e-3) if e1 > 0 else 0)),
                  y1, e1)
     # ours, then x -> ix

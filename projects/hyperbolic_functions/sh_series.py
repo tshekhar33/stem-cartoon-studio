@@ -87,8 +87,13 @@ def draw_SERIES(ctx, t):
     sp = in_out_cubic(clamp((t - C("split")) / 1.3))
     lab = smooth(clamp((t - C("split") - 0.6) / 0.6))
     row1 = 1.0 - sp
-    if t > wt("s3", "e") - 0.2:
-        mdraw(ctx, PRE1, L1["prefix"], Y1, S, YELLOW, smooth(clamp((t - wt("s3", "e") + 0.2) / 0.4)) * max(row1, 0.0))
+    # ask first: "e^x = ?" waits on the row before the terms arrive
+    pa = smooth(clamp((t - C("taylor") - 0.4) / 0.5))
+    if pa > 0:
+        mdraw(ctx, PRE1, L1["prefix"], Y1, S, YELLOW, pa * max(row1, 0.0))
+        qa = pa * (1 - smooth(clamp((t - appear_t(0) + 0.3) / 0.3)))
+        if qa > 0:
+            text(ctx, "?", L1[0] + 30, Y1, 1.1 * S, YELLOW, qa * (0.75 + 0.25 * math.sin(4 * t)), "c", "disp_sb", glow=0.3)
     for i, x in enumerate(L1["plus"]):
         n = [0, 1, 2, 3, 4, 5][i + 1]
         a = smooth(clamp((t - appear_t(n) + 0.25) / 0.3)) * row1

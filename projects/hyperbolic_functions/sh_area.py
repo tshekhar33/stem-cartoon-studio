@@ -115,7 +115,7 @@ def draw_CIRC(ctx, t):
             c.drawPath(tri, paint(SKY, rw * (0.6 + 0.4 * math.sin(6 * t + k))))
         text(ctx, "back to regular trig", 850, 175, 52, SKY, rw, "l", "disp_sb")
     morph = in_out_cubic(clamp((t - C("carries")) / 1.6))
-    if morph < 1:
+    if True:   # the circle, and after "carries" its morph into the hyperbola (which then stays for the dissolve)
         ca = smoother(clamp((t - C("regtrig")) / 0.9))
         if morph > 0:
             right, left = SG.conic_pts(GC, 1 - 2 * morph, ymax=2.0)

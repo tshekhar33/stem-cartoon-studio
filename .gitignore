@@ -15,6 +15,7 @@ renders/*/x3_cube_upload_master_*.mp4
 renders/*/log42_upload_master_*.mp4
 renders/*/newton_upload_master_*.mp4
 renders/*/calculus_upload_master_*.mp4
+renders/*/hyperbolic_upload_master_*.mp4
 
 # solved-walk cache (deterministic; rebuilt on first import)
 projects/*/.walk_cache.json

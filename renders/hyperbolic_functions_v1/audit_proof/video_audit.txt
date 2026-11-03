@@ -1,0 +1,62 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '512.633333', 'nb_frames': '15379'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 1
+  lavfi.freezedetect.freeze_start: 429.6
+  lavfi.freezedetect.freeze_duration: 1.93333
+frames decoded 15379; motion density mean 0.399 median 0.346 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.086): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 53 of 140
+  worst       6.29s  pre 2.42  post 0.15
+  cosine     21.72s  pre 0.28  post 0.31
+  flipy      32.56s  pre 0.34  post 0.36
+  emx        34.49s  pre 0.36  post 0.29
+  flipx      36.78s  pre 0.43  post 0.38
+  nemx       39.02s  pre 0.34  post 0.31
+  cos        46.53s  pre 0.35  post 0.31
+  cosflip    47.81s  pre 0.32  post 0.36
+  same       51.57s  pre 0.34  post 0.38
+  mirror     66.21s  pre 0.30  post 0.32
+  negf       83.84s  pre 0.34  post 0.35
+  swap       95.76s  pre 0.32  post 0.33
+  nochange   98.55s  pre 0.29  post 0.29
+  cancel    107.10s  pre 0.23  post 0.23
+  sinhname  133.71s  pre 0.31  post 0.31
+  twographs  144.83s  pre 0.38  post 0.36
+  symm      154.51s  pre 0.65  post 0.36
+  negcurve  164.75s  pre 0.42  post 0.38
+  skip      185.45s  pre 0.27  post 0.30
+  series    188.08s  pre 0.33  post 0.31
+  coshser   206.34s  pre 0.29  post 0.29
+  sinhser   209.63s  pre 0.35  post 0.35
+  diffr     211.72s  pre 0.34  post 0.32
+  prev      220.00s  pre 0.30  post 0.27
+  dcosh     223.44s  pre 0.53  post 0.38
+  nohyp     236.86s  pre 0.41  post 0.37
+  geo       241.42s  pre 0.35  post 0.35
+  circle    242.82s  pre 0.34  post 0.38
+  hyper     246.68s  pre 0.35  post 0.34
+  onesign   251.43s  pre 0.34  post 0.37
+  eprod     290.73s  pre 0.36  post 0.39
+  shrinks   312.54s  pre 0.35  post 0.38
+  regtrig   338.95s  pre 0.34  post 0.33
+  unitc     341.57s  pre 0.34  post 0.33
+  horiz     345.29s  pre 0.32  post 0.34
+  vert      348.03s  pre 0.37  post 0.36
+  track     350.76s  pre 0.37  post 0.34
+  th2       369.16s  pre 0.25  post 0.26
+  exth      375.30s  pre 0.39  post 0.38
+  samething  395.64s  pre 0.37  post 0.32
+  totala    406.45s  pre 0.37  post 0.35
+  a2        409.08s  pre 0.30  post 0.33
+  hcosh     416.50s  pre 0.31  post 0.34
+  euler     428.35s  pre 0.27  post 0.28
+  nextto    434.99s  pre 0.32  post 0.33
+  theorem   442.45s  pre 0.32  post 0.31
+  defn      444.22s  pre 0.33  post 0.35
+  repl      448.87s  pre 0.38  post 0.33
+  reim      455.33s  pre 0.33  post 0.38
+  cosrel    457.64s  pre 0.36  post 0.35
+  ixform    470.13s  pre 0.33  post 0.37
+  yiy       482.81s  pre 0.29  post 0.33
+  enjoy     495.95s  pre 0.96  post 0.34

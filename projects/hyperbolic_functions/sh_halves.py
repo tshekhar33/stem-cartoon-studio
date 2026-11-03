@@ -48,9 +48,9 @@ def draw_HALVES(ctx, t):
     c = ctx.c
     hk.boardwalk(c, GH.oy)
     sy = math.sin(SC.flip_phase(t, C("twographs") + 0.2, 0.8)) ** 2
-    hk.mirror(ctx, GH.ox, 300, GH.oy, 1.0, glint=max(sy, there_and_back(clamp((t - C("symm")) / 0.9))))
     m = morph_f_to_exp(t)
-    graph_a = 1.0 - 0.6 * vis(t, C("evenex") - 0.1, C("twographs") - 0.3, 0.3, 0.4)
+    graph_a = 1.0 - 0.72 * vis(t, C("evenex") - 0.1, C("twographs") - 0.3, 0.3, 0.4)
+    hk.mirror(ctx, GH.ox, 300, GH.oy, graph_a, glint=max(sy, there_and_back(clamp((t - C("symm")) / 0.9))))
     # the curve: f morphs into e^x
     epts = GH.pts(lambda x: lerp(SC.f(x), math.exp(x), m), XL, XR, 280, ymax=5.8)
     hk.draw_pts(ctx, epts, tuple(lerp(p, q, m) for p, q in zip(CREAM, YELLOW)), graph_a, 5, 0.35)
@@ -98,17 +98,23 @@ def draw_HALVES(ctx, t):
         c.drawCircle(*q, 12, paint(YELLOW, oa)); ctx.g.drawCircle(*q, 30, paint(YELLOW, 0.8 * oa))
         mdraw(ctx, Row(r("("), r("0"), r(","), Sp(0.2), r("1"), r(")")), q[0] + 26, q[1] - 22, 52, YELLOW, oa)
     # ---- formulas: the machine applied to e^x, then the names
-    S = 62
+    # the two parts of e^x, large and centred over the dimmed graph; the names arrive in front of them
+    S = 88
     ka = smooth(clamp((t - C("evenex") + 0.1) / 0.4)) * (1 - smooth(clamp((t - C("halves") + 0.2) / 0.4)))
     if ka > 0:
         nm = smooth(clamp((t - C("names") + 0.1) / 0.4))
-        x0 = 120
-        text(ctx, "even part", x0, 120, 40, TEAL, ka * (1 - nm), "l", "disp_sb")
-        mdraw(ctx, Row(Row(r("cosh"), Sp(0.17), v("x"), op("="), a=nm), COSH_F), x0, 250, S, TEAL, ka)
-        ob = smooth(clamp((t - C("oddex") + 0.1) / 0.4)) * ka
         nm2 = smooth(clamp((t - C("sinhname") + 0.1) / 0.4))
-        text(ctx, "odd part", 1800, 120, 40, CORAL, ob * (1 - nm2), "r", "disp_sb")
-        mdraw(ctx, Row(Row(r("sinh"), Sp(0.17), v("x"), op("="), a=nm2), SINH_F), 1800, 250, S, CORAL, ob, "r")
+        pre_c = Row(r("cosh"), Sp(0.17), v("x"), op("="))
+        pre_s = Row(r("sinh"), Sp(0.17), v("x"), op("="))
+        xr = 960 + mwidth(COSH_F, S) / 2 + 60          # the fractions stay put; the names grow to their left
+        xf = xr - mwidth(COSH_F, S)
+        mdraw(ctx, COSH_F, xf, 250, S, TEAL, ka)
+        mdraw(ctx, pre_c, xf, 250, S, TEAL, ka * nm, "r")
+        text(ctx, "even part", xf - 40, 240, 46, TEAL, ka * (1 - nm), "r", "disp_sb")
+        ob = smooth(clamp((t - C("oddex") + 0.1) / 0.4)) * ka
+        mdraw(ctx, SINH_F, xf, 470, S, CORAL, ob)
+        mdraw(ctx, pre_s, xf, 470, S, CORAL, ob * nm2, "r")
+        text(ctx, "odd part", xf - 40, 460, 46, CORAL, ob * (1 - nm2), "r", "disp_sb")
     ha = smooth(clamp((t - C("halves")) / 0.5))
     if ha > 0:
         row = Row(ex("x", YELLOW), op("="), Row(r("cosh"), Sp(0.17), v("x"), rgb=TEAL), op("+"),
