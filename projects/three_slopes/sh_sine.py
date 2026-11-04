@@ -236,7 +236,7 @@ def draw_SINE(ctx, t):
     a_now = theta(t)
     q = wheel_pt(a_now)
     with kit.cam(ctx, fx, fy, 960, 540, z):
-        fair.world(ctx, DECK, t)
+        fair.world(ctx, DECK, t, lights=1.0 - 0.6 * smooth(clamp((t - C("wassin") + 0.1) / 0.6)))
         # ---- the wheel (revealed at "follow") and the wave
         wa = smooth(clamp((t - C("follow") + 0.2) / 0.8))
         fair.wheel(ctx, HUB[0], HUB[1], R, a_now - math.pi / 2, wa, t)

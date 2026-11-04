@@ -1,0 +1,398 @@
+1
+00:00:00,020 --> 00:00:02,270
+Differentiation measures change.
+
+2
+00:00:02,570 --> 00:00:07,500
+So why does e to the x come back
+unchanged, while sine becomes cosine?
+
+3
+00:00:07,580 --> 00:00:10,930
+Put them and log; read
+them at the same height.
+
+4
+00:00:10,980 --> 00:00:12,720
+Their slopes will still be different.
+
+5
+00:00:12,770 --> 00:00:13,700
+Let's see why.
+
+6
+00:00:13,790 --> 00:00:15,990
+Start with sine at its highest point.
+
+7
+00:00:16,040 --> 00:00:18,830
+Its height is one, but its slope is zero.
+
+8
+00:00:18,880 --> 00:00:22,560
+To see where that zero comes from,
+follow the point drawing the wave.
+
+9
+00:00:22,780 --> 00:00:25,070
+It travels around a circle of radius one,
+
+10
+00:00:25,120 --> 00:00:28,250
+with its angle increasing
+by one radian each second.
+
+11
+00:00:28,350 --> 00:00:30,220
+Its height is sine of the angle.
+
+12
+00:00:30,270 --> 00:00:32,430
+Its horizontal coordinate is cosine.
+
+13
+00:00:32,480 --> 00:00:37,060
+Because the radius is one, it also
+travels one unit of distance each second.
+
+14
+00:00:37,150 --> 00:00:39,220
+Its velocity points along the tangent,
+
+15
+00:00:39,270 --> 00:00:42,910
+a quarter turn ahead of the
+radius, and its speed is one.
+
+16
+00:00:43,010 --> 00:00:48,120
+So take the radius arrow, rotated ninety
+degrees, and move that copy to the point.
+
+17
+00:00:48,180 --> 00:00:49,520
+You have its velocity.
+
+18
+00:00:49,590 --> 00:00:51,910
+Now look only at the vertical component.
+
+19
+00:00:51,960 --> 00:00:53,050
+After that rotation,
+
+20
+00:00:53,100 --> 00:00:57,190
+the velocity's vertical component equals
+the position's horizontal component.
+
+21
+00:00:57,250 --> 00:00:59,100
+The vertical position was sine.
+
+22
+00:00:59,150 --> 00:01:01,520
+Its rate of change is therefore cosine.
+
+23
+00:01:01,570 --> 00:01:04,490
+The derivative has appeared
+inside the geometry.
+
+24
+00:01:04,540 --> 00:01:09,400
+At the top, the point moves sideways:
+height one, vertical velocity zero.
+
+25
+00:01:09,460 --> 00:01:11,670
+At the right-hand edge,
+it moves straight up:
+
+26
+00:01:11,720 --> 00:01:14,200
+height zero, vertical velocity one.
+
+27
+00:01:14,260 --> 00:01:16,390
+On the left, it moves straight down.
+
+28
+00:01:16,440 --> 00:01:20,660
+Trace those signed velocities as the
+angle changes, and they draw cosine.
+
+29
+00:01:20,730 --> 00:01:23,550
+The horizontal component gives
+another result for free.
+
+30
+00:01:23,610 --> 00:01:27,780
+The rotated arrow's horizontal component
+is the negative of the original height.
+
+31
+00:01:27,830 --> 00:01:30,720
+So the derivative of
+cosine is negative sine.
+
+32
+00:01:30,770 --> 00:01:33,720
+That minus sign records
+the direction of motion.
+
+33
+00:01:33,809 --> 00:01:36,600
+Now change the motion
+from rotation to growth.
+
+34
+00:01:36,660 --> 00:01:38,020
+On an exponential curve,
+
+35
+00:01:38,070 --> 00:01:42,229
+a fixed input step multiplies every
+starting height by the same factor.
+
+36
+00:01:42,279 --> 00:01:46,489
+Start twice as high, and the gain over
+that same step is twice as large.
+
+37
+00:01:46,539 --> 00:01:49,229
+Divide each gain by the shared input step.
+
+38
+00:01:49,279 --> 00:01:52,399
+The rate estimates still have
+that two-to-one relationship.
+
+39
+00:01:52,449 --> 00:01:55,719
+Shrink the step, and the local
+rates keep the same proportion.
+
+40
+00:01:55,799 --> 00:01:59,959
+For an exponential, the derivative must
+be a constant times the current height.
+
+41
+00:02:00,009 --> 00:02:01,949
+The constant depends on the base.
+
+42
+00:02:01,999 --> 00:02:06,229
+The special choice e makes the slope
+equal to one where the height is one.
+
+43
+00:02:06,279 --> 00:02:09,049
+That fixes the multiplier
+at one everywhere.
+
+44
+00:02:09,099 --> 00:02:13,659
+At input one, the height is about two point
+seven one eight, and so is the slope.
+
+45
+00:02:13,719 --> 00:02:16,699
+The derivative of e to
+the x is e to the x.
+
+46
+00:02:16,749 --> 00:02:19,719
+Plot those slope values
+against the original input,
+
+47
+00:02:19,769 --> 00:02:21,839
+and they land on the original curve.
+
+48
+00:02:22,045 --> 00:02:24,265
+The self-copying rule
+says that the function's
+
+49
+00:02:24,315 --> 00:02:27,515
+rate grows in exactly the
+same way as its height.
+
+50
+00:02:27,675 --> 00:02:30,535
+Both readouts keep matching
+as the point climbs.
+
+51
+00:02:30,725 --> 00:02:34,035
+Keep that exponential journey,
+but reverse the question.
+
+52
+00:02:34,185 --> 00:02:37,465
+Instead of asking which position
+a clock reading produces,
+
+53
+00:02:37,596 --> 00:02:40,865
+ask which clock reading
+belongs to a chosen position.
+
+54
+00:02:41,095 --> 00:02:43,965
+That backward reading is
+the natural logarithm.
+
+55
+00:02:44,106 --> 00:02:45,915
+Its input is now position.
+
+56
+00:02:45,965 --> 00:02:47,585
+Its output is time.
+
+57
+00:02:47,656 --> 00:02:51,566
+Near position two, the point
+moves at two units per second.
+
+58
+00:02:51,775 --> 00:02:53,415
+Read that relationship backward:
+
+59
+00:02:53,465 --> 00:02:55,135
+half a second per unit.
+
+60
+00:02:55,399 --> 00:03:00,049
+Near position four, four units per second
+becomes a quarter second per unit.
+
+61
+00:03:00,230 --> 00:03:01,610
+The faster the point travels,
+
+62
+00:03:01,660 --> 00:03:04,900
+the less the clock changes for
+a small change in position.
+
+63
+00:03:05,079 --> 00:03:08,530
+To make this exact, take one
+small piece of the journey.
+
+64
+00:03:08,630 --> 00:03:12,089
+Forward: compare change in
+position with change in time.
+
+65
+00:03:12,239 --> 00:03:15,649
+Backward: compare change in
+time with change in position.
+
+66
+00:03:15,883 --> 00:03:17,913
+These fractions are reciprocals.
+
+67
+00:03:18,014 --> 00:03:22,624
+Shrink the same piece in both readings, and
+their limiting rates remain reciprocals.
+
+68
+00:03:22,773 --> 00:03:26,463
+At position x, the exponential's
+forward rate is x.
+
+69
+00:03:26,513 --> 00:03:29,733
+So the logarithm's backward
+rate is one over x.
+
+70
+00:03:29,883 --> 00:03:32,714
+That gives the derivative
+of natural log x.
+
+71
+00:03:32,863 --> 00:03:35,863
+Larger inputs mean a
+smaller positive slope.
+
+72
+00:03:35,964 --> 00:03:38,773
+The logarithm keeps rising, but flattens.
+
+73
+00:03:38,917 --> 00:03:43,327
+This applies to positive inputs: those are
+the positions the exponential reaches.
+
+74
+00:03:43,477 --> 00:03:47,677
+The reciprocal is the forward velocity
+turned into time per distance.
+
+75
+00:03:47,747 --> 00:03:51,227
+It comes from exchanging what we
+know and what we're asking for.
+
+76
+00:03:51,407 --> 00:03:53,807
+Now put the three points
+at the same height.
+
+77
+00:03:53,867 --> 00:03:54,537
+One.
+
+78
+00:03:54,587 --> 00:03:56,047
+Can you find their slopes?
+
+79
+00:03:56,143 --> 00:03:59,283
+Sine is at its peak, so its slope is zero.
+
+80
+00:03:59,423 --> 00:04:02,833
+The natural exponential has
+height one and slope one.
+
+81
+00:04:03,103 --> 00:04:08,423
+The logarithm's height one occurs at
+input e, so its slope is one over e.
+
+82
+00:04:08,553 --> 00:04:11,243
+The same height gives
+three different rates.
+
+83
+00:04:11,373 --> 00:04:13,523
+Sine's answer comes from rotation.
+
+84
+00:04:13,623 --> 00:04:16,283
+The exponential's comes
+from proportional growth.
+
+85
+00:04:16,393 --> 00:04:19,453
+The logarithm's comes from
+reading that growth backward.
+
+86
+00:04:19,543 --> 00:04:22,553
+The formulas tell us how
+the output is moving.

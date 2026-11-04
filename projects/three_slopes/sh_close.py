@@ -88,7 +88,7 @@ def draw_CLOSE(ctx, t):
             c.drawCircle(x, ONE_Y - 16, 8, paint(fair.BULB, 0.9 * pa)); ctx.g.drawCircle(x, ONE_Y - 16, 26, paint(fair.BULB, 0.6 * pa))
         if t > C("onee"):
             sc, al = kit.pop(t, C("onee"))
-            text(ctx, "height 1", 1830, ONE_Y - 18, 40 * sc, YELLOW, al * pa, "r", "disp_sb")
+            text(ctx, "height 1", 1830, ONE_Y + 44, 40 * sc, YELLOW, al * pa, "r", "disp_sb")
         # planks: laid by Pip at the three points, with their values
         for (px_, tw, tv, lab), tl, p in zip(POINTS, LAYS, HK.PANELS):
             if t > tl - 0.4:
