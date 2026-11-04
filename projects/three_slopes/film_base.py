@@ -1,4 +1,4 @@
-"""Shared timing helpers for "What Is Calculus, Really?" (narration: ElevenLabs, measured word times)."""
+"""Shared timing helpers for the three-slopes film (narration: ElevenLabs, measured word times)."""
 import math
 import sys
 from pathlib import Path
