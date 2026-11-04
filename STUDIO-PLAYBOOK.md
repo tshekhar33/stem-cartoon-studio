@@ -96,7 +96,21 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
 ## 9. Lessons ledger (newest first; add one block per film)
 
 **Three slopes (4 Nov 2026).** The owner asked for Pip to hold attention the way Median's figure does (38 % screen
-time, stagehand and typesetter roles, close-ups, callbacks). Built Pip-driven beats from the start of the design.
+time, stagehand and typesetter roles, close-ups, callbacks).
+- Design Pip's jobs at the same time as the maths, in the shot list: one prop that *is* the maths (the slope
+  plank), riding the moving point, throwing the decisive piece into each formula on its word, flipping cards and the
+  board. Result on the proof: Pip on screen 99 %, moving in 85 % of it, close-ups about 44 s.
+- Riding and jumping: use one actor per phase (part A rides, part B works on the deck) instead of stacking
+  offsets on one walk table; `fair.base_root()` gives the walk-table position for terrain-following offsets (the ln
+  hill, the tightrope).
+- At zoom 1.0 a wide world makes Pip and the maths small; frame each act at 1.15–1.3 and widen only when the
+  content needs it (the ln hill). Check both frame edges for the wheel, labels and Pip.
+- The character hides what sits under him (the cart over the gain triangles): draw such maths after the actor and
+  put value tags beside it.
+- Sweep stills every ~4 s across the whole film after the per-act reviews; it caught overlaps the act reviews
+  missed.
+- Transcript: JSGF alternatives plus an allphone decode settled 45 of 47 unclear windows; record the rest and ask
+  for the script text.
 
 **Hyperbolic functions (3 Nov 2026).**
 - The proof's contact sheet revealed weak beats the stills review missed (empty first seconds of a shot, small
