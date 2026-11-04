@@ -4,7 +4,7 @@ A long video built on 4 Nov 2026 on the owner's ElevenLabs narration (`audio/nar
 of voice, 4:34 with the end screen). Sine, eˣ and ln x read at the same height have slopes 0, 1 and 1/e; the film
 shows why with three kinds of motion: rotation, proportional growth, and growth read backward.
 
-**Status:** see `FINAL-QA-REPORT.md`. **Nothing is published.** It is waiting for the owner's review.
+**Status:** film v1 is rendered and audited (master: 0 black, 0 freezes, 0 low-motion runs; −14.4 LUFS). See `FINAL-QA-REPORT.md`. **Nothing is published.** It is waiting for the owner's review.
 
 ## This film's improvement: Pip takes part
 

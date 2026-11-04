@@ -1,0 +1,53 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '274.166667', 'nb_frames': '8225'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 8225; motion density mean 0.558 median 0.380 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.095): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 46 of 107
+  slopes     11.14s  pre 0.64  post 0.40
+  sinpeak    14.27s  pre 1.05  post 0.32
+  s0         18.11s  pre 0.42  post 0.36
+  radarrow   43.72s  pre 0.32  post 0.30
+  movecopy   46.39s  pre 0.46  post 0.42
+  haveval    48.65s  pre 0.43  post 0.38
+  vcomp      50.62s  pre 0.35  post 0.32
+  hcomp      55.78s  pre 0.52  post 0.41
+  iscos      60.68s  pre 0.43  post 0.39
+  appeared   62.44s  pre 0.34  post 0.38
+  top        64.75s  pre 0.46  post 0.42
+  v0         68.64s  pre 0.40  post 0.42
+  v1         73.47s  pre 0.41  post 0.36
+  minus      90.96s  pre 0.47  post 0.31
+  growth     95.78s  pre 0.36  post 0.40
+  mult       99.21s  pre 0.48  post 0.39
+  twice     102.60s  pre 0.33  post 0.34
+  twoone    110.94s  pre 0.35  post 0.34
+  const     118.02s  pre 0.37  post 0.42
+  one1      125.65s  pre 0.55  post 0.39
+  e27       130.87s  pre 0.38  post 0.39
+  plot      136.75s  pre 0.44  post 0.38
+  land      139.99s  pre 0.46  post 0.42
+  readouts  148.03s  pre 0.31  post 0.34
+  whichclock  158.30s  pre 0.50  post 0.40
+  inpos     164.28s  pre 0.30  post 0.31
+  outtime   166.16s  pre 0.26  post 0.29
+  pos2      167.88s  pre 0.47  post 0.33
+  two       169.97s  pre 0.31  post 0.31
+  backward  172.68s  pre 0.35  post 0.38
+  half      173.47s  pre 0.34  post 0.38
+  quartersec  178.44s  pre 0.37  post 0.42
+  recips    196.79s  pre 0.38  post 0.41
+  recips2   201.60s  pre 0.32  post 0.31
+  posx      202.88s  pre 0.41  post 0.36
+  ratex     205.79s  pre 0.35  post 0.31
+  onex      208.37s  pre 0.37  post 0.42
+  dln       210.41s  pre 0.32  post 0.36
+  larger    212.86s  pre 0.36  post 0.38
+  flattens  217.79s  pre 0.39  post 0.36
+  timeper   226.25s  pre 0.37  post 0.40
+  exchange  228.34s  pre 0.39  post 0.39
+  three     231.91s  pre 0.43  post 0.37
+  inpute    245.20s  pre 0.30  post 0.30
+  onee2     247.13s  pre 0.33  post 0.32
+  rotation  252.56s  pre 0.39  post 0.37
