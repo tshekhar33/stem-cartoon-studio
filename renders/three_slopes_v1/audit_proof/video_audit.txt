@@ -1,0 +1,36 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '274.166667', 'nb_frames': '8225'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 8225; motion density mean 0.318 median 0.138 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.034): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 29 of 107
+  slopes     11.14s  pre 0.40  post 0.15
+  sinpeak    14.27s  pre 0.83  post 0.12
+  s0         18.11s  pre 0.17  post 0.10
+  radarrow   43.72s  pre 0.07  post 0.04
+  haveval    48.65s  pre 0.19  post 0.15
+  vcomp      50.62s  pre 0.11  post 0.07
+  iscos      60.68s  pre 0.18  post 0.15
+  appeared   62.44s  pre 0.11  post 0.12
+  v1         73.47s  pre 0.20  post 0.09
+  minus      90.96s  pre 0.23  post 0.07
+  mult       99.21s  pre 0.22  post 0.13
+  twice     102.60s  pre 0.09  post 0.09
+  twicegain  105.31s  pre 0.13  post 0.15
+  twoone    110.94s  pre 0.09  post 0.09
+  one1      125.65s  pre 0.31  post 0.13
+  e27       130.87s  pre 0.14  post 0.15
+  plot      136.75s  pre 0.20  post 0.13
+  pos2      167.88s  pre 0.23  post 0.06
+  two       169.97s  pre 0.05  post 0.05
+  faster    180.31s  pre 0.09  post 0.10
+  recips    196.79s  pre 0.17  post 0.12
+  recips2   201.60s  pre 0.06  post 0.06
+  posx      202.88s  pre 0.16  post 0.10
+  ratex     205.79s  pre 0.08  post 0.07
+  larger    212.86s  pre 0.11  post 0.11
+  flattens  217.79s  pre 0.13  post 0.13
+  three     231.91s  pre 0.23  post 0.12
+  inpute    245.20s  pre 0.06  post 0.06
+  rotation  252.56s  pre 0.19  post 0.14
