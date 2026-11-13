@@ -1,0 +1,10 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 as the polygons double, reveal at 96 sides (1.6 s). Then hexagon, outside hexagon, number line, 12-24-48-96, zoom, the fractions, your turn, 3-2-1, 3.14, rings, follow.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.7], [1.6, "reveal", 1.0], [3.41, "tick", 0.6], [7.49, "swish", 0.6], [14.47, "tock", 0.7],
+  [20.43, "tick", 0.7], [21.27, "tick", 0.7], [22.4, "tick", 0.7], [23.25, "chime", 0.8], [24.31, "swish", 0.5],
+  [28.16, "reveal", 1.0], [37.68, "tock", 0.8], [43.76, "tick", 0.9], [44.76, "tick", 0.9], [45.76, "tick", 0.9],
+  [46.68, "chime", 1.0], [54.68, "swish", 0.6], [59.28, "tock", 0.8]
+ ]
+}

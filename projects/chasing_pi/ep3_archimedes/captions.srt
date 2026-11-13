@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,407
+One man trapped π with no calculator.
+
+2
+00:00:02,407 --> 00:00:06,420
+Last time, a hexagon inside the circle proved π is more than 3.
+
+3
+00:00:06,520 --> 00:00:14,474
+Archimedes added a second hexagon, outside the circle. The inside one is shorter than the circle. The outside one is longer.
+
+4
+00:00:14,524 --> 00:00:19,306
+So π is stuck between them: between 3… and about 3.46.
+
+5
+00:00:19,356 --> 00:00:24,309
+Then he doubled the sides. 12. 24. 48. 96.
+
+6
+00:00:24,359 --> 00:00:28,156
+Every doubling, both shapes hug the circle tighter, and the gap shrinks.
+
+7
+00:00:28,206 --> 00:00:37,480
+With 96 sides, π was trapped between 3.1408, and 3.1429. All by hand, over 2,000 years ago.
+
+8
+00:00:37,730 --> 00:00:43,984
+Your turn! Both of his numbers start with the same 2 decimals. What are they? Comment below.
+
+9
+00:00:46,734 --> 00:00:51,343
+3.14. That's the π we still use.
+
+10
+00:00:51,593 --> 00:01:00,962
+Now Archimedes could measure any circle's edge. But what about the space inside? Next episode, we peel a circle into a triangle. Follow for part 4.
