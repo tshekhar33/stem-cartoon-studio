@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,840
+This cone fills its can exactly 3 times.
+
+2
+00:00:02,840 --> 00:00:07,176
+Last time, a peeled circle gave us its area: πr².
+
+3
+00:00:07,276 --> 00:00:12,874
+Now take a can, and a cone with the same circle on the bottom, and the same height.
+
+4
+00:00:12,874 --> 00:00:19,789
+Fill the cone with water and pour it in. One… two… three. Exactly full.
+
+5
+00:00:19,839 --> 00:00:24,504
+So the cone is ⅓ of the can. Every time, whatever the size.
+
+6
+00:00:24,554 --> 00:00:32,695
+Why? Slice both into thin coins. The can's coins are all full size. The cone's coins shrink to a point.
+
+7
+00:00:32,695 --> 00:00:38,142
+And their areas shrink even faster. On average, they're exactly ⅓ of full size.
+
+8
+00:00:38,192 --> 00:00:43,023
+So the can is πr², times the height. The cone is ⅓ of that.
+
+9
+00:00:43,273 --> 00:00:51,805
+Your turn! A can holds 300 ml. How much does the matching cone hold? Comment below.
+
+10
+00:00:54,555 --> 00:00:57,201
+100 ml. Exactly ⅓.
+
+11
+00:00:57,451 --> 00:01:06,662
+Now put a ball in that can. Archimedes found something so beautiful, he wanted it on his grave. Follow for part 6.

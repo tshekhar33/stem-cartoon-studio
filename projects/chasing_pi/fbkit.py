@@ -57,8 +57,10 @@ def make_w(wt):
 def unit(v): return v / np.linalg.norm(v)          # (manim exports a module named unit; this shadows it)
 def tex(s, size=72, color=INK): return MathTex(s, font_size=size, color=color)
 def head(s, size=100, color=INK): return MathTex(r'\text{' + s + '}', font_size=size, color=color)
+HEAD_TOP = 6.05                            # headline top cap: stays clear of the top 10% (y > 6.4) even while swap() lifts it .3
 def fit(m, wd=7.0, y=HY):
     if m.width > wd: m.scale_to_fit_width(wd)
+    if m.height > 2 * (HEAD_TOP - y): m.scale_to_fit_height(2 * (HEAD_TOP - y))
     return m.move_to([CX, y, 0])
 def two(a, b, ca=INK, cb=CORAL, sa=104, sb=116):
     l1 = a if isinstance(a, Mobject) else head(a, sa, ca); l2 = b if isinstance(b, Mobject) else head(b, sb, cb)
@@ -289,3 +291,38 @@ class FBScene(Scene):
         dt = t - self.renderer.time
         if dt > 1e-3: self.wait(dt)
         elif dt < -.06: self.drift.append((round(t, 3), round(-dt, 3)))
+
+
+# ---------------------------------------------------------------- solids, side-on with ellipses (Episodes 6-7; Ep 5 keeps its own copy)
+SQ = .24                                     # ellipse squash: vertical semi-axis / radius
+WATER = '#5CC6C4'
+
+
+def ell(cx, y, r, **kw): return Ellipse(width=2 * r, height=2 * r * SQ, **kw).move_to([cx, y, 0])
+
+
+def can_mob(cx, yb, r, h, color=INK, sw=8):
+    back = DashedVMobject(Arc(radius=1, start_angle=0, angle=PI, color=color, stroke_width=sw * .5).stretch(r, 0).stretch(r * SQ, 1)
+                          .move_to([cx, yb + r * SQ / 2, 0]), num_dashes=14)
+    front = Arc(radius=1, start_angle=PI, angle=PI, color=color, stroke_width=sw).stretch(r, 0).stretch(r * SQ, 1).move_to([cx, yb - r * SQ / 2, 0])
+    return VGroup(back, front, Line([cx - r, yb, 0], [cx - r, yb + h, 0], color=color, stroke_width=sw),
+                  Line([cx + r, yb, 0], [cx + r, yb + h, 0], color=color, stroke_width=sw), ell(cx, yb + h, r, color=color, stroke_width=sw))
+
+
+def cone_mob(cx, yb, r, h, color=CORAL, sw=8, fill=.25):
+    return VGroup(Polygon([cx - r, yb, 0], [cx + r, yb, 0], [cx, yb + h, 0], stroke_width=0).set_fill(color, fill),
+                  ell(cx, yb, r, color=color, stroke_width=sw).set_fill(color, fill * .6),
+                  Line([cx - r, yb, 0], [cx, yb + h, 0], color=color, stroke_width=sw), Line([cx + r, yb, 0], [cx, yb + h, 0], color=color, stroke_width=sw))
+
+
+def ball_mob(cx, cy, r, color=GOLD):
+    return VGroup(Circle(radius=r, color='#B9861A', stroke_width=7).set_fill(color, .55).move_to([cx, cy, 0]),
+                  Arc(radius=1, start_angle=PI, angle=PI, color='#B9861A', stroke_width=4).stretch(r, 0).stretch(r * SQ, 1).move_to([cx, cy - r * SQ / 2, 0]),
+                  Circle(radius=r * .18, stroke_width=0).set_fill('#FFF6D8', .8).move_to([cx - r * .38, cy + r * .42, 0]))
+
+
+def can_water(level, cx, yb, r, h):
+    if level < .005: return VGroup()
+    y = yb + level * h
+    return VGroup(ell(cx, yb, r, stroke_width=0).set_fill(WATER, .55), Rectangle(width=2 * r, height=y - yb, stroke_width=0).set_fill(WATER, .55).move_to([cx, (yb + y) / 2, 0]),
+                  ell(cx, y, r, color=TEAL, stroke_width=4).set_fill('#9ADCDA', .9))
