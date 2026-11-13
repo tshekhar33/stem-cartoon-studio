@@ -1,0 +1,13 @@
+[
+ {"id": "h1", "text": "Every circle on Earth hides the same number.", "pause": 0.25},
+ {"id": "l1", "text": "Honestly? I used to think pi was just a button on my calculator.", "pause": 0.35},
+ {"id": "b1", "text": "Watch. Roll a coin one full turn... then a plate... then a giant wheel.", "pause": 0.25},
+ {"id": "b2", "text": "Every time, the trip is three diameters... and a little bit more.", "pause": 0.2},
+ {"id": "b3", "text": "Three point one four. Every single circle.", "pause": 0.5},
+ {"id": "b4", "text": "Here's why it can't change. Every circle is just a zoomed-in copy of every other circle.", "pause": 0.25},
+ {"id": "b5", "text": "Double the width, and the distance around doubles too. So the ratio stays stuck at three point one four.", "pause": 0.4},
+ {"id": "b6", "text": "That number has a name. Pi. And its digits never end.", "pause": 0.6},
+ {"id": "q1", "text": "Your turn! A bike wheel is one metre across. One full turn... how far does the bike roll? Drop your answer in the comments.", "pause": 3.0},
+ {"id": "q2", "text": "About three point one four metres. Did you get it?", "pause": 0.5},
+ {"id": "c1", "text": "So pi is a little more than three. But how do we know it isn't exactly three? Next episode, a hexagon settles it. Follow, so you don't miss part two.", "pause": 0.3}
+]

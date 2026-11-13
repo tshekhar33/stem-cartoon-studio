@@ -1,6 +1,7 @@
 """Narration with ElevenLabs text-to-speech, one request per line, with exact word times.
 
 usage: python3 tools/el_narration.py projects/<name> --voice <voice_id> [--model eleven_multilingual_v2] [--speed 1.06]
+       [--stability 0.45] [--style 0.25] [--dry-run]   (--dry-run: list new vs cached lines and the characters they cost)
 Reads  projects/<name>/lines.json       [{"id": "h1", "text": "...", "pause": 0.3}, ...]
 Writes projects/<name>/audio/narration.wav    mono 44.1 kHz, the lines with their pauses
        projects/<name>/audio/timeline.json    {"duration", "lines": [{id, text, start, end}], "voice", "model", "settings"}
@@ -18,7 +19,7 @@ import soundfile as sf
 API = 'https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128'
 SR = 44100
 # House settings: steady but not flat; a little style; clear consonants. Tuned for short, punchy explainer lines.
-SETTINGS = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True}
+SETTINGS = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True}   # defaults; see --stability/--style
 
 
 def tts(voice, model, text, prev_text, next_text, speed):
@@ -53,7 +54,11 @@ def words_from_alignment(al):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--voice', required=True)
     ap.add_argument('--model', default='eleven_multilingual_v2'); ap.add_argument('--speed', type=float, default=1.06)
+    ap.add_argument('--stability', type=float); ap.add_argument('--style', type=float)
+    ap.add_argument('--dry-run', action='store_true', help='print what would be generated (and its characters), call nothing')
     a = ap.parse_args()
+    if a.stability is not None: SETTINGS['stability'] = a.stability
+    if a.style is not None: SETTINGS['style'] = a.style
     P = Path(a.project); A = P / 'audio'; C = A / 'el_cache'; C.mkdir(parents=True, exist_ok=True)
     lines = json.loads((P / 'lines.json').read_text())
     chunks, timeline, words, t = [], [], {}, 0.
@@ -61,6 +66,8 @@ def main():
         prev_text = lines[i - 1]['text'] if i else ''; next_text = lines[i + 1]['text'] if i + 1 < len(lines) else ''
         key = hashlib.sha1(json.dumps([a.voice, a.model, a.speed, SETTINGS, ln['text'], prev_text, next_text]).encode()).hexdigest()[:16]
         f = C / f"{ln['id']}_{key}.json"
+        if a.dry_run:
+            print(('cached ' if f.exists() else 'NEW    ') + f"{ln['id']:4s} {len(ln['text']):4d} chars  {ln['text']}"); continue
         if not f.exists():
             f.write_text(json.dumps(tts(a.voice, a.model, ln['text'], prev_text, next_text, a.speed)))
             print('generated', ln['id'], file=sys.stderr)
@@ -75,6 +82,8 @@ def main():
         timeline.append({'id': ln['id'], 'text': ln['text'], 'start': round(t, 3), 'end': round(t + dur, 3)})
         words[ln['id']] = [[w, round(t + max(0., s - off), 3)] for w, s in ws]
         chunks += [x, np.zeros(int(ln.get('pause', .3) * SR), np.float32)]; t += dur + ln.get('pause', .3)
+    if a.dry_run:
+        print('characters billed if all NEW:', sum(len(l['text']) for l in lines)); return
     audio = np.concatenate(chunks); sf.write(A / 'narration.wav', audio, SR)
     meta = {'voice': a.voice, 'model': a.model, 'settings': {**SETTINGS, 'speed': a.speed}, 'sample_rate': SR,
             'duration': round(len(audio) / SR, 3), 'lines': timeline}

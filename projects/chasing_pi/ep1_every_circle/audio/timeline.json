@@ -1,0 +1,81 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 62.7,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Every circle on Earth hides the same number.",
+      "start": 0.0,
+      "end": 2.345
+    },
+    {
+      "id": "l1",
+      "text": "Honestly? I used to think pi was just a button on my calculator.",
+      "start": 2.595,
+      "end": 6.435
+    },
+    {
+      "id": "b1",
+      "text": "Watch. Roll a coin one full turn... then a plate... then a giant wheel.",
+      "start": 6.785,
+      "end": 11.531
+    },
+    {
+      "id": "b2",
+      "text": "Every time, the trip is three diameters... and a little bit more.",
+      "start": 11.781,
+      "end": 15.398
+    },
+    {
+      "id": "b3",
+      "text": "Three point one four. Every single circle.",
+      "start": 15.598,
+      "end": 18.783
+    },
+    {
+      "id": "b4",
+      "text": "Here's why it can't change. Every circle is just a zoomed-in copy of every other circle.",
+      "start": 19.283,
+      "end": 25.096
+    },
+    {
+      "id": "b5",
+      "text": "Double the width, and the distance around doubles too. So the ratio stays stuck at three point one four.",
+      "start": 25.346,
+      "end": 31.233
+    },
+    {
+      "id": "b6",
+      "text": "That number has a name. Pi. And its digits never end.",
+      "start": 31.633,
+      "end": 36.102
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! A bike wheel is one metre across. One full turn... how far does the bike roll? Drop your answer in the comments.",
+      "start": 36.702,
+      "end": 45.333
+    },
+    {
+      "id": "q2",
+      "text": "About three point one four metres. Did you get it?",
+      "start": 48.333,
+      "end": 51.44
+    },
+    {
+      "id": "c1",
+      "text": "So pi is a little more than three. But how do we know it isn't exactly three? Next episode, a hexagon settles it. Follow, so you don't miss part two.",
+      "start": 51.94,
+      "end": 62.4
+    }
+  ]
+}
