@@ -1,0 +1,13 @@
+[
+ {"id": "h1", "text": "This cone fills its can exactly three times.", "pause": 0.25},
+ {"id": "p1", "text": "Last time, a peeled circle gave us its area: pi r squared.", "pause": 0.35},
+ {"id": "b1", "text": "Now take a can, and a cone with the same circle on the bottom, and the same height.", "pause": 0.25},
+ {"id": "b2", "text": "Fill the cone with water and pour it in. One... two... three. Exactly full.", "pause": 0.3},
+ {"id": "b3", "text": "So the cone is one third of the can. Every time, whatever the size.", "pause": 0.3},
+ {"id": "b4", "text": "Why? Slice both into thin coins. The can's coins are all full size. The cone's coins shrink to a point.", "pause": 0.25},
+ {"id": "b5", "text": "And their areas shrink even faster. On average, they're exactly one third of full size.", "pause": 0.3},
+ {"id": "b6", "text": "So the can is pi r squared, times the height. The cone is a third of that.", "pause": 0.5},
+ {"id": "q1", "text": "Your turn! A can holds three hundred millilitres. How much does the matching cone hold? Comment below.", "pause": 3.0},
+ {"id": "q2", "text": "One hundred millilitres. Exactly a third.", "pause": 0.5},
+ {"id": "c1", "text": "Now put a ball in that can. Archimedes found something so beautiful, he wanted it on his grave. Follow for part six.", "pause": 0.3}
+]

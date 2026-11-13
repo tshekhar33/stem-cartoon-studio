@@ -1,0 +1,81 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 61.401,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "A hexagon proves pi can't be three.",
+      "start": 0.0,
+      "end": 2.311
+    },
+    {
+      "id": "p1",
+      "text": "Last time, every circle rolled out to three diameters... and a little bit more.",
+      "start": 2.561,
+      "end": 6.487
+    },
+    {
+      "id": "b1",
+      "text": "Today, the proof. Open a compass to the radius, and step it around the edge.",
+      "start": 6.837,
+      "end": 11.178
+    },
+    {
+      "id": "b2",
+      "text": "It fits exactly six times. Every circle. That's a perfect hexagon.",
+      "start": 11.428,
+      "end": 16.434
+    },
+    {
+      "id": "b3",
+      "text": "Why six? Each step makes a triangle whose three sides are all the radius. So every corner is sixty degrees, and six sixties make a full turn.",
+      "start": 16.734,
+      "end": 25.754
+    },
+    {
+      "id": "b4",
+      "text": "So the hexagon's path is six radii... which is exactly three diameters.",
+      "start": 26.054,
+      "end": 30.325
+    },
+    {
+      "id": "b5",
+      "text": "But the circle bulges outside every side, and a straight line is always the shortest path.",
+      "start": 30.625,
+      "end": 35.197
+    },
+    {
+      "id": "b6",
+      "text": "So the circle is longer. Pi is more than three.",
+      "start": 35.447,
+      "end": 38.087
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! A circle has a radius of five. What's the perimeter of the hexagon inside it? Comment your answer.",
+      "start": 38.587,
+      "end": 46.766
+    },
+    {
+      "id": "q2",
+      "text": "Thirty. Six radii of five.",
+      "start": 49.766,
+      "end": 52.309
+    },
+    {
+      "id": "c1",
+      "text": "So pi beats three. But by how much? Over two thousand years ago, one man trapped it, without a calculator. Follow for part three.",
+      "start": 52.809,
+      "end": 61.101
+    }
+  ]
+}

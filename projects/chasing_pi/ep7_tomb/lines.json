@@ -1,0 +1,52 @@
+[
+ {
+  "id": "h1",
+  "text": "This shape was carved on Archimedes' tomb.",
+  "pause": 0.25
+ },
+ {
+  "id": "p1",
+  "text": "Last time, a ball filled exactly two thirds of its can.",
+  "pause": 0.35
+ },
+ {
+  "id": "b1",
+  "text": "In two hundred and twelve B.C., Rome captured his city, Syracuse, and a Roman soldier killed Archimedes.",
+  "pause": 0.3
+ },
+ {
+  "id": "b2",
+  "text": "His tomb was marked just as he asked: a sphere inside a cylinder.",
+  "pause": 0.3
+ },
+ {
+  "id": "b3",
+  "text": "Then, for more than a hundred years, it was lost. Even the people of Syracuse forgot where it was.",
+  "pause": 0.4
+ },
+ {
+  "id": "b4",
+  "text": "In seventy-five B.C., the Roman writer Cicero went looking. In the brambles near a city gate, he spotted a small column... with a sphere and a cylinder on top.",
+  "pause": 0.4
+ },
+ {
+  "id": "b5",
+  "text": "Look at everything that one number gave us. The edge of every circle. Its area. The cone. The ball.",
+  "pause": 0.3
+ },
+ {
+  "id": "b6",
+  "text": "Pi. Three point one four... and digits that never end.",
+  "pause": 0.5
+ },
+ {
+  "id": "q1",
+  "text": "Your turn! Which part of this series surprised you most? Tell me in the comments.",
+  "pause": 0.6
+ },
+ {
+  "id": "c1",
+  "text": "Thanks for chasing pi with me. Follow for the next series, and share this with someone who hated maths at school.",
+  "pause": 0.3
+ }
+]

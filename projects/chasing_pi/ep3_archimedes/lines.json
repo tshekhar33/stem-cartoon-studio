@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "One man trapped pi with no calculator.", "pause": 0.25},
+ {"id": "p1", "text": "Last time, a hexagon inside the circle proved pi is more than three.", "pause": 0.35},
+ {"id": "b1", "text": "Archimedes added a second hexagon, outside the circle. The inside one is shorter than the circle. The outside one is longer.", "pause": 0.3},
+ {"id": "b2", "text": "So pi is stuck between them: between three... and about three point four six.", "pause": 0.3},
+ {"id": "b3", "text": "Then he doubled the sides. Twelve. Twenty-four. Forty-eight. Ninety-six.", "pause": 0.3},
+ {"id": "b4", "text": "Every doubling, both shapes hug the circle tighter, and the gap shrinks.", "pause": 0.3},
+ {"id": "b5", "text": "With ninety-six sides, pi was trapped between three point one four zero eight, and three point one four two nine. All by hand, over two thousand years ago.", "pause": 0.5},
+ {"id": "q1", "text": "Your turn! Both of his numbers start with the same two decimals. What are they? Comment below.", "pause": 3.0},
+ {"id": "q2", "text": "Three point one four. That's the pi we still use.", "pause": 0.5},
+ {"id": "c1", "text": "Now Archimedes could measure any circle's edge. But what about the space inside? Next episode, we peel a circle into a triangle. Follow for part four.", "pause": 0.3}
+]

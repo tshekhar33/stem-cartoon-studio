@@ -1,0 +1,13 @@
+[
+ {"id": "h1", "text": "A hexagon proves pi can't be three.", "pause": 0.25},
+ {"id": "p1", "text": "Last time, every circle rolled out to three diameters... and a little bit more.", "pause": 0.35},
+ {"id": "b1", "text": "Today, the proof. Open a compass to the radius, and step it around the edge.", "pause": 0.25},
+ {"id": "b2", "text": "It fits exactly six times. Every circle. That's a perfect hexagon.", "pause": 0.3},
+ {"id": "b3", "text": "Why six? Each step makes a triangle whose three sides are all the radius. So every corner is sixty degrees, and six sixties make a full turn.", "pause": 0.3},
+ {"id": "b4", "text": "So the hexagon's path is six radii... which is exactly three diameters.", "pause": 0.3},
+ {"id": "b5", "text": "But the circle bulges outside every side, and a straight line is always the shortest path.", "pause": 0.25},
+ {"id": "b6", "text": "So the circle is longer. Pi is more than three.", "pause": 0.5},
+ {"id": "q1", "text": "Your turn! A circle has a radius of five. What's the perimeter of the hexagon inside it? Comment your answer.", "pause": 3.0},
+ {"id": "q2", "text": "Thirty. Six radii of five.", "pause": 0.5},
+ {"id": "c1", "text": "So pi beats three. But by how much? Over two thousand years ago, one man trapped it, without a calculator. Follow for part three.", "pause": 0.3}
+]

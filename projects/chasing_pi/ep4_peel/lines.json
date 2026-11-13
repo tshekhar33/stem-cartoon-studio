@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "Peel a circle open, and it becomes a triangle.", "pause": 0.25},
+ {"id": "p1", "text": "Last time, Archimedes trapped the edge of a circle: pi times the width.", "pause": 0.35},
+ {"id": "b1", "text": "Now the inside. Think of a circle as rings, like an onion.", "pause": 0.25},
+ {"id": "b2", "text": "Cut it from the edge to the centre, and peel every ring out flat.", "pause": 0.3},
+ {"id": "b3", "text": "Each ring becomes a straight strip. The outer ring is the longest: the whole way around. The centre is just a point.", "pause": 0.3},
+ {"id": "b4", "text": "Stack them, and you get a triangle. Its base is the way around: two pi r. Its height is the radius.", "pause": 0.3},
+ {"id": "b5", "text": "A triangle is half its base, times its height. Half of two pi r, times r... is pi r squared.", "pause": 0.5},
+ {"id": "q1", "text": "Your turn! A pizza has a radius of ten centimetres. Roughly how much pizza is that? Comment your answer.", "pause": 3.0},
+ {"id": "q2", "text": "About three hundred and fourteen square centimetres.", "pause": 0.5},
+ {"id": "c1", "text": "So pi measures edges and areas. Next, Archimedes takes it into three D: a cone inside a can. Follow for part five.", "pause": 0.3}
+]
