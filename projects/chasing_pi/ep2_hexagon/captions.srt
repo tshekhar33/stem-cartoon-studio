@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,561
+A hexagon proves π can't be 3.
+
+2
+00:00:02,561 --> 00:00:06,737
+Last time, every circle rolled out to 3 diameters… and a little bit more.
+
+3
+00:00:06,837 --> 00:00:11,428
+Today, the proof. Open a compass to the radius, and step it around the edge.
+
+4
+00:00:11,428 --> 00:00:16,684
+It fits exactly 6 times. Every circle. That's a perfect hexagon.
+
+5
+00:00:16,734 --> 00:00:26,004
+Why 6? Each step makes a triangle whose 3 sides are all the radius. So every corner is 60°, and 6 × 60° make a full turn.
+
+6
+00:00:26,054 --> 00:00:30,575
+So the hexagon's path is 6 radii… which is exactly 3 diameters.
+
+7
+00:00:30,625 --> 00:00:35,447
+But the circle bulges outside every side, and a straight line is always the shortest path.
+
+8
+00:00:35,447 --> 00:00:38,337
+So the circle is longer. π is more than 3.
+
+9
+00:00:38,587 --> 00:00:47,016
+Your turn! A circle has a radius of 5. What's the perimeter of the hexagon inside it? Comment your answer.
+
+10
+00:00:49,766 --> 00:00:52,559
+30. 6 radii of 5.
+
+11
+00:00:52,809 --> 00:01:01,701
+So π beats 3. But by how much? Over 2,000 years ago, one man trapped it, without a calculator. Follow for part 3.

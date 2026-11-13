@@ -7,6 +7,10 @@ Text and key numbers still stay inside the UI-safe area; decorative objects may 
 """
 from manim import *
 import numpy as np
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / 'src'))
+from characters.delta import DeltaCharacter  # noqa: E402
 
 INK = '#16243A'; TEAL = '#18A6A6'; YELLOW = '#F4C542'; CORAL = '#EF6A67'; GOLD = '#D9A21B'; BG = '#F7F3E8'
 PAPER_TOP, PAPER_BOTTOM = '#EFE9DA', '#F7F3E8'
@@ -50,6 +54,7 @@ def make_w(wt):
     return w
 
 
+def unit(v): return v / np.linalg.norm(v)          # (manim exports a module named unit; this shadows it)
 def tex(s, size=72, color=INK): return MathTex(s, font_size=size, color=color)
 def head(s, size=100, color=INK): return MathTex(r'\text{' + s + '}', font_size=size, color=color)
 def fit(m, wd=7.0, y=HY):
@@ -139,3 +144,144 @@ def captions(scene, chunks):
                 k = min(1, (t - a) / .12); return m.copy().scale(1.12 - .12 * k).set_opacity(.35 + .65 * k)
         return empty.copy()
     return always_redraw(f)
+
+
+# ---------------------------------------------------------------- phrase-level caption numerals (episodes 2+)
+def apply_phrases(tokens, phrases):
+    """Merge spoken phrases into display tokens, e.g. ('sixty degrees', '60°'); keeps the last word's punctuation."""
+    if not phrases: return tokens
+    plist = sorted(((p.lower().split(), d) for p, d in phrases), key=lambda x: -len(x[0]))
+    out, i = [], 0
+    while i < len(tokens):
+        for words, disp in plist:
+            n = len(words); seg = tokens[i:i + n]
+            if len(seg) == n and [s[0].lower().strip('.,?!…') for s in seg] == words:
+                last = seg[-1][0]; out.append((disp + last[len(last.rstrip('.,?!…')):], seg[0][1])); i += n; break
+        else:
+            out.append(tokens[i]); i += 1
+    return out
+
+
+_caption_tokens_base = caption_tokens
+
+
+def caption_tokens(wt, ids, phrases=()):
+    out = []
+    for lid in ids: out += apply_phrases(_caption_tokens_base(wt, [lid]), phrases)
+    return out
+
+
+def caption_chunks(wt, line_by_id, ids, max_words=3, phrases=()):
+    """[(t0, t1, text)]: up to max_words per chunk, breaking at punctuation; shown until the next chunk or line end."""
+    chunks = []
+    for lid in ids:
+        toks = caption_tokens(wt, [lid], phrases); cur = []
+        for w_, t in toks:
+            cur.append((w_, t))
+            if len(cur) == max_words or re.search(r'[.,?!…]$', w_):
+                chunks.append([cur[0][1], None, ' '.join(x[0] for x in cur), lid]); cur = []
+        if cur: chunks.append([cur[0][1], None, ' '.join(x[0] for x in cur), lid])
+    merged = []
+    for c in chunks:
+        if merged and len(c[2].split()) == 1 and merged[-1][3] == c[3] and not re.search(r'[.,?!…]$', merged[-1][2]) \
+                and len(merged[-1][2].split()) <= 3:
+            merged[-1][2] += ' ' + c[2]
+        else: merged.append(c)
+    for i, c in enumerate(merged):
+        end_line = line_by_id[c[3]]['end'] + .25
+        c[1] = min(merged[i + 1][0], end_line) if i + 1 < len(merged) else end_line
+    return [(a, b, s) for a, b, s, _ in merged]
+
+
+def write_srt(here, phrases=()):
+    """captions.srt: one cue per spoken line, with the same numerals as the burned-in captions."""
+    tl, wt, _ = load_audio(here)
+    def ts(t):
+        ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+        return f"{h:02}:{m:02}:{s:02},{ms:03}"
+    out = []
+    for i, l in enumerate(tl['lines']):
+        text = ' '.join(w_ for w_, _ in caption_tokens(wt, [l['id']], phrases)).replace('...', '…')
+        end = min(l['end'] + .25, tl['lines'][i + 1]['start']) if i + 1 < len(tl['lines']) else l['end'] + .6
+        out.append(f"{i+1}\n{ts(l['start'])} --> {ts(end)}\n{text}\n")
+    (here / 'captions.srt').write_text('\n'.join(out)); return len(out)
+
+
+# ---------------------------------------------------------------- rolling circle and diameter bars (from Ep 1)
+def roller(xt, x0, r, gy, kind='wheel', paint=CORAL):
+    """A circle rolling right along y = gy from centre x0; the rim's paint is laid on the ground as it turns."""
+    def f():
+        if TEXT_ONLY: return VGroup()
+        x = xt.get_value(); c = np.array([x, gy + r, 0]); turn = (x - x0) / r; g = VGroup()
+        g.add(Circle(radius=r, color=INK, stroke_width=9).set_fill(BG, 1).move_to(c))
+        left = TAU - turn
+        if left > 1e-3:
+            g.add(Arc(radius=r, start_angle=-PI / 2, angle=-left, arc_center=c, color=paint, stroke_width=12 if r < .8 else 15).rotate(-turn, about_point=c))
+        for k in range(6):
+            a = -turn + k * TAU / 6; g.add(Line(c, c + r * .93 * np.array([np.cos(a), np.sin(a), 0]), color=INK, stroke_width=5))
+        g.add(Dot(c, radius=.08, color=INK))
+        if x - x0 > 1e-3: g.add(Line([x0, gy, 0], [x, gy, 0], color=paint, stroke_width=12 if r < .8 else 15))
+        return g
+    return always_redraw(f)
+
+
+# ---------------------------------------------------------------- base scene for every episode
+class FBScene(Scene):
+    EP = 1
+    PHRASES = ()
+    TAIL = .9                                    # end-card hold after the last word
+
+    def setup_fb(self, here):
+        self.drift = []
+        self.always_update_mobjects = True       # captions and redraws must update during waits too
+        self.here = here
+        self.TL, self.WT, self.LINE = load_audio(here); self.w = make_w(self.WT); self.TOTAL = self.TL['duration'] + self.TAIL
+        self.add(paper())
+        self.floor = Line([-4.0, -3.72, 0], [-2.75, -3.72, 0], color=INK, stroke_width=16)
+        d = DeltaCharacter().scale(.95); d.move_to([-3.35, 0, 0]); d.shift(UP * (-3.72 + .1 - d.get_bottom()[1])); self.delta = d
+        eyes_h = [e.height for e in d.eyes]
+        def blink(m):
+            t = self.renderer.time % 3.3
+            for e, h in zip(m, eyes_h): e.stretch_to_fit_height(h * (.15 if 3.14 < t < 3.26 else 1.))
+        d.eyes.add_updater(blink)
+        self.add(self.floor, d)
+        self.caps = captions(self, caption_chunks(self.WT, self.LINE, [l['id'] for l in self.TL['lines'] if l['id'] != 'h1'], phrases=self.PHRASES))
+        self.tag = series_tag(self.EP)
+
+    def start_captions(self):
+        self.add(self.caps, self.tag)
+
+    def front(self, *extra):
+        self.bring_to_front(*extra, self.caps, self.tag)
+
+    def gesture(self, kind='up'):
+        d = self.delta
+        if kind == 'surprised':
+            self.play(d.arm_to(d.get_top() + UP * .5 + RIGHT * .35), d.surprised(), run_time=.3); self.play(d.arm_rest(), run_time=.3)
+        else:
+            self.play(d.arm_to(d.get_top() + UP * .7 + RIGHT * .3), d.smile(), run_time=.3); self.play(d.arm_rest(), run_time=.3)
+
+    def countdown(self, t0, pos=(1.2, 2.6, 0)):
+        for k, n in enumerate(('3', '2', '1')):
+            self.at(t0 + .02 + k)
+            num = tex(n, 230, CORAL).move_to(pos)
+            self.play(FadeIn(num, scale=1.6), run_time=.25); self.play(FadeOut(num, scale=.6), run_time=.6)
+
+    def next_card(self, n):
+        ct_ = Text(f'PART {n}  ·  TOMORROW', font='Inter', weight=BOLD, font_size=34, color='#FFFDF7')
+        card = VGroup(RoundedRectangle(corner_radius=.25, width=ct_.width + .7, height=ct_.height + .45, stroke_width=0).set_fill(CORAL, 1), ct_)
+        card.move_to([CX, -1.6, 0]); card[1].move_to(card[0]); return card
+
+    def finish(self):
+        self.wait(max(.1, self.TOTAL - self.t))
+        (self.here / 'audio' / 'sfx_events.json').write_text(json.dumps({'events': [], 'drift': self.drift, 'end': self.t}))
+
+    @property
+    def t(self): return self.renderer.time
+
+    def left(self, t): return max(.3, t - self.t)
+
+    def at(self, t):
+        dt = t - self.renderer.time
+        if dt > 1e-3: self.wait(dt)
+        elif dt < -.06: self.drift.append((round(t, 3), round(-dt, 3)))

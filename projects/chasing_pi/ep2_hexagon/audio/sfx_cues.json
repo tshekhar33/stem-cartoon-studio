@@ -1,0 +1,9 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 (the race), reveal as the circle wins by 0.14 (2.1 s). Then compass, first step, six, hexagon, six sixties, unfold, pi > 3, your turn, 3-2-1, thirty, polygons tease, follow.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.7], [2.1, "reveal", 1.0], [8.66, "tock", 0.8], [10.5, "tick", 0.7], [12.6, "chime", 0.9],
+  [15.81, "chime", 0.8], [24.06, "swish", 0.6], [26.81, "swish", 0.6], [36.8, "reveal", 1.0], [38.54, "tock", 0.8],
+  [46.79, "tick", 0.9], [47.79, "tick", 0.9], [48.79, "tick", 0.9], [49.72, "chime", 1.0], [56.23, "swish", 0.6], [60.05, "tock", 0.8]
+ ]
+}
