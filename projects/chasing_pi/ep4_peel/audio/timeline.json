@@ -9,7 +9,7 @@
     "speed": 1.03
   },
   "sample_rate": 44100,
-  "duration": 59.79,
+  "duration": 60.89,
   "lines": [
     {
       "id": "h1",
@@ -44,32 +44,32 @@
     {
       "id": "b4",
       "text": "Stack them, and you get a triangle. Its base is the way around: two pi r. Its height is the radius.",
-      "start": 23.123,
-      "end": 29.913
+      "start": 23.623,
+      "end": 30.413
     },
     {
       "id": "b5",
       "text": "A triangle is half its base, times its height. Half of two pi r, times r... is pi r squared.",
-      "start": 30.213,
-      "end": 37.404
+      "start": 30.913,
+      "end": 38.104
     },
     {
       "id": "q1",
       "text": "Your turn! A pizza has a radius of ten centimetres. Roughly how much pizza is that? Comment your answer.",
-      "start": 37.904,
-      "end": 44.802
+      "start": 39.004,
+      "end": 45.902
     },
     {
       "id": "q2",
       "text": "About three hundred and fourteen square centimetres.",
-      "start": 47.802,
-      "end": 50.243
+      "start": 48.902,
+      "end": 51.343
     },
     {
       "id": "c1",
       "text": "So pi measures edges and areas. Next, Archimedes takes it into three D: a cone inside a can. Follow for part five.",
-      "start": 50.743,
-      "end": 59.49
+      "start": 51.843,
+      "end": 60.59
     }
   ]
 }

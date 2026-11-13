@@ -1,0 +1,10 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 as the rings peel, reveal when the triangle closes (2.0 s). Then the edge, rings, cut, peel, stack, outer ring, the point, base, height, pi r squared, your turn, 3-2-1, 314, cone and can, follow.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.7], [2.0, "reveal", 1.0], [5.47, "tick", 0.6], [9.85, "swish", 0.5], [11.18, "tock", 0.7],
+  [13.06, "swish", 0.7], [15.3, "swish", 0.5], [20.74, "tick", 0.8], [26.29, "tock", 0.7], [29.29, "tick", 0.7],
+  [36.81, "reveal", 1.0], [38.95, "tock", 0.8], [45.92, "tick", 0.9], [46.92, "tick", 0.9], [47.92, "tick", 0.9],
+  [48.86, "chime", 1.0], [54.57, "swish", 0.6], [59.47, "tock", 0.8]
+ ]
+}

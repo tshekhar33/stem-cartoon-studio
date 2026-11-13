@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,725
+Peel a circle open, and it becomes a triangle.
+
+2
+00:00:02,725 --> 00:00:07,201
+Last time, Archimedes trapped the edge of a circle: π times the width.
+
+3
+00:00:07,301 --> 00:00:11,223
+Now the inside. Think of a circle as rings, like an onion.
+
+4
+00:00:11,223 --> 00:00:14,778
+Cut it from the edge to the centre, and peel every ring out flat.
+
+5
+00:00:14,828 --> 00:00:23,073
+Each ring becomes a straight strip. The outer ring is the longest: the whole way around. The centre is just a point.
+
+6
+00:00:23,623 --> 00:00:30,663
+Stack them, and you get a triangle. Its base is the way around: 2πr. Its height is the radius.
+
+7
+00:00:30,913 --> 00:00:38,354
+A triangle is half its base, times its height. Half of 2πr, times r… is πr².
+
+8
+00:00:39,004 --> 00:00:46,152
+Your turn! A pizza has a radius of 10 cm. Roughly how much pizza is that? Comment your answer.
+
+9
+00:00:48,902 --> 00:00:51,593
+About 314 cm².
+
+10
+00:00:51,843 --> 00:01:01,190
+So π measures edges and areas. Next, Archimedes takes it into three D: a cone inside a can. Follow for part 5.
