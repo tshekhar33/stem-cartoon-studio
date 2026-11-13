@@ -166,8 +166,12 @@ _caption_tokens_base = caption_tokens
 
 
 def caption_tokens(wt, ids, phrases=()):
+    """Episode phrases first (so 'three point one four zero eight' beats the generic 3.14 rule), then the generic rules."""
     out = []
-    for lid in ids: out += apply_phrases(_caption_tokens_base(wt, [lid]), phrases)
+    for lid in ids:
+        long_ = [p for p in phrases if len(p[0].split()) >= 3]; short = [p for p in phrases if len(p[0].split()) < 3]
+        merged = apply_phrases(apply_phrases([(w_, t) for w_, t in wt[lid]], long_), short)   # long numbers first
+        out += _caption_tokens_base({lid: merged}, [lid])
     return out
 
 

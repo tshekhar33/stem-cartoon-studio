@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 59.79,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Peel a circle open, and it becomes a triangle.",
+      "start": 0.0,
+      "end": 2.475
+    },
+    {
+      "id": "p1",
+      "text": "Last time, Archimedes trapped the edge of a circle: pi times the width.",
+      "start": 2.725,
+      "end": 6.951
+    },
+    {
+      "id": "b1",
+      "text": "Now the inside. Think of a circle as rings, like an onion.",
+      "start": 7.301,
+      "end": 10.973
+    },
+    {
+      "id": "b2",
+      "text": "Cut it from the edge to the centre, and peel every ring out flat.",
+      "start": 11.223,
+      "end": 14.528
+    },
+    {
+      "id": "b3",
+      "text": "Each ring becomes a straight strip. The outer ring is the longest: the whole way around. The centre is just a point.",
+      "start": 14.828,
+      "end": 22.823
+    },
+    {
+      "id": "b4",
+      "text": "Stack them, and you get a triangle. Its base is the way around: two pi r. Its height is the radius.",
+      "start": 23.123,
+      "end": 29.913
+    },
+    {
+      "id": "b5",
+      "text": "A triangle is half its base, times its height. Half of two pi r, times r... is pi r squared.",
+      "start": 30.213,
+      "end": 37.404
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! A pizza has a radius of ten centimetres. Roughly how much pizza is that? Comment your answer.",
+      "start": 37.904,
+      "end": 44.802
+    },
+    {
+      "id": "q2",
+      "text": "About three hundred and fourteen square centimetres.",
+      "start": 47.802,
+      "end": 50.243
+    },
+    {
+      "id": "c1",
+      "text": "So pi measures edges and areas. Next, Archimedes takes it into three D: a cone inside a can. Follow for part five.",
+      "start": 50.743,
+      "end": 59.49
+    }
+  ]
+}
