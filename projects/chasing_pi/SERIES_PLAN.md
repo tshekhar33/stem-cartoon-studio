@@ -1,6 +1,18 @@
 # Chasing π: a Facebook series (plan and house rules)
 
-**Status:** Episode 1 built and checked (`ep1_every_circle/`, master `renders/chasing_pi_ep1_v1_1080x1920_60fps.mp4`, 63.0 s); owner review pending. Not posted.
+**Status:** all 7 episodes built and checked; owner review pending. **Nothing posted.**
+
+| Ep | Folder | Master (`renders/`) | Length |
+|---|---|---|---|
+| 1 | `ep1_every_circle/` | `chasing_pi_ep1_v1_1080x1920_60fps.mp4` | 63.0 s |
+| 2 | `ep2_hexagon/` | `chasing_pi_ep2_v1_1080x1920_60fps.mp4` | 62.3 s |
+| 3 | `ep3_archimedes/` | `chasing_pi_ep3_v1_1080x1920_60fps.mp4` | 61.9 s |
+| 4 | `ep4_peel/` | `chasing_pi_ep4_v1_1080x1920_60fps.mp4` | 61.9 s |
+| 5 | `ep5_cone/` | `chasing_pi_ep5_v1_1080x1920_60fps.mp4` | 67.1 s |
+| 6 | `ep6_ball/` | `chasing_pi_ep6_v1_1080x1920_60fps.mp4` | 61.5 s |
+| 7 | `ep7_tomb/` | `chasing_pi_ep7_v1_1080x1920_60fps.mp4` | 61.5 s |
+
+Each folder has `README.md` (beats, QA), `FACT-CHECK.md`, `PACKAGING.md` (Facebook caption, cover, pinned comment), `captions.srt` and `output/` (contact sheet, cover, first-3-seconds strip, SHA-256). Every voiceover is one ElevenLabs generation; timing was fixed in the edit (pauses, end card), never by regenerating.
 **Why a new series:** the circle Shorts are already on YouTube, Facebook and Instagram, so they cannot be reused as challenge episodes.
 
 ## The challenge (owner's summary, 2026-11-13)
@@ -67,13 +79,14 @@ History claims are source-checked before each build:
   - Word times come from ElevenLabs' character alignment.
 - **Settings:**
   - model `eleven_multilingual_v2`;
-  - stability 0.45, similarity 0.8, style 0.25, speaker boost on, speed 1.06;
+  - stability 0.4, similarity 0.8, style 0.3, speaker boost on, speed 1.03 (used for all 7 episodes);
   - each line is generated with its neighbours as context, so lines join smoothly.
 - **Key:** stored as a network secret for `api.elevenlabs.io`; the proxy adds it to each request. The key can do text-to-speech, but it cannot read the voice list, so the owner supplies the voice ID.
 
 ## Posting plan
 
 - Ep 1 on day 2–3, then one episode a day; Ep 7 by day 9–10, so the last episodes have about 5 days to collect views.
+- Suggested dates (the challenge started about 13 November 2026, so it ends about 28 November): Ep 1 on 14 November, then one a day, Ep 7 on 20 November. That leaves Ep 7 eight days. Every episode ends with "tomorrow", so do not skip a day.
 - Use Facebook's "Create a series" so the episodes are linked.
 - Same posting time each day.
 - Reply to comments in the first hour, and pin the "Your turn" answer after a day.

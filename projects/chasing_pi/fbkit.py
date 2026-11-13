@@ -158,7 +158,9 @@ def apply_phrases(tokens, phrases):
         for words, disp in plist:
             n = len(words); seg = tokens[i:i + n]
             if len(seg) == n and [s[0].lower().strip('.,?!…') for s in seg] == words:
-                last = seg[-1][0]; out.append((disp + last[len(last.rstrip('.,?!…')):], seg[0][1])); i += n; break
+                last = seg[-1][0]; core = last.rstrip('.,?!…'); tail = last[len(core):]
+                if '.' in core and tail.startswith('.'): tail = tail[1:]          # abbreviation: 'B.C.,' -> '212 BC,'
+                out.append((disp + tail, seg[0][1])); i += n; break
         else:
             out.append(tokens[i]); i += 1
     return out
