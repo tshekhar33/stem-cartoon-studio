@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,595
+Every circle on Earth hides the same number.
+
+2
+00:00:02,595 --> 00:00:06,685
+Honestly? I used to think π was just a button on my calculator.
+
+3
+00:00:06,785 --> 00:00:11,781
+Watch. Roll a coin one full turn… then a plate… then a giant wheel.
+
+4
+00:00:11,781 --> 00:00:15,598
+Every time, the trip is 3 diameters… and a little bit more.
+
+5
+00:00:15,598 --> 00:00:19,033
+3.14. Every single circle.
+
+6
+00:00:19,283 --> 00:00:25,346
+Here's why it can't change. Every circle is just a zoomed-in copy of every other circle.
+
+7
+00:00:25,346 --> 00:00:31,483
+Double the width, and the distance around doubles too. So the ratio stays stuck at 3.14.
+
+8
+00:00:31,633 --> 00:00:36,352
+That number has a name. π. And its digits never end.
+
+9
+00:00:36,702 --> 00:00:45,583
+Your turn! A bike wheel is 1 metre across. One full turn… how far does the bike roll? Drop your answer in the comments.
+
+10
+00:00:48,333 --> 00:00:51,690
+About 3.14 metres. Did you get it?
+
+11
+00:00:51,940 --> 00:01:03,000
+So π is a little more than 3. But how do we know it isn't exactly 3? Next episode, a hexagon settles it. Follow, so you don't miss part 2.

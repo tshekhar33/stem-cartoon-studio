@@ -1,0 +1,21 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: a swish on frame 0 as the wheel rolls, a reveal as 3.14 lands (2.15 s). Then: button, the giant wheel, a little bit more, the zoom, double, pi, your turn, a 3-2-1 countdown, 3.14 m, the hexagon, follow. voice_rms_db levels the ElevenLabs voice to the house level.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.7],
+  [2.15, "reveal", 1.0],
+  [5.26, "tock", 0.8],
+  [10.9, "swish", 0.5],
+  [14.66, "chime", 0.9],
+  [22.22, "swish", 0.6],
+  [25.3, "tick", 0.7],
+  [33.5, "reveal", 1.0],
+  [36.65, "tock", 0.8],
+  [45.35, "tick", 0.9],
+  [46.35, "tick", 0.9],
+  [47.35, "tick", 0.9],
+  [49.43, "chime", 1.0],
+  [57.61, "swish", 0.6],
+  [60.43, "tock", 0.8]
+ ]
+}

@@ -1,6 +1,6 @@
 # Chasing π: a Facebook series (plan and house rules)
 
-**Status:** plan and hook prototype; owner review pending. Not posted.
+**Status:** Episode 1 built and checked (`ep1_every_circle/`, master `renders/chasing_pi_ep1_v1_1080x1920_60fps.mp4`, 63.0 s); owner review pending. Not posted.
 **Why a new series:** the circle Shorts are already on YouTube, Facebook and Instagram, so they cannot be reused as challenge episodes.
 
 ## The challenge (owner's summary, 2026-11-13)

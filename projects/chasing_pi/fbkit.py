@@ -26,3 +26,116 @@ def paper(w=9., h=16.):
         major = abs(u / 2 - round(u / 2)) < 1e-6
         g.add(Line([u, -h / 2 - .1, 0], [u, h / 2 + .1, 0], color=GRID_MAJOR if major else GRID_MINOR, stroke_width=3 if major else 1.6))
     return g
+
+
+# ---------------------------------------------------------------- shared helpers for every episode
+import json, os, re
+CX, HY = -.405, 5.1                        # headline centre (house)
+CAP_X, CAP_Y, CAP_W = .35, -3.0, 5.4       # captions: right of Delta, above the bottom UI zone
+TEXT_ONLY = os.environ.get('FB_TEXT_ONLY') == '1'   # proof pass for the text safe-zone check: hide bleed objects
+
+
+def load_audio(here):
+    tl = json.loads((here / 'audio' / 'timeline.json').read_text()); wt = json.loads((here / 'audio' / 'word_times.json').read_text())
+    return tl, wt, {l['id']: l for l in tl['lines']}
+
+
+def make_w(wt):
+    def w(lid, word, nth=1):
+        """Start time of the nth word in line lid matching `word`; exact matches win over prefix matches."""
+        clean = [(wd.lower().strip(".,?!:'…"), t) for wd, t in wt[lid]]
+        hits = [t for wd, t in clean if wd == word.lower()] or [t for wd, t in clean if wd.startswith(word.lower())]
+        if len(hits) < nth: raise KeyError((lid, word, nth))
+        return hits[nth - 1]
+    return w
+
+
+def tex(s, size=72, color=INK): return MathTex(s, font_size=size, color=color)
+def head(s, size=100, color=INK): return MathTex(r'\text{' + s + '}', font_size=size, color=color)
+def fit(m, wd=7.0, y=HY):
+    if m.width > wd: m.scale_to_fit_width(wd)
+    return m.move_to([CX, y, 0])
+def two(a, b, ca=INK, cb=CORAL, sa=104, sb=116):
+    l1 = a if isinstance(a, Mobject) else head(a, sa, ca); l2 = b if isinstance(b, Mobject) else head(b, sb, cb)
+    return fit(VGroup(l1, l2).arrange(DOWN, buff=.1))
+def swap(old, new, mode='shift'):
+    if mode == 'scale' and new.width * 1.35 > 6.9: mode = 'shift'
+    kw = dict(shift=UP * .3) if mode == 'shift' else dict(scale=1.35)
+    return Succession(FadeOut(old, shift=UP * .3, run_time=.14), FadeIn(new, run_time=.22, **kw))
+
+
+def bleed(m):
+    """Decorative object allowed to run off the frame; hidden in the text-only safe-zone proof."""
+    if TEXT_ONLY: m.set_opacity(0)
+    return m
+
+
+def series_tag(n, total=7):
+    t = Text(f'CHASING π  ·  {n}/{total}', font='Inter', weight=BOLD, font_size=22, color=INK)
+    box = RoundedRectangle(corner_radius=.16, width=t.width + .45, height=t.height + .28, stroke_width=0).set_fill(YELLOW, .9)
+    return VGroup(box, t).move_to([3.15 - (t.width + .45) / 2, -3.72, 0])     # bottom-right, under the captions
+
+
+# ---------------------------------------------------------------- burned-in captions from exact word times
+NUM = {'three': '3', 'one': '1', 'two': '2', 'four': '4', 'six': '6', 'seven': '7', 'ninety': '90'}
+
+
+def caption_tokens(wt, ids):
+    """[(text, t)] for the given lines, with spoken numbers turned into numerals and 'pi' into π."""
+    out = []
+    for lid in ids:
+        ws = [(w, t) for w, t in wt[lid]]; i = 0
+        while i < len(ws):
+            w, t = ws[i]; low = w.lower().strip(".,?!…"); tail = w[len(w.rstrip('.,?!…')):]
+            nxt = [x[0].lower().strip('.,?!…') for x in ws[i + 1:i + 4]]
+            if low == 'three' and nxt[:3] == ['point', 'one', 'four']:
+                last = ws[i + 3][0]; out.append(('3.14' + last[len(last.rstrip('.,?!…')):], t)); i += 4; continue
+            if low == 'pi': out.append(('π' + tail, t)); i += 1; continue
+            prev = out[-1][0].lower() if out else ''
+            if low in NUM and (nxt[:1] and nxt[0] in ('diameters', 'metre', 'metres', 'sides', 'times') or prev in ('than', 'exactly', 'part', 'is')):
+                out.append((NUM[low] + tail, t)); i += 1; continue
+            out.append((w, t)); i += 1
+    return out
+
+
+def caption_chunks(wt, line_by_id, ids, max_words=3):
+    """[(t0, t1, text)]: up to max_words per chunk, breaking at punctuation; shown until the next chunk or line end."""
+    chunks = []
+    for lid in ids:
+        toks = caption_tokens(wt, [lid]); cur = []
+        for w, t in toks:
+            cur.append((w, t))
+            if len(cur) == max_words or re.search(r'[.,?!…]$', w):
+                chunks.append([cur[0][1], None, ' '.join(x[0] for x in cur), lid]); cur = []
+        if cur: chunks.append([cur[0][1], None, ' '.join(x[0] for x in cur), lid])
+    merged = []
+    for c in chunks:                                   # a lone last word ('it?') joins the chunk before it
+        if merged and len(c[2].split()) == 1 and merged[-1][3] == c[3] and not re.search(r'[.,?!…]$', merged[-1][2]) \
+                and len(merged[-1][2].split()) <= 3:
+            merged[-1][2] += ' ' + c[2]
+        else: merged.append(c)
+    chunks = merged
+    for i, c in enumerate(chunks):
+        end_line = line_by_id[c[3]]['end'] + .25
+        c[1] = min(chunks[i + 1][0], end_line) if i + 1 < len(chunks) else end_line
+    return [(a, b, s) for a, b, s, _ in chunks]
+
+
+def caption_mob(s):
+    s = s.replace('...', '…')
+    t = Text(s, font='Inter', weight=BOLD, font_size=46, color=INK, t2c={'3.14': CORAL, 'π': CORAL})
+    if t.width > CAP_W - .5: t.scale_to_fit_width(CAP_W - .5)
+    box = RoundedRectangle(corner_radius=.2, width=t.width + .5, height=t.height + .34, stroke_width=0).set_fill('#FFFDF7', .93)
+    return VGroup(box, t).move_to([CAP_X, CAP_Y, 0])
+
+
+def captions(scene, chunks):
+    """An always-updating caption: the chunk for the current time pops in (0.12 s), hidden between lines."""
+    mobs = [caption_mob(s) for _, _, s in chunks]; empty = VGroup()
+    def f():
+        t = scene.renderer.time
+        for (a, b, _), m in zip(chunks, mobs):
+            if a <= t < b:
+                k = min(1, (t - a) / .12); return m.copy().scale(1.12 - .12 * k).set_opacity(.35 + .65 * k)
+        return empty.copy()
+    return always_redraw(f)
