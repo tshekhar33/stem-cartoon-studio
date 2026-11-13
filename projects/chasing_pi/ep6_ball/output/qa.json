@@ -1,0 +1,22 @@
+{
+ "mix": "ok 61.83s cues=20 voice_rms=-21.6 fx_peak=-20.5 bed_rms=-44.2 dBFS",
+ "duration": 61.533333,
+ "frames": 3692,
+ "decode_errors": 0,
+ "lufs": -14.7,
+ "lra": 3.3,
+ "true_peak": -3.6,
+ "border": "PASS",
+ "freezes": 0,
+ "sha256": "ed5c8d4d922ff35c173860e6c04968dfb2d82a65ba53689c7f0ed604e190c7bd",
+ "srt_cues": 10,
+ "drift": [],
+ "gates": {
+  "duration>=61": true,
+  "decode": true,
+  "border": true,
+  "freeze": true,
+  "true_peak<=-1": true,
+  "drift": true
+ }
+}

@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,433
+A ball fills exactly ⅔ of its can.
+
+2
+00:00:03,433 --> 00:00:07,415
+Last time, a cone filled its can exactly 3 times.
+
+3
+00:00:07,765 --> 00:00:12,033
+Now fit a ball snugly inside the same can. Same width, same height.
+
+4
+00:00:12,033 --> 00:00:18,372
+Cone, ball, can. Their volumes go one, two, three. So the ball is ⅔ of the can.
+
+5
+00:00:18,922 --> 00:00:23,456
+Pour the ball's worth of water into the can, and it stops at exactly ⅔.
+
+6
+00:00:24,006 --> 00:00:30,849
+And the skin is even stranger. Peel off the can's label. It has exactly the same area as the ball's skin.
+
+7
+00:00:31,499 --> 00:00:37,609
+Add the lid and the base, and the ball's skin is ⅔ of the can's again. ⅔, twice.
+
+8
+00:00:38,359 --> 00:00:45,248
+Your turn! The can holds 600 ml. How much does the ball hold? Comment below.
+
+9
+00:00:47,998 --> 00:00:50,904
+400 ml. ⅔.
+
+10
+00:00:51,354 --> 00:01:00,827
+Archimedes was so proud of this, he asked for it on his tomb. Did anyone ever find it? Find out in the finale. Follow for part 7.
