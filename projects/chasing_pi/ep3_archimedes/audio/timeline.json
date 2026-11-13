@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 60.662,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "One man trapped pi with no calculator.",
+      "start": 0.0,
+      "end": 2.157
+    },
+    {
+      "id": "p1",
+      "text": "Last time, a hexagon inside the circle proved pi is more than three.",
+      "start": 2.407,
+      "end": 6.17
+    },
+    {
+      "id": "b1",
+      "text": "Archimedes added a second hexagon, outside the circle. The inside one is shorter than the circle. The outside one is longer.",
+      "start": 6.52,
+      "end": 14.224
+    },
+    {
+      "id": "b2",
+      "text": "So pi is stuck between them: between three... and about three point four six.",
+      "start": 14.524,
+      "end": 19.056
+    },
+    {
+      "id": "b3",
+      "text": "Then he doubled the sides. Twelve. Twenty-four. Forty-eight. Ninety-six.",
+      "start": 19.356,
+      "end": 24.059
+    },
+    {
+      "id": "b4",
+      "text": "Every doubling, both shapes hug the circle tighter, and the gap shrinks.",
+      "start": 24.359,
+      "end": 27.906
+    },
+    {
+      "id": "b5",
+      "text": "With ninety-six sides, pi was trapped between three point one four zero eight, and three point one four two nine. All by hand, over two thousand years ago.",
+      "start": 28.206,
+      "end": 37.23
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! Both of his numbers start with the same two decimals. What are they? Comment below.",
+      "start": 37.73,
+      "end": 43.734
+    },
+    {
+      "id": "q2",
+      "text": "Three point one four. That's the pi we still use.",
+      "start": 46.734,
+      "end": 51.093
+    },
+    {
+      "id": "c1",
+      "text": "Now Archimedes could measure any circle's edge. But what about the space inside? Next episode, we peel a circle into a triangle. Follow for part four.",
+      "start": 51.593,
+      "end": 60.362
+    }
+  ]
+}
