@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 60.482,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "This shape was carved on Archimedes' tomb.",
+      "start": 0.0,
+      "end": 2.305
+    },
+    {
+      "id": "p1",
+      "text": "Last time, a ball filled exactly two thirds of its can.",
+      "start": 2.555,
+      "end": 5.829
+    },
+    {
+      "id": "b1",
+      "text": "In two hundred and twelve B.C., Rome captured his city, Syracuse, and a Roman soldier killed Archimedes.",
+      "start": 6.429,
+      "end": 12.949
+    },
+    {
+      "id": "b2",
+      "text": "His tomb was marked just as he asked: a sphere inside a cylinder.",
+      "start": 13.649,
+      "end": 18.304
+    },
+    {
+      "id": "b3",
+      "text": "Then, for more than a hundred years, it was lost. Even the people of Syracuse forgot where it was.",
+      "start": 18.904,
+      "end": 24.764
+    },
+    {
+      "id": "b4",
+      "text": "In seventy-five B.C., the Roman writer Cicero went looking. In the brambles near a city gate, he spotted a small column... with a sphere and a cylinder on top.",
+      "start": 25.564,
+      "end": 34.987
+    },
+    {
+      "id": "b5",
+      "text": "Look at everything that one number gave us. The edge of every circle. Its area. The cone. The ball.",
+      "start": 35.987,
+      "end": 41.694
+    },
+    {
+      "id": "b6",
+      "text": "Pi. Three point one four... and digits that never end.",
+      "start": 42.294,
+      "end": 46.382
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! Which part of this series surprised you most? Tell me in the comments.",
+      "start": 47.382,
+      "end": 53.022
+    },
+    {
+      "id": "c1",
+      "text": "Thanks for chasing pi with me. Follow for the next series, and share this with someone who hated maths at school.",
+      "start": 54.222,
+      "end": 60.182
+    }
+  ]
+}
