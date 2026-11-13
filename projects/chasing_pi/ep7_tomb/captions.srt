@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,555
+This shape was carved on Archimedes' tomb.
+
+2
+00:00:02,555 --> 00:00:06,079
+Last time, a ball filled exactly ⅔ of its can.
+
+3
+00:00:06,429 --> 00:00:13,199
+In 212 BC, Rome captured his city, Syracuse, and a Roman soldier killed Archimedes.
+
+4
+00:00:13,649 --> 00:00:18,554
+His tomb was marked just as he asked: a sphere inside a cylinder.
+
+5
+00:00:18,904 --> 00:00:25,014
+Then, for more than 100 years, it was lost. Even the people of Syracuse forgot where it was.
+
+6
+00:00:25,564 --> 00:00:35,237
+In 75 BC, the Roman writer Cicero went looking. In the brambles near a city gate, he spotted a small column… with a sphere and a cylinder on top.
+
+7
+00:00:35,987 --> 00:00:41,944
+Look at everything that one number gave us. The edge of every circle. Its area. The cone. The ball.
+
+8
+00:00:42,294 --> 00:00:46,632
+π. 3.14… and digits that never end.
+
+9
+00:00:47,382 --> 00:00:53,272
+Your turn! Which part of this series surprised you most? Tell me in the comments.
+
+10
+00:00:54,222 --> 00:01:00,782
+Thanks for chasing π with me. Follow for the next series, and share this with someone who hated maths at school.
