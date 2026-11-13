@@ -1,12 +1,52 @@
 [
- {"id": "h1", "text": "A ball fills exactly two thirds of its can.", "pause": 0.25},
- {"id": "p1", "text": "Last time, a cone filled its can exactly three times.", "pause": 0.35},
- {"id": "b1", "text": "Now fit a ball snugly inside the same can. Same width, same height.", "pause": 0.25},
- {"id": "b2", "text": "Cone, ball, can. Their volumes go one, two, three. So the ball is two thirds of the can.", "pause": 0.3},
- {"id": "b3", "text": "Pour the ball's worth of water into the can, and it stops at exactly two thirds.", "pause": 0.3},
- {"id": "b4", "text": "And the skin is even stranger. Peel off the can's label. It has exactly the same area as the ball's skin.", "pause": 0.3},
- {"id": "b5", "text": "Add the lid and the base, and the ball's skin is two thirds of the can's again. Two thirds, twice.", "pause": 0.5},
- {"id": "q1", "text": "Your turn! The can holds six hundred millilitres. How much does the ball hold? Comment below.", "pause": 3.0},
- {"id": "q2", "text": "Four hundred millilitres. Two thirds.", "pause": 0.5},
- {"id": "c1", "text": "Archimedes was so proud of this, he asked for it on his tomb. Did anyone ever find it? Find out in the finale. Follow for part seven.", "pause": 0.3}
+ {
+  "id": "h1",
+  "text": "A ball fills exactly two thirds of its can.",
+  "pause": 0.25
+ },
+ {
+  "id": "p1",
+  "text": "Last time, a cone filled its can exactly three times.",
+  "pause": 0.6
+ },
+ {
+  "id": "b1",
+  "text": "Now fit a ball snugly inside the same can. Same width, same height.",
+  "pause": 0.25
+ },
+ {
+  "id": "b2",
+  "text": "Cone, ball, can. Their volumes go one, two, three. So the ball is two thirds of the can.",
+  "pause": 0.8
+ },
+ {
+  "id": "b3",
+  "text": "Pour the ball's worth of water into the can, and it stops at exactly two thirds.",
+  "pause": 0.8
+ },
+ {
+  "id": "b4",
+  "text": "And the skin is even stranger. Peel off the can's label. It has exactly the same area as the ball's skin.",
+  "pause": 0.9
+ },
+ {
+  "id": "b5",
+  "text": "Add the lid and the base, and the ball's skin is two thirds of the can's again. Two thirds, twice.",
+  "pause": 1.0
+ },
+ {
+  "id": "q1",
+  "text": "Your turn! The can holds six hundred millilitres. How much does the ball hold? Comment below.",
+  "pause": 3.0
+ },
+ {
+  "id": "q2",
+  "text": "Four hundred millilitres. Two thirds.",
+  "pause": 0.7
+ },
+ {
+  "id": "c1",
+  "text": "Archimedes was so proud of this, he asked for it on his tomb. Did anyone ever find it? Find out in the finale. Follow for part seven.",
+  "pause": 0.3
+ }
 ]

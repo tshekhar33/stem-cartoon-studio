@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 60.527,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "A ball fills exactly two thirds of its can.",
+      "start": 0.0,
+      "end": 3.183
+    },
+    {
+      "id": "p1",
+      "text": "Last time, a cone filled its can exactly three times.",
+      "start": 3.433,
+      "end": 7.165
+    },
+    {
+      "id": "b1",
+      "text": "Now fit a ball snugly inside the same can. Same width, same height.",
+      "start": 7.765,
+      "end": 11.783
+    },
+    {
+      "id": "b2",
+      "text": "Cone, ball, can. Their volumes go one, two, three. So the ball is two thirds of the can.",
+      "start": 12.033,
+      "end": 18.122
+    },
+    {
+      "id": "b3",
+      "text": "Pour the ball's worth of water into the can, and it stops at exactly two thirds.",
+      "start": 18.922,
+      "end": 23.206
+    },
+    {
+      "id": "b4",
+      "text": "And the skin is even stranger. Peel off the can's label. It has exactly the same area as the ball's skin.",
+      "start": 24.006,
+      "end": 30.599
+    },
+    {
+      "id": "b5",
+      "text": "Add the lid and the base, and the ball's skin is two thirds of the can's again. Two thirds, twice.",
+      "start": 31.499,
+      "end": 37.359
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! The can holds six hundred millilitres. How much does the ball hold? Comment below.",
+      "start": 38.359,
+      "end": 44.998
+    },
+    {
+      "id": "q2",
+      "text": "Four hundred millilitres. Two thirds.",
+      "start": 47.998,
+      "end": 50.654
+    },
+    {
+      "id": "c1",
+      "text": "Archimedes was so proud of this, he asked for it on his tomb. Did anyone ever find it? Find out in the finale. Follow for part seven.",
+      "start": 51.354,
+      "end": 60.227
+    }
+  ]
+}
