@@ -1,0 +1,81 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 66.362,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "This cone fills its can exactly three times.",
+      "start": 0.0,
+      "end": 2.59
+    },
+    {
+      "id": "p1",
+      "text": "Last time, a peeled circle gave us its area: pi r squared.",
+      "start": 2.84,
+      "end": 6.926
+    },
+    {
+      "id": "b1",
+      "text": "Now take a can, and a cone with the same circle on the bottom, and the same height.",
+      "start": 7.276,
+      "end": 12.624
+    },
+    {
+      "id": "b2",
+      "text": "Fill the cone with water and pour it in. One... two... three. Exactly full.",
+      "start": 12.874,
+      "end": 19.539
+    },
+    {
+      "id": "b3",
+      "text": "So the cone is one third of the can. Every time, whatever the size.",
+      "start": 19.839,
+      "end": 24.254
+    },
+    {
+      "id": "b4",
+      "text": "Why? Slice both into thin coins. The can's coins are all full size. The cone's coins shrink to a point.",
+      "start": 24.554,
+      "end": 32.445
+    },
+    {
+      "id": "b5",
+      "text": "And their areas shrink even faster. On average, they're exactly one third of full size.",
+      "start": 32.695,
+      "end": 37.892
+    },
+    {
+      "id": "b6",
+      "text": "So the can is pi r squared, times the height. The cone is a third of that.",
+      "start": 38.192,
+      "end": 42.773
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! A can holds three hundred millilitres. How much does the matching cone hold? Comment below.",
+      "start": 43.273,
+      "end": 51.555
+    },
+    {
+      "id": "q2",
+      "text": "One hundred millilitres. Exactly a third.",
+      "start": 54.555,
+      "end": 56.951
+    },
+    {
+      "id": "c1",
+      "text": "Now put a ball in that can. Archimedes found something so beautiful, he wanted it on his grave. Follow for part six.",
+      "start": 57.451,
+      "end": 66.062
+    }
+  ]
+}
