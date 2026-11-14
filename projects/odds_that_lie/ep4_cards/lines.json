@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "Two aces in a row? One in two hundred and twenty-one.", "pause": 0.3},
+ {"id": "p1", "text": "Last time: with twenty-three people, a shared birthday is likely.", "pause": 0.35},
+ {"id": "b1", "text": "A deck has fifty-two cards, and four of them are aces. So the first card is an ace four times in fifty-two.", "pause": 0.3},
+ {"id": "b2", "text": "Now, don't put it back. Fifty-one cards are left... and only three aces. The odds just changed.", "pause": 0.35},
+ {"id": "b3", "text": "That's conditional probability: the chance for the second card depends on what the first one was.", "pause": 0.3},
+ {"id": "b4", "text": "So multiply: four over fifty-two, times three over fifty-one. That's one in two hundred and twenty-one.", "pause": 0.35},
+ {"id": "b5", "text": "Put the first card back instead, and it's four over fifty-two, twice: one in a hundred and sixty-nine. Keeping it out makes two aces rarer.", "pause": 0.35},
+ {"id": "q1", "text": "Your turn! Two hearts in a row, without putting the first one back. What's the chance? Comment below.", "pause": 3.0},
+ {"id": "q2", "text": "One in seventeen. Thirteen over fifty-two, times twelve over fifty-one.", "pause": 0.4},
+ {"id": "c1", "text": "Next: fifty percent rain on Saturday, fifty on Sunday. Is the weekend a hundred percent wet? Follow for part five.", "pause": 0.3}
+]

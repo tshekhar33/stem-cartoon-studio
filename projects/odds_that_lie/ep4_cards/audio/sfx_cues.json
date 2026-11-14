@@ -1,0 +1,12 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 as the first card flips, swish for the second, tick as it lands, reveal at 1 in 221 (1.85 s). Then the recap, the deck, the aces, 4/52, the ace leaves, 3 aces, odds changed, the tree, the fractions, 1/221, the bars, your turn, 3-2-1, 1 in 17, the weekend tiles, 100%?, part 5.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.6], [0.62, "swish", 0.6], [1.37, "tick", 0.6], [1.85, "reveal", 1.0], [3.29, "swish", 0.5], [7.69, "swish", 0.4],
+  [8.09, "swish", 0.6], [9.79, "chime", 0.7], [12.08, "tick", 0.6], [15.43, "swish", 0.6], [18.71, "tick", 0.6], [20.08, "tock", 0.8],
+  [21.46, "swish", 0.4], [23.64, "swish", 0.5], [29.05, "tick", 0.6], [30.78, "tick", 0.6], [32.42, "reveal", 0.9], [34.38, "swish", 0.5],
+  [37.81, "swish", 0.5], [40.55, "swish", 0.5], [42.12, "tick", 0.6], [42.91, "tock", 0.8], [44.07, "swish", 0.5], [50.25, "tick", 0.9],
+  [51.25, "tick", 0.9], [52.25, "tick", 0.9], [53.18, "chime", 1.0], [57.63, "swish", 0.5], [58.36, "swish", 0.4], [59.89, "swish", 0.4],
+  [62.32, "tick", 0.7], [63.94, "tock", 0.8]
+ ]
+}

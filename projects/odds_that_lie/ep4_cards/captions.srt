@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,294
+2 aces in a row? 1 in 221.
+
+2
+00:00:03,344 --> 00:00:07,639
+Last time: with 23 people, a shared birthday is likely.
+
+3
+00:00:07,739 --> 00:00:15,435
+A deck has 52 cards, and 4 of them are aces. So the first card is an ace 4 times in 52.
+
+4
+00:00:15,485 --> 00:00:21,411
+Now, don't put it back. 51 cards are left… and only 3 aces. The odds just changed.
+
+5
+00:00:21,511 --> 00:00:27,669
+That's conditional probability: the chance for the second card depends on what the first one was.
+
+6
+00:00:27,719 --> 00:00:34,330
+So multiply: 4/52, times 3/51. That's 1 in 221.
+
+7
+00:00:34,430 --> 00:00:42,856
+Put the first card back instead, and it's 4/52, twice: 1 in 169. Keeping it out makes 2 aces rarer.
+
+8
+00:00:42,956 --> 00:00:50,479
+Your turn! 2 hearts in a row, without putting the first one back. What's the chance? Comment below.
+
+9
+00:00:53,229 --> 00:00:57,528
+1 in 17. 13/52, times 12/51.
+
+10
+00:00:57,678 --> 00:01:05,720
+Next: 50% rain on Saturday, 50% on Sunday. Is the weekend 100% wet? Follow for part 5.

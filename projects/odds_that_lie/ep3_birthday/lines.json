@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "Just twenty-three people. Two probably share a birthday.", "pause": 0.3},
+ {"id": "p1", "text": "Last time: a coin has no memory.", "pause": 0.35},
+ {"id": "b1", "text": "A year has three hundred and sixty-five days. So you'd think you need about a hundred and eighty people for a match. You don't.", "pause": 0.35},
+ {"id": "b2", "text": "Flip the question. What's the chance that nobody matches?", "pause": 0.3},
+ {"id": "b3", "text": "The second person has to miss one birthday: three sixty-four out of three sixty-five. The third has to miss two. The fourth, three. And so on.", "pause": 0.3},
+ {"id": "b4", "text": "Multiply those chances, and by twenty-three people, nobody matching drops below one half. So a match is more likely than not!", "pause": 0.35},
+ {"id": "b5", "text": "Why so fast? Twenty-three people make two hundred and fifty-three pairs. Every pair is a chance to match.", "pause": 0.35},
+ {"id": "q1", "text": "Your turn! In a class of forty, is a shared birthday likely or unlikely? Comment below.", "pause": 3.0},
+ {"id": "q2", "text": "Very likely: about eighty-nine percent.", "pause": 0.4},
+ {"id": "c1", "text": "Next: draw two cards, without putting the first one back. Watch the odds change. Follow for part four.", "pause": 0.3}
+]

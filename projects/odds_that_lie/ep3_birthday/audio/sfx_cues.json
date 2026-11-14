@@ -1,0 +1,12 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 as people pop in, reveal as the meter crosses 50% and the matching pair lights up (1.95 s). Then the recap, the calendar, ~180, you don't, flip it, each person and fraction, the meter, below one half, 50.7%, why so fast, the 253 pairs, every pair, your turn, the class, 3-2-1, 89%, Pip's walk and the two cards, 52 to 51, part 4.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.6], [1.95, "reveal", 1.0], [3.38, "swish", 0.5], [5.76, "swish", 0.4], [9.75, "swish", 0.6], [11.71, "tock", 0.9],
+  [12.46, "swish", 0.4], [16.17, "swish", 0.5], [18.79, "tick", 0.6], [21.73, "tick", 0.6], [23.82, "tick", 0.6], [24.89, "swish", 0.3],
+  [26.67, "swish", 0.5], [26.97, "swish", 0.4], [30.48, "chime", 0.9], [32.33, "swish", 0.4], [32.8, "reveal", 0.9], [34.4, "tock", 0.7],
+  [35.92, "swish", 0.5], [36.6, "swish", 0.6], [39.25, "chime", 0.8], [41.15, "tock", 0.8], [42.43, "swish", 0.5], [48.1, "tick", 0.9],
+  [49.1, "tick", 0.9], [50.1, "tick", 0.9], [51.03, "chime", 1.0], [54.45, "swish", 0.5], [55.72, "swish", 0.5], [56.57, "swish", 0.5],
+  [58.42, "tick", 0.6], [60.08, "tock", 0.8]
+ ]
+}

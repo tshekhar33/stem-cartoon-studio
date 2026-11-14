@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 61.54,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Just twenty-three people. Two probably share a birthday.",
+      "start": 0.0,
+      "end": 3.13
+    },
+    {
+      "id": "p1",
+      "text": "Last time: a coin has no memory.",
+      "start": 3.43,
+      "end": 5.461
+    },
+    {
+      "id": "b1",
+      "text": "A year has three hundred and sixty-five days. So you'd think you need about a hundred and eighty people for a match. You don't.",
+      "start": 5.811,
+      "end": 12.163
+    },
+    {
+      "id": "b2",
+      "text": "Flip the question. What's the chance that nobody matches?",
+      "start": 12.513,
+      "end": 15.924
+    },
+    {
+      "id": "b3",
+      "text": "The second person has to miss one birthday: three sixty-four out of three sixty-five. The third has to miss two. The fourth, three. And so on.",
+      "start": 16.224,
+      "end": 26.417
+    },
+    {
+      "id": "b4",
+      "text": "Multiply those chances, and by twenty-three people, nobody matching drops below one half. So a match is more likely than not!",
+      "start": 26.717,
+      "end": 34.095
+    },
+    {
+      "id": "b5",
+      "text": "Why so fast? Twenty-three people make two hundred and fifty-three pairs. Every pair is a chance to match.",
+      "start": 34.445,
+      "end": 40.847
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! In a class of forty, is a shared birthday likely or unlikely? Comment below.",
+      "start": 41.197,
+      "end": 48.083
+    },
+    {
+      "id": "q2",
+      "text": "Very likely: about eighty-nine percent.",
+      "start": 51.083,
+      "end": 54.097
+    },
+    {
+      "id": "c1",
+      "text": "Next: draw two cards, without putting the first one back. Watch the odds change. Follow for part four.",
+      "start": 54.497,
+      "end": 61.24
+    }
+  ]
+}

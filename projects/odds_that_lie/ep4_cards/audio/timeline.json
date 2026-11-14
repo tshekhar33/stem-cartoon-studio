@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 65.42,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Two aces in a row? One in two hundred and twenty-one.",
+      "start": 0.0,
+      "end": 3.044
+    },
+    {
+      "id": "p1",
+      "text": "Last time: with twenty-three people, a shared birthday is likely.",
+      "start": 3.344,
+      "end": 7.389
+    },
+    {
+      "id": "b1",
+      "text": "A deck has fifty-two cards, and four of them are aces. So the first card is an ace four times in fifty-two.",
+      "start": 7.739,
+      "end": 15.185
+    },
+    {
+      "id": "b2",
+      "text": "Now, don't put it back. Fifty-one cards are left... and only three aces. The odds just changed.",
+      "start": 15.485,
+      "end": 21.161
+    },
+    {
+      "id": "b3",
+      "text": "That's conditional probability: the chance for the second card depends on what the first one was.",
+      "start": 21.511,
+      "end": 27.419
+    },
+    {
+      "id": "b4",
+      "text": "So multiply: four over fifty-two, times three over fifty-one. That's one in two hundred and twenty-one.",
+      "start": 27.719,
+      "end": 34.08
+    },
+    {
+      "id": "b5",
+      "text": "Put the first card back instead, and it's four over fifty-two, twice: one in a hundred and sixty-nine. Keeping it out makes two aces rarer.",
+      "start": 34.43,
+      "end": 42.606
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! Two hearts in a row, without putting the first one back. What's the chance? Comment below.",
+      "start": 42.956,
+      "end": 50.229
+    },
+    {
+      "id": "q2",
+      "text": "One in seventeen. Thirteen over fifty-two, times twelve over fifty-one.",
+      "start": 53.229,
+      "end": 57.278
+    },
+    {
+      "id": "c1",
+      "text": "Next: fifty percent rain on Saturday, fifty on Sunday. Is the weekend a hundred percent wet? Follow for part five.",
+      "start": 57.678,
+      "end": 65.12
+    }
+  ]
+}

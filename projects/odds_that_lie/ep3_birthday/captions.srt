@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,380
+Just 23 people. 2 probably share a birthday.
+
+2
+00:00:03,430 --> 00:00:05,711
+Last time: a coin has no memory.
+
+3
+00:00:05,811 --> 00:00:12,413
+A year has 365 days. So you'd think you need about ~180 people for a match. You don't.
+
+4
+00:00:12,513 --> 00:00:16,174
+Flip the question. What's the chance that nobody matches?
+
+5
+00:00:16,224 --> 00:00:26,667
+The second person has to miss one birthday: 364 out of 365. The third has to miss 2. The fourth, three. And so on.
+
+6
+00:00:26,717 --> 00:00:34,345
+Multiply those chances, and by 23 people, nobody matching drops below ½. So a match is more likely than not!
+
+7
+00:00:34,445 --> 00:00:41,097
+Why so fast? 23 people make 253 pairs. Every pair is a chance to match.
+
+8
+00:00:41,197 --> 00:00:48,333
+Your turn! In a class of 40, is a shared birthday likely or unlikely? Comment below.
+
+9
+00:00:51,083 --> 00:00:54,347
+Very likely: about 89%.
+
+10
+00:00:54,497 --> 00:01:01,840
+Next: draw 2 cards, without putting the first one back. Watch the odds change. Follow for part 4.
