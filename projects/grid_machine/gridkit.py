@@ -95,10 +95,12 @@ PANEL_FILL, PANEL_GRID, PANEL_AXIS = '#FFFDF7', '#BFD3DF', '#7F93A6'
 
 def redraw(f):
     """Like always_redraw, but swaps in the new picture instead of become() (which deep-copies to align submobjects:
-    very slow when the number of lines changes from frame to frame)."""
+    very slow when the number of lines changes from frame to frame).
+    Starts empty on purpose: Scene.play lists the moving family members once, before the first update, and keeps
+    drawing that list; a first picture added here would stay on screen as a ghost for the whole wait."""
     g = VGroup()
     def upd(m): m.submobjects = [f()]
-    g.add_updater(upd); upd(g)
+    g.add_updater(upd)
     return g
 
 
