@@ -1,0 +1,47 @@
+[
+ {
+  "id": "h1",
+  "text": "The casino never cheats. It still wins.",
+  "pause": 0.3
+ },
+ {
+  "id": "p1",
+  "text": "Last time: a positive test, and you're probably fine.",
+  "pause": 0.35
+ },
+ {
+  "id": "b1",
+  "text": "A roulette wheel has thirty-seven pockets: eighteen red, eighteen black, and one green zero.",
+  "pause": 0.6
+ },
+ {
+  "id": "b2",
+  "text": "Bet on red, and you win eighteen times in thirty-seven. Just under half.",
+  "pause": 0.6
+ },
+ {
+  "id": "b3",
+  "text": "On one spin, you'd barely notice. But a casino runs millions of spins, every single day.",
+  "pause": 0.3
+ },
+ {
+  "id": "b4",
+  "text": "Across all of them, it keeps about one rupee in every thirty-seven that's bet. Nobody has to cheat. That tiny edge never misses.",
+  "pause": 0.7
+ },
+ {
+  "id": "b5",
+  "text": "Seven lies, one truth: chance has rules. Dice, coins, birthdays, cards, rain, tests, and roulette. Once you know the rules, the lies stop working.",
+  "pause": 0.9
+ },
+ {
+  "id": "q1",
+  "text": "Your turn! Which part of this series fooled you the most? Tell me in the comments. I read every one.",
+  "pause": 1.6
+ },
+ {
+  "id": "c1",
+  "text": "Thanks for playing along with me. Follow for the next series, and share this with the friend who always says: I'm due a win!",
+  "pause": 0.3
+ }
+]

@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:02,439
+The casino never cheats. It still wins.
+
+2
+00:00:02,489 --> 00:00:06,116
+Last time: a positive test, and you're probably fine.
+
+3
+00:00:06,216 --> 00:00:12,850
+A roulette wheel has thirty-seven pockets: 18 red, 18 black, and 1 green zero.
+
+4
+00:00:13,200 --> 00:00:17,445
+Bet on red, and you win 18 times in 37. Just under half.
+
+5
+00:00:17,795 --> 00:00:23,559
+On 1 spin, you'd barely notice. But a casino runs millions of spins, every single day.
+
+6
+00:00:23,609 --> 00:00:33,128
+Across all of them, it keeps about ₹1 in every ₹37 that's bet. Nobody has to cheat. That tiny edge never misses.
+
+7
+00:00:33,578 --> 00:00:46,217
+7 lies, one truth: chance has rules. Dice, coins, birthdays, cards, rain, tests, and roulette. Once you know the rules, the lies stop working.
+
+8
+00:00:46,867 --> 00:00:53,924
+Your turn! Which part of this series fooled you the most? Tell me in the comments. I read every one.
+
+9
+00:00:55,274 --> 00:01:02,345
+Thanks for playing along with me. Follow for the next series, and share this with the friend who always says: I'm due a win!

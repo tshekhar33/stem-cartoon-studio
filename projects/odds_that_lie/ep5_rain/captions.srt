@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,394
+50%, plus 50%… is not 100.
+
+2
+00:00:03,444 --> 00:00:08,249
+Last time: keep the first card out, and the odds change.
+
+3
+00:00:08,349 --> 00:00:16,924
+Rain on Saturday: 50%. Rain on Sunday: 50%. So rain this weekend is 100%? No way.
+
+4
+00:00:17,024 --> 00:00:27,004
+If the 2 days are independent, there are 4 equally likely weekends: wet, wet. Wet, dry. Dry, wet. And dry, dry.
+
+5
+00:00:27,054 --> 00:00:34,084
+Only one of them stays completely dry. So the chance of some rain is 3 out of four: 75%.
+
+6
+00:00:34,184 --> 00:00:41,418
+Here's the trick: work out the chance of never, and take it away from one. One, minus ½ × ½.
+
+7
+00:00:41,518 --> 00:00:46,669
+Adding chances only works when they can't happen together. And it can rain on both days.
+
+8
+00:00:46,769 --> 00:00:55,312
+Your turn! 3 days, each with a 50% chance of rain. What's the chance of at least 1 rainy day? Comment below.
+
+9
+00:00:58,062 --> 00:01:02,232
+7 in 8! Only dry, dry, dry is missing.
+
+10
+00:01:02,382 --> 00:01:09,667
+Next: a medical test that's 99% accurate says you're sick. Are you? Follow for part 6.

@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "Fifty percent, plus fifty percent... is not a hundred.", "pause": 0.3},
+ {"id": "p1", "text": "Last time: keep the first card out, and the odds change.", "pause": 0.35},
+ {"id": "b1", "text": "Rain on Saturday: fifty percent. Rain on Sunday: fifty percent. So rain this weekend is a hundred percent? No way.", "pause": 0.35},
+ {"id": "b2", "text": "If the two days are independent, there are four equally likely weekends: wet, wet. Wet, dry. Dry, wet. And dry, dry.", "pause": 0.3},
+ {"id": "b3", "text": "Only one of them stays completely dry. So the chance of some rain is three out of four: seventy-five percent.", "pause": 0.35},
+ {"id": "b4", "text": "Here's the trick: work out the chance of never, and take it away from one. One, minus a half times a half.", "pause": 0.35},
+ {"id": "b5", "text": "Adding chances only works when they can't happen together. And it can rain on both days.", "pause": 0.35},
+ {"id": "q1", "text": "Your turn! Three days, each with a fifty percent chance of rain. What's the chance of at least one rainy day? Comment below.", "pause": 3.0},
+ {"id": "q2", "text": "Seven in eight! Only dry, dry, dry is missing.", "pause": 0.4},
+ {"id": "c1", "text": "Next: a medical test that's ninety-nine percent accurate says you're sick. Are you? Follow for part six.", "pause": 0.3}
+]

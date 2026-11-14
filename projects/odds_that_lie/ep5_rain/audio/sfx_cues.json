@@ -1,0 +1,12 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 with the rain, tick as 100% appears, reveal as it is struck out (2.53 s). Then the recap, SAT, SUN, 100%?, no way, the four weekends, one dry, 75%, the trick, never, = 3/4, the Venn, both days, your turn, 3-2-1, 7/8, dry-dry-dry, the test, positive, part 6.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.5], [2.08, "tick", 0.6], [2.53, "reveal", 0.9], [3.39, "swish", 0.5], [8.3, "swish", 0.5], [10.96, "swish", 0.5],
+  [13.7, "tick", 0.6], [16.12, "tock", 0.9], [16.97, "swish", 0.4], [20.96, "tick", 0.6], [22.28, "tick", 0.6], [23.6, "tick", 0.6],
+  [25.61, "tick", 0.6], [27.41, "chime", 0.7], [30.1, "swish", 0.5], [32.72, "reveal", 0.9], [34.13, "swish", 0.4], [36.48, "tick", 0.6],
+  [39.07, "swish", 0.4], [41.0, "chime", 0.9], [41.47, "swish", 0.5], [44.78, "reveal", 0.8], [45.33, "tick", 0.5], [46.72, "tock", 0.8],
+  [47.58, "swish", 0.5], [55.08, "tick", 0.9], [56.08, "tick", 0.9], [57.08, "tick", 0.9], [58.01, "chime", 1.0], [59.93, "tick", 0.6],
+  [62.33, "swish", 0.5], [65.53, "tick", 0.7], [67.97, "tock", 0.8]
+ ]
+}
