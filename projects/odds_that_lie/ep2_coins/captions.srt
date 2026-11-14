@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,647
+6 heads in a row? Just as likely as this.
+
+2
+00:00:03,697 --> 00:00:07,184
+Last time: with 2 dice, 7 comes up the most.
+
+3
+00:00:07,284 --> 00:00:16,935
+Flip a coin 6 times. Each flip has 2 outcomes, so 6 flips give 2 × 2 × 2… 64 possible sequences.
+
+4
+00:00:16,985 --> 00:00:23,465
+And every one is equally likely: 1 in 64. All heads included. This mix included.
+
+5
+00:00:23,515 --> 00:00:34,973
+So why does all heads feel rarer? Because it's one special pattern. A random mix covers dozens of sequences at once. Exactly 3 heads? 20 of them.
+
+6
+00:00:35,073 --> 00:00:43,247
+Now the trap. You've flipped 5 heads. Surely tails is due? No! The coin has no memory. The next flip is still 50–50.
+
+7
+00:00:43,347 --> 00:00:47,411
+Your turn! What's the chance of 3 heads in a row? Comment below.
+
+8
+00:00:50,161 --> 00:00:53,860
+1 in 8. ½, times ½, times ½.
+
+9
+00:00:54,010 --> 00:01:01,886
+Next: put just 23 people in a room. The chance that 2 share a birthday will surprise you. Follow for part 3.

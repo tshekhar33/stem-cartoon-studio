@@ -1,0 +1,69 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 64.772,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Roll two dice: seven comes up the most.",
+      "start": 0.0,
+      "end": 2.905
+    },
+    {
+      "id": "b1",
+      "text": "This is Odds That Lie. Seven bits of chance that fool almost everyone. Number one: dice.",
+      "start": 3.205,
+      "end": 8.911
+    },
+    {
+      "id": "b2",
+      "text": "Each die has six faces. So two dice can land six times six... thirty-six different ways. And every one of them is equally likely.",
+      "start": 9.261,
+      "end": 18.69
+    },
+    {
+      "id": "b3",
+      "text": "Now write each total. A total of two? Only one way: one and one. Twelve? Only six and six.",
+      "start": 18.99,
+      "end": 25.602
+    },
+    {
+      "id": "b4",
+      "text": "But seven? One and six, two and five, three and four... and the same again, the other way round. Six ways!",
+      "start": 25.902,
+      "end": 33.517
+    },
+    {
+      "id": "b5",
+      "text": "Stack the totals up, and seven stands tallest: six out of thirty-six. One roll in every six. Two or twelve? Just one in thirty-six.",
+      "start": 33.867,
+      "end": 42.519
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! Which is more likely: a total of six, or a total of eight? Comment below.",
+      "start": 42.819,
+      "end": 49.471
+    },
+    {
+      "id": "q2",
+      "text": "Neither! Five ways each. Exactly the same chance.",
+      "start": 52.471,
+      "end": 56.103
+    },
+    {
+      "id": "c1",
+      "text": "Now, something stranger. Flip a coin six times. Is six heads in a row really rarer than a random mix? Follow for part two.",
+      "start": 56.503,
+      "end": 64.472
+    }
+  ]
+}

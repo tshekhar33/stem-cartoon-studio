@@ -1,0 +1,47 @@
+[
+ {
+  "id": "h1",
+  "text": "Roll two dice: seven comes up the most.",
+  "pause": 0.3
+ },
+ {
+  "id": "b1",
+  "text": "This is Odds That Lie. Seven bits of chance that fool almost everyone. Number one: dice.",
+  "pause": 0.35
+ },
+ {
+  "id": "b2",
+  "text": "Each die has six faces. So two dice can land six times six... thirty-six different ways. And every one of them is equally likely.",
+  "pause": 0.3
+ },
+ {
+  "id": "b3",
+  "text": "Now write each total. A total of two? Only one way: one and one. Twelve? Only six and six.",
+  "pause": 0.3
+ },
+ {
+  "id": "b4",
+  "text": "But seven? One and six, two and five, three and four... and the same again, the other way round. Six ways!",
+  "pause": 0.35
+ },
+ {
+  "id": "b5",
+  "text": "Stack the totals up, and seven stands tallest: six out of thirty-six. One roll in every six. Two or twelve? Just one in thirty-six.",
+  "pause": 0.3
+ },
+ {
+  "id": "q1",
+  "text": "Your turn! Which is more likely: a total of six, or a total of eight? Comment below.",
+  "pause": 3.0
+ },
+ {
+  "id": "q2",
+  "text": "Neither! Five ways each. Exactly the same chance.",
+  "pause": 0.4
+ },
+ {
+  "id": "c1",
+  "text": "Now, something stranger. Flip a coin six times. Is six heads in a row really rarer than a random mix? Follow for part two.",
+  "pause": 0.3
+ }
+]

@@ -39,9 +39,10 @@ run('ffmpeg', '-v', 'error', '-y', '-i', str(out), '-t', '3', '-vf', 'fps=6,scal
 qa['sha256'] = hashlib.sha256(out.read_bytes()).hexdigest()
 (ep / 'output' / 'upload-master.sha256').write_text(f"{qa['sha256']}  {out.name}\n")
 # captions.srt with the episode's own numerals
-sys.path.insert(0, str(ep.parent)); import fbkit  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(ep.parent)); import fbkit  # noqa: E402
 spec = importlib.util.spec_from_file_location('epscene', ep / 'scene.py'); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-phr = next((getattr(v, 'PHRASES') for v in vars(mod).values() if isinstance(v, type) and issubclass(v, fbkit.FBScene) and v is not fbkit.FBScene), ())
+phr = next((getattr(v, 'PHRASES') for v in vars(mod).values() if isinstance(v, type) and issubclass(v, fbkit.FBScene)
+            and v.__module__ == mod.__name__), ())      # the episode's own scene class, not a series base class
 qa['srt_cues'] = fbkit.write_srt(ep, phr)
 ev = json.loads((ep / 'audio' / 'sfx_events.json').read_text()); qa['drift'] = ev['drift']
 qa['gates'] = {'duration>=61': qa['duration'] >= 61, 'decode': qa['decode_errors'] == 0, 'border': qa['border'] == 'PASS', 'freeze': qa['freezes'] == 0,

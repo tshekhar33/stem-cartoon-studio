@@ -1,0 +1,13 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 as the dice leave Pip's hand, ticks as they land, reveal when the 7 bar turns coral (1.9 s). Then the title, the icons, the faces, the grid, 36, the totals, 2, 12, but 7?, the six pairs, six ways, the stack, tallest, 1/36, your turn, 3-2-1, neither, the coin flip and catch, the coin rows, part 2.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.7], [0.82, "tick", 0.8], [0.95, "tick", 0.7], [1.9, "reveal", 1.0], [3.15, "swish", 0.5], [4.97, "swish", 0.5],
+  [7.78, "swish", 0.5], [9.92, "tick", 0.5], [11.75, "tick", 0.5], [12.66, "swish", 0.6], [14.8, "chime", 0.8], [17.85, "swish", 0.4],
+  [19.3, "swish", 0.4], [20.09, "tick", 0.7], [23.75, "tick", 0.7], [25.85, "tock", 0.8], [26.83, "tick", 0.7], [27.52, "tick", 0.7],
+  [28.47, "tick", 0.7], [30.22, "swish", 0.5], [32.27, "reveal", 1.0], [33.82, "swish", 0.7], [35.8, "chime", 0.8], [36.66, "tick", 0.6],
+  [40.27, "tick", 0.6], [42.77, "tock", 0.8], [43.77, "swish", 0.4], [49.49, "tick", 0.9], [50.49, "tick", 0.9], [51.49, "tick", 0.9],
+  [52.42, "chime", 1.0], [56.45, "swish", 0.5], [58.05, "swish", 0.6], [59.2, "tick", 0.7], [60.26, "swish", 0.4], [62.01, "swish", 0.4],
+  [63.39, "tock", 0.8]
+ ]
+}

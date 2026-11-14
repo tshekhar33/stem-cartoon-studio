@@ -160,6 +160,7 @@ def apply_phrases(tokens, phrases):
             if len(seg) == n and [s[0].lower().strip('.,?!…') for s in seg] == words:
                 last = seg[-1][0]; core = last.rstrip('.,?!…'); tail = last[len(core):]
                 if '.' in core and tail.startswith('.'): tail = tail[1:]          # abbreviation: 'B.C.,' -> '212 BC,'
+                if seg[0][0][:1].isupper() and disp[:1].islower(): disp = disp[0].upper() + disp[1:]   # keep a sentence's capital
                 out.append((disp + tail, seg[0][1])); i += n; break
         else:
             out.append(tokens[i]); i += 1

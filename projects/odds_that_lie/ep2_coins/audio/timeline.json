@@ -1,0 +1,69 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 61.586,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Six heads in a row? Just as likely as this.",
+      "start": 0.0,
+      "end": 3.397
+    },
+    {
+      "id": "p1",
+      "text": "Last time: with two dice, seven comes up the most.",
+      "start": 3.697,
+      "end": 6.934
+    },
+    {
+      "id": "b1",
+      "text": "Flip a coin six times. Each flip has two outcomes, so six flips give two times two times two... sixty-four possible sequences.",
+      "start": 7.284,
+      "end": 16.685
+    },
+    {
+      "id": "b2",
+      "text": "And every one is equally likely: one in sixty-four. All heads included. This mix included.",
+      "start": 16.985,
+      "end": 23.215
+    },
+    {
+      "id": "b3",
+      "text": "So why does all heads feel rarer? Because it's one special pattern. A random mix covers dozens of sequences at once. Exactly three heads? Twenty of them.",
+      "start": 23.515,
+      "end": 34.723
+    },
+    {
+      "id": "b4",
+      "text": "Now the trap. You've flipped five heads. Surely tails is due? No! The coin has no memory. The next flip is still fifty-fifty.",
+      "start": 35.073,
+      "end": 42.997
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! What's the chance of three heads in a row? Comment below.",
+      "start": 43.347,
+      "end": 47.161
+    },
+    {
+      "id": "q2",
+      "text": "One in eight. One half, times one half, times one half.",
+      "start": 50.161,
+      "end": 53.61
+    },
+    {
+      "id": "c1",
+      "text": "Next: put just twenty-three people in a room. The chance that two share a birthday will surprise you. Follow for part three.",
+      "start": 54.01,
+      "end": 61.286
+    }
+  ]
+}

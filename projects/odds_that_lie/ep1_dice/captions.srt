@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,155
+Roll two dice: 7 comes up the most.
+
+2
+00:00:03,205 --> 00:00:09,161
+This is Odds That Lie. 7 bits of chance that fool almost everyone. Number one: dice.
+
+3
+00:00:09,261 --> 00:00:18,940
+Each die has 6 faces. So 2 dice can land 6 × 6… 36 different ways. And every one of them is equally likely.
+
+4
+00:00:18,990 --> 00:00:25,852
+Now write each total. A total of 2? Only one way: 1 and 1. 12? Only 6 and 6.
+
+5
+00:00:25,902 --> 00:00:33,767
+But 7? 1 and 6, 2 and 5, 3 and 4… and the same again, the other way round. 6 ways!
+
+6
+00:00:33,867 --> 00:00:42,769
+Stack the totals up, and 7 stands tallest: 6 out of 36. 1 roll in every 6. 2 or 12? Just 1 in 36.
+
+7
+00:00:42,819 --> 00:00:49,721
+Your turn! Which is more likely: a total of 6, or a total of 8? Comment below.
+
+8
+00:00:52,471 --> 00:00:56,353
+Neither! 5 ways each. Exactly the same chance.
+
+9
+00:00:56,503 --> 00:01:05,072
+Now, something stranger. Flip a coin 6 times. Is 6 heads in a row really rarer than a random mix? Follow for part 2.

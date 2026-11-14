@@ -1,0 +1,13 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0 as the coins fly, ticks as the rows land, reveal at the 1-in-64 labels (2.19 s). Then the recap, Pip's flip and catch, the tree splits, 64, the two paths, the regroup, 20, the trap, No!, the spinner, your turn, 3-2-1, 1 in 8, the halves, the crowd, the matching pair, part 3.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.7], [0.3, "tick", 0.5], [1.1, "tick", 0.5], [1.9, "tick", 0.5], [2.19, "reveal", 1.0], [3.65, "swish", 0.5],
+  [7.23, "swish", 0.4], [7.38, "swish", 0.6], [8.43, "tick", 0.6], [9.53, "tick", 0.6], [11.59, "tick", 0.5], [12.48, "tick", 0.5],
+  [13.08, "tick", 0.5], [13.61, "tick", 0.5], [14.72, "chime", 0.9], [16.93, "swish", 0.4], [20.75, "swish", 0.5], [22.15, "swish", 0.5],
+  [23.47, "swish", 0.4], [26.3, "tick", 0.6], [28.34, "swish", 0.7], [31.12, "chime", 0.8], [35.02, "tock", 0.8], [36.98, "swish", 0.5],
+  [37.68, "tick", 0.6], [39.25, "tock", 0.9], [40.14, "swish", 0.4], [41.57, "swish", 0.6], [43.3, "tock", 0.8], [44.26, "swish", 0.5],
+  [47.18, "tick", 0.9], [48.18, "tick", 0.9], [49.18, "tick", 0.9], [50.11, "chime", 1.0], [51.23, "tick", 0.6], [52.12, "tick", 0.6],
+  [52.92, "tick", 0.6], [53.96, "swish", 0.5], [55.11, "swish", 0.6], [58.22, "reveal", 0.8], [60.18, "tock", 0.8]
+ ]
+}
