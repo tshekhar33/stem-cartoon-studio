@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "A ninety-nine percent accurate test says you're sick. You're probably not.", "pause": 0.3},
+ {"id": "p1", "text": "Last time: fifty percent plus fifty percent is not a hundred.", "pause": 0.35},
+ {"id": "b1", "text": "Say a disease affects one person in a thousand. Line up a thousand people.", "pause": 0.3},
+ {"id": "b2", "text": "One of them is sick, and the test catches them. Nine hundred and ninety-nine are healthy.", "pause": 0.3},
+ {"id": "b3", "text": "But the test is wrong one time in a hundred. So about ten healthy people also test positive.", "pause": 0.35},
+ {"id": "b4", "text": "Now count the positives: eleven. And only one of them is actually sick. That's about nine percent!", "pause": 0.35},
+ {"id": "b5", "text": "This is Bayes' theorem. How rare the disease is matters just as much as how good the test is.", "pause": 0.35},
+ {"id": "q1", "text": "Your turn! If the disease hit one person in a hundred instead, would a positive test be more worrying, or less? Comment below.", "pause": 3.0},
+ {"id": "q2", "text": "More worrying! Now about half of the positives are really sick.", "pause": 0.4},
+ {"id": "c1", "text": "Next, the finale: the casino never needs to cheat. So how does it always win? Follow for part seven.", "pause": 0.3}
+]

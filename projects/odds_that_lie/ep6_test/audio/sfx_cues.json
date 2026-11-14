@@ -1,0 +1,11 @@
+{
+ "_note": "Curated cues for tools/shorts_sound.py (sound v2). Hook: swish on frame 0, swish as the gauge starts to fall (1.9 s), reveal at 9% (3.4 s). Then the recap, the crowd, the sick one, 999, the false alarms, the positives row, only one, 9%, Bayes, the badges, your turn, 3-2-1, more worrying, the wheel, part 7.",
+ "voice_rms_db": -20.8,
+ "cues": [
+  [0.02, "swish", 0.5], [1.9, "swish", 0.6], [3.4, "reveal", 1.0], [4.17, "swish", 0.5], [8.33, "swish", 0.4], [11.63, "swish", 0.7],
+  [13.19, "tick", 0.8], [16.25, "swish", 0.5], [18.64, "tock", 0.7], [21.5, "tick", 0.5], [21.9, "tick", 0.5], [22.3, "tick", 0.5],
+  [25.28, "swish", 0.4], [26.69, "swish", 0.6], [28.05, "tick", 0.7], [30.02, "reveal", 1.0], [31.66, "chime", 0.7], [33.8, "swish", 0.4],
+  [36.6, "swish", 0.4], [37.86, "tock", 0.8], [39.07, "swish", 0.5], [46.61, "tick", 0.9], [47.61, "tick", 0.9], [48.61, "tick", 0.9],
+  [49.54, "chime", 1.0], [54.83, "swish", 0.5], [59.13, "tick", 0.6], [61.51, "tock", 0.8]
+ ]
+}

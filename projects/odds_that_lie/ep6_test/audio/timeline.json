@@ -1,0 +1,75 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 63.335,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "A ninety-nine percent accurate test says you're sick. You're probably not.",
+      "start": 0.0,
+      "end": 3.917
+    },
+    {
+      "id": "p1",
+      "text": "Last time: fifty percent plus fifty percent is not a hundred.",
+      "start": 4.217,
+      "end": 8.032
+    },
+    {
+      "id": "b1",
+      "text": "Say a disease affects one person in a thousand. Line up a thousand people.",
+      "start": 8.382,
+      "end": 12.941
+    },
+    {
+      "id": "b2",
+      "text": "One of them is sick, and the test catches them. Nine hundred and ninety-nine are healthy.",
+      "start": 13.241,
+      "end": 18.386
+    },
+    {
+      "id": "b3",
+      "text": "But the test is wrong one time in a hundred. So about ten healthy people also test positive.",
+      "start": 18.686,
+      "end": 24.983
+    },
+    {
+      "id": "b4",
+      "text": "Now count the positives: eleven. And only one of them is actually sick. That's about nine percent!",
+      "start": 25.333,
+      "end": 31.363
+    },
+    {
+      "id": "b5",
+      "text": "This is Bayes' theorem. How rare the disease is matters just as much as how good the test is.",
+      "start": 31.713,
+      "end": 37.561
+    },
+    {
+      "id": "q1",
+      "text": "Your turn! If the disease hit one person in a hundred instead, would a positive test be more worrying, or less? Comment below.",
+      "start": 37.911,
+      "end": 46.589
+    },
+    {
+      "id": "q2",
+      "text": "More worrying! Now about half of the positives are really sick.",
+      "start": 49.589,
+      "end": 54.475
+    },
+    {
+      "id": "c1",
+      "text": "Next, the finale: the casino never needs to cheat. So how does it always win? Follow for part seven.",
+      "start": 54.875,
+      "end": 63.035
+    }
+  ]
+}

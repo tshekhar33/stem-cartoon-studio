@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,167
+A 99% accurate test says you're sick. You're probably not.
+
+2
+00:00:04,217 --> 00:00:08,282
+Last time: 50% plus 50% is not 100.
+
+3
+00:00:08,382 --> 00:00:13,191
+Say a disease affects 1 person in 1,000. Line up 1,000 people.
+
+4
+00:00:13,241 --> 00:00:18,636
+One of them is sick, and the test catches them. 999 are healthy.
+
+5
+00:00:18,686 --> 00:00:25,233
+But the test is wrong 1 time in 100. So about 10 healthy people also test positive.
+
+6
+00:00:25,333 --> 00:00:31,613
+Now count the positives: 11. And only one of them is actually sick. That's about 9%!
+
+7
+00:00:31,713 --> 00:00:37,811
+This is Bayes' theorem. How rare the disease is matters just as much as how good the test is.
+
+8
+00:00:37,911 --> 00:00:46,839
+Your turn! If the disease hit 1 person in 100 instead, would a positive test be more worrying, or less? Comment below.
+
+9
+00:00:49,589 --> 00:00:54,725
+More worrying! Now about half of the positives are really sick.
+
+10
+00:00:54,875 --> 00:01:03,635
+Next, the finale: the casino never needs to cheat. So how does it always win? Follow for part 7.

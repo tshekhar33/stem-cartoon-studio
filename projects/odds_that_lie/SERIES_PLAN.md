@@ -12,7 +12,7 @@
 | 6 | `ep6_test/` | `odds_that_lie_ep6_v1_1080x1920_60fps.mp4` | 64.4 s |
 | 7 | `ep7_casino/` | `odds_that_lie_ep7_v1_1080x1920_60fps.mp4` | 63.1 s |
 
-Each folder has `README.md` (beats, QA), `FACT-CHECK.md`, `PACKAGING.md` (caption, cover, pinned comment), `captions.srt` and `output/`. One ElevenLabs generation per episode (5,885 characters in all); timing fixed in the edit.
+Each folder has `README.md` (beats, QA), `FACT-CHECK.md`, `PACKAGING.md` (caption, cover, pinned comment), `captions.srt` and `output/`. One ElevenLabs generation per episode (6,118 characters in all); timing fixed in the edit.
 
 **House rule learned here:** a two-line headline with a tall fraction gets shrunk by the headline height cap and reads too small on a phone; key fractions go in a single-line, full-size headline (Ep 4, 5 and 6 were re-rendered for this).
 
