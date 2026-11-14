@@ -28,12 +28,12 @@
 ## QA (final master; `output/qa.json`)
 | Check | Result |
 |---|---|
-| Duration | DUR |
-| Decode | DEC |
-| Loudness | LOUD |
-| Borders | BORD |
+| Duration | 64.350 s (≥ 61 s gate) |
+| Decode | 0 errors |
+| Loudness | −14.9 LUFS, true peak −3.9 dBFS |
+| Borders | PASS on all four edges |
 | Safe zone (text) | Text-only proof v4: PASS. Earlier failures: the gauge label, the first countdown number and the "10 sick / 10 false" labels reached the right band (moved and resized) |
-| Static holds / drift | FRZ |
+| Static holds / drift | none ≥ 2.5 s / 0 |
 | Layer 3 | 1 fps contact sheets of the proof and both masters reviewed. Fixed after the proof: the 1,000-person grid read as a barcode (now dots), the Bayes badges overlapped. The first master's "1/11 ≈ 9%" was too small (two-line headline squeeze): single-line, full-size, re-rendered |
 | Captions | Burned in (99%, 1 person in 1,000, 999, 1 time in 100, about 10, 11, 9%, 1 person in 100); `captions.srt` |
 
