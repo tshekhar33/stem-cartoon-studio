@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Master | `../../../renders/grid_machine_ep1_v1_1080x1920_60fps.mp4` (QA below) |
+| Master | `../../../renders/grid_machine_ep1_v1_1080x1920_60fps.mp4` (64.8 s; 1080×1920, 60 fps) |
 | Voice | ElevenLabs `FSZ4QLofSALZxepAyq63`, speed 1.03, stability 0.4, style 0.3; **one generation** (856 characters). The take ran 71.4 s because the voice paused 0.9–1.6 s inside lines. `tools/tighten_vo.py --cap 0.36 --long 0.6 --long-before Zero. One.` shortened those silences in the edit to 63.9 s (raw take in `audio/raw/`), plus a 0.9 s tail |
 | Presenter | Pip (`../../odds_that_lie/stickman.py`) |
 | Structure | Reel playbook (`../../../reports/Reel hooks retention playbook.md`); house rules v2 in `../SERIES_PLAN.md` |
-| Status | Pilot. **Not posted.** `PACKAGING.md`, `FACT-CHECK.md`; QA in `output/qa.json` |
+| Status | Pilot, built and checked. **Not posted**; owner review first. `PACKAGING.md`, `FACT-CHECK.md`; QA in `output/qa.json`; 540p proof `output/proof_540x960_30fps.mp4` |
 
 ## First 8 seconds
 - **Frame 0:** red and blue sliding in beside black on a sheet of graph paper; Pip squinting through binoculars; on screen
@@ -28,6 +28,26 @@
 | 48.1–52.5 s | Same tilt (matching slope triangles); the 1.5 gap slides along and never changes | C closes |
 | 52.9–59.4 s | Payoff on the frame-0 picture: NEVER stamped on red; blue's arrow to "meets at (−36, 25)"; headline a₁b₂ − a₂b₁ = 0 → parallel (or the same line) | A closes |
 | 59.9–64.8 s | Twist: "But that zero isn't done. In Class twelve, it flattens a whole sheet." The filled grid becomes the Grid Machine; Pip pulls the lever; the sheet starts to flatten; "NEXT: the zero that flattens the grid". Hard stop mid-flatten | Next-A opens |
+
+## QA (final master; `output/qa.json`)
+| Check | Result |
+|---|---|
+| Duration (ffprobe) | 64.77 s (gate ≥ 61 s) |
+| Frames, decode errors | 3,886; 0 |
+| Border check | PASS |
+| Text safe zone (text-only proof, 10 fps) | PASS |
+| Still holds ≥ 2.5 s | 0 |
+| Loudness, LRA, true peak | −14.8 LUFS, 2.5 LU, −3.4 dBFS (gate ≤ −1) |
+| Drift from the word clock | none |
+| Captions | burned in; `captions.srt` (12 cues) |
+| SHA-256 | `9138867902b5814c45954107babe1377ffc990a7ddf0ec5440d5d36e2b0f33f6` |
+
+## Rendering notes
+- `GridScene` lists top-level movers (not flattened families) so `redraw()` frames leave no ghosts. A full render
+  before that fix kept frame 0 on screen for the whole reel; stills mode could not show it. Always check a full-length
+  low-res render, not only stills.
+- `redraw()` replaced `always_redraw` here: `become()` deep-copied to align submobjects and made the flattening frames
+  take about 6 s each.
 
 ## Commands
 ```

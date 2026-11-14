@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,195
+Red and blue both look parallel to black. One of them is lying.
+
+2
+00:00:04,295 --> 00:00:07,309
+By the end, you'll catch the liar from the equations alone.
+
+3
+00:00:07,609 --> 00:00:12,096
+Measure the gaps. Red: 1.5 squares, at both ends.
+
+4
+00:00:12,246 --> 00:00:17,729
+Blue: 1.3 here, 1.7 there. It's closing in. But where?
+
+5
+00:00:17,879 --> 00:00:23,521
+Slide along black. 10 squares. 20. 36, and there. Blue hits black.
+
+6
+00:00:23,721 --> 00:00:27,950
+But sliding can't prove never. Red might hit 1,000,000 squares away.
+
+7
+00:00:28,000 --> 00:00:29,189
+Lock in your guess.
+
+8
+00:00:32,039 --> 00:00:41,410
+Here's the test: cross-multiply the x and y numbers. Red: 2 × 6, minus 4 × 3. 12 − 12. Zero.
+
+9
+00:00:41,660 --> 00:00:47,844
+Blue: 2 × 8, minus 5 × 3. 16 − 15. One.
+
+10
+00:00:48,094 --> 00:00:52,733
+Zero means both lines tilt exactly the same, so the gap never closes.
+
+11
+00:00:52,933 --> 00:00:59,604
+So red never meets black. Not at 1,000,000, not ever. Any answer but zero, and they must cross.
+
+12
+00:00:59,854 --> 00:01:04,161
+But that zero isn't done. In Class 12, it flattens a whole sheet.
