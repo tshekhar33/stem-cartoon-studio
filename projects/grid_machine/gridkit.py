@@ -93,6 +93,15 @@ BLUE = JHAT
 PANEL_FILL, PANEL_GRID, PANEL_AXIS = '#FFFDF7', '#BFD3DF', '#7F93A6'
 
 
+def redraw(f):
+    """Like always_redraw, but swaps in the new picture instead of become() (which deep-copies to align submobjects:
+    very slow when the number of lines changes from frame to frame)."""
+    g = VGroup()
+    def upd(m): m.submobjects = [f()]
+    g.add_updater(upd); upd(g)
+    return g
+
+
 def clamp(u, a=0., b=1.): return float(min(b, max(a, u)))
 
 
@@ -268,7 +277,7 @@ class GridScene(OddsScene):
                        env=voice_envelope(here / 'audio' / 'narration.wav'),
                        beats=stress_beats(self.WT, [l['id'] for l in self.TL['lines']]))
         for l in self.TL['lines']: self.pip.talking(l['start'] - .04, l['end'] + .06)
-        self.pipm = self.pip.mob() if not TEXT_ONLY else VGroup()
+        self.pipm = redraw(lambda: self.pip.draw(self.renderer.time)) if not TEXT_ONLY else VGroup()
 
     def run(self, end):
         """Play to the end, or (GRID_STILLS=t1,t2,...) render one frame at each listed time, for quick layout checks."""

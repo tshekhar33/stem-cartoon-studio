@@ -98,22 +98,25 @@ class Ep1(GridScene):
                         PAN.line(*R_, c, CORAL, 8, lo, shift=(0, -1.1 * (1 - k0))),
                         PAN.line(*B_, c, BLUE, 8, lo * bfade, shift=(0, 1.1 * (1 - k0))))
             return bleed(out)
-        self.add(always_redraw(graph))
+        self.add(redraw(graph))
 
         # ------------------------------------------------ the legend (equations) in the free top-right corner
         rows = []
         for i, ((a, b, cc), col) in enumerate(((K, INK), (R_, CORAL), (B_, BLUE))):
             eq = btex(f'{a}x + {b}y = {cc}', 50, col, .9)
             sw = Line(ORIGIN, RIGHT * .45, color=col, stroke_width=8)
-            row = VGroup(sw, eq).arrange(RIGHT, buff=.18)
-            row.move_to([0, 0, 0]).align_to([.2, 0, 0], LEFT).set_y(3.9 - .6 * i); rows.append(row)
+            row = VGroup(sw, eq).arrange(RIGHT, buff=.18); rows.append(row)
+        lw_ = max(r.width for r in rows)
+        for i, row in enumerate(rows):
+            if lw_ > 2.9: row.scale(2.9 / lw_)
+            row.move_to([0, 0, 0]).align_to([.25, 0, 0], LEFT).set_y(3.9 - .6 * i)
         def legend():
             t = T(); g = VGroup()
             for i, r in enumerate(rows):
                 o = env(t, tLegend + .22 * i, tSlide - .1, .25, .35)
                 if o > 0: g.add(faded(r, o).scale(popk(t, tLegend + .22 * i), about_point=r.get_left()))
             return g
-        self.add(always_redraw(legend))
+        self.add(redraw(legend))
 
         # ------------------------------------------------ the empty 2x2 grid (foreshadow), later filled, later the machine's window
         card_q = grid_card().move_to(CARD_C)
@@ -131,7 +134,7 @@ class Ep1(GridScene):
             m = base.copy().scale(popk(t, tCard) if t < tZero else popk(t, tZero), about_point=CARD_C)
             if tTw <= t < tClass + .1: m.rotate(.06 * np.sin((t - tTw) * 22) * (1 - clamp((t - tTw) / 1.)), about_point=CARD_C)
             return m
-        self.add(always_redraw(card))
+        self.add(redraw(card))
 
         # ------------------------------------------------ rulers: red's gap at both ends, then blue's
         def lab(s, col): return tag_box(s, col, 36)
@@ -155,7 +158,7 @@ class Ep1(GridScene):
                     ch = Text('‹', font='Inter', weight=BOLD, font_size=60, color=BLUE).move_to([x, y, 0])
                     g.add(faded(ch, o * bump(u)))
             return g
-        self.add(always_redraw(rulers))
+        self.add(redraw(rulers))
 
         # ------------------------------------------------ the slide: counter, the pin where blue hits, red's gap that never changes
         PIN = (-36., 25.)
@@ -164,14 +167,15 @@ class Ep1(GridScene):
         def slide():
             t = T(); g = VGroup(); s = s_of(t); c = cam_of(s)
             o = env(t, tSlide, tPanEnd + .3, .25, .35)
-            if o > 0: g.add(faded(counter_mob(s), o).move_to([1.85, 3.92, 0]))
+            if o > 0: cm = faded(counter_mob(s), o); g.add(cm.shift([3.1 - cm.get_right()[0], 3.92 - cm.get_y(), 0]))
             o = env(t, tThere - .05, tTest + .2, .2, .3)
             if o > 0:
                 pp = PAN.S(PIN, c)
-                if PAN.x0 + .3 < pp[0] < PAN.x1 - .3 and PAN.y0 + .3 < pp[1] < PAN.y1 - .6:
+                if PAN.x0 + .3 < pp[0] < 2.9 and PAN.y0 + .3 < pp[1] < PAN.y1 - .6:
                     drop = 1 - ease_back(clamp((t - tThere + .05) / .35))
                     g.add(faded(pin_mob(pp + np.array([0, .9 * drop])), o))
-                    g.add(faded(pinlab, o * clamp((t - tThere - .25) / .2)).move_to([pp[0] + 1.25, pp[1] + .95, 0]))
+                    if pp[0] + 1.25 + pinlab.width / 2 < 3.15:
+                        g.add(faded(pinlab, o * clamp((t - tThere - .25) / .2)).move_to([pp[0] + 1.25, pp[1] + .95, 0]))
             o = env(t, tRedFar, tPanEnd + .2, .3, .3)
             if o > 0: g.add(faded(ruler(0., yK(0., c), yR(0., c), CORAL, L15r, 1.), o))
             for k, n in enumerate('321'):
@@ -180,7 +184,7 @@ class Ep1(GridScene):
                     d = digits[k].copy()
                     g.add(faded(d.scale(1.5 - .5 * ease(clamp((t - a) / .25))), min(1., (t - a) / .1) * (1 - clamp((t - a - .6) / .25))))
             return g
-        self.add(always_redraw(slide))
+        self.add(redraw(slide))
 
         # ------------------------------------------------ the build: one card per pair (grid, cross arrows, the subtraction)
         def make_card(cy, col, e2, top, bot):
@@ -245,7 +249,7 @@ class Ep1(GridScene):
                     z = cd['R2'][2].copy().scale(popk(t, tt['r3'], .35)); cg.add(faded(cd['R2'][1], kk), faded(z, kk))
                 g.add(faded(cg, o))
             return g
-        self.add(always_redraw(build))
+        self.add(redraw(build))
 
         # ------------------------------------------------ same tilt, the gap that never closes, NEVER, and where blue really meets
         def tri(x0, yf, col):
@@ -270,7 +274,7 @@ class Ep1(GridScene):
                 g.add(faded(Arrow([x0, yB(x0), 0], [x1, yB(x1), 0], buff=0, color=BLUE, stroke_width=9, max_tip_length_to_length_ratio=.25), o))
                 g.add(faded(meet, o * clamp((t - tAny - .35) / .25)))
             return g
-        self.add(always_redraw(payoff))
+        self.add(redraw(payoff))
 
         # ------------------------------------------------ headline: the question (row 1) and its candidates / progress / next (row 2)
         Y1, Y2 = 5.6, 4.86
@@ -298,7 +302,7 @@ class Ep1(GridScene):
                     fi = 0. if a == 0 else .22
                     o = env(t, a, b, fi, .16); dy = .3 * clamp((t - b) / .16) if t > b else 0.
                     mm = faded(m, o).shift(UP * dy)
-                    if a > 0 and t < a + .3: mm.scale(popk(t, a, .3))
+                    if a > 0 and t < a + .3: mm.scale(min(1., popk(t, a, .3)) if m in (q1, q2, q3, q4, nxt, note) else popk(t, a, .3))
                     g.add(mm)
                     if m is cands and t >= tThere:
                         g.add(faded(strike, o).scale(clamp((t - tThere) / .2) or .01, about_point=strike.get_left()))
@@ -306,7 +310,7 @@ class Ep1(GridScene):
                         for d, td in zip(dots, dot_t):
                             if t >= td: g.add(faded(Dot(d.get_center(), radius=.13, color=TEAL), o))
             return g
-        self.add(always_redraw(headline))
+        self.add(redraw(headline))
 
         # ------------------------------------------------ Pip: binoculars, measuring, the slide, the test, the lever
         ang = np.arctan2(1.6 - .3, .3 + 2.85)
@@ -357,7 +361,7 @@ class Ep1(GridScene):
             hd = p.P(p.pose(t)['head']); c = hd + dvec * .14 + nvec * .02
             o = 1 - clamp((t - tDrop) / .3); drop = DOWN * .9 * clamp((t - tDrop) / .35)
             return faded(binoculars(c + drop, ang - .4 * clamp((t - tDrop) / .35), 1.2), o)
-        self.add(self.pipm, always_redraw(binoc))
+        self.add(self.pipm, redraw(binoc))
         self.add(self.caps, self.tag)
         self.run(END)
         (self.here / 'audio' / 'sfx_events.json').write_text(json.dumps({'events': [], 'drift': self.drift, 'end': self.t}))
