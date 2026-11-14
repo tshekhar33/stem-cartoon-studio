@@ -4,9 +4,9 @@ knows shrunk to a tiny pillar with a white label and a red curved arrow, and a g
 yellow word on its face. No headline: the scale contrast is the whole message.
 
 Here the familiar thing is cos and the giant is cosh, at the same input, 2 pi, with exact heights:
-cos 2 pi = 1 (one unit, the most cos ever reaches) and cosh 2 pi = 267.75. One unit is 24 px, so the cosh pillar
-would be 6,426 px tall; it runs off the top of the frame, which is the true picture (cos is bounded, cosh is not).
-The tiny pillar wears a unit circle with its point at angle 2 pi, i.e. (1, 0).
+cos 2 pi = 1 (one unit, the most cos ever reaches) and cosh 2 pi = 267.75. v2 (owner, 2026-11-14): the whole cosh
+pillar must be in frame, so one unit is 2 px: the cosh pillar is 535.5 px and the cos pillar a 2 px slab.
+The tiny pillar wears a unit circle with its point at angle 2 pi, i.e. (1, 0); the giant wears x^2 - y^2 = 1.
 
 A: numbers ("cos 2π = 1", "cosh 2π", "267.7").  B: names only ("cos x", "cosh x").
 
@@ -21,8 +21,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 S = 2                                   # draw at 2x, downsample at the end
 WF, HF = 1280 * S, 720 * S
 FONT = "/root/.fonts/Montserrat-800.ttf"
-BASE = 640                              # common baseline of both pillars (y, 1280x720 px)
-UNIT = 24                               # px per unit of height
+BASE = 652                              # common baseline of both pillars (y, 1280x720 px)
+UNIT = 2.0                              # px per unit of height
 RED_F, RED_S, RED_T = (206, 58, 54), (140, 30, 32), (236, 112, 100)
 YEL = (255, 222, 36)
 WHITE = (255, 255, 255)
@@ -134,13 +134,44 @@ def curved_arrow(im, p0, c1, c2, p1, w0=16, w1=34, head=60, head_w=88):
     return im
 
 
-def ring_icon(im, cx, cy, r=13):
-    d = ImageDraw.Draw(im)
-    d.ellipse([s(cx - r), s(cy - r), s(cx + r), s(cy + r)], outline=(12, 12, 20), width=s(7))
-    d.ellipse([s(cx - r), s(cy - r), s(cx + r), s(cy + r)], outline=WHITE, width=s(3.5))
-    a = 2 * math.pi                                     # the point at angle 2 pi: (1, 0)
-    px, py = cx + r * math.cos(a), cy - r * math.sin(a)
-    d.ellipse([s(px - 6), s(py - 6), s(px + 6), s(py + 6)], fill=YEL, outline=(12, 12, 20), width=S * 2)
+def badge(im, cx, cy, r, kind):
+    """A round badge in the film's own colours (the pattern's level icon): navy face, white rim. kind "circle": the
+    blue unit circle with its point at angle 2 pi, (1, 0), in yellow; kind "hyperbola": both yellow branches of
+    x^2 - y^2 = 1 with faint asymptotes."""
+    size = s(2 * r + 20)
+    lay = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    c = size / 2
+    R = s(r)
+    sh = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([c - R, c - R + s(4), c + R, c + R + s(4)], fill=(0, 0, 25, 170))
+    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(s(3))))
+    d.ellipse([c - R, c - R, c + R, c + R], fill=(12, 12, 20))
+    Rw = R - s(max(1.5, r * 0.05))
+    d.ellipse([c - Rw, c - Rw, c + Rw, c + Rw], fill=WHITE)
+    Ri = R - s(max(3.5, r * 0.13))
+    d.ellipse([c - Ri, c - Ri, c + Ri, c + Ri], fill=(16, 26, 58))
+    ink = (255, 206, 52)
+    inner = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    di = ImageDraw.Draw(inner)
+    if kind == "circle":
+        rr = Ri * 0.6
+        di.ellipse([c - rr, c - rr, c + rr, c + rr], outline=(120, 196, 255), width=max(2, int(Ri * 0.16)))
+        dr = Ri * 0.2
+        di.ellipse([c + rr - dr, c - dr, c + rr + dr, c + dr], fill=YEL, outline=(16, 26, 58), width=max(2, int(Ri * 0.08)))
+    else:
+        u = Ri * 0.34
+        lw = max(2, int(Ri * 0.17))
+        for sg in (1, -1):
+            di.line([(c - Ri, c + sg * Ri), (c + Ri, c - sg * Ri)], fill=(70, 90, 140), width=max(2, lw // 4))
+        for sg in (1, -1):
+            pts = [(c + sg * u * math.cosh(v), c - u * math.sinh(v)) for v in np.linspace(-2.2, 2.2, 120)]
+            di.line(pts, fill=ink, width=lw, joint="curve")
+    m = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(m).ellipse([c - Ri, c - Ri, c + Ri, c + Ri], fill=255)
+    inner.putalpha(Image.fromarray(np.minimum(np.array(inner.getchannel("A")), np.array(m))))
+    lay.alpha_composite(inner)
+    im.alpha_composite(lay, (s(cx) - size // 2, s(cy) - size // 2))
     return im
 
 
@@ -148,24 +179,25 @@ def main(out, which="A"):
     small_label, tower_words = LABELS[which]
     im = background()
     # the giant: cosh 2 pi = 267.75 units = 6,426 px, far past the top of the frame
-    tx0, tw = 742, 296
+    tx0, tw = 790, 205
     top = BASE - UNIT * math.cosh(2 * math.pi)
-    assert top < -40
+    assert top > 105                    # the whole pillar, and its icon, stay in frame
     im = shadow(im, tx0 + tw / 2 + 24, tw + 120, h=30, op=170, blur=16)
-    im = pillar(im, tx0, tw, -60, depth=58)
+    im = pillar(im, tx0, tw, top, depth=46)
+    im = badge(im, tx0 + tw / 2 + 23, top - 14 - 50 + 8, 54, "hyperbola")
     # the familiar one: cos 2 pi = 1 unit = 24 px
     px0, pw = 438, 30
     im = shadow(im, px0 + pw / 2 + 4, 64, h=10, op=170, blur=5)
     im = pillar(im, px0, pw, BASE - UNIT * math.cos(2 * math.pi), depth=8)
-    im = ring_icon(im, px0 + pw / 2 + 4, BASE - UNIT - 4 - 20, r=19)
-    im = curved_arrow(im, (236, 258), (200, 470), (262, 600), (414, 606))
+    im = badge(im, px0 + pw / 2 + 4, BASE - UNIT - 3 - 22 + 4, 22, "circle")
+    im = curved_arrow(im, (236, 258), (200, 470), (262, 600), (404, 622))
     if which == "A":
         im = outlined(im, (300, 196), small_label, 82, WHITE)
-        im = outlined(im, (tx0 + tw / 2 + 4, 226), tower_words[0], 84, WHITE, angle=4)
-        im = outlined(im, (tx0 + tw / 2 + 4, 340), tower_words[1], 116, YEL, angle=4, stroke=12)
+        im = outlined(im, (tx0 + tw / 2 + 4, 272), tower_words[0], 70, WHITE, angle=4)
+        im = outlined(im, (tx0 + tw / 2 + 4, 370), tower_words[1], 104, YEL, angle=4, stroke=12)
     else:
         im = outlined(im, (300, 196), small_label, 104, WHITE)
-        im = outlined(im, (tx0 + tw / 2 + 4, 300), tower_words[0], 104, YEL, angle=4, stroke=12)
+        im = outlined(im, (tx0 + tw / 2 + 4, 320), tower_words[0], 92, YEL, angle=4, stroke=12)
     im.convert("RGB").resize((1280, 720), Image.LANCZOS).save(out, optimize=True)
 
 
