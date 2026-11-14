@@ -1,0 +1,14 @@
+[
+ {"id": "h1", "text": "Red and blue both look parallel to black. One of them is lying.", "pause": 0.35},
+ {"id": "f1", "text": "By the end, you'll catch the liar from the equations alone.", "pause": 0.55},
+ {"id": "b1", "text": "Measure the gaps. Red: one and a half squares, at both ends.", "pause": 0.4},
+ {"id": "b2", "text": "Blue: one point three here, one point seven there. It's closing in. But where?", "pause": 0.4},
+ {"id": "b3", "text": "Slide along black. Ten squares. Twenty. Thirty-six, and there. Blue hits black.", "pause": 0.45},
+ {"id": "b4", "text": "But sliding can't prove never. Red might hit a million squares away.", "pause": 0.3},
+ {"id": "p1", "text": "Lock in your guess.", "pause": 3.1},
+ {"id": "c1", "text": "Here's the test: cross-multiply the x and y numbers. Red: two times six, minus four times three. Twelve minus twelve. Zero.", "pause": 0.5},
+ {"id": "c2", "text": "Blue: two times eight, minus five times three. Sixteen minus fifteen. One.", "pause": 0.5},
+ {"id": "c3", "text": "Zero means both lines tilt exactly the same, so the gap never closes.", "pause": 0.45},
+ {"id": "pay", "text": "So red never meets black. Not at a million, not ever. Any answer but zero, and they must cross.", "pause": 0.5},
+ {"id": "tw", "text": "But that zero isn't done. In Class twelve, it flattens a whole sheet.", "pause": 0.3}
+]

@@ -46,6 +46,8 @@ History claims are source-checked before each build:
 
 ## Facebook rules for every episode
 
+> **Hook rules superseded (2026-11-14).** The reel research (`reports/Reel hooks retention playbook.md`) found that "a visible payoff by 3 s", a headline that states the claim, "Previously" at 3–7 s, "Your turn" after the answer and "Part N tomorrow" close the loop too early. New series follow house rules v2 in `../grid_machine/SERIES_PLAN.md`; the production rules here (borders, safe zones, captions, gates) still apply.
+
 1. **No borders.**
    - Our old safe-zone margins (plain cream in the top 10%, bottom 25% and right 14%) read as a border. `tools/border_check.py` fails the old masters on three edges.
    - Every frame now has full-bleed graph paper (`fbkit.paper()`, vector only). Lines and objects may run off the frame.

@@ -1,0 +1,96 @@
+{
+ "voice": "FSZ4QLofSALZxepAyq63",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "use_speaker_boost": true,
+  "speed": 1.03
+ },
+ "sample_rate": 44100,
+ "duration": 63.861,
+ "lines": [
+  {
+   "id": "h1",
+   "text": "Red and blue both look parallel to black. One of them is lying.",
+   "start": 0.0,
+   "end": 3.945
+  },
+  {
+   "id": "f1",
+   "text": "By the end, you'll catch the liar from the equations alone.",
+   "start": 4.295,
+   "end": 7.059
+  },
+  {
+   "id": "b1",
+   "text": "Measure the gaps. Red: one and a half squares, at both ends.",
+   "start": 7.609,
+   "end": 11.846
+  },
+  {
+   "id": "b2",
+   "text": "Blue: one point three here, one point seven there. It's closing in. But where?",
+   "start": 12.246,
+   "end": 17.479
+  },
+  {
+   "id": "b3",
+   "text": "Slide along black. Ten squares. Twenty. Thirty-six, and there. Blue hits black.",
+   "start": 17.879,
+   "end": 23.271
+  },
+  {
+   "id": "b4",
+   "text": "But sliding can't prove never. Red might hit a million squares away.",
+   "start": 23.721,
+   "end": 27.7
+  },
+  {
+   "id": "p1",
+   "text": "Lock in your guess.",
+   "start": 28.0,
+   "end": 28.939
+  },
+  {
+   "id": "c1",
+   "text": "Here's the test: cross-multiply the x and y numbers. Red: two times six, minus four times three. Twelve minus twelve. Zero.",
+   "start": 32.039,
+   "end": 41.16
+  },
+  {
+   "id": "c2",
+   "text": "Blue: two times eight, minus five times three. Sixteen minus fifteen. One.",
+   "start": 41.66,
+   "end": 47.594
+  },
+  {
+   "id": "c3",
+   "text": "Zero means both lines tilt exactly the same, so the gap never closes.",
+   "start": 48.094,
+   "end": 52.483
+  },
+  {
+   "id": "pay",
+   "text": "So red never meets black. Not at a million, not ever. Any answer but zero, and they must cross.",
+   "start": 52.933,
+   "end": 59.354
+  },
+  {
+   "id": "tw",
+   "text": "But that zero isn't done. In Class twelve, it flattens a whole sheet.",
+   "start": 59.854,
+   "end": 63.561
+  }
+ ],
+ "tightened": {
+  "cap": 0.36,
+  "long": 0.6,
+  "long_before": [
+   "Zero.",
+   "One."
+  ],
+  "tail": 0.14
+ }
+}

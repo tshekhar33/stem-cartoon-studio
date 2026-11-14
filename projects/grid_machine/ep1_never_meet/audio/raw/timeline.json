@@ -1,0 +1,87 @@
+{
+  "voice": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1.03
+  },
+  "sample_rate": 44100,
+  "duration": 71.371,
+  "lines": [
+    {
+      "id": "h1",
+      "text": "Red and blue both look parallel to black. One of them is lying.",
+      "start": 0.0,
+      "end": 4.755
+    },
+    {
+      "id": "f1",
+      "text": "By the end, you'll catch the liar from the equations alone.",
+      "start": 5.105,
+      "end": 7.869
+    },
+    {
+      "id": "b1",
+      "text": "Measure the gaps. Red: one and a half squares, at both ends.",
+      "start": 8.419,
+      "end": 14.376
+    },
+    {
+      "id": "b2",
+      "text": "Blue: one point three here, one point seven there. It's closing in. But where?",
+      "start": 14.776,
+      "end": 20.819
+    },
+    {
+      "id": "b3",
+      "text": "Slide along black. Ten squares. Twenty. Thirty-six, and there. Blue hits black.",
+      "start": 21.219,
+      "end": 27.051
+    },
+    {
+      "id": "b4",
+      "text": "But sliding can't prove never. Red might hit a million squares away.",
+      "start": 27.501,
+      "end": 31.89
+    },
+    {
+      "id": "p1",
+      "text": "Lock in your guess.",
+      "start": 32.19,
+      "end": 33.129
+    },
+    {
+      "id": "c1",
+      "text": "Here's the test: cross-multiply the x and y numbers. Red: two times six, minus four times three. Twelve minus twelve. Zero.",
+      "start": 36.229,
+      "end": 46.48
+    },
+    {
+      "id": "c2",
+      "text": "Blue: two times eight, minus five times three. Sixteen minus fifteen. One.",
+      "start": 46.98,
+      "end": 54.494
+    },
+    {
+      "id": "c3",
+      "text": "Zero means both lines tilt exactly the same, so the gap never closes.",
+      "start": 54.994,
+      "end": 59.383
+    },
+    {
+      "id": "pay",
+      "text": "So red never meets black. Not at a million, not ever. Any answer but zero, and they must cross.",
+      "start": 59.833,
+      "end": 66.604
+    },
+    {
+      "id": "tw",
+      "text": "But that zero isn't done. In Class twelve, it flattens a whole sheet.",
+      "start": 67.104,
+      "end": 71.071
+    }
+  ]
+}
