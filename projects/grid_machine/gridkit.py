@@ -281,6 +281,15 @@ class GridScene(OddsScene):
         for l in self.TL['lines']: self.pip.talking(l['start'] - .04, l['end'] + .06)
         self.pipm = redraw(lambda: self.pip.draw(self.renderer.time)) if not TEXT_ONLY else VGroup()
 
+    def get_moving_and_static_mobjects(self, animations):
+        """Moving = top-level mobjects (from the first one with updaters), not their flattened families: Manim keeps
+        the list from the start of a play, and redraw() swaps in new children every frame, so a flattened list would
+        keep drawing the first picture as a ghost. Each frame re-reads the families of these top-level mobjects."""
+        from manim.utils.family import extract_mobject_family_members
+        tops = list(self.mobjects) + [m for m in self.foreground_mobjects if m not in self.mobjects]
+        i = next((k for k, m in enumerate(tops) if m.get_family_updaters() or m in self.foreground_mobjects), len(tops))
+        return tops[i:], extract_mobject_family_members(tops[:i], only_those_with_points=True)
+
     def run(self, end):
         """Play to the end, or (GRID_STILLS=t1,t2,...) render one frame at each listed time, for quick layout checks."""
         import os
