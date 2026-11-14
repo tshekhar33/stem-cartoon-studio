@@ -1,0 +1,544 @@
+1
+00:00:00,000 --> 00:00:03,590
+Two plus root three, times
+two minus root three.
+
+2
+00:00:03,590 --> 00:00:04,820
+Four minus three.
+
+3
+00:00:04,820 --> 00:00:06,040
+Exactly one.
+
+4
+00:00:06,220 --> 00:00:09,790
+Those two numbers are cosec
+thirty degrees plus cot thirty
+
+5
+00:00:09,790 --> 00:00:14,300
+degrees, and cosec thirty
+degrees minus cot thirty degrees.
+
+6
+00:00:14,430 --> 00:00:15,970
+Try forty-five degrees.
+
+7
+00:00:16,100 --> 00:00:19,190
+Root two plus one, times
+root two minus one.
+
+8
+00:00:19,310 --> 00:00:20,260
+One again.
+
+9
+00:00:20,260 --> 00:00:23,640
+Any angle you pick, the
+product is exactly one.
+
+10
+00:00:24,190 --> 00:00:27,500
+That one fact sits inside
+CBSE board questions from
+
+11
+00:00:27,500 --> 00:00:30,750
+twenty fifteen, twenty
+sixteen and twenty nineteen.
+
+12
+00:00:30,950 --> 00:00:34,490
+Once you see where the one comes
+from, each takes about two lines.
+
+13
+00:00:34,530 --> 00:00:36,220
+And it comes from a picture.
+
+14
+00:00:36,360 --> 00:00:38,900
+Draw a right triangle
+with angle theta, and make
+
+15
+00:00:38,900 --> 00:00:41,530
+the side opposite theta exactly one.
+
+16
+00:00:41,680 --> 00:00:46,920
+Sine theta is opposite over hypotenuse,
+so the hypotenuse is one over sine theta:
+
+17
+00:00:46,920 --> 00:00:48,100
+cosec theta.
+
+18
+00:00:48,250 --> 00:00:53,750
+Cot theta is adjacent over opposite,
+so the side next to theta is cot theta.
+
+19
+00:00:53,890 --> 00:00:56,650
+In this triangle, the
+lengths are the ratios.
+
+20
+00:00:56,790 --> 00:00:58,220
+Now Pythagoras.
+
+21
+00:00:58,290 --> 00:01:02,170
+The square on the hypotenuse,
+cosec squared, equals the square on
+
+22
+00:01:02,170 --> 00:01:05,440
+the cot side, plus the square
+on the side of length one.
+
+23
+00:01:05,520 --> 00:01:09,170
+Put the cot square inside the
+cosec square, in one corner.
+
+24
+00:01:09,280 --> 00:01:13,570
+What's left is an L-shaped strip,
+and its area is exactly one.
+
+25
+00:01:13,660 --> 00:01:16,240
+Turn theta, and both squares change size.
+
+26
+00:01:16,240 --> 00:01:18,170
+The L keeps area one.
+
+27
+00:01:18,270 --> 00:01:21,120
+Cut the L here, and move
+this strip to the end.
+
+28
+00:01:21,170 --> 00:01:25,350
+Now it's a rectangle, the same cut as
+my a squared minus b squared Short.
+
+29
+00:01:25,440 --> 00:01:27,690
+One side is cosec plus cot.
+
+30
+00:01:27,690 --> 00:01:29,840
+The other is cosec minus cot.
+
+31
+00:01:29,890 --> 00:01:31,520
+Area, still one.
+
+32
+00:01:32,090 --> 00:01:36,590
+So cosec plus cot, times cosec
+minus cot, is always one.
+
+33
+00:01:36,630 --> 00:01:38,600
+Each side is the other, flipped.
+
+34
+00:01:38,660 --> 00:01:42,330
+One over cosec minus cot
+is just cosec plus cot.
+
+35
+00:01:42,330 --> 00:01:43,760
+No rationalising.
+
+36
+00:01:43,860 --> 00:01:49,300
+At ninety degrees, cot is zero, cosec is
+one, and the rectangle is a unit square.
+
+37
+00:01:49,400 --> 00:01:51,730
+Here's the one students
+search for by name.
+
+38
+00:01:51,800 --> 00:01:56,170
+Prove that one over cosec
+minus cot, minus one over sine,
+
+39
+00:01:56,170 --> 00:01:59,960
+equals one over sine, minus
+one over cosec plus cot.
+
+40
+00:02:00,030 --> 00:02:03,220
+Flip with the rectangle,
+and one over sine is cosec.
+
+41
+00:02:03,270 --> 00:02:06,640
+The left side is cosec
+plus cot, take away cosec.
+
+42
+00:02:06,640 --> 00:02:07,380
+Cot.
+
+43
+00:02:07,380 --> 00:02:10,780
+The right side is cosec,
+take away cosec minus cot.
+
+44
+00:02:10,780 --> 00:02:11,790
+Also cot.
+
+45
+00:02:11,790 --> 00:02:12,790
+Done.
+
+46
+00:02:12,920 --> 00:02:14,620
+Board, twenty sixteen.
+
+47
+00:02:14,780 --> 00:02:19,570
+If cosec theta plus cot theta
+equals p, prove that cos theta
+
+48
+00:02:19,570 --> 00:02:23,040
+equals p squared minus one,
+over p squared plus one.
+
+49
+00:02:23,160 --> 00:02:25,320
+The long side of the rectangle is p.
+
+50
+00:02:25,320 --> 00:02:28,850
+The area is one, so the
+short side is one over p.
+
+51
+00:02:28,940 --> 00:02:31,080
+Add the sides, and cot cancels.
+
+52
+00:02:31,080 --> 00:02:33,980
+Cosec is half of p plus one over p.
+
+53
+00:02:33,980 --> 00:02:37,580
+Subtract them, and cot is
+half of p minus one over p.
+
+54
+00:02:37,670 --> 00:02:42,510
+In our triangle, cos theta is adjacent
+over hypotenuse, cot over cosec.
+
+55
+00:02:42,510 --> 00:02:43,750
+The halves cancel.
+
+56
+00:02:43,750 --> 00:02:46,570
+Multiply top and bottom
+by p, and you get p
+
+57
+00:02:46,570 --> 00:02:49,500
+squared minus one, over
+p squared plus one.
+
+58
+00:02:49,560 --> 00:02:50,600
+There's a twin.
+
+59
+00:02:50,650 --> 00:02:53,210
+Make the side next to theta one instead.
+
+60
+00:02:53,210 --> 00:02:57,500
+Now the hypotenuse is sec theta,
+and the opposite side is tan theta.
+
+61
+00:02:57,500 --> 00:02:58,410
+Same cut:
+
+62
+00:02:58,410 --> 00:03:01,910
+sec plus tan, times sec minus tan, is one.
+
+63
+00:03:01,960 --> 00:03:03,670
+Board, twenty fifteen:
+
+64
+00:03:03,730 --> 00:03:06,980
+if sec theta plus tan
+theta equals p, show that
+
+65
+00:03:06,980 --> 00:03:10,310
+sec theta minus tan theta is one over p.
+
+66
+00:03:10,310 --> 00:03:11,510
+That's the whole answer.
+
+67
+00:03:11,510 --> 00:03:13,450
+The other side of the rectangle.
+
+68
+00:03:13,450 --> 00:03:15,460
+Now the one that looks hardest.
+
+69
+00:03:15,460 --> 00:03:17,190
+Board, twenty nineteen.
+
+70
+00:03:17,200 --> 00:03:21,920
+Prove that sine A minus cos A
+plus one, over sine A plus cos
+
+71
+00:03:21,920 --> 00:03:26,180
+A minus one, equals one
+over sec A minus tan A.
+
+72
+00:03:26,210 --> 00:03:28,470
+Divide top and bottom by cos A.
+
+73
+00:03:28,490 --> 00:03:31,670
+The top is tan, minus one, plus sec.
+
+74
+00:03:31,680 --> 00:03:34,830
+The bottom is tan, plus one, minus sec.
+
+75
+00:03:34,840 --> 00:03:35,780
+Here's the move.
+
+76
+00:03:35,780 --> 00:03:37,960
+That one on top is our rectangle.
+
+77
+00:03:37,970 --> 00:03:41,310
+Write it as sec plus
+tan, times sec minus tan.
+
+78
+00:03:41,330 --> 00:03:44,310
+Now take sec plus tan
+out of the whole top.
+
+79
+00:03:44,310 --> 00:03:48,050
+What's left in the bracket
+is one, minus sec, plus tan.
+
+80
+00:03:48,050 --> 00:03:49,630
+That's exactly the bottom.
+
+81
+00:03:49,630 --> 00:03:50,540
+They cancel.
+
+82
+00:03:50,540 --> 00:03:52,290
+Sec plus tan is left:
+
+83
+00:03:52,290 --> 00:03:54,400
+one over sec minus tan.
+
+84
+00:03:54,810 --> 00:03:57,860
+The trick everyone memorises,
+replace one with sec
+
+85
+00:03:57,860 --> 00:04:00,700
+squared minus tan squared, is just this:
+
+86
+00:04:00,700 --> 00:04:02,810
+write the one as its rectangle.
+
+87
+00:04:02,840 --> 00:04:03,690
+Your turn.
+
+88
+00:04:03,690 --> 00:04:08,240
+This one is in the NCERT
+exercise and a CBSE sample paper.
+
+89
+00:04:08,250 --> 00:04:12,100
+Cos A minus sine A plus
+one, over cos A plus sine
+
+90
+00:04:12,100 --> 00:04:15,690
+A minus one, equals cosec A plus cot A.
+
+91
+00:04:15,690 --> 00:04:17,990
+Same move, with the other rectangle.
+
+92
+00:04:17,990 --> 00:04:19,200
+Pause and try it.
+
+93
+00:04:24,190 --> 00:04:25,910
+Divide by sine A.
+
+94
+00:04:25,920 --> 00:04:31,280
+Write the one on top as cosec
+plus cot, times cosec minus cot.
+
+95
+00:04:31,280 --> 00:04:35,330
+Take out cosec plus cot, and
+the bracket cancels the bottom.
+
+96
+00:04:35,360 --> 00:04:37,100
+Board, twenty fifteen again.
+
+97
+00:04:37,100 --> 00:04:40,490
+Prove that cot theta minus
+cosec theta, all squared,
+
+98
+00:04:40,490 --> 00:04:44,110
+equals one minus cos theta,
+over one plus cos theta.
+
+99
+00:04:44,200 --> 00:04:47,230
+The square is the short
+side, times the short side.
+
+100
+00:04:47,230 --> 00:04:50,140
+But the short side is
+one over the long side.
+
+101
+00:04:50,140 --> 00:04:54,600
+So it's cosec minus cot,
+over cosec plus cot.
+
+102
+00:04:54,600 --> 00:04:57,080
+Multiply top and bottom by sine theta.
+
+103
+00:04:57,130 --> 00:05:00,800
+One minus cos theta,
+over one plus cos theta.
+
+104
+00:05:01,390 --> 00:05:03,640
+The rectangle hides one more thing.
+
+105
+00:05:03,640 --> 00:05:07,190
+Swing the hypotenuse down
+onto the line of the cot side.
+
+106
+00:05:07,190 --> 00:05:09,570
+The line now runs cosec plus cot:
+
+107
+00:05:09,570 --> 00:05:10,620
+the long side.
+
+108
+00:05:10,620 --> 00:05:13,840
+The new triangle has two
+equal sides, so its two base
+
+109
+00:05:13,840 --> 00:05:16,690
+angles are equal, and
+together they make theta.
+
+110
+00:05:16,690 --> 00:05:18,700
+Each one is half of theta.
+
+111
+00:05:18,710 --> 00:05:23,310
+So cosec theta plus cot
+theta is cot of half theta.
+
+112
+00:05:23,310 --> 00:05:24,430
+Check with the table.
+
+113
+00:05:24,430 --> 00:05:29,630
+Cosec sixty plus cot sixty is two over
+root three plus one over root three.
+
+114
+00:05:29,650 --> 00:05:30,560
+Root three.
+
+115
+00:05:30,560 --> 00:05:32,670
+And cot thirty is root three.
+
+116
+00:05:32,670 --> 00:05:34,670
+The short side is one over that:
+
+117
+00:05:34,670 --> 00:05:36,200
+tan of half theta.
+
+118
+00:05:36,200 --> 00:05:40,360
+Cosec sixty minus cot sixty
+is one over root three.
+
+119
+00:05:40,360 --> 00:05:41,620
+Tan thirty.
+
+120
+00:05:41,850 --> 00:05:47,150
+So the twenty fifteen question was asking
+for tan squared of half theta all along.
+
+121
+00:05:47,390 --> 00:05:50,870
+One rectangle, area one,
+four board questions.
+

@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:03,030
+Your calculator has one
+setting that quietly breaks
+
+2
+00:00:03,030 --> 00:00:05,820
+a rule every calculus
+student memorises.
+
+3
+00:00:05,820 --> 00:00:06,570
+Grab it.
+
+4
+00:00:06,570 --> 00:00:07,580
+Radian mode.
+
+5
+00:00:07,580 --> 00:00:09,990
+Sine of zero point zero one.
+
+6
+00:00:09,990 --> 00:00:12,620
+You get back almost
+exactly what you typed.
+
+7
+00:00:12,620 --> 00:00:15,280
+Now switch to degrees
+and type the same thing.
+
+8
+00:00:15,280 --> 00:00:17,380
+Before you press equals, guess:
+
+9
+00:00:17,470 --> 00:00:18,370
+same answer?
+
+10
+00:00:18,970 --> 00:00:21,510
+Fifty-seven times smaller.
+
+11
+00:00:22,110 --> 00:00:24,860
+That fifty-seven is why
+the slope of sine is
+
+12
+00:00:24,860 --> 00:00:27,440
+cosine in one mode
+and not the other.
+
+13
+00:00:27,590 --> 00:00:29,940
+And once you see where the
+fifty-seven comes from,
+
+14
+00:00:29,940 --> 00:00:32,140
+you'll never need to
+memorise the rule again.
+

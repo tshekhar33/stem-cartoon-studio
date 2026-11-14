@@ -1,0 +1,29 @@
+Every product you have ever differentiated had a third term, and the product rule throws it away. Here's the exact change in f times g, before any limit. g times the slope of f. Plus f times the slope of g. Plus the two slopes multiplied together, times the step.
+
+That third term is the move you were told never to make: multiplying the derivatives. It's really there. Take x squared times x cubed, at x equals one, with a step of one tenth. The three terms are two point one, three point three one, and about point seven. Together, six point one oh five one. Exactly the true slope across that step.
+
+Now shrink the step to a hundredth. The first two terms settle toward two and three. The third falls to about point oh six. Shrink again, and it falls ten times more. Two plus three is five, the product rule's answer. And look at what's multiplied inside that third term: two times three. Six. The wrong answer. It was never wrong. It was multiplied by a step that vanishes.
+
+The chain rule has no third term. Nothing to throw away. That's the real difference between the two rules, and one picture shows it.
+
+A product is a rectangle. Width f, height g. Step x forward, and both sides grow. You get a strip up the side, g times the change in f. A strip along the top, f times the change in g. And a corner: the change in f, times the change in g. If you watched my integration by parts video, you've seen this corner vanish. Here's what it actually is. It's the third term.
+
+Each side grows by about its slope times the step. So the corner is slope times slope, times the step squared. A derivative divides by the step once. The strips lose their step, and survive. The corner keeps one step, and dies. Two strips survive, side by side. So the product rule adds.
+
+But the corner isn't gone for good. It's slope times slope, times the step squared. A second derivative divides by the step twice. So in the second derivative, the corner survives. Check it on x to the fifth. Its second derivative at one is twenty. The curving of x squared gives two. The curving of x cubed gives six. The other twelve is the corner: two times three, counted twice. The wrong answer, back again, doubled.
+
+Now nest instead. x goes into one function, and u comes out. u goes into another, and y comes out. Nothing sits side by side. There's one change, handed down a line. Write its exact change: the change in y over the change in x equals the change in y over the change in u, times the change in u over the change in x. As long as u moves at all, that's exact for any step. It's already a multiplication, with nothing left over.
+
+So when the step shrinks, nothing is dropped. Each ratio just becomes a slope: the outer slope, measured where u lands, times the inner slope. In a chain, one change gets stretched twice, and stretches multiply. In a product, two changes happen at once, they overlap in a corner, and the overlap is the part that dies.
+
+Here's a test of that idea. You can build the product rule out of chain rules alone. Take a square with side f plus g. Cut out a square with side f minus g. What's left is four copies of the f by g rectangle. So f times g is a quarter of the difference of two squares.
+
+Differentiate each square with the chain rule. Two times f plus g, times f prime plus g prime. Minus two times f minus g, times f prime minus g prime. Divide by four, and almost everything cancels. What's left is f g prime, plus g f prime. The product rule, built from two chain rules.
+
+Each chain rule multiplied. So where did the adding come from? From the sums inside the squares. f plus g, times f prime plus g prime, splits into four pieces. Two of them cancel. The two that survive are the strips.
+
+There's one more way to see it. Take logs. The log of f times g is the log of f, plus the log of g. The product has turned into a sum. Differentiate both sides, using the chain rule on each log, and you get f prime over f, plus g prime over g. Growth rates add. If a price rises two percent a year, and sales rise three percent a year, revenue rises about five. That's the product rule, in percent. This is the version I actually remember.
+
+One honest limit: the log trick needs f and g to stay positive. The rectangle doesn't care.
+
+Divide instead of multiplying, and the logs subtract. The growth rates subtract. That's where the quotient rule gets its minus sign.

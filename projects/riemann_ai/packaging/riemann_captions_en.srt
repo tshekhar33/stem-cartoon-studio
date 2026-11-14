@@ -1,0 +1,471 @@
+1
+00:00:00,000 --> 00:00:03,110
+Up to one million, there
+are seventy-eight thousand,
+
+2
+00:00:03,110 --> 00:00:05,800
+four hundred and
+ninety-eight prime numbers.
+
+3
+00:00:05,940 --> 00:00:09,140
+As a teenager, Gauss guessed
+a formula for that count.
+
+4
+00:00:09,310 --> 00:00:11,890
+So how far off is his guess at a million?
+
+5
+00:00:11,990 --> 00:00:15,350
+About a thousand, about
+a hundred, or about ten?
+
+6
+00:00:15,500 --> 00:00:16,500
+Lock it in.
+
+7
+00:00:17,700 --> 00:00:19,380
+About a hundred and thirty.
+
+8
+00:00:19,410 --> 00:00:21,330
+Out of seventy-eight thousand.
+
+9
+00:00:21,480 --> 00:00:23,800
+So was that luck, or a pattern?
+
+10
+00:00:23,930 --> 00:00:25,100
+It's a pattern.
+
+11
+00:00:25,100 --> 00:00:29,010
+And this month, an AI narrowed
+down where that pattern can hide.
+
+12
+00:00:29,050 --> 00:00:32,880
+By the end, you'll see why the primes
+need waves to explain them, and the
+
+13
+00:00:32,880 --> 00:00:36,720
+wall an AI just built inside
+the strip those waves come from.
+
+14
+00:00:36,800 --> 00:00:38,840
+Start with a sum Euler loved.
+
+15
+00:00:38,860 --> 00:00:43,710
+One, plus one over two squared, plus
+one over three squared, and on forever.
+
+16
+00:00:43,750 --> 00:00:46,230
+Ten terms give one point five five.
+
+17
+00:00:46,230 --> 00:00:48,890
+A thousand give one point six four four.
+
+18
+00:00:48,950 --> 00:00:51,520
+It settles on pi squared over six.
+
+19
+00:00:51,620 --> 00:00:53,810
+Then Euler found something stranger.
+
+20
+00:00:53,830 --> 00:00:56,910
+Swap the squares for any
+power s above one, and the
+
+21
+00:00:56,910 --> 00:00:59,740
+same sum can be rebuilt from primes alone.
+
+22
+00:00:59,820 --> 00:01:04,720
+One factor for two, one for three,
+one for five, one for every prime.
+
+23
+00:01:04,750 --> 00:01:08,510
+Multiply them out, and every
+whole number appears exactly once.
+
+24
+00:01:08,590 --> 00:01:11,780
+This is the zeta function,
+and it's made of primes.
+
+25
+00:01:11,790 --> 00:01:14,570
+But primes jump, and this sum is smooth.
+
+26
+00:01:14,660 --> 00:01:17,480
+How can something smooth
+see something that jumpy?
+
+27
+00:01:17,500 --> 00:01:19,050
+Don't watch the primes.
+
+28
+00:01:19,110 --> 00:01:20,580
+Watch the waves.
+
+29
+00:01:20,680 --> 00:01:24,390
+Let s be a complex number,
+with imaginary part t.
+
+30
+00:01:24,420 --> 00:01:26,440
+Then each term splits in two:
+
+31
+00:01:26,440 --> 00:01:28,090
+a size and a turn.
+
+32
+00:01:28,130 --> 00:01:30,250
+The real part of s sets the size.
+
+33
+00:01:30,250 --> 00:01:34,830
+The imaginary part spins it, by
+t times the log of n, in radians.
+
+34
+00:01:34,840 --> 00:01:38,050
+It's the same idea that makes
+i to the i a real number.
+
+35
+00:01:38,050 --> 00:01:40,500
+Every term becomes a spinning arrow.
+
+36
+00:01:40,580 --> 00:01:42,300
+Lay the arrows head to tail.
+
+37
+00:01:42,300 --> 00:01:45,630
+Inside the strip the plain sum
+never settles, so we use its
+
+38
+00:01:45,630 --> 00:01:48,490
+alternating version, which
+has the same zeros there.
+
+39
+00:01:48,510 --> 00:01:52,640
+Now set s to one half, plus
+about fourteen point one three i.
+
+40
+00:01:52,640 --> 00:01:56,920
+The arrows swing out, loop back,
+and curl in, to exactly zero.
+
+41
+00:01:56,940 --> 00:01:58,390
+That's the first zero.
+
+42
+00:01:58,390 --> 00:02:02,770
+The next ones sit at twenty-one point
+zero two, and twenty-five point zero one.
+
+43
+00:02:02,790 --> 00:02:04,210
+So where are the rest?
+
+44
+00:02:04,210 --> 00:02:06,670
+Scattered across the plane, or lined up?
+
+45
+00:02:06,690 --> 00:02:07,690
+Make a guess.
+
+46
+00:02:08,770 --> 00:02:09,770
+Lined up.
+
+47
+00:02:09,810 --> 00:02:15,100
+Every zero ever found sits on one line,
+where the real part is exactly one half.
+
+48
+00:02:15,110 --> 00:02:17,980
+Computers have checked more
+than twelve trillion of them.
+
+49
+00:02:17,990 --> 00:02:20,060
+But what if one is off the line?
+
+50
+00:02:20,650 --> 00:02:22,030
+Here's why that matters.
+
+51
+00:02:22,040 --> 00:02:24,920
+Each zero adds one wave to Gauss's curve.
+
+52
+00:02:24,930 --> 00:02:27,610
+Add ten waves, and the
+curve starts to wobble.
+
+53
+00:02:27,610 --> 00:02:33,490
+Add a hundred, and it snaps into steps,
+right at two, three, five, seven, eleven.
+
+54
+00:02:33,490 --> 00:02:35,870
+The zeros know where every prime is.
+
+55
+00:02:35,870 --> 00:02:39,660
+And a zero's real part sets
+how fast its wave can grow.
+
+56
+00:02:39,790 --> 00:02:43,310
+On the one-half line, waves
+grow like the square root of x.
+
+57
+00:02:43,400 --> 00:02:46,060
+At a million, that's a
+thousand, and the real error
+
+58
+00:02:46,060 --> 00:02:48,040
+of a hundred and thirty fits under it.
+
+59
+00:02:48,120 --> 00:02:51,060
+But a single zero at zero
+point nine would let the
+
+60
+00:02:51,060 --> 00:02:53,660
+error grow like x to the zero point nine.
+
+61
+00:02:53,790 --> 00:02:57,140
+At a million, that's over two
+hundred and fifty thousand.
+
+62
+00:02:57,370 --> 00:03:00,020
+So how far off the line could a zero be?
+
+63
+00:03:00,680 --> 00:03:05,830
+Riemann proved they all live in a strip,
+between real part zero and real part one.
+
+64
+00:03:05,990 --> 00:03:09,030
+In eighteen ninety-six, two
+mathematicians ruled out the edges
+
+65
+00:03:09,030 --> 00:03:12,350
+themselves, and that gave
+us the prime number theorem.
+
+66
+00:03:12,520 --> 00:03:15,280
+For a hundred and thirty
+years after that, nobody
+
+67
+00:03:15,280 --> 00:03:17,960
+could push a straight
+wall in from either edge.
+
+68
+00:03:18,070 --> 00:03:21,320
+Then, this month, OpenAI
+released seven hundred
+
+69
+00:03:21,320 --> 00:03:23,760
+and twenty-two machine-written papers.
+
+70
+00:03:23,890 --> 00:03:25,980
+Two of them do exactly that.
+
+71
+00:03:26,090 --> 00:03:28,170
+They don't solve the Riemann hypothesis.
+
+72
+00:03:28,170 --> 00:03:30,180
+They build a narrower prison.
+
+73
+00:03:30,350 --> 00:03:32,310
+And it isn't brand-new mathematics.
+
+74
+00:03:32,320 --> 00:03:36,250
+One expert called it a surprising
+synthesis of well-known ideas.
+
+75
+00:03:36,320 --> 00:03:39,330
+One key piece is a formula
+from twenty twenty-one.
+
+76
+00:03:39,400 --> 00:03:41,460
+Now the part most headlines skip.
+
+77
+00:03:41,710 --> 00:03:43,110
+There are two walls.
+
+78
+00:03:43,600 --> 00:03:46,140
+The first paper, dated
+September thirtieth, puts
+
+79
+00:03:46,140 --> 00:03:48,560
+the walls at one eighth and seven eighths.
+
+80
+00:03:48,570 --> 00:03:50,650
+It runs a hundred and
+ninety-nine pages, and a
+
+81
+00:03:50,650 --> 00:03:53,380
+computer proof checker
+called Lean verified it.
+
+82
+00:03:53,480 --> 00:03:55,980
+Five days later came a
+second paper, with looser
+
+83
+00:03:55,980 --> 00:03:58,650
+walls, at one twelfth and eleven twelfths.
+
+84
+00:03:58,690 --> 00:04:02,310
+Forty-nine pages, not machine-checked,
+and the only one of all
+
+85
+00:04:02,310 --> 00:04:05,090
+seven hundred and twenty-two
+that a person edited.
+
+86
+00:04:05,200 --> 00:04:08,150
+That's the one mathematicians are
+reading, because it's shorter.
+
+87
+00:04:08,220 --> 00:04:10,970
+So the tighter wall is
+the one a machine checked.
+
+88
+00:04:11,050 --> 00:04:13,170
+What does a wall at seven eighths buy?
+
+89
+00:04:13,270 --> 00:04:17,880
+If it holds, the error can never grow
+faster than about x to the seven eighths.
+
+90
+00:04:17,930 --> 00:04:19,940
+That's still far from the square root.
+
+91
+00:04:19,970 --> 00:04:23,780
+But one mathematician studying it
+says that, in a sense, the vast
+
+92
+00:04:23,780 --> 00:04:27,610
+majority of consequences of the
+Riemann hypothesis already follow.
+
+93
+00:04:27,710 --> 00:04:29,110
+It isn't peer reviewed yet.
+
+94
+00:04:29,110 --> 00:04:32,390
+The same mathematician called
+both papers horribly written.
+
+95
+00:04:32,410 --> 00:04:34,520
+And Peter Sarnak at
+Princeton won't call it a
+
+96
+00:04:34,520 --> 00:04:37,290
+theorem until people have
+checked every detail.
+
+97
+00:04:37,380 --> 00:04:40,380
+When I first saw the headlines,
+I thought it was solved.
+
+98
+00:04:41,230 --> 00:04:42,230
+It isn't.
+
+99
+00:04:42,250 --> 00:04:45,240
+So did AI solve the Riemann hypothesis?
+
+100
+00:04:45,280 --> 00:04:45,960
+No.
+
+101
+00:04:45,960 --> 00:04:49,730
+Did it connect old ideas into a
+wall nobody had managed to build?
+
+102
+00:04:49,780 --> 00:04:50,890
+It looks that way.
+
+103
+00:04:50,980 --> 00:04:55,340
+And between seven eighths and one half,
+there's still a gap nobody has crossed.
+
+104
+00:04:56,010 --> 00:04:57,170
+What's hiding in it?
+

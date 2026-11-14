@@ -1,0 +1,40 @@
+container: {"duration": "362.767000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "362.766667"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "362.767000"}
+frames decoded 10883, film clock 10883: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    23.767s into S02Stakes      cut   0.18  around  0.09  ok
+    36.133s into S03Triangle    cut   0.11  around  0.09  ok
+    56.567s into S04Pythagoras  cut   0.15  around  0.09  ok
+    78.067s into S05Cut         cut   0.17  around  0.07  ok
+    91.667s into S06Rule        cut   0.21  around  0.08  ok
+   109.200s into S07Searched    cut   0.10  around  0.11  ok
+   132.500s into S08Board2016   cut   0.17  around  0.16  ok
+   169.367s into S09Twin        cut   0.13  around  0.09  ok
+   193.300s into S10Board2019   cut   0.13  around  0.09  ok
+   234.467s into S11Rename      cut   0.15  around  0.09  ok
+   242.667s into S12TryIt       cut   0.15  around  0.18  ok
+   261.533s into S13Solution    cut   0.17  around  0.08  ok
+   275.200s into S14Board2015   cut   0.15  around  0.12  ok
+   300.933s into S15Half        cut   0.10  around  0.13  ok
+   341.600s into S16Close       cut   0.11  around  0.09  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    23.767s into S02Stakes      cut    9.4 at x=336 y= 80  around   9.2   6.0   6.6   6.1  ok
+    36.133s into S03Triangle    cut    8.9 at x=808 y=360  around  12.0   5.8   6.9   6.6  ok
+    56.567s into S04Pythagoras  cut   10.3 at x=392 y=368  around   8.6   5.8   6.6   6.0  ok
+    78.067s into S05Cut         cut   10.4 at x=176 y=408  around  10.2   5.8   8.3   6.0  ok
+    91.667s into S06Rule        cut    8.2 at x=424 y=232  around  11.1   5.5   6.0   6.1  ok
+   109.200s into S07Searched    cut    6.5 at x=288 y=368  around  11.2   6.3   6.2   6.1  ok
+   132.500s into S08Board2016   cut   10.3 at x=800 y=392  around  16.4  10.9   5.8   6.3  ok
+   169.367s into S09Twin        cut    8.3 at x= 56 y= 16  around  10.1   6.4   6.7   6.6  ok
+   193.300s into S10Board2019   cut    7.4 at x= 56 y= 16  around   9.7   5.8   6.2   7.2  ok
+   234.467s into S11Rename      cut    8.6 at x=808 y=360  around  11.5   6.4   6.9   6.0  ok
+   242.667s into S12TryIt       cut   10.7 at x=112 y= 16  around   5.6  15.8   5.8   5.3  ok
+   261.533s into S13Solution    cut   17.9 at x=656 y=352  around  19.4  17.3  14.7  17.2  ok
+   275.200s into S14Board2015   cut    8.4 at x=160 y= 80  around  10.8   5.0   6.5   6.0  ok
+   300.933s into S15Half        cut    7.2 at x=808 y=360  around  11.0   5.8   6.2   5.9  ok
+   341.600s into S16Close       cut    7.8 at x=808 y=360  around  11.2   6.3   7.0   6.7  ok
+largest frame-to-frame changes: 255.20s (7.0), 255.23s (7.3), 255.27s (7.6), 255.30s (9.1), 255.33s (8.6), 255.37s (7.9), 255.40s (7.2), 282.60s (6.6)
+contact sheet: OUT/proof/contact_sheet_v2.jpg (45 stills)

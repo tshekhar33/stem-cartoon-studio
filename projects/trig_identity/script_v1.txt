@@ -1,0 +1,31 @@
+Two plus root three, times two minus root three. Four minus three. Exactly one. Those two numbers are cosec thirty degrees plus cot thirty degrees, and cosec thirty degrees minus cot thirty degrees. Try forty-five degrees. Root two plus one, times root two minus one. One again. Any angle you pick, the product is exactly one.
+
+That one fact sits inside CBSE board questions from twenty fifteen, twenty sixteen and twenty nineteen. Once you see where the one comes from, each takes about two lines. And it comes from a picture.
+
+Draw a right triangle with angle theta, and make the side opposite theta exactly one. Sine theta is opposite over hypotenuse, so the hypotenuse is one over sine theta: cosec theta. Cot theta is adjacent over opposite, so the side next to theta is cot theta. In this triangle, the lengths are the ratios.
+
+Now Pythagoras. The square on the hypotenuse, cosec squared, equals the square on the cot side, plus the square on the side of length one. Put the cot square inside the cosec square, in one corner. What's left is an L-shaped strip, and its area is exactly one. Turn theta, and both squares change size. The L keeps area one.
+
+Cut the L here, and move this strip to the end. Now it's a rectangle, the same cut as my a squared minus b squared Short. One side is cosec plus cot. The other is cosec minus cot. Area, still one.
+
+So cosec plus cot, times cosec minus cot, is always one. Each side is the other, flipped. One over cosec minus cot is just cosec plus cot. No rationalising. At ninety degrees, cot is zero, cosec is one, and the rectangle is a unit square.
+
+Here's the one students search for by name. Prove that one over cosec minus cot, minus one over sine, equals one over sine, minus one over cosec plus cot. Flip with the rectangle, and one over sine is cosec. The left side is cosec plus cot, take away cosec. Cot. The right side is cosec, take away cosec minus cot. Also cot. Done.
+
+Board, twenty sixteen. If cosec theta plus cot theta equals p, prove that cos theta equals p squared minus one, over p squared plus one. The long side of the rectangle is p. The area is one, so the short side is one over p. Add the sides, and cot cancels. Cosec is half of p plus one over p. Subtract them, and cot is half of p minus one over p. In our triangle, cos theta is adjacent over hypotenuse, cot over cosec. The halves cancel. Multiply top and bottom by p, and you get p squared minus one, over p squared plus one.
+
+There's a twin. Make the side next to theta one instead. Now the hypotenuse is sec theta, and the opposite side is tan theta. Same cut: sec plus tan, times sec minus tan, is one. Board, twenty fifteen: if sec theta plus tan theta equals p, show that sec theta minus tan theta is one over p. That's the whole answer. The other side of the rectangle.
+
+Now the one that looks hardest. Board, twenty nineteen. Prove that sine A minus cos A plus one, over sine A plus cos A minus one, equals one over sec A minus tan A. Divide top and bottom by cos A. The top is tan, minus one, plus sec. The bottom is tan, plus one, minus sec. Here's the move. That one on top is our rectangle. Write it as sec plus tan, times sec minus tan. Now take sec plus tan out of the whole top. What's left in the bracket is one, minus sec, plus tan. That's exactly the bottom. They cancel. Sec plus tan is left: one over sec minus tan.
+
+The trick everyone memorises, replace one with sec squared minus tan squared, is just this: write the one as its rectangle.
+
+Your turn. This one is in the NCERT exercise and a CBSE sample paper. Cos A minus sine A plus one, over cos A plus sine A minus one, equals cosec A plus cot A. Same move, with the other rectangle. Pause and try it.
+
+Divide by sine A. Write the one on top as cosec plus cot, times cosec minus cot. Take out cosec plus cot, and the bracket cancels the bottom.
+
+Board, twenty fifteen again. Prove that cot theta minus cosec theta, all squared, equals one minus cos theta, over one plus cos theta. The square is the short side, times the short side. But the short side is one over the long side. So it's cosec minus cot, over cosec plus cot. Multiply top and bottom by sine theta. One minus cos theta, over one plus cos theta.
+
+The rectangle hides one more thing. Swing the hypotenuse down onto the line of the cot side. The line now runs cosec plus cot: the long side. The new triangle has two equal sides, so its two base angles are equal, and together they make theta. Each one is half of theta. So cosec theta plus cot theta is cot of half theta. Check with the table. Cosec sixty plus cot sixty is two over root three plus one over root three. Root three. And cot thirty is root three. The short side is one over that: tan of half theta. Cosec sixty minus cot sixty is one over root three. Tan thirty.
+
+So the twenty fifteen question was asking for tan squared of half theta all along.

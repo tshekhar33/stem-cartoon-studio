@@ -1,0 +1,8 @@
+# render outputs, scratch audio and caches stay out of git (README: render outputs are not committed)
+__pycache__/
+src/media/
+media/
+OUT/
+*.mp4
+*.wav
+*.m4a

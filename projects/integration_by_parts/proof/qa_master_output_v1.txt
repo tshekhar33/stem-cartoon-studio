@@ -1,0 +1,32 @@
+container: {"duration": "330.733333"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 1920, "height": 1080, "r_frame_rate": "30/1", "duration": "330.733333"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "330.733000"}
+frames decoded 9922, film clock 9922: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 3 302.9s+3.0, 30.0s+2.9, 42.4s+2.6
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    25.700s into S02Promise     cut   0.09  around  0.06  ok
+    46.500s into S03Grow        cut   0.07  around  0.05  ok
+    84.500s into S04Sum         cut   0.11  around  0.07  ok
+   101.533s into S05Formula     cut   0.10  around  0.06  ok
+   120.900s into S06Picture     cut   0.09  around  0.08  ok
+   140.667s into S07Log         cut   0.09  around  0.07  ok
+   174.633s into S08Mirror      cut   0.07  around  0.07  ok
+   198.400s into S09Trade       cut   0.07  around  0.08  ok
+   237.067s into S10Table       cut   0.08  around  0.07  ok
+   270.167s into S11Loop        cut   0.08  around  0.08  ok
+   310.400s into S12Next        cut   0.08  around  0.07  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    25.700s into S02Promise     cut    7.4 at x=1016 y=472  around   6.4   8.8  10.1   5.8  ok
+    46.500s into S03Grow        cut    8.6 at x=1400 y=312  around   9.4   6.2   7.0   8.8  ok
+    84.500s into S04Sum         cut    9.5 at x=1104 y=824  around   9.6   7.7   7.0  10.5  ok
+   101.533s into S05Formula     cut    7.5 at x=1432 y=584  around   7.1   8.5   8.9   6.2  ok
+   120.900s into S06Picture     cut    9.3 at x=1152 y=816  around   9.1   6.6   7.9   9.5  ok
+   140.667s into S07Log         cut    9.3 at x=1360 y=592  around  11.2   7.1   8.6   8.9  ok
+   174.633s into S08Mirror      cut    9.4 at x=1120 y=456  around   9.6   7.2   6.7   9.2  ok
+   198.400s into S09Trade       cut    7.6 at x=1272 y=368  around   7.6   7.5   6.7   6.9  ok
+   237.067s into S10Table       cut    7.0 at x= 40 y=480  around   6.6   8.6   9.7   6.6  ok
+   270.167s into S11Loop        cut    6.9 at x=1240 y=816  around   6.8   9.2   7.8   7.3  ok
+   310.400s into S12Next        cut    8.1 at x=  8 y=392  around   6.3   9.4   9.2   7.0  ok
+largest frame-to-frame changes: 46.30s (3.9), 46.33s (3.2), 120.70s (3.0), 140.43s (2.9), 140.47s (4.3), 140.50s (3.8), 174.43s (3.0), 236.87s (2.7)
+contact sheet: /home/claude/stem-cartoon-studio/projects/integration_by_parts/OUT/contact_sheet_1080.png (41 stills)

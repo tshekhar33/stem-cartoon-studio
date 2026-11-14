@@ -1,0 +1,15 @@
+S01Hook          394 frames (clock   394) 1920x1080 @ 30/1  ok
+S02Fold          545 frames (clock   545) 1920x1080 @ 30/1  ok
+S03Graph         927 frames (clock   927) 1920x1080 @ 30/1  ok
+S04Shift        1013 frames (clock  1013) 1920x1080 @ 30/1  ok
+S05Steps         838 frames (clock   838) 1920x1080 @ 30/1  ok
+S06Circle        816 frames (clock   816) 1920x1080 @ 30/1  ok
+S07Triangle     1020 frames (clock  1020) 1920x1080 @ 30/1  ok
+S08Ruler        1056 frames (clock  1056) 1920x1080 @ 30/1  ok
+total 6609 frames, film clock 6609 (220.3000 s)
+voiceover as delivered: -25.9 LUFS, true peak -2.2 dBTP, LRA 4.1 LU
+sound effects: 86 cues, -40.2 LUFS, peak -26.3 dBTP -> av_master_v1_1080p_sfx.wav
+  gain +9.90 dB -> -14.2 LUFS, true peak -1.9 dBTP, LRA 3.0 LU
+  gain +8.10 dB -> -15.8 LUFS, true peak -1.9 dBTP, LRA 3.2 LU
+final mix: -15.8 LUFS integrated, true peak -1.9 dBTP, LRA 3.2 LU
+wrote OUT/master/av_master_v1_1080p.mp4

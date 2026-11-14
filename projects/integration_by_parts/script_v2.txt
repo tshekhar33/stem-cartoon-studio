@@ -1,0 +1,35 @@
+This red area sits under the curve log x. You can find it exactly, without ever integrating log x. All you need is one rectangle.
+
+Quick test. From one to e, is the red area about a half, about one, or about two? Lock in a guess.
+
+Exactly one. The whole rectangle is e. The grey part beside the curve is e minus one. Take it away, and one is left.
+
+That rectangle trick is integration by parts. The formula every calculus student memorises, minus sign and all, just describes this picture. By the end, you'll see where that minus sign comes from, how to pick u without memorising a rule, and why the D-I table works. And there's one integral that keeps coming back to where it started. The picture solves that one too.
+
+So where does the rectangle come from? Start with a small one. One side is u, the other is v, so its area is u times v. Now let both sides grow, just a little. Don't watch the sides. Watch the new area. It comes in three pieces. A thin strip up the side: u times a tiny bit of v. We write that u d v. A thin strip along the top: v times a tiny bit of u, v d u. And a little corner. Grow each side by a tenth, and the corner is a hundredth. Grow by a hundredth, and it's a ten-thousandth. The corner vanishes. Only the strips survive. That's the product rule, in one picture.
+
+Now keep growing it, all the way to a big rectangle. Every step adds one strip of each kind. Add them all up, and they fill the big rectangle minus the small one. So the integral of u d v, plus the integral of v d u, equals u v at the end, minus u v at the start.
+
+But you never want both strips. You want one. So move the other across. The integral of u d v equals u v, minus the integral of v d u. There's the formula. And there's the minus sign. It means: take away the other area. Brook Taylor, the man behind Taylor series, published this in seventeen fifteen.
+
+Here's the whole thing at once. Trace a curve, with v along the bottom and u up the side. The u d v strips stack under the curve. The v d u strips stack beside it. Together, they fill the gap between the big rectangle and the small one. Exactly.
+
+It still works when u or v shrinks. Those strips just count as negative.
+
+Now watch it crack the opening question. Let u be log x, and v be x. The red area is the integral of u d v. The grey area is v d u: x times one over x, d x. The x's cancel, so the grey area is just the change in x. From one to e, that's e minus one. Rectangle, e. Minus grey, e minus one. Red, one. And for any range, the same picture says the integral of log x is x log x minus x. The answer everyone memorises, read straight off a rectangle.
+
+Second bet. The integral of x times e to the x, from zero to one. Same answer as log x, or different? Guess.
+
+Also exactly one. Let u be x, and v be e to the x. The curve e to the x is log x, mirrored across the diagonal. So the region we want is the log x region, flipped. Same shape. Same area.
+
+But that only worked because I picked u well. Every use of this formula is a trade. You give up the area you want for the other one. A good trade makes the new area easier. A bad trade makes it worse. Try u equals e to the x instead, and the trade hands you x squared over two, times e to the x. Harder than where you started.
+
+So pick a u that gets simpler when you differentiate it, like x, which becomes one. And pick a d v you can integrate, like e to the x, which stays e to the x. The rule of thumb called LIATE is a shortcut for this. When it fails, and sometimes it does, ask the trade question instead.
+
+Sometimes one trade isn't enough. Take x squared times e to the x. Trade once, and x squared becomes two x. Trade again, and two x becomes just two, which is easy. Each trade drops the power of x by one, and each carries a minus sign, so the signs alternate: plus, minus, plus. The answer is x squared, minus two x, plus two, all times e to the x. Put the derivatives in one column and the integrals in the other, and that's the D-I table. Not a trick. The same trade, again and again.
+
+Now the one that comes back. Take e to the x times sine x. Trade once, and sine becomes cosine. Trade again, and cosine becomes minus sine. And the integral you started with is back, with a minus sign in front. It looks like going in circles. It's actually the answer. Call the integral I. Then I equals e to the x sine x, minus e to the x cosine x, minus I. Move I across. Two I equals e to the x, times sine x minus cosine x. Divide by two. Solved.
+
+The first time I saw that, I thought the textbook had cheated. It hadn't. It just treated the integral as an unknown.
+
+The product rule, run backwards, gave us integration by parts. Run the chain rule backwards, and you get substitution. That's the next picture.

@@ -1,0 +1,20 @@
+container: {"duration": "34.333333", "bit_rate": "1580968"}
+stream: {"index": 0, "codec_name": "h264", "profile": "High", "codec_type": "video", "width": 540, "height": 960, "pix_fmt": "yuv420p", "color_space": "bt709", "color_transfer": "bt709", "color_primaries": "bt709", "r_frame_rate": "60/1", "duration": "34.333333"}
+stream: {"index": 1, "codec_name": "aac", "profile": "LC", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "34.333000"}
+subtitle streams: 0 (ok)
+top-level boxes: ftyp moov free mdat -> fast start ok
+full decode: exit 0, no errors
+black stretches >= 0.1 s: 0 
+loudness: -14.1 LUFS integrated, LRA 2.6 LU, true peak -2.0 dBTP
+frames decoded 2060, Short clock 2060: ok
+true freezes >= 1 s: 0 
+stretches >= 2 s with nothing but ambient drift moving: 0 
+low-motion runs >= 5 s (mean change < 0.25 per frame): 0 
+mean motion per second: 5.67 0.34 1.60 0.37 0.24 0.59 1.13 0.17 0.20 0.25 0.31 0.14 1.44 0.47 0.18 0.13 0.18 0.23 2.44 3.25 1.23 0.38 1.27 0.09 0.21 0.25 1.23 0.53 0.38 0.40 0.13 0.14 3.43 0.12 0.09
+mean motion, whole Short: 0.849; median 0.188
+largest frame-to-frame changes: 0.03s (20.2), 0.05s (33.7), 0.07s (25.2), 0.13s (22.9), 0.15s (23.7), 0.17s (20.5), 0.18s (17.9), 18.90s (27.7), 18.92s (41.4), 32.22s (24.4)
+reference radians_master_v1_1080p.mp4: mean motion 0.141, median 0.054; this Short / reference = 6.02x
+contact sheet: OUT/qa/preview_v2_sheet.jpg
+cue sheet: OUT/qa/preview_v2_cues_1.jpg
+cue sheet: OUT/qa/preview_v2_cues_2.jpg
+cue sheet: OUT/qa/preview_v2_cues_3.jpg

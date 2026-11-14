@@ -1,0 +1,35 @@
+Take a line one unit long. Cut it into four equal parts. At each cut, stand a line straight up until it hits this half circle. Join each point back to this end. Guess the angle at the first one.
+
+Sixty degrees. The next is forty-five. The last is thirty. Exactly. Not roughly. Four equal pieces of a line give you the three angles of the Class 10 trig table.
+
+That's not a coincidence. These four pieces are the whole table. Every sine, every cos, every tan. In a few minutes you'll rebuild it from this one picture, and you'll see why sine thirty is exactly one half.
+
+Start with the circle. Its diameter is one, so its radius is one half. Pick any point on it and join it to both ends. The angle at that point is always ninety degrees. That's Thales' theorem, from my Short.
+
+So this is a right triangle, and its hypotenuse is the diameter. Length one. Call the angle at this end theta. Cos theta is adjacent over hypotenuse. The hypotenuse is one, so this side is cos theta itself, and this side is sine theta. In this circle, the sides are the ratios.
+
+Now set theta to thirty. Why is this side exactly a half? Join the point to the centre. The angle at the centre is double the angle at the edge, so it's sixty. Both of these sides are radii, so both are one half. Two equal sides with sixty degrees between them make an equilateral triangle. All three sides are one half. And the third side is sine thirty.
+
+So sine thirty is a half because a hexagon's side equals its radius. Six of these chords go exactly round the circle. Remember that hexagon. It comes back.
+
+This one move builds the rest of the table. Drop the point straight down onto the diameter. The line splits into two shadows. The small triangle on the left has angle theta, and its long side is cos theta. So the left shadow is cos theta times cos theta. Cos squared. The same way, the right shadow is sine squared. Together they're the whole diameter. That's sine squared plus cos squared equals one, lying on a single line.
+
+Now run it backwards, like the opening. Put the shadow's edge on each quarter mark. At zero degrees, the right shadow is zero quarters. At thirty, one quarter. At forty-five, two quarters. At sixty, three. At ninety, four quarters, the whole line. So sine squared goes zero, one, two, three, four, over four.
+
+Take the square root. Root zero over two, root one over two, root two over two, root three over two, root four over two. Zero, one half, one over root two, root three over two, one. That's the whole sine row. You've seen this as a trick: write zero to four, divide by four, take the root. It isn't a trick. It's four equal shadows.
+
+Cos squared is the left shadow, so read the same marks from the other end. Four, three, two, one, zero quarters. The cos row is the sine row backwards. And now you can see why cos thirty equals sine sixty. It's the same mark, measured from opposite ends.
+
+Tan is sine over cos, so tan squared is the right shadow over the left shadow. At zero, zero over four. Zero. At thirty, one over three, so tan thirty is one over root three. At forty-five, two over two. One. At sixty, three over one, so tan sixty is root three. At ninety the left shadow is gone. You'd divide by zero, and that's why tan ninety is not defined. Three rows. One line cut into quarters.
+
+Here's why the shadows matter more than the roots. Board questions love squares. Like NCERT exercise eight point two, question one, part five. Five cos squared sixty, plus four sec squared thirty, minus tan squared forty-five, all over sine squared thirty plus cos squared thirty.
+
+Don't touch a single root. Cos squared sixty is one quarter, so five quarters. Sec squared thirty is one over three quarters, four thirds. Times four, sixteen thirds. Tan squared forty-five is one. The bottom is the two shadows of one point, one quarter plus three quarters. The whole diameter. One. Five quarters, plus sixteen thirds, minus one. Sixty-seven over twelve.
+
+Your turn. Two tan squared forty-five, plus cos squared thirty, minus sine squared sixty. Pause and try it.
+
+It's two. Cos squared thirty and sine squared sixty are the same three-quarter shadow, so they cancel. Only two times one is left.
+
+Now back to that hexagon. Six chords, each one half, so it goes round with a perimeter of three. The circle around it has diameter one, so its circumference is pi. The hexagon is inside the circle, so pi is more than three. That's a proof, and it starts from sine thirty.
+
+Archimedes kept going. Halve every arc, and each new side comes from the old one using square roots. Twelve sides, three point one zero six. Twenty-four, three point one three three. Keep doubling to ninety-six sides: three point one four one. He did that by hand, over two thousand years ago, and trapped pi between three and ten seventy-firsts, and three and one seventh. Every step started with the chord you can now explain. Exactly one half.

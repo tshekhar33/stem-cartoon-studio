@@ -1,0 +1,478 @@
+1
+00:00:00,000 --> 00:00:03,030
+Your calculator has one
+setting that quietly breaks
+
+2
+00:00:03,030 --> 00:00:05,870
+a rule every calculus student memorises.
+
+3
+00:00:06,100 --> 00:00:06,900
+Grab it.
+
+4
+00:00:07,090 --> 00:00:08,180
+Radian mode.
+
+5
+00:00:08,380 --> 00:00:10,840
+Sine of zero point zero one.
+
+6
+00:00:11,050 --> 00:00:13,730
+You get back almost
+exactly what you typed.
+
+7
+00:00:13,880 --> 00:00:16,590
+Now switch to degrees
+and type the same thing.
+
+8
+00:00:16,790 --> 00:00:18,890
+Before you press equals, guess:
+
+9
+00:00:18,980 --> 00:00:19,880
+same answer?
+
+10
+00:00:20,180 --> 00:00:22,720
+Fifty-seven times smaller.
+
+11
+00:00:22,920 --> 00:00:28,250
+That fifty-seven is why the slope of sine
+is cosine in one mode and not the other.
+
+12
+00:00:28,410 --> 00:00:33,340
+In a 2025 study, seven out of ten
+university students didn't know that.
+
+13
+00:00:33,470 --> 00:00:38,070
+Physics formulas for anything that
+swings or spins quietly depend on it.
+
+14
+00:00:38,220 --> 00:00:40,570
+And once you see where the
+fifty-seven comes from,
+
+15
+00:00:40,570 --> 00:00:43,070
+you'll never need to
+memorise the rule again.
+
+16
+00:00:43,380 --> 00:00:47,650
+In radian mode, the sine of a
+small angle is the angle itself.
+
+17
+00:00:47,890 --> 00:00:50,070
+Why would a unit of angle care?
+
+18
+00:00:50,270 --> 00:00:52,490
+Draw a circle with radius one.
+
+19
+00:00:52,550 --> 00:00:56,950
+Degrees cut one full turn into
+three hundred sixty equal slices.
+
+20
+00:00:57,040 --> 00:01:00,050
+Three sixty is a choice; any
+number would have worked.
+
+21
+00:01:00,190 --> 00:01:02,530
+A radian is not a choice.
+
+22
+00:01:02,680 --> 00:01:04,690
+Walk along the edge of this circle.
+
+23
+00:01:04,690 --> 00:01:06,890
+The distance you walk is the angle.
+
+24
+00:01:06,920 --> 00:01:09,910
+Walk a distance equal to
+the radius, and that is one
+
+25
+00:01:09,910 --> 00:01:12,900
+radian, about fifty-seven
+point three degrees.
+
+26
+00:01:13,020 --> 00:01:16,560
+A full turn is two pi,
+about six point two eight.
+
+27
+00:01:16,660 --> 00:01:19,490
+Now walk just zero point zero one.
+
+28
+00:01:19,570 --> 00:01:22,050
+Your height above the start is the sine.
+
+29
+00:01:22,050 --> 00:01:26,240
+For a step that small, the rim is
+almost a straight line going up.
+
+30
+00:01:26,290 --> 00:01:27,220
+Height gained:
+
+31
+00:01:27,220 --> 00:01:28,960
+zero point zero one.
+
+32
+00:01:29,000 --> 00:01:30,110
+Distance walked:
+
+33
+00:01:30,110 --> 00:01:31,650
+zero point zero one.
+
+34
+00:01:31,780 --> 00:01:35,890
+That is why the sine of a small
+radian angle equals the angle.
+
+35
+00:01:35,950 --> 00:01:38,770
+Both are lengths, and
+they nearly coincide.
+
+36
+00:01:38,830 --> 00:01:43,330
+In degrees, zero point zero one is
+not a length on this picture at all.
+
+37
+00:01:43,330 --> 00:01:45,200
+It is a count of slices.
+
+38
+00:01:45,270 --> 00:01:49,010
+But the calculus rule is about
+every angle, not just tiny ones.
+
+39
+00:01:49,040 --> 00:01:52,740
+Why is the slope of sine
+exactly cosine everywhere?
+
+40
+00:01:52,740 --> 00:01:56,010
+Keep walking, one unit
+of distance every second.
+
+41
+00:01:56,070 --> 00:01:59,080
+A radian is a distance,
+so the angle grows at one
+
+42
+00:01:59,080 --> 00:02:02,220
+radian per second, and
+you move at speed one.
+
+43
+00:02:02,280 --> 00:02:06,220
+Your velocity points along the
+rim, at right angles to the radius.
+
+44
+00:02:06,270 --> 00:02:10,800
+Sine is your height, so the slope of
+sine is how fast your height changes:
+
+45
+00:02:10,800 --> 00:02:12,970
+the upward part of your velocity.
+
+46
+00:02:13,010 --> 00:02:17,440
+Turn the radius triangle a quarter turn,
+and it becomes the velocity triangle.
+
+47
+00:02:17,440 --> 00:02:22,110
+The radius's sideways part, cosine,
+becomes the velocity's upward part.
+
+48
+00:02:22,110 --> 00:02:24,380
+So your height changes at cosine.
+
+49
+00:02:24,410 --> 00:02:25,160
+Check it.
+
+50
+00:02:25,160 --> 00:02:27,090
+At the start, you move straight up:
+
+51
+00:02:27,090 --> 00:02:30,060
+rate one, and cosine of zero is one.
+
+52
+00:02:30,070 --> 00:02:32,010
+At the top, you move sideways:
+
+53
+00:02:32,010 --> 00:02:35,580
+rate zero, and cosine of
+ninety degrees is zero.
+
+54
+00:02:35,600 --> 00:02:38,520
+The slope of sine is cosine
+because the angle is the
+
+55
+00:02:38,520 --> 00:02:41,520
+distance you walked, and
+you walk at speed one.
+
+56
+00:02:41,780 --> 00:02:42,680
+Quick test.
+
+57
+00:02:42,780 --> 00:02:46,170
+At one hundred eighty degrees,
+what is the slope of sine?
+
+58
+00:02:46,250 --> 00:02:47,440
+Picture the walker.
+
+59
+00:02:47,480 --> 00:02:49,780
+Moving straight down, at speed one:
+
+60
+00:02:49,880 --> 00:02:51,750
+the slope is minus one.
+
+61
+00:02:51,810 --> 00:02:54,230
+And cosine of one eighty is minus one.
+
+62
+00:02:54,440 --> 00:02:56,020
+Now count in degrees.
+
+63
+00:02:56,090 --> 00:02:59,980
+Each degree walks only one
+three-hundred-sixtieth of the way around:
+
+64
+00:02:59,980 --> 00:03:03,840
+two pi over three sixty, about
+zero point zero one seven
+
+65
+00:03:03,840 --> 00:03:06,970
+four five of a unit, which
+is one fifty-seventh.
+
+66
+00:03:07,100 --> 00:03:11,560
+So per degree, your height changes
+at cosine divided by fifty-seven.
+
+67
+00:03:11,680 --> 00:03:13,870
+There is the fifty-seven from the start.
+
+68
+00:03:13,910 --> 00:03:16,330
+Degrees do not make calculus wrong.
+
+69
+00:03:16,330 --> 00:03:18,810
+They make every rule carry a passenger:
+
+70
+00:03:18,810 --> 00:03:20,530
+pi over one eighty.
+
+71
+00:03:21,450 --> 00:03:23,420
+And passengers pile up.
+
+72
+00:03:23,660 --> 00:03:28,900
+In radians, take the slope of sine four
+times, and you land back on sine exactly.
+
+73
+00:03:28,920 --> 00:03:31,640
+In degrees, you land back
+on sine shrunk to less
+
+74
+00:03:31,640 --> 00:03:33,980
+than one ten-millionth of its size.
+
+75
+00:03:34,050 --> 00:03:35,830
+That is not just bookkeeping.
+
+76
+00:03:35,830 --> 00:03:38,050
+Physics rides on radians.
+
+77
+00:03:38,190 --> 00:03:42,770
+A pendulum's period, two pi times the
+square root of L over g, comes from
+
+78
+00:03:42,770 --> 00:03:46,150
+replacing the sine of the swing
+angle with the angle itself.
+
+79
+00:03:46,200 --> 00:03:50,410
+A ten degree swing is zero point
+one seven four five radians, and its
+
+80
+00:03:50,410 --> 00:03:54,680
+sine is zero point one seven
+three six, half a percent apart.
+
+81
+00:03:54,730 --> 00:03:58,690
+In degrees, the same step would
+claim the sine of ten is ten.
+
+82
+00:03:58,840 --> 00:04:01,670
+I used degrees for years
+without once asking what
+
+83
+00:04:01,670 --> 00:04:03,860
+the number thirty actually measured.
+
+84
+00:04:03,870 --> 00:04:06,800
+Degrees are still the right
+tool for maps, buildings
+
+85
+00:04:06,800 --> 00:04:09,290
+and set squares, where angles stay put.
+
+86
+00:04:09,400 --> 00:04:12,220
+Radians win the moment
+angles start changing.
+
+87
+00:04:12,410 --> 00:04:15,410
+Put all of it on one
+circle, and it clicks.
+
+88
+00:04:15,440 --> 00:04:17,390
+A circle of radius one.
+
+89
+00:04:17,430 --> 00:04:19,230
+Bend the radius around the rim:
+
+90
+00:04:19,230 --> 00:04:21,210
+that length is one radian.
+
+91
+00:04:21,270 --> 00:04:24,860
+Every radian angle is a distance
+along the rim, so walking at
+
+92
+00:04:24,860 --> 00:04:28,370
+speed one turns the angle
+at one radian per second.
+
+93
+00:04:28,400 --> 00:04:31,100
+That single fact gives both results.
+
+94
+00:04:31,110 --> 00:04:35,960
+For tiny steps, height equals
+distance, so sine of x is about x.
+
+95
+00:04:36,000 --> 00:04:38,680
+For every step, height
+changes at the sideways
+
+96
+00:04:38,680 --> 00:04:41,540
+reach, so the slope of sine is cosine.
+
+97
+00:04:41,590 --> 00:04:44,790
+Degree ticks cut the same
+rim into three hundred sixty
+
+98
+00:04:44,790 --> 00:04:48,180
+pieces, each one fifty-seventh
+of a radius long.
+
+99
+00:04:48,180 --> 00:04:49,790
+That is the passenger.
+
+100
+00:04:49,960 --> 00:04:53,450
+A radian is the only angle unit
+where the angle is the distance
+
+101
+00:04:53,450 --> 00:04:57,230
+itself, so it is the only one
+where the passenger is one.
+
+102
+00:04:57,360 --> 00:05:00,410
+So calculus does not prefer
+radians out of taste.
+
+103
+00:05:00,410 --> 00:05:05,510
+Derivatives measure change per step, and
+only a radian step is a real distance.
+
+104
+00:05:05,510 --> 00:05:09,430
+That is also why e to the i
+theta walks the unit circle at
+
+105
+00:05:09,430 --> 00:05:14,030
+exactly speed one, the idea
+behind our i to the i video.
+

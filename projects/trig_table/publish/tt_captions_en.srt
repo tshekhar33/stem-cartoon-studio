@@ -1,0 +1,525 @@
+1
+00:00:00,000 --> 00:00:03,660
+The whole Class 10 trig
+table is hiding in one line.
+
+2
+00:00:03,830 --> 00:00:05,830
+Cut it into four equal parts.
+
+3
+00:00:05,890 --> 00:00:08,670
+At each cut, stand a line
+straight up to this half
+
+4
+00:00:08,670 --> 00:00:11,040
+circle, and join it back to this end.
+
+5
+00:00:11,190 --> 00:00:12,900
+Guess the angle at the first one.
+
+6
+00:00:14,370 --> 00:00:15,500
+Sixty degrees.
+
+7
+00:00:15,500 --> 00:00:16,920
+Then forty-five.
+
+8
+00:00:16,920 --> 00:00:18,080
+Then thirty.
+
+9
+00:00:18,080 --> 00:00:19,130
+Exactly.
+
+10
+00:00:19,250 --> 00:00:23,410
+Every sine, cos and tan in the
+table comes from these four pieces.
+
+11
+00:00:23,510 --> 00:00:26,450
+Even the zero-to-four finger
+trick is hiding in this line.
+
+12
+00:00:26,580 --> 00:00:28,400
+You memorised this table.
+
+13
+00:00:28,430 --> 00:00:30,330
+Did anyone show you where it comes from?
+
+14
+00:00:30,400 --> 00:00:34,080
+In a few minutes you'll rebuild it
+from this one line, see why sine
+
+15
+00:00:34,080 --> 00:00:38,690
+thirty is exactly one half, and
+watch that same half trap pi.
+
+16
+00:00:39,170 --> 00:00:40,440
+Start with the circle.
+
+17
+00:00:40,470 --> 00:00:44,060
+Its diameter is one, so
+its radius is one half.
+
+18
+00:00:44,180 --> 00:00:47,090
+Pick any point on it and
+join it to both ends.
+
+19
+00:00:47,150 --> 00:00:50,090
+The angle at that point
+is always ninety degrees.
+
+20
+00:00:50,100 --> 00:00:52,250
+That's Thales' theorem, from my Short.
+
+21
+00:00:52,300 --> 00:00:56,170
+So this is a right triangle, and
+its hypotenuse is the diameter:
+
+22
+00:00:56,170 --> 00:00:57,170
+length one.
+
+23
+00:00:57,290 --> 00:00:59,470
+Call the angle at this end theta.
+
+24
+00:00:59,540 --> 00:01:02,630
+Cos is adjacent over
+hypotenuse, and the hypotenuse
+
+25
+00:01:02,630 --> 00:01:05,960
+is one, so this side is cos theta itself.
+
+26
+00:01:06,030 --> 00:01:07,790
+This side is sine theta.
+
+27
+00:01:07,890 --> 00:01:10,630
+In this circle, the sides are the ratios.
+
+28
+00:01:10,980 --> 00:01:12,890
+Now set theta to thirty.
+
+29
+00:01:12,890 --> 00:01:15,350
+Why is this side exactly a half?
+
+30
+00:01:15,400 --> 00:01:17,080
+Join the point to the centre.
+
+31
+00:01:17,120 --> 00:01:21,360
+The angle at the centre is double
+the angle at the edge, so it's sixty.
+
+32
+00:01:21,390 --> 00:01:25,090
+Both of these sides are
+radii, so both are one half.
+
+33
+00:01:25,100 --> 00:01:29,590
+Two equal sides with sixty degrees
+between them make an equilateral triangle.
+
+34
+00:01:29,630 --> 00:01:31,790
+All three sides are one half.
+
+35
+00:01:31,830 --> 00:01:34,000
+And the third side is sine thirty.
+
+36
+00:01:34,520 --> 00:01:38,880
+So sine thirty is a half because a
+hexagon's side equals its radius.
+
+37
+00:01:38,980 --> 00:01:41,930
+Six of these chords go
+exactly round the circle.
+
+38
+00:01:41,980 --> 00:01:43,360
+Remember that hexagon.
+
+39
+00:01:43,360 --> 00:01:45,220
+It comes back to trap pi.
+
+40
+00:01:45,280 --> 00:01:48,040
+This one move builds
+the rest of the table.
+
+41
+00:01:48,080 --> 00:01:50,880
+Drop the point straight
+down onto the diameter.
+
+42
+00:01:50,920 --> 00:01:53,260
+The line splits into two shadows.
+
+43
+00:01:53,270 --> 00:01:57,950
+The small triangle on the left has angle
+theta, and its long side is cos theta.
+
+44
+00:01:58,020 --> 00:02:01,300
+So the left shadow is cos
+theta times cos theta.
+
+45
+00:02:01,300 --> 00:02:02,400
+Cos squared.
+
+46
+00:02:02,440 --> 00:02:05,250
+The same way, the right
+shadow is sine squared.
+
+47
+00:02:05,260 --> 00:02:07,480
+Together they're the whole diameter.
+
+48
+00:02:07,530 --> 00:02:12,350
+That's sine squared plus cos squared
+equals one, lying on a single line.
+
+49
+00:02:12,950 --> 00:02:15,170
+Now run it backwards, like the opening.
+
+50
+00:02:15,200 --> 00:02:17,680
+Put the shadow's edge
+on each quarter mark.
+
+51
+00:02:17,690 --> 00:02:20,790
+At zero degrees, the right
+shadow is zero quarters.
+
+52
+00:02:20,790 --> 00:02:22,500
+At thirty, one quarter.
+
+53
+00:02:22,520 --> 00:02:24,460
+At forty-five, two quarters.
+
+54
+00:02:24,460 --> 00:02:26,090
+At sixty, three.
+
+55
+00:02:26,090 --> 00:02:29,200
+At ninety, four quarters, the whole line.
+
+56
+00:02:29,240 --> 00:02:34,580
+So sine squared goes zero, one,
+two, three, four, over four.
+
+57
+00:02:34,590 --> 00:02:35,860
+Take the square root.
+
+58
+00:02:35,890 --> 00:02:39,380
+Root zero over two, root
+one over two, root two over
+
+59
+00:02:39,380 --> 00:02:42,730
+two, root three over
+two, root four over two.
+
+60
+00:02:42,730 --> 00:02:47,850
+Zero, one half, one over root
+two, root three over two, one.
+
+61
+00:02:47,980 --> 00:02:49,400
+That's the whole sine row.
+
+62
+00:02:49,440 --> 00:02:50,750
+That's the finger trick:
+
+63
+00:02:50,750 --> 00:02:54,020
+write zero to four, divide
+by four, take the root.
+
+64
+00:02:54,030 --> 00:02:55,400
+It was never a trick.
+
+65
+00:02:55,400 --> 00:02:57,260
+It's four equal shadows.
+
+66
+00:02:57,740 --> 00:03:01,850
+Cos squared is the left shadow, so
+read the same marks from the other end.
+
+67
+00:03:01,880 --> 00:03:05,390
+Four, three, two, one, zero quarters.
+
+68
+00:03:05,390 --> 00:03:07,910
+The cos row is the sine row backwards.
+
+69
+00:03:07,910 --> 00:03:10,430
+That's why cos thirty equals sine sixty.
+
+70
+00:03:10,430 --> 00:03:13,090
+It's the same mark,
+measured from opposite ends.
+
+71
+00:03:13,130 --> 00:03:18,430
+Tan is sine over cos, so tan squared is
+the right shadow over the left shadow.
+
+72
+00:03:18,460 --> 00:03:19,990
+At zero, it's zero.
+
+73
+00:03:19,990 --> 00:03:24,520
+At thirty, one over three, so tan
+thirty is one over root three.
+
+74
+00:03:24,520 --> 00:03:26,620
+At forty-five, two over two.
+
+75
+00:03:26,620 --> 00:03:27,290
+One.
+
+76
+00:03:27,290 --> 00:03:31,460
+At sixty, three over one,
+so tan sixty is root three.
+
+77
+00:03:31,470 --> 00:03:33,810
+At ninety the left shadow is gone.
+
+78
+00:03:33,810 --> 00:03:37,510
+You'd divide by zero, and that's
+why tan ninety is not defined.
+
+79
+00:03:37,530 --> 00:03:38,530
+Three rows.
+
+80
+00:03:38,530 --> 00:03:40,490
+One line cut into quarters.
+
+81
+00:03:40,490 --> 00:03:42,370
+Now the part that saves marks.
+
+82
+00:03:42,370 --> 00:03:46,260
+Board questions love squares,
+and squares are just shadows.
+
+83
+00:03:46,260 --> 00:03:50,790
+NCERT exercise eight point
+two, question one, part five.
+
+84
+00:03:50,800 --> 00:03:55,250
+Five cos squared sixty, plus four
+sec squared thirty, minus tan squared
+
+85
+00:03:55,250 --> 00:03:59,500
+forty-five, all over sine squared
+thirty plus cos squared thirty.
+
+86
+00:03:59,520 --> 00:04:01,320
+Don't touch a single root.
+
+87
+00:04:01,320 --> 00:04:04,740
+Cos squared sixty is one
+quarter, so five quarters.
+
+88
+00:04:04,740 --> 00:04:08,260
+Sec squared thirty is one over
+three quarters, four thirds.
+
+89
+00:04:08,260 --> 00:04:10,400
+Times four, sixteen thirds.
+
+90
+00:04:10,400 --> 00:04:12,450
+Tan squared forty-five is one.
+
+91
+00:04:12,450 --> 00:04:16,620
+The bottom is the two shadows of one
+point, one quarter plus three quarters.
+
+92
+00:04:16,620 --> 00:04:17,940
+The whole diameter.
+
+93
+00:04:17,940 --> 00:04:18,590
+One.
+
+94
+00:04:18,590 --> 00:04:21,580
+Five quarters, plus
+sixteen thirds, minus one.
+
+95
+00:04:21,580 --> 00:04:23,250
+Sixty-seven over twelve.
+
+96
+00:04:23,250 --> 00:04:25,260
+No roots, nowhere to slip.
+
+97
+00:04:25,700 --> 00:04:26,460
+Your turn.
+
+98
+00:04:26,460 --> 00:04:31,160
+Two tan squared forty-five, plus cos
+squared thirty, minus sine squared sixty.
+
+99
+00:04:31,160 --> 00:04:32,200
+Pause and try it.
+
+100
+00:04:37,280 --> 00:04:38,200
+It's two.
+
+101
+00:04:38,200 --> 00:04:40,570
+Cos squared thirty and
+sine squared sixty are the
+
+102
+00:04:40,570 --> 00:04:43,340
+same three-quarter shadow, so they cancel.
+
+103
+00:04:43,340 --> 00:04:45,320
+Only two times one is left.
+
+104
+00:04:45,340 --> 00:04:46,930
+Now back to that hexagon.
+
+105
+00:04:46,930 --> 00:04:51,470
+Six chords, each one half, so it
+goes round with a perimeter of three.
+
+106
+00:04:51,470 --> 00:04:55,540
+The circle around it has diameter
+one, so its circumference is pi.
+
+107
+00:04:55,540 --> 00:04:59,280
+The hexagon is inside the
+circle, so pi is more than three.
+
+108
+00:04:59,280 --> 00:05:02,400
+That's a proof, and it
+starts from sine thirty.
+
+109
+00:05:02,930 --> 00:05:04,450
+Archimedes kept going.
+
+110
+00:05:04,450 --> 00:05:08,890
+Halve every arc, and each new side comes
+from the old one using square roots.
+
+111
+00:05:08,890 --> 00:05:11,540
+Twelve sides, three point one zero six.
+
+112
+00:05:11,540 --> 00:05:14,040
+Twenty-four, three point one three three.
+
+113
+00:05:14,040 --> 00:05:16,180
+Keep doubling to ninety-six sides:
+
+114
+00:05:16,180 --> 00:05:18,120
+three point one four one.
+
+115
+00:05:18,130 --> 00:05:22,210
+He did that by hand, over two
+thousand years ago, and trapped pi
+
+116
+00:05:22,210 --> 00:05:25,980
+between three and ten seventy-firsts,
+and three and one seventh.
+
+117
+00:05:25,980 --> 00:05:29,030
+Every step started with the
+chord you can now explain.
+
+118
+00:05:29,030 --> 00:05:30,830
+Exactly one half.
+

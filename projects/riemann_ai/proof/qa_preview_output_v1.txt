@@ -1,0 +1,41 @@
+container: {"duration": "309.200000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "309.200000"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "309.200000"}
+frames decoded 9276, film clock 9276: ok
+true freezes >= 1 s: 37 5.3s+1.5, 41.7s+1.0, 52.0s+1.8, 54.5s+1.3, 67.6s+1.0, 77.9s+1.2, 79.4s+1.2, 81.2s+1.5, 83.3s+1.1, 156.9s+1.4, 162.1s+1.3, 169.9s+2.0, 172.5s+1.2, 186.4s+1.7, 188.7s+1.6, 207.2s+1.0, 210.7s+1.6, 213.8s+2.5, 216.7s+1.3, 225.0s+1.2, 226.8s+1.1, 229.3s+1.3, 231.0s+1.4, 234.0s+1.6, 236.2s+1.7, 241.7s+2.1, 246.1s+1.2, 255.8s+1.0, 262.1s+1.2, 269.0s+1.0, 271.5s+1.0, 272.8s+1.7, 275.0s+1.1, 277.8s+1.6, 279.9s+1.3, 286.5s+1.0, 294.9s+1.1
+stretches >= 2.5 s with nothing but the ripples moving: 2 213.7s+2.7, 241.4s+2.5
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    28.867s into S02Promise     cut   0.04  around  0.01  ok
+    36.600s into S03Euler       cut   0.04  around  0.01  ok
+    51.433s into S04Product     cut   0.16  around  0.01  ok
+    71.633s into S05Smooth      cut   0.04  around  0.03  ok
+    77.333s into S06Arrows      cut   0.19  around  0.03  ok
+   100.400s into S07Spiral      cut   0.14  around  0.18  ok
+   116.767s into S08Zeros       cut   0.03  around  0.03  ok
+   122.633s into S09Line        cut   0.10  around  0.02  ok
+   140.200s into S10Waves       cut   0.04  around  0.02  ok
+   155.767s into S11Growth      cut   0.04  around  0.08  ok
+   177.100s into S12Strip       cut   0.04  around  0.02  ok
+   197.867s into S13Papers      cut   0.24  around  0.02  ok
+   219.200s into S14TwoWalls    cut   0.32  around  0.01  ok
+   250.867s into S15Buys        cut   0.43  around  0.02  ok
+   267.500s into S16Limits      cut   0.32  around  0.02  ok
+   282.033s into S17Gap         cut   0.31  around  0.02  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    28.867s into S02Promise     cut    9.1 at x=800 y=360  around   8.9   1.5   1.7   1.6  ok
+    36.600s into S03Euler       cut    9.2 at x=800 y=360  around   9.5   2.4   1.7   1.8  ok
+    51.433s into S04Product     cut    8.3 at x=672 y=248  around   2.4   2.3   6.0   2.3  ok
+    71.633s into S05Smooth      cut    7.2 at x=792 y=360  around  11.1   1.7   1.7   2.1  ok
+    77.333s into S06Arrows      cut   21.8 at x=160 y=264  around  11.5   8.1   8.0   4.6  ok
+   100.400s into S07Spiral      cut    9.9 at x=552 y= 64  around  75.0  78.5   3.2   1.8  ok
+   116.767s into S08Zeros       cut    4.9 at x=528 y=248  around   6.9   5.5   1.6   2.3  ok
+   122.633s into S09Line        cut    9.3 at x=776 y=368  around   3.3   3.1   2.0   1.9  ok
+   140.200s into S10Waves       cut    7.9 at x=800 y=360  around  10.0   2.8   2.0   1.8  ok
+   155.767s into S11Growth      cut    7.2 at x=792 y=360  around   9.5   2.1   3.5   3.5  ok
+   177.100s into S12Strip       cut    8.5 at x=792 y=360  around  10.9   3.2   2.3   2.0  ok
+   197.867s into S13Papers      cut    7.1 at x=224 y=192  around   2.4   2.3   1.8   2.0  ok
+   219.200s into S14TwoWalls    cut    7.1 at x=584 y=208  around   2.5   2.0   3.0   2.1  ok
+   250.867s into S15Buys        cut    7.4 at x=224 y= 80  around   2.0   2.5   4.0   3.7  ok
+   267.500s into S16Limits      cut    6.7 at x=584 y=152  around   2.8   2.2   2.3   2.3  ok
+   282.033s into S17Gap         cut    6.8 at x=512 y=264  around   2.2   1.7   3.0   3.0  ok
+largest frame-to-frame changes: 115.70s (4.9), 115.77s (4.9), 115.80s (5.1), 115.83s (5.1), 115.87s (5.1), 115.90s (5.1), 115.93s (5.2), 115.97s (5.3)

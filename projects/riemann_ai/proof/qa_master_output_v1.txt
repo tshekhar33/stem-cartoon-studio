@@ -1,0 +1,42 @@
+container: {"duration": "309.200000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 1920, "height": 1080, "r_frame_rate": "30/1", "duration": "309.200000"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "309.200000"}
+frames decoded 9276, film clock 9276: ok
+true freezes >= 1 s: 57 5.2s+1.6, 20.0s+1.4, 39.8s+1.0, 41.7s+1.0, 52.0s+1.8, 54.5s+1.3, 56.2s+1.7, 59.0s+1.5, 67.5s+1.0, 77.9s+1.2, 79.4s+1.3, 81.2s+1.5, 83.3s+1.1, 95.3s+1.7, 112.6s+1.9, 118.1s+1.1, 119.7s+1.2, 127.2s+1.4, 136.8s+1.2, 156.9s+1.4, 160.7s+1.0, 162.1s+1.3, 169.9s+2.0, 172.6s+1.2, 181.2s+1.3, 186.4s+1.7, 188.7s+1.7, 198.4s+1.1, 202.3s+1.6, 206.8s+1.5, 210.7s+1.6, 213.8s+2.5, 216.7s+1.3, 225.0s+1.2, 226.6s+1.3, 229.3s+1.3, 231.0s+1.4, 233.9s+1.7, 236.0s+1.9, 241.7s+2.1, 245.7s+1.6, 255.8s+1.0, 262.0s+1.3, 263.8s+1.4, 265.6s+1.0, 268.5s+1.6, 271.5s+1.0, 272.8s+1.7, 275.0s+1.1, 277.8s+1.6, 279.8s+1.4, 284.2s+1.0, 286.4s+1.2, 288.1s+1.7, 294.9s+1.1, 299.6s+8.3, 307.9s+1.1
+stretches >= 2.5 s with nothing but the ripples moving: 2 213.7s+2.7, 241.4s+2.5
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    28.867s into S02Promise     cut   0.02  around  0.01  ok
+    36.600s into S03Euler       cut   0.02  around  0.01  ok
+    51.433s into S04Product     cut   0.06  around  0.01  ok
+    71.633s into S05Smooth      cut   0.02  around  0.02  ok
+    77.333s into S06Arrows      cut   0.11  around  0.02  ok
+   100.400s into S07Spiral      cut   0.06  around  0.15  ok
+   116.767s into S08Zeros       cut   0.02  around  0.02  ok
+   122.633s into S09Line        cut   0.05  around  0.02  ok
+   140.200s into S10Waves       cut   0.02  around  0.01  ok
+   155.767s into S11Growth      cut   0.02  around  0.07  ok
+   177.100s into S12Strip       cut   0.02  around  0.01  ok
+   197.867s into S13Papers      cut   0.14  around  0.02  ok
+   219.200s into S14TwoWalls    cut   0.16  around  0.01  ok
+   250.867s into S15Buys        cut   0.21  around  0.02  ok
+   267.500s into S16Limits      cut   0.17  around  0.01  ok
+   282.033s into S17Gap         cut   0.17  around  0.01  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    28.867s into S02Promise     cut    9.0 at x=1768 y=824  around   9.2   3.3   3.2   3.7  ok
+    36.600s into S03Euler       cut   10.0 at x=1768 y=824  around   9.0   3.5   3.1   3.1  ok
+    51.433s into S04Product     cut    6.9 at x=1608 y=384  around   4.2   3.6   6.1   5.7  ok
+    71.633s into S05Smooth      cut    9.2 at x=1768 y=824  around   8.9   3.3   3.5   3.5  ok
+    77.333s into S06Arrows      cut   24.6 at x=168 y=728  around  12.2  10.0   4.8   3.7  ok
+   100.400s into S07Spiral      cut   11.8 at x=1072 y=144  around 108.9 116.2   5.3   3.4  ok
+   116.767s into S08Zeros       cut    8.7 at x=1808 y=888  around   8.2   4.8   4.4   4.0  ok
+   122.633s into S09Line        cut    7.0 at x=320 y=824  around   3.2   4.8   3.1   3.0  ok
+   140.200s into S10Waves       cut    9.3 at x=1768 y=824  around   9.5   4.0   4.0   4.8  ok
+   155.767s into S11Growth      cut    8.9 at x=1768 y=800  around   9.4   3.2   3.1   3.6  ok
+   177.100s into S12Strip       cut   10.0 at x=1768 y=824  around   9.2   3.1   3.6   4.2  ok
+   197.867s into S13Papers      cut    7.8 at x=1384 y=464  around   4.5   3.5   4.3   3.9  ok
+   219.200s into S14TwoWalls    cut    6.9 at x=1112 y=488  around   3.5   3.5   3.9   3.8  ok
+   250.867s into S15Buys        cut    7.4 at x=1568 y=608  around   6.4   8.0   4.5   3.4  ok
+   267.500s into S16Limits      cut   10.4 at x=1640 y=424  around   4.0   4.4   9.0   3.8  ok
+   282.033s into S17Gap         cut    8.0 at x=1544 y=576  around   3.9   3.2   7.0   4.0  ok
+largest frame-to-frame changes: 115.70s (4.9), 115.77s (5.0), 115.80s (5.1), 115.83s (5.2), 115.87s (5.1), 115.90s (5.2), 115.93s (5.3), 115.97s (5.3)
+contact sheet: /home/claude/stem-cartoon-studio/projects/riemann_ai/OUT/riemann_master_v1_sheet.png (39 stills)

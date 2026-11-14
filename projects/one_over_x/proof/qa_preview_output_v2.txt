@@ -1,0 +1,32 @@
+container: {"duration": "225.067000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "225.066667"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "225.067000"}
+frames decoded 6752, film clock 6752: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    14.500s into S02Except      cut   0.18  around  0.11  ok
+    32.000s into S03Exists      cut   0.21  around  0.10  ok
+    41.867s into S04PinDown     cut   0.18  around  0.10  ok
+    54.167s into S05Squash      cut   0.24  around  0.11  ok
+    77.733s into S06Doublings   cut   0.24  around  0.10  ok
+    99.633s into S07AnyFactor   cut   0.21  around  0.14  ok
+   118.700s into S08FindE       cut   0.22  around  0.11  ok
+   143.400s into S09PlusC       cut   0.20  around  0.12  ok
+   155.933s into S10Slide       cut   0.13  around  0.23  ok
+   175.800s into S11Constant    cut   0.23  around  0.11  ok
+   192.400s into S12Gap         cut   0.11  around  0.11  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    14.500s into S02Except      cut   10.6 at x=320 y=160  around   5.3   5.8  10.0   6.7  ok
+    32.000s into S03Exists      cut    7.2 at x=440 y=360  around   7.1   6.7   6.5   6.3  ok
+    41.867s into S04PinDown     cut    7.1 at x=136 y=128  around   6.2   8.1   5.7   6.4  ok
+    54.167s into S05Squash      cut    8.3 at x=328 y=344  around   8.3   6.2   5.7   5.7  ok
+    77.733s into S06Doublings   cut    7.6 at x=136 y=160  around  12.2   5.9   8.0   5.7  ok
+    99.633s into S07AnyFactor   cut    7.6 at x=432 y=368  around   9.3   6.6   6.0   6.8  ok
+   118.700s into S08FindE       cut    7.5 at x=176 y=256  around  89.0   7.1   5.9   6.1  ok
+   143.400s into S09PlusC       cut    8.1 at x=200 y=280  around   8.6   5.9   5.9   6.1  ok
+   155.933s into S10Slide       cut    6.4 at x=592 y= 56  around 169.9   6.4   6.4   6.4  ok
+   175.800s into S11Constant    cut   18.7 at x=656 y=224  around  10.1   8.7   7.2   6.2  ok
+   192.400s into S12Gap         cut    6.8 at x= 24 y=112  around   5.9   5.9   6.2   6.1  ok
+largest frame-to-frame changes: 13.93s (3.1), 13.97s (3.2), 14.00s (3.0), 24.40s (3.2), 24.43s (3.3), 24.47s (3.4), 24.50s (3.2), 24.53s (2.9)
+contact sheet: OUT/proof/contact_sheet_v2.jpg (28 stills)

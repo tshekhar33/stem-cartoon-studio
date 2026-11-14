@@ -1,0 +1,32 @@
+container: {"duration": "314.533333"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "314.533333"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "314.533000"}
+frames decoded 9436, film clock 9436: ok
+true freezes >= 1 s: 0 
+stretches >= 2.5 s with nothing but the ripples moving: 6 292.5s+3.4, 128.2s+3.0, 56.0s+2.6, 283.1s+2.6, 158.1s+2.6, 227.9s+2.5
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    22.667s into S02Stakes      cut   0.33  around  0.07  ok
+    43.067s into S03SmallAngle  cut   0.17  around  0.05  ok
+    50.033s into S04Circle      cut   0.18  around  0.06  ok
+    91.567s into S05Coincide    cut   0.27  around  0.05  ok
+   112.600s into S06Velocity    cut   0.21  around  0.06  ok
+   155.433s into S07Test        cut   0.25  around  0.06  ok
+   174.200s into S08Degrees     cut   0.22  around  0.06  ok
+   200.833s into S09PileUp      cut   0.19  around  0.06  ok
+   213.867s into S10Pendulum    cut   0.26  around  0.05  ok
+   252.167s into S11Synthesis   cut   1.67  around  1.57  ok
+   289.733s into S12Passenger   cut   0.23  around  0.06  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    22.667s into S02Stakes      cut    9.5 at x=296 y=144  around   9.5   9.5  10.1   5.4  ok
+    43.067s into S03SmallAngle  cut    5.6 at x=336 y= 72  around   2.9   3.5   3.1   3.4  ok
+    50.033s into S04Circle      cut    7.3 at x=128 y= 72  around   3.4   4.7   5.9   3.1  ok
+    91.567s into S05Coincide    cut    7.0 at x=328 y=384  around   3.8   3.0   4.1   4.3  ok
+   112.600s into S06Velocity    cut    8.2 at x=336 y=152  around   3.6   3.7   3.1   3.0  ok
+   155.433s into S07Test        cut    9.0 at x=704 y= 64  around   3.8   3.8   3.7   3.7  ok
+   174.200s into S08Degrees     cut    6.8 at x=352 y=360  around   3.1   3.9   3.2   3.6  ok
+   200.833s into S09PileUp      cut    5.6 at x=480 y=216  around   3.3   4.9   3.1   3.7  ok
+   213.867s into S10Pendulum    cut    6.9 at x=440 y=384  around   3.4   3.6   3.3   2.7  ok
+   252.167s into S11Synthesis   cut   96.6 at x=232 y=304  around  93.4  93.5 101.2  93.3  ok
+   289.733s into S12Passenger   cut    6.8 at x=352 y=168  around   2.9   3.5   3.5   3.5  ok
+largest frame-to-frame changes: 23.03s (2.1), 23.07s (4.3), 23.10s (6.4), 23.13s (6.1), 23.17s (3.8), 201.73s (1.8), 249.70s (2.4), 251.47s (1.7)
+contact sheet: proof/contact_sheet_v1.jpg (saved as PNG during the run, committed as JPEG) (39 stills)

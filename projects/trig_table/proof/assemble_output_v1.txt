@@ -1,0 +1,25 @@
+S01Cuts          405 frames (clock   405) 854x480 @ 30/1  ok
+S02Angles        386 frames (clock   386) 854x480 @ 30/1  ok
+S03Memorised     372 frames (clock   372) 854x480 @ 30/1  ok
+S04Thales        401 frames (clock   401) 854x480 @ 30/1  ok
+S05Ratios        556 frames (clock   556) 854x480 @ 30/1  ok
+S06Half          703 frames (clock   703) 854x480 @ 30/1  ok
+S07Hexagon       330 frames (clock   330) 854x480 @ 30/1  ok
+S08Shadows       822 frames (clock   822) 854x480 @ 30/1  ok
+S09Quarters      658 frames (clock   658) 854x480 @ 30/1  ok
+S10SinRow        688 frames (clock   688) 854x480 @ 30/1  ok
+S11CosRow        468 frames (clock   468) 854x480 @ 30/1  ok
+S12TanRow        821 frames (clock   821) 854x480 @ 30/1  ok
+S13Marks         571 frames (clock   571) 854x480 @ 30/1  ok
+S14Solve         779 frames (clock   779) 854x480 @ 30/1  ok
+S15YourTurn      278 frames (clock   278) 854x480 @ 30/1  ok
+S16Answer        317 frames (clock   317) 854x480 @ 30/1  ok
+S17PiProof       520 frames (clock   520) 854x480 @ 30/1  ok
+S18Archimedes   1206 frames (clock  1206) 854x480 @ 30/1  ok
+total 10281 frames, film clock 10281 (342.7000 s)
+voiceover as delivered: -25.5 LUFS, true peak -2.3 dBTP, LRA 3.1 LU
+sound effects: 315 cues, -34.3 LUFS, peak -17.4 dBTP -> tt_preview_v1_480p_sfx.wav
+  gain +9.50 dB -> -14.4 LUFS, true peak -1.9 dBTP, LRA 2.5 LU
+  gain +7.90 dB -> -15.8 LUFS, true peak -2.1 dBTP, LRA 2.5 LU
+final mix: -15.8 LUFS integrated, true peak -2.1 dBTP, LRA 2.5 LU
+wrote OUT/proof/tt_preview_v1_480p.mp4

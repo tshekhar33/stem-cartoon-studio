@@ -1,0 +1,32 @@
+container: {"duration": "206.300000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 1920, "height": 1080, "r_frame_rate": "30/1", "duration": "206.300000"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "206.300000"}
+frames decoded 6189, film clock 6189: ok
+true freezes >= 1 s: 21 22.6s+1.3, 34.2s+1.2, 39.6s+1.4, 44.6s+1.1, 54.1s+1.4, 69.2s+1.6, 71.9s+1.3, 91.7s+1.1, 109.0s+1.2, 111.0s+1.2, 119.6s+1.7, 124.7s+1.1, 131.1s+1.1, 139.0s+1.2, 141.7s+1.2, 152.3s+1.3, 164.7s+1.2, 167.2s+1.3, 172.2s+1.2, 183.5s+2.1, 197.9s+8.4
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    10.233s into S02Target      cut   0.04  around  0.00  ok
+    30.300s into S03Recipe      cut   0.04  around  0.01  ok
+    36.833s into S04Twice       cut   0.05  around  0.04  ok
+    57.133s into S05Line        cut   0.04  around  0.05  ok
+    78.900s into S06Repair      cut   0.04  around  0.01  ok
+    98.333s into S07Plane       cut   0.03  around  0.00  ok
+   107.700s into S08Third       cut   0.03  around  0.00  ok
+   129.767s into S09Redundant   cut   0.04  around  0.01  ok
+   144.533s into S10Basis       cut   0.04  around  0.00  ok
+   162.200s into S11Reverse     cut   0.04  around  0.00  ok
+   186.967s into S12Close       cut   0.04  around  0.00  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    10.233s into S02Target      cut    7.8 at x=1832 y=880  around  13.3   3.8   2.5   1.9  ok
+    30.300s into S03Recipe      cut    8.9 at x=1832 y=880  around  13.2   3.7   1.5   1.5  ok
+    36.833s into S04Twice       cut   10.6 at x=1360 y= 80  around  26.1  11.7   2.5   1.7  ok
+    57.133s into S05Line        cut    8.6 at x=1824 y=824  around  14.7   4.1   5.8   3.3  ok
+    78.900s into S06Repair      cut    9.6 at x=1832 y=880  around  11.2   3.5   2.4   1.8  ok
+    98.333s into S07Plane       cut    8.0 at x=1832 y=880  around  11.2   4.0   2.6   1.6  ok
+   107.700s into S08Third       cut    8.5 at x=1792 y=800  around  11.5   3.1   1.4   1.1  ok
+   129.767s into S09Redundant   cut    7.9 at x=1824 y=824  around  11.4   6.0   7.1   1.8  ok
+   144.533s into S10Basis       cut    8.1 at x=1792 y=800  around  13.9   3.1   2.4   2.0  ok
+   162.200s into S11Reverse     cut    8.3 at x=1360 y= 80  around  11.9   3.9   3.6   5.6  ok
+   186.967s into S12Close       cut    8.6 at x=1360 y= 80  around  13.6   2.7   3.9   1.3  ok
+largest frame-to-frame changes: 3.90s (3.9), 3.93s (3.9), 3.97s (4.0), 4.00s (4.0), 4.03s (4.0), 4.07s (4.1), 4.10s (4.0), 4.13s (3.9)
+contact sheet: /home/claude/stem-cartoon-studio/projects/linear_geometry/OUT/contact_sheet_master.png (26 stills)

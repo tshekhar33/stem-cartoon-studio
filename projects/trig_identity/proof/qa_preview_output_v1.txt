@@ -1,0 +1,40 @@
+container: {"duration": "362.767000"}
+stream: {"codec_name": "h264", "codec_type": "video", "width": 854, "height": 480, "r_frame_rate": "30/1", "duration": "362.766667"}
+stream: {"codec_name": "aac", "codec_type": "audio", "sample_rate": "48000", "channels": 2, "r_frame_rate": "0/0", "duration": "362.767000"}
+frames decoded 10883, film clock 10883: ok
+true freezes >= 1 s: 87 0.0s+1.4, 1.9s+1.7, 9.1s+1.4, 11.0s+1.2, 17.8s+1.5, 26.4s+1.3, 31.9s+1.4, 34.1s+1.2, 39.2s+1.0, 40.6s+1.1, 42.1s+2.1, 45.8s+1.1, 48.7s+1.3, 52.7s+1.2, 84.0s+1.4, 86.1s+1.6, 88.3s+1.5, 97.1s+1.5, 99.2s+1.4, 101.0s+1.3, 106.3s+1.1, 112.4s+3.3, 115.7s+2.1, 125.3s+2.0, 127.8s+1.1, 129.5s+1.2, 133.4s+6.3, 143.7s+1.6, 145.8s+1.1, 149.3s+1.7, 152.7s+1.2, 156.3s+1.0, 159.0s+2.1, 164.2s+1.4, 166.9s+2.0, 172.3s+1.2, 174.0s+2.2, 179.9s+1.1, 183.7s+5.9, 193.3s+2.1, 196.0s+1.2, 197.2s+1.8, 199.0s+5.9, 207.4s+1.1, 209.0s+2.6, 212.1s+2.6, 216.4s+1.6, 220.2s+1.1, 221.8s+1.1, 224.8s+1.3, 226.6s+1.6, 231.1s+1.2, 235.4s+1.2, 236.6s+2.6, 244.9s+1.5, 246.9s+2.1, 249.0s+4.4, 258.9s+1.0, 260.0s+1.0, 262.1s+1.0, 263.2s+1.0, 269.5s+1.8, 271.8s+1.6, 276.0s+1.0, 278.1s+2.1, 282.9s+1.3, 284.7s+1.2, 289.1s+1.0, 290.7s+3.8, 295.2s+1.9, 297.8s+1.2, 302.5s+1.1, 305.8s+1.3, 307.7s+1.8, 310.0s+1.6, 312.3s+1.2, 317.2s+1.5, 319.2s+2.2, 321.9s+1.4, 324.9s+4.3, 333.1s+1.6, 335.1s+1.1, 336.7s+3.5, 342.3s+1.9, 344.7s+1.3, 350.2s+1.7, 353.2s+1.6
+stretches >= 2.5 s with nothing but the ripples moving: 0 
+chapter cuts (change across the cut vs the median of the 10 frame pairs around it):
+    23.767s into S02Stakes      cut   0.11  around  0.00  ok
+    36.133s into S03Triangle    cut   0.02  around  0.00  ok
+    56.567s into S04Pythagoras  cut   0.09  around  0.00  ok
+    78.067s into S05Cut         cut   0.12  around  0.01  ok
+    91.667s into S06Rule        cut   0.11  around  0.00  ok
+   109.200s into S07Searched    cut   0.02  around  0.02  ok
+   132.500s into S08Board2016   cut   0.04  around  0.05  ok
+   169.367s into S09Twin        cut   0.05  around  0.00  ok
+   193.300s into S10Board2019   cut   0.08  around  0.01  ok
+   234.467s into S11Rename      cut   0.09  around  0.01  ok
+   242.667s into S12TryIt       cut   0.11  around  0.11  ok
+   261.533s into S13Solution    cut   0.04  around  0.01  ok
+   275.200s into S14Board2015   cut   0.10  around  0.05  ok
+   300.933s into S15Half        cut   0.02  around  0.04  ok
+   341.600s into S16Close       cut   0.02  around  0.00  ok
+chapter cuts, busiest 8x8 block at full size (cut pair vs the 4 pairs around it):
+    23.767s into S02Stakes      cut    9.0 at x=256 y= 80  around   9.2   2.8   2.2   1.3  ok
+    36.133s into S03Triangle    cut    7.8 at x=792 y=360  around  10.4   1.7   0.6   0.8  ok
+    56.567s into S04Pythagoras  cut    9.8 at x=400 y=360  around  11.6   2.7   0.6   0.8  ok
+    78.067s into S05Cut         cut    9.1 at x=808 y=360  around   9.8   2.6   1.6   1.6  ok
+    91.667s into S06Rule        cut    8.8 at x=256 y=184  around  11.2   7.3   4.7   1.7  ok
+   109.200s into S07Searched    cut    6.6 at x=800 y=392  around  10.5   2.5   1.4   1.2  ok
+   132.500s into S08Board2016   cut    9.1 at x=808 y=400  around  13.3  11.0   3.1   0.4  ok
+   169.367s into S09Twin        cut    9.8 at x= 24 y= 40  around  10.8   2.3   5.1   0.8  ok
+   193.300s into S10Board2019   cut    7.5 at x=192 y= 32  around  11.0   2.0   6.6   6.6  ok
+   234.467s into S11Rename      cut    7.9 at x=784 y=384  around   9.5   3.1   3.7   0.9  ok
+   242.667s into S12TryIt       cut   10.6 at x=808 y=392  around  11.0  12.3   7.7   2.4  ok
+   261.533s into S13Solution    cut   18.1 at x=656 y=352  around  16.9  17.1  13.6  16.6  ok
+   275.200s into S14Board2015   cut    9.8 at x= 64 y= 40  around  10.9   1.2   8.8   0.6  ok
+   300.933s into S15Half        cut    7.9 at x=808 y=400  around   9.8   1.4   0.3   0.4  ok
+   341.600s into S16Close       cut    7.0 at x=816 y=376  around  10.7   3.0   1.6   0.6  ok
+largest frame-to-frame changes: 255.20s (6.9), 255.23s (7.2), 255.27s (7.5), 255.30s (9.0), 255.33s (8.5), 255.37s (7.9), 255.40s (7.1), 282.63s (6.5)
+contact sheet: OUT/proof/contact_sheet_v1.jpg (45 stills)

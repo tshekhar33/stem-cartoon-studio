@@ -1,0 +1,468 @@
+1
+00:00:00,000 --> 00:00:02,950
+Every product you have ever
+differentiated had a third
+
+2
+00:00:02,950 --> 00:00:05,770
+term, and the product rule throws it away.
+
+3
+00:00:05,940 --> 00:00:09,630
+Here's the exact change in
+f times g, before any limit.
+
+4
+00:00:09,750 --> 00:00:11,650
+g times the slope of f.
+
+5
+00:00:11,650 --> 00:00:14,020
+Plus f times the slope of g.
+
+6
+00:00:14,050 --> 00:00:17,590
+Plus the two slopes multiplied
+together, times the step.
+
+7
+00:00:18,220 --> 00:00:21,380
+That third term is the move
+you were told never to make:
+
+8
+00:00:21,380 --> 00:00:23,110
+multiplying the derivatives.
+
+9
+00:00:23,110 --> 00:00:24,330
+It's really there.
+
+10
+00:00:24,960 --> 00:00:29,770
+Take x squared times x cubed, at x
+equals one, with a step of one tenth.
+
+11
+00:00:29,890 --> 00:00:34,510
+The three terms are two point one, three
+point three one, and about point seven.
+
+12
+00:00:34,590 --> 00:00:37,300
+Together, six point one oh five one.
+
+13
+00:00:37,330 --> 00:00:40,030
+Exactly the true slope across that step.
+
+14
+00:00:40,850 --> 00:00:42,810
+Now shrink the step to a hundredth.
+
+15
+00:00:42,910 --> 00:00:45,730
+The first two terms settle
+toward two and three.
+
+16
+00:00:45,750 --> 00:00:48,130
+The third falls to about point oh six.
+
+17
+00:00:48,250 --> 00:00:50,950
+Shrink again, and it falls ten times more.
+
+18
+00:00:51,130 --> 00:00:54,490
+Two plus three is five,
+the product rule's answer.
+
+19
+00:00:54,680 --> 00:00:57,540
+And look at what's multiplied
+inside that third term:
+
+20
+00:00:57,640 --> 00:00:59,100
+two times three.
+
+21
+00:00:59,130 --> 00:00:59,950
+Six.
+
+22
+00:00:59,950 --> 00:01:01,210
+The wrong answer.
+
+23
+00:01:01,390 --> 00:01:02,810
+It was never wrong.
+
+24
+00:01:02,870 --> 00:01:05,530
+It was multiplied by a step that vanishes.
+
+25
+00:01:06,500 --> 00:01:08,690
+The chain rule has no third term.
+
+26
+00:01:08,690 --> 00:01:10,150
+Nothing to throw away.
+
+27
+00:01:10,230 --> 00:01:14,260
+That's the real difference between the
+two rules, and one picture shows it.
+
+28
+00:01:14,470 --> 00:01:16,240
+A product is a rectangle.
+
+29
+00:01:16,250 --> 00:01:18,020
+Width f, height g.
+
+30
+00:01:18,110 --> 00:01:20,740
+Step x forward, and both sides grow.
+
+31
+00:01:20,880 --> 00:01:24,170
+You get a strip up the side,
+g times the change in f.
+
+32
+00:01:24,300 --> 00:01:27,340
+A strip along the top,
+f times the change in g.
+
+33
+00:01:27,420 --> 00:01:28,330
+And a corner:
+
+34
+00:01:28,330 --> 00:01:30,910
+the change in f, times the change in g.
+
+35
+00:01:31,130 --> 00:01:35,220
+If you watched my integration by parts
+video, you've seen this corner vanish.
+
+36
+00:01:35,340 --> 00:01:36,990
+Here's what it actually is.
+
+37
+00:01:37,030 --> 00:01:38,530
+It's the third term.
+
+38
+00:01:38,680 --> 00:01:41,730
+Each side grows by about
+its slope times the step.
+
+39
+00:01:41,810 --> 00:01:45,720
+So the corner is slope times
+slope, times the step squared.
+
+40
+00:01:45,900 --> 00:01:48,360
+A derivative divides by the step once.
+
+41
+00:01:48,450 --> 00:01:50,960
+The strips lose their step, and survive.
+
+42
+00:01:51,050 --> 00:01:53,690
+The corner keeps one step, and dies.
+
+43
+00:01:53,820 --> 00:01:56,330
+Two strips survive, side by side.
+
+44
+00:01:56,340 --> 00:01:58,210
+So the product rule adds.
+
+45
+00:01:59,010 --> 00:02:00,910
+But the corner isn't gone for good.
+
+46
+00:02:00,990 --> 00:02:03,990
+It's slope times slope,
+times the step squared.
+
+47
+00:02:04,110 --> 00:02:06,950
+A second derivative
+divides by the step twice.
+
+48
+00:02:06,950 --> 00:02:09,700
+So in the second derivative,
+the corner survives.
+
+49
+00:02:09,760 --> 00:02:11,420
+Check it on x to the fifth.
+
+50
+00:02:11,470 --> 00:02:14,030
+Its second derivative at one is twenty.
+
+51
+00:02:14,050 --> 00:02:16,310
+The curving of x squared gives two.
+
+52
+00:02:16,330 --> 00:02:18,650
+The curving of x cubed gives six.
+
+53
+00:02:18,720 --> 00:02:20,510
+The other twelve is the corner:
+
+54
+00:02:20,510 --> 00:02:22,780
+two times three, counted twice.
+
+55
+00:02:22,880 --> 00:02:25,510
+The wrong answer, back again, doubled.
+
+56
+00:02:26,590 --> 00:02:28,200
+Now nest instead.
+
+57
+00:02:28,340 --> 00:02:31,170
+x goes into one function, and u comes out.
+
+58
+00:02:31,250 --> 00:02:33,780
+u goes into another, and y comes out.
+
+59
+00:02:33,780 --> 00:02:35,690
+Nothing sits side by side.
+
+60
+00:02:35,770 --> 00:02:38,180
+There's one change, handed down a line.
+
+61
+00:02:38,350 --> 00:02:40,090
+Write its exact change:
+
+62
+00:02:40,150 --> 00:02:43,720
+the change in y over the change in
+x equals the change in y over the
+
+63
+00:02:43,720 --> 00:02:47,310
+change in u, times the change
+in u over the change in x.
+
+64
+00:02:47,310 --> 00:02:51,210
+As long as u moves at all,
+that's exact for any step.
+
+65
+00:02:51,270 --> 00:02:54,280
+It's already a multiplication,
+with nothing left over.
+
+66
+00:02:54,370 --> 00:02:57,190
+So when the step shrinks,
+nothing is dropped.
+
+67
+00:02:57,250 --> 00:02:59,450
+Each ratio just becomes a slope:
+
+68
+00:02:59,520 --> 00:03:03,170
+the outer slope, measured where
+u lands, times the inner slope.
+
+69
+00:03:03,290 --> 00:03:07,940
+In a chain, one change gets stretched
+twice, and stretches multiply.
+
+70
+00:03:08,030 --> 00:03:11,400
+In a product, two changes happen
+at once, they overlap in a
+
+71
+00:03:11,400 --> 00:03:14,410
+corner, and the overlap
+is the part that dies.
+
+72
+00:03:14,860 --> 00:03:16,430
+Here's a test of that idea.
+
+73
+00:03:16,500 --> 00:03:19,490
+You can build the product
+rule out of chain rules alone.
+
+74
+00:03:19,580 --> 00:03:22,030
+Take a square with side f plus g.
+
+75
+00:03:22,110 --> 00:03:24,680
+Cut out a square with side f minus g.
+
+76
+00:03:24,780 --> 00:03:28,280
+What's left is four copies
+of the f by g rectangle.
+
+77
+00:03:28,310 --> 00:03:32,150
+So f times g is a quarter of
+the difference of two squares.
+
+78
+00:03:32,220 --> 00:03:34,690
+Differentiate each square
+with the chain rule.
+
+79
+00:03:34,800 --> 00:03:38,350
+Two times f plus g, times
+f prime plus g prime.
+
+80
+00:03:38,460 --> 00:03:42,830
+Minus two times f minus g,
+times f prime minus g prime.
+
+81
+00:03:42,870 --> 00:03:45,840
+Divide by four, and
+almost everything cancels.
+
+82
+00:03:45,900 --> 00:03:49,360
+What's left is f g prime, plus g f prime.
+
+83
+00:03:49,450 --> 00:03:52,310
+The product rule, built
+from two chain rules.
+
+84
+00:03:52,310 --> 00:03:54,130
+Each chain rule multiplied.
+
+85
+00:03:54,230 --> 00:03:56,180
+So where did the adding come from?
+
+86
+00:03:56,280 --> 00:03:58,580
+From the sums inside the squares.
+
+87
+00:03:58,690 --> 00:04:03,230
+f plus g, times f prime plus g
+prime, splits into four pieces.
+
+88
+00:04:03,240 --> 00:04:04,500
+Two of them cancel.
+
+89
+00:04:04,580 --> 00:04:06,790
+The two that survive are the strips.
+
+90
+00:04:07,470 --> 00:04:08,950
+There's one more way to see it.
+
+91
+00:04:08,970 --> 00:04:10,110
+Take logs.
+
+92
+00:04:10,160 --> 00:04:14,580
+The log of f times g is the
+log of f, plus the log of g.
+
+93
+00:04:14,620 --> 00:04:16,790
+The product has turned into a sum.
+
+94
+00:04:16,870 --> 00:04:20,050
+Differentiate both sides, using
+the chain rule on each log,
+
+95
+00:04:20,050 --> 00:04:23,810
+and you get f prime over
+f, plus g prime over g.
+
+96
+00:04:23,890 --> 00:04:25,430
+Growth rates add.
+
+97
+00:04:25,510 --> 00:04:28,460
+If a price rises two percent
+a year, and sales rise
+
+98
+00:04:28,460 --> 00:04:31,620
+three percent a year,
+revenue rises about five.
+
+99
+00:04:31,710 --> 00:04:33,770
+That's the product rule, in percent.
+
+100
+00:04:33,880 --> 00:04:36,270
+This is the version I actually remember.
+
+101
+00:04:36,390 --> 00:04:37,850
+One honest limit:
+
+102
+00:04:37,850 --> 00:04:40,930
+the log trick needs f
+and g to stay positive.
+
+103
+00:04:40,940 --> 00:04:42,490
+The rectangle doesn't care.
+
+104
+00:04:43,040 --> 00:04:46,310
+Divide instead of multiplying,
+and the logs subtract.
+
+105
+00:04:46,310 --> 00:04:48,160
+The growth rates subtract.
+
+106
+00:04:48,190 --> 00:04:50,900
+That's where the quotient
+rule gets its minus sign.
+

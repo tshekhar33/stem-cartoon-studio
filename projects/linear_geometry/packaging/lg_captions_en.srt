@@ -1,0 +1,321 @@
+1
+00:00:00,000 --> 00:00:02,820
+Two arrows can draw this entire pattern.
+
+2
+00:00:02,910 --> 00:00:05,640
+Turn one, and the drawing
+collapses to a line.
+
+3
+00:00:05,730 --> 00:00:07,270
+Both commands still work.
+
+4
+00:00:07,270 --> 00:00:09,990
+So why did we lose an entire dimension?
+
+5
+00:00:10,760 --> 00:00:12,250
+Choose the next target.
+
+6
+00:00:12,280 --> 00:00:15,940
+Can longer moves reach it, or
+is an entire direction missing?
+
+7
+00:00:16,310 --> 00:00:18,520
+Before we fix it, the harder test:
+
+8
+00:00:18,530 --> 00:00:23,240
+could three arrows all point different
+ways, yet one still add no freedom?
+
+9
+00:00:23,960 --> 00:00:26,590
+The point passes the
+target in both directions.
+
+10
+00:00:26,590 --> 00:00:27,790
+The gap stays.
+
+11
+00:00:27,860 --> 00:00:30,420
+More travel has not brought us any closer.
+
+12
+00:00:30,510 --> 00:00:31,500
+Quick recap.
+
+13
+00:00:31,500 --> 00:00:35,300
+Stretch a move, reverse it, then
+join the arrows tip to tail.
+
+14
+00:00:35,300 --> 00:00:36,940
+The endpoint is the result.
+
+15
+00:00:37,050 --> 00:00:38,180
+Make your prediction.
+
+16
+00:00:38,180 --> 00:00:42,760
+If the second arrow is twice the first,
+can it take us anywhere genuinely new?
+
+17
+00:00:44,090 --> 00:00:45,610
+One second command.
+
+18
+00:00:45,690 --> 00:00:47,180
+Two first commands.
+
+19
+00:00:47,180 --> 00:00:49,390
+They land at exactly the same point.
+
+20
+00:00:49,490 --> 00:00:51,600
+Now replace it in the whole recipe.
+
+21
+00:00:51,630 --> 00:00:53,600
+The destination does not move.
+
+22
+00:00:53,700 --> 00:00:57,260
+Every use of the second command
+can be rewritten using the first.
+
+23
+00:00:57,280 --> 00:01:02,060
+Longer, shorter, forward, backward,
+both commands stay on one line.
+
+24
+00:01:02,090 --> 00:01:04,630
+Joining them cannot
+produce sideways movement.
+
+25
+00:01:04,710 --> 00:01:06,640
+That is why the picture collapsed.
+
+26
+00:01:06,640 --> 00:01:10,110
+We had two commands, but only
+one independent direction.
+
+27
+00:01:10,190 --> 00:01:12,370
+The pair is linearly dependent.
+
+28
+00:01:12,430 --> 00:01:14,830
+All the points you can
+reach form the span.
+
+29
+00:01:14,870 --> 00:01:18,980
+Here, the span is this entire
+line, extending beyond the screen.
+
+30
+00:01:19,120 --> 00:01:20,220
+Now the repair.
+
+31
+00:01:20,250 --> 00:01:24,760
+Will this new tilted arrow open the
+whole surface, or just a wider strip?
+
+32
+00:01:26,080 --> 00:01:27,380
+Take any target.
+
+33
+00:01:27,380 --> 00:01:30,270
+Scale the tilted move until
+it reaches the correct height.
+
+34
+00:01:30,270 --> 00:01:32,650
+Then slide along the original direction.
+
+35
+00:01:32,720 --> 00:01:33,680
+It lands.
+
+36
+00:01:33,680 --> 00:01:36,720
+Move the target above,
+below, or farther away.
+
+37
+00:01:36,720 --> 00:01:38,470
+The same construction works.
+
+38
+00:01:38,510 --> 00:01:40,650
+The two directions span the plane.
+
+39
+00:01:40,690 --> 00:01:43,030
+This pair is linearly independent.
+
+40
+00:01:43,030 --> 00:01:45,400
+Neither command can be
+rebuilt from the other.
+
+41
+00:01:45,410 --> 00:01:47,790
+The useful change was a new direction.
+
+42
+00:01:47,880 --> 00:01:49,710
+But a harder test remains.
+
+43
+00:01:49,710 --> 00:01:53,320
+Here comes a third arrow, pointing
+along neither of the first two.
+
+44
+00:01:53,350 --> 00:01:54,930
+Surely that adds something.
+
+45
+00:01:55,010 --> 00:01:56,160
+Before the verdict:
+
+46
+00:01:56,160 --> 00:01:59,180
+if several recipes can reach
+one point, could we choose a
+
+47
+00:01:59,180 --> 00:02:02,170
+smaller set that gives
+each point one address?
+
+48
+00:02:03,050 --> 00:02:06,890
+This third arrow equals one
+first move plus one tilted move.
+
+49
+00:02:06,950 --> 00:02:08,290
+Compare the two journeys.
+
+50
+00:02:08,290 --> 00:02:09,720
+They meet exactly.
+
+51
+00:02:10,120 --> 00:02:11,770
+Remove that third command.
+
+52
+00:02:11,770 --> 00:02:14,090
+Every destination is still reachable.
+
+53
+00:02:14,130 --> 00:02:17,640
+It changed the number of recipes,
+but the span stayed the plane.
+
+54
+00:02:17,720 --> 00:02:21,210
+So arrows can point different
+ways and still be redundant.
+
+55
+00:02:21,210 --> 00:02:24,440
+The test is whether a command
+can be rebuilt from the others.
+
+56
+00:02:24,910 --> 00:02:27,670
+That smallest complete set is a basis.
+
+57
+00:02:27,670 --> 00:02:30,050
+Next, we'll turn it into
+a coordinate system:
+
+58
+00:02:30,050 --> 00:02:31,950
+an address for every point.
+
+59
+00:02:31,950 --> 00:02:34,160
+Subscribe for that visual explanation.
+
+60
+00:02:34,560 --> 00:02:36,220
+Our printer is ideal:
+
+61
+00:02:36,380 --> 00:02:39,970
+moves may have any real amount,
+including negative amounts.
+
+62
+00:02:40,070 --> 00:02:42,120
+The picture shows only a window.
+
+63
+00:02:42,570 --> 00:02:43,760
+Final prediction.
+
+64
+00:02:43,840 --> 00:02:45,540
+Reverse the tilted arrow.
+
+65
+00:02:45,660 --> 00:02:47,460
+Does the surface disappear again?
+
+66
+00:02:47,540 --> 00:02:49,600
+Decide before the printer moves.
+
+67
+00:02:50,890 --> 00:02:52,590
+The arrow points backward.
+
+68
+00:02:52,730 --> 00:02:57,040
+We can also reverse its amount,
+recovering exactly the original move.
+
+69
+00:02:57,140 --> 00:03:00,550
+Every previous recipe still
+works after that sign change.
+
+70
+00:03:00,600 --> 00:03:03,130
+The reachable surface returns unchanged.
+
+71
+00:03:03,150 --> 00:03:06,880
+Direction reversal alone did
+not remove an independent move.
+
+72
+00:03:07,330 --> 00:03:09,640
+Two independent moves reach the plane.
+
+73
+00:03:09,730 --> 00:03:14,600
+Repeat one direction however long or
+fast, and a printer stays on the line.
+

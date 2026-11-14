@@ -1,0 +1,6 @@
+# render outputs and caches stay out of git (see README: render outputs are not committed)
+__pycache__/
+src/media/
+output/
+OUT/
+*.mp4

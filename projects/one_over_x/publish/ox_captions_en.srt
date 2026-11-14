@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:03,570
+Integrate x squared and
+you get x cubed over three.
+
+2
+00:00:03,570 --> 00:00:06,700
+x to the fifth gives x
+to the sixth over six.
+
+3
+00:00:06,920 --> 00:00:11,450
+x to the minus two gives x to
+the minus one over minus one.
+
+4
+00:00:11,450 --> 00:00:14,590
+Add one to the power,
+divide by the new power.
+
+5
+00:00:14,690 --> 00:00:17,980
+It works for every power
+you try, except one.
+
+6
+00:00:18,160 --> 00:00:19,610
+One over x.
+
+7
+00:00:19,650 --> 00:00:22,240
+Add one to minus one, you get zero.
+
+8
+00:00:22,240 --> 00:00:24,300
+Now divide by that zero.
+
+9
+00:00:24,300 --> 00:00:26,820
+So is the area under one over x infinite?
+
+10
+00:00:26,820 --> 00:00:27,380
+No.
+
+11
+00:00:27,380 --> 00:00:29,580
+Look at it between one and two.
+
+12
+00:00:29,650 --> 00:00:32,130
+It fits inside a one by one square.
+
+13
+00:00:32,170 --> 00:00:35,950
+So the formula fails on an
+area that clearly exists.
+
+14
+00:00:36,140 --> 00:00:41,920
+By the end, you'll see what that area is,
+and why the power rule never really broke.
+
+15
+00:00:42,130 --> 00:00:44,410
+First, pin the area down.
+
+16
+00:00:44,410 --> 00:00:47,760
+The rectangle under the
+curve has area one half.
+
+17
+00:00:47,840 --> 00:00:50,430
+The rectangle over it has area one.
+
+18
+00:00:50,440 --> 00:00:52,800
+So the area is somewhere in between.
+
+19
+00:00:52,800 --> 00:00:53,800
+Call it A.
+
+20
+00:00:54,850 --> 00:00:57,390
+Now do something strange to that region.
+
+21
+00:00:57,480 --> 00:01:01,400
+Stretch it to twice the width,
+then squash it to half the height.
+
+22
+00:01:01,400 --> 00:01:05,580
+Twice as wide and half as
+tall, the area hasn't changed.
+
+23
+00:01:05,580 --> 00:01:07,240
+And look where it lands.
+
+24
+00:01:07,300 --> 00:01:10,320
+It sits on the curve
+exactly, from two to four.
+
+25
+00:01:10,320 --> 00:01:13,080
+That's the special thing about one over x.
+
+26
+00:01:13,150 --> 00:01:17,620
+Double x and the height halves,
+so the curve maps onto itself.
+
+27
+00:01:18,150 --> 00:01:20,530
+So do it again, four to eight.
+
+28
+00:01:20,610 --> 00:01:22,270
+Then again, to sixteen.
+
+29
+00:01:22,270 --> 00:01:24,380
+Every doubling adds the same area.
+
+30
+00:01:24,380 --> 00:01:28,510
+And from one to eight is
+three doublings, so three A.
+
+31
+00:01:28,810 --> 00:01:31,820
+This area isn't measuring how far you go.
+
+32
+00:01:31,880 --> 00:01:34,190
+It counts how many times you double.
+
+33
+00:01:34,190 --> 00:01:39,250
+And counting multiplications is
+exactly what a logarithm does.
+
+34
+00:01:40,280 --> 00:01:42,850
+The same squash works for any factor.
+
+35
+00:01:43,090 --> 00:01:48,140
+Squash the region from one to three
+by two and it lands on two to six.
+
+36
+00:01:48,140 --> 00:01:52,600
+So the area to six is the area
+to two plus the area to three.
+
+37
+00:01:52,820 --> 00:01:55,580
+Multiply the endpoints, add the areas.
+
+38
+00:01:56,020 --> 00:01:58,830
+That's the defining rule of logarithms.
+
+39
+00:01:58,890 --> 00:01:59,890
+Which one?
+
+40
+00:02:00,100 --> 00:02:03,740
+Slide the endpoint until
+the area is exactly one.
+
+41
+00:02:04,050 --> 00:02:06,660
+It stops at two point seven one eight.
+
+42
+00:02:06,890 --> 00:02:08,380
+That number is e.
+
+43
+00:02:08,550 --> 00:02:13,630
+The area under one over x from
+one to x is the natural log of x.
+
+44
+00:02:13,670 --> 00:02:18,880
+And the area from one to two is
+the natural log of two, about zero
+
+45
+00:02:18,880 --> 00:02:22,990
+point six nine three, right
+between one half and one.
+
+46
+00:02:24,120 --> 00:02:27,320
+So the area exists, and it's a logarithm.
+
+47
+00:02:27,490 --> 00:02:29,540
+That still leaves the real question.
+
+48
+00:02:29,540 --> 00:02:31,820
+Why did the formula break?
+
+49
+00:02:31,840 --> 00:02:34,940
+The answer is hiding in
+the part everyone skips.
+
+50
+00:02:34,980 --> 00:02:36,080
+The plus C.
+
+51
+00:02:36,080 --> 00:02:39,730
+Pick the answer which starts
+at zero when x is one.
+
+52
+00:02:39,950 --> 00:02:41,320
+F of x equals
+
+53
+00:02:41,750 --> 00:02:47,660
+x to the power n plus one, minus
+one, all divided by n plus one.
+
+54
+00:02:47,690 --> 00:02:50,390
+Now slide n down toward minus one.
+
+55
+00:02:50,390 --> 00:02:53,680
+The top and the bottom both
+shrink to zero together.
+
+56
+00:02:53,850 --> 00:02:55,880
+The ratio doesn't blow up.
+
+57
+00:02:56,010 --> 00:02:59,440
+It settles onto one
+curve, the natural log.
+
+58
+00:02:59,520 --> 00:03:01,550
+Same area we just found.
+
+59
+00:03:01,610 --> 00:03:06,020
+Drop the minus one, and the same
+curves race off to infinity.
+
+60
+00:03:06,270 --> 00:03:08,770
+The infinity was never in the area.
+
+61
+00:03:08,860 --> 00:03:11,970
+It was in the constant
+we usually throw away.
+
+62
+00:03:13,160 --> 00:03:14,660
+One honest footnote.
+
+63
+00:03:14,940 --> 00:03:20,610
+For negative x, the same argument gives
+the log of the absolute value of x.
+
+64
+00:03:20,750 --> 00:03:24,480
+For years I memorized the
+exception, n not equal to
+
+65
+00:03:24,480 --> 00:03:28,080
+minus one, without asking
+what was in the gap.
+
+66
+00:03:28,080 --> 00:03:29,210
+It was a logarithm.
+
+67
+00:03:29,210 --> 00:03:32,880
+But the power rule only
+needed its constant back.
+
