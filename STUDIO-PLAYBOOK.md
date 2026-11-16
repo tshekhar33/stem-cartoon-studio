@@ -14,6 +14,10 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
   and sends the answers and the chosen cover; Claude reviews them, writes `script_source.py`, the storyboard and
   `audio/ELEVENLABS-SCRIPT.md`, and the owner records after the gates pass (`projects/trig_shortcut/` is the
   template). With the script known, section 2's transcript reconstruction is skipped: align straight to the script.
+- **The owner's chosen script is used word for word** (rule set 16 Nov 2026, after the signed-area draft was
+  rewritten and the owner rejected it). When the owner picks a Studio hook and outline, the voice-over stays exactly as
+  chosen. Claude builds it faithfully, fixes only what is off the voice (numbers on screen, units, covers), and lists
+  any line it would query, with the smallest fix, for the owner to decide. Never rewrite the chosen script unasked.
 - **Expectation:** analyse deeply, plan, build and render a finished film in the house style, and improve on the
   previous film every time. Then a 1080p master, review copies, thumbnails with titles, and an honest QA report.
 - **Communication:** the owner often asks for the "caveman" voice in chat (terse). Code, docs and commits stay in
