@@ -21,6 +21,20 @@ the claim, "Previously" at 3–7 s, "Your turn" after the answer, and "Part N to
 
 All maths in the hook bank is checked: determinants 0, 5, 1, −1 and 2 × 3 = 6.
 
+## Channel evidence after Ep 1 v1 (2026-11-16)
+Winners (Thales 120K, i^i 237K, water 149K, a²−b² 86K, "Trig Click" 1M on Facebook) versus losers (co-functions, cosine
+rule, Trig Table Part 3, Pi Part 2):
+- **Winners:** one visual surprise a non-student would stop for; the animation is the hook, moving at frame 0; meaning shown as motion; one punchline; 41–54 s; standalone.
+- **Losers:** syllabus or test-prep framing; static text or a formula first; algebra read aloud; sequels; 59–66 s.
+
+Rules added for this series:
+- Pick the reveal first, then find the syllabus link. The link goes in the post caption, not the hook.
+- About 100–115 words per 60 s, with silent animation beats.
+- No arithmetic read out over a static screen: show it as tiles, cuts or rotations.
+- No "N/7" tag and no "NEXT" chip.
+- End on a loop (the last line runs into the first; the last frame equals frame 0).
+- Test the dark midnight look against cream paper.
+
 ## House rules v2 (this series; supersedes the hook rules in `../chasing_pi/SERIES_PLAN.md`)
 **Before scripting**
 - Write the payoff frame and the last line first, then the frame-0 question they answer.

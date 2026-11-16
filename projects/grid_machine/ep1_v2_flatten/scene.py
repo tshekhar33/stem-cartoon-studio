@@ -156,11 +156,18 @@ class Ep1v2(GridScene):
             for m in g[0]:
                 if m.get_color() == ManimColor(MUTE): m.set_stroke(opacity=.75)
             sq = Polygon(*[P3(L @ np.array(v, float)) for v in ((0, 0), (1, 0), (1, 1), (0, 1))], color=GOLDN, stroke_width=5)
-            sq.set_fill(GOLDN, .5)
+            sq.set_fill(GOLDN, .48 + .1 * np.sin(2 * np.pi * .7 * t))                  # a slow glow: the picture is never still
+            if tWatch - .1 <= t < tWatch + .7: sq.scale(1 + .22 * bump((t - tWatch + .1) / .8))
             if abs(np.linalg.det(L)) < .02: sq = Line(P3((0, 0)), P3(L @ np.array([1., 1.])), color=GOLDN, stroke_width=7)
             arr = VGroup(*[Arrow(P3((0, 0)), P3(L @ v), buff=0, color=c, stroke_width=9, max_tip_length_to_length_ratio=.18,
                                  max_stroke_width_to_length_ratio=30) for v, c in ((np.array([1., 0.]), CORALN), (np.array([0., 1.]), TEALN))])
-            return bleed(VGroup(g, sq, arr))
+            sp = VGroup()
+            if tLine + .3 <= t < tAnd + .2:                                            # sparks run along the flattened sheet
+                d = np.array([1., 2.]) / np.sqrt(5); o = clamp((t - tLine - .3) / .4) * (1 - clamp((t - tAnd) / .2))
+                for k in range(5):
+                    u = ((t - tLine) * .22 + k / 5) % 1; c = P3(d * (-9 + 18 * u) / U * U)
+                    sp.add(Dot(c, radius=.16, color=GOLDN).set_opacity(.18 * o), Dot(c, radius=.07, color=GOLDN).set_opacity(.9 * o))
+            return bleed(VGroup(g, sq, arr, sp))
         self.add(redraw(sheet_m))
 
         # ------------------------------------------------ the machine's display (four numbers) and the AREA meter
@@ -218,6 +225,18 @@ class Ep1v2(GridScene):
         r_cor = block(2, 3, (-2.45, 2.95, 0), CORALN); r_tea = block(1, 1, (1.55, 2.95, 0), TEALN)
         e_cor = block(2, 6, (-2.35, 2.9, 0), CORALN); e_tea = block(3, 4, (1.45, 2.9, 0), TEALN)
         parallelogram_c = P3(MA @ np.array([.5, .5]))
+        UNITS = [np.array([2.7, -.15 + .62 * k, 0]) for k in range(5)]
+        unit_sq = Square(.52, color=GOLDN, stroke_width=4).set_fill(GOLDN, .35)
+        tCount = w('t1', 'now')
+
+        def units():
+            t = T(); g = VGroup(); o = env(t, tCount, tBut - .1, .1, .35)
+            if o <= 0: return g
+            for k, c in enumerate(UNITS):
+                a = tCount + .33 * k
+                if t >= a: g.add(faded(unit_sq.copy().move_to(c).scale(popk(t, a, .25)), o))
+            return g
+        self.add(redraw(units))
 
         def drop(m, t, t0, src, i, n):
             """Tile m flies from the display (src) to its place, staggered."""
@@ -233,8 +252,8 @@ class Ep1v2(GridScene):
                     if i == 5 and t >= tMinus + .55: continue
                     mm = drop(m, t, tSix - .05, CELL[(0, 0)] / 2 + CELL[(1, 1)] / 2, i, 6)
                     if i < 5 and t >= tFiveR - .1:
-                        k = smooth(clamp((t - tFiveR + .1 - .05 * i) / .5)); mm.move_to(mm.get_center() + (parallelogram_c - mm.get_center()) * k).scale(1 - .6 * k)
-                        if k >= 1: continue
+                        k = smooth(clamp((t - tFiveR + .1 - .05 * i) / .5)); mm.move_to(mm.get_center() + (UNITS[i] - mm.get_center()) * k)
+                        if t >= tBut - .1: continue
                     g.add(faded(mm, o))
                 if tOne - .05 <= t < tMinus + .55:
                     mm = drop(r_tea[0], t, tOne - .05, CELL[(0, 1)] / 2 + CELL[(1, 0)] / 2, 0, 1)
