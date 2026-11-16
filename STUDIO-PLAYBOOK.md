@@ -40,8 +40,8 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
 ## 3. Check before designing
 
 - `tools/verify_math.py`: every claim and every number on screen (all must pass).
-- `hook_lint.py` on `timing.json`. The narration is already recorded, so a FAIL is reported, not "fixed" by
-  cutting the owner's words; suggest the re-record line.
+- `hook_lint.py` and `structure_lint.py` (section 10) on `timing.json`. The narration is already recorded, so a
+  FAIL is reported, not "fixed" by cutting the owner's words; suggest the re-record line or a v2 edit.
 - Reference video (if sent): contact sheets every 2 s, 6 fps strips around key moments, hue-mask presence
   measurements. Keep frames in the scratchpad only; never commit reference frames or transcripts.
 
@@ -115,7 +115,48 @@ about 130–140 words a minute instead of the 170–185 of our recordings; a 1�
 every visual is keyed to measured word times. Better still, write the script with the storyboard before the owner
 records it (CLAUDE.md asks for the hook test before recording).
 
-## 10. Lessons ledger (newest first; add one block per film)
+## 10. Structure blueprint for watch time (added 16 Nov 2026)
+
+The owner collected this blueprint from YouTube Studio's AI. Every new script and storyboard follows it, and
+`courses/calculus_visual_intuition/tools/structure_lint.py` checks it on `audio/timing.json` (planned or measured),
+reported like `hook_lint.py`.
+
+| Beat | When | Rule | How we build it |
+|---|---|---|---|
+| 1. Confirm the click | 0:00–0:20 | Show the title/thumbnail promise within 5 s and say it by 20 s. No greeting, no "this video is about", no agenda. | The cover's formula or picture is the first frame; Pip is already doing something to it. |
+| 2. Stakes and open loop | 0:20–1:00 | Say why it matters or what breaks, then ask the question the ending answers. | Pip carries the question as a prop or "?" card; it comes back at the climax. |
+| 3. Milestones | middle | 3–4 chapters, each harder than the last. A micro-payoff every 60–90 s. A pattern interrupt every 20–30 s. | Payoff = a formula clicks or a picture locks, with a sound cue and 1–2 s of silence. Interrupt = camera move, scale change, Pip action, colour flip or sound. Description chapters match the milestones. |
+| 4. Bridges | between chapters | Each payoff raises the next question ("But that only works when…"). Never "Now let's move to part two", "Let's start with", "Let's see the…". | Pip carries an object from one chapter into the next (a transition he carries). |
+| 5. Climax | near the end | Answer the cold-open question with all the pieces together. | Silence after the answer; Pip reacts. |
+| 6. Handoff outro | last 15 s | No "I hope you enjoyed", "in conclusion", "that wraps it up", "leave your questions in the comments", "see you in the next one". Pitch the next problem as an open question, with a picture of it. | End screen hosted by Pip, pointing at the next video. A slogan goes on the end card as text, not in the voice (the owner decides). |
+
+Pace: about 130–140 words a minute overall, with at least one pause of 0.8 s or more every 30 s (section 9).
+
+**How our first three films score (16 Nov 2026, `structure_lint.py`):**
+
+| Check | Calculus | Hyperbolic | Three slopes |
+|---|---|---|---|
+| S1 confirm by 0:20 | PASS ("A train's speedometer claims something impossible") | WARN: opens "This video is about hyperbolic functions" | PASS (question at 2.6 s) |
+| S2 open loop by 1:00 | PASS (22 s) | PASS (17 s) | PASS (3 s) |
+| S3 pace | FAIL 177 wpm | FAIL 183 wpm | FAIL 168 wpm |
+| S4 pauses ≥ 0.8 s | WARN 2 (want 14) | WARN 2 (want 16) | WARN 0 (want 8) |
+| S5 flat announcements | none | WARN at 0:26 and 4:01 | none |
+| S6 wrap-up cues | WARN: spoken slogan at 6:59 | FAIL: "I hope you enjoyed this video", "leave them in the comments" at 8:16 | none |
+| S7 handoff | PASS ("Next time: … what's the slope of speed") | WARN: none | WARN: ends on a recap |
+
+What this means: the openers mostly work. The weak parts are the pace (no breathing room after payoffs) and the
+endings. The calculus outro is the model to copy: a next-problem question, then a challenge for the comments.
+
+**Fixing an existing recording without re-recording.** All visuals follow measured word times, so an edit can:
+insert 1–2 s of silence after each payoff (shift every later cue by the same amount); cut a wrap-up or intro
+sentence at its word boundary; and add a visual handoff over the end screen. Do this only as a new version (v2) in a
+new render path, after the owner approves.
+
+**Best route for new films.** The owner sends the topic first. Claude drafts the script and storyboard together
+to this blueprint, runs `hook_lint.py` and `structure_lint.py` on the planned timing, and the owner records only
+after both pass.
+
+## 11. Lessons ledger (newest first; add one block per film)
 
 **Three slopes (4 Nov 2026).** The owner asked for Pip to hold attention the way Median's figure does (38 % screen
 time, stagehand and typesetter roles, close-ups, callbacks).
