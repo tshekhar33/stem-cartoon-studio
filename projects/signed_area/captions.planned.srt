@@ -1,0 +1,123 @@
+1
+00:00:00,300 --> 00:00:08,470
+What's the integral under this curve? Above the axis, it holds an area of five. Below the axis, an area of eight.
+
+2
+00:00:08,920 --> 00:00:09,755
+Add them up.
+
+3
+00:00:11,205 --> 00:00:15,140
+Thirteen sounds right. It's wrong. The integral is minus three.
+
+4
+00:00:15,990 --> 00:00:20,140
+The part below the axis doesn't add to your total. It drains it.
+
+5
+00:00:20,390 --> 00:00:25,085
+But area can't be negative. Nobody can lay minus eight tiles.
+
+6
+00:00:25,335 --> 00:00:29,355
+So what is the integral really counting when the curve dips below?
+
+7
+00:00:29,605 --> 00:00:34,875
+By the end, you'll see what it counts, and why the minus sign is its most useful part.
+
+8
+00:00:35,725 --> 00:00:37,690
+Cut the region into thin strips.
+
+9
+00:00:38,340 --> 00:00:43,650
+On the hump, each strip is a step right times a height above the axis: positive.
+
+10
+00:00:44,100 --> 00:00:50,405
+In the dip, the step still goes right, but the height is below the axis, so the strip counts as negative.
+
+11
+00:00:50,855 --> 00:00:58,285
+A strip a tenth wide and three high adds three tenths. A strip a tenth wide in the dip, four below the axis, adds minus four tenths.
+
+12
+00:00:59,335 --> 00:01:03,745
+The integral adds every strip. Five, then minus eight: minus three.
+
+13
+00:01:05,195 --> 00:01:08,975
+So two exam questions that sound the same have different answers.
+
+14
+00:01:09,325 --> 00:01:15,900
+The integral from start to end: minus three. The area between the curve and the axis: thirteen.
+
+15
+00:01:16,550 --> 00:01:21,480
+Area is paint: covering both regions takes thirteen, above or below.
+
+16
+00:01:21,930 --> 00:01:29,075
+To get it from integrals, find where the curve crosses zero and cut there. Flip the dip above the axis, and add.
+
+17
+00:01:30,125 --> 00:01:33,405
+That's the integral of the absolute value: thirteen.
+
+18
+00:01:34,855 --> 00:01:38,225
+So why keep a total that can go negative at all?
+
+19
+00:01:38,675 --> 00:01:45,585
+Let the curve be a car's velocity. While it's above the axis, the car drives forward: five metres.
+
+20
+00:01:46,635 --> 00:01:54,015
+Below the axis, the velocity is negative. The car isn't upside down. It's reversing: eight metres back.
+
+21
+00:01:55,265 --> 00:02:02,065
+Its odometer counts every metre: thirteen. But where is the car now? Three metres behind where it started.
+
+22
+00:02:02,715 --> 00:02:07,220
+That's the integral: minus three. The minus sign is the direction.
+
+23
+00:02:08,670 --> 00:02:13,535
+In my water tank video, one of you asked: what if the tank starts draining?
+
+24
+00:02:13,985 --> 00:02:22,725
+Now the curve is the flow through the pipe. Positive, water flows in: five litres. Below zero, the flow reverses: eight litres out.
+
+25
+00:02:23,375 --> 00:02:28,275
+Sweep along the curve and watch the level: up to five, then down to minus three.
+
+26
+00:02:29,525 --> 00:02:35,135
+The level peaks exactly where the curve crosses zero: the tank stops filling and starts draining.
+
+27
+00:02:35,585 --> 00:02:42,190
+And if the dip held exactly five, the level would end where it began, though ten litres moved through the pipe.
+
+28
+00:02:43,040 --> 00:02:49,280
+That's what the integral counts: not area, but total change, and a negative rate takes away.
+
+29
+00:02:50,130 --> 00:02:54,245
+Area is what you paint. The integral is what you're left with.
+
+30
+00:02:55,895 --> 00:03:06,470
+Now a curve that never dips below: one over x. The power rule finds the area under every power of x except this one, where it divides by zero.
+
+31
+00:03:07,120 --> 00:03:09,575
+So how do you find that area?
