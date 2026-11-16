@@ -1,0 +1,280 @@
+1
+00:00:00,490 --> 00:00:04,710
+Every sine and cosine on this
+table, you were told to memorize.
+
+2
+00:00:05,450 --> 00:00:08,870
+You never had to. All
+of it fits in one line.
+
+3
+00:00:08,940 --> 00:00:11,650
+Write the five famous angles. Under them,
+
+4
+00:00:11,700 --> 00:00:14,580
+the square roots of zero
+to four, all over two.
+
+5
+00:00:14,650 --> 00:00:17,390
+Simplify, and that's
+every sine on the sheet.
+
+6
+00:00:17,480 --> 00:00:20,190
+Read it backwards, and
+that's every cosine.
+
+7
+00:00:21,740 --> 00:00:26,280
+But the angles step unevenly:
+thirty, then fifteen, fifteen,
+
+8
+00:00:26,330 --> 00:00:30,010
+thirty. And the roots still
+count up in perfect order.
+
+9
+00:00:30,090 --> 00:00:32,710
+Why should uneven angles count so neatly?
+
+10
+00:00:33,000 --> 00:00:36,130
+By the end, you'll see the
+reason hiding in one circle,
+
+11
+00:00:36,180 --> 00:00:37,800
+and you won't need the table again.
+
+12
+00:00:38,550 --> 00:00:40,770
+Here's the circle. Radius one.
+
+13
+00:00:40,900 --> 00:00:43,900
+Walk a point around it,
+and it casts two shadows.
+
+14
+00:00:43,950 --> 00:00:47,850
+Its shadow on the floor is the
+cosine. Its height is the sine.
+
+15
+00:00:47,940 --> 00:00:51,790
+The radius never changes, so
+Pythagoras holds at every angle:
+
+16
+00:00:51,840 --> 00:00:54,710
+cosine squared plus sine squared is one.
+
+17
+00:00:56,260 --> 00:01:00,240
+The point at a hundred and fifty mirrors
+the point at thirty: same height,
+
+18
+00:01:00,290 --> 00:01:04,510
+same sine, but its shadow falls
+left, so the cosine is negative.
+
+19
+00:01:04,707 --> 00:01:08,967
+Every sign rule, in every quadrant,
+is which side the shadow falls on.
+
+20
+00:01:10,517 --> 00:01:15,097
+That settles the signs. But why is
+the sine of thirty exactly one half?
+
+21
+00:01:15,497 --> 00:01:18,977
+Fit six equal triangles
+around the centre: a hexagon.
+
+22
+00:01:19,057 --> 00:01:22,497
+Each has two sides of length
+one and a sixty-degree corner,
+
+23
+00:01:22,547 --> 00:01:24,477
+so its third side is one too.
+
+24
+00:01:24,527 --> 00:01:27,317
+The point at thirty is the
+top of an upright side,
+
+25
+00:01:27,367 --> 00:01:31,147
+and the floor cuts that side
+in half. Height: one half.
+
+26
+00:01:32,697 --> 00:01:36,177
+Pythagoras gives its floor
+shadow: root three over two.
+
+27
+00:01:36,257 --> 00:01:38,617
+Flip the picture across the
+forty-five degree line,
+
+28
+00:01:38,667 --> 00:01:41,327
+and the two shadows swap: that's sixty.
+
+29
+00:01:41,377 --> 00:01:45,327
+At forty-five, the point sits on the
+mirror, so its shadows are equal.
+
+30
+00:01:45,377 --> 00:01:49,767
+Two equal squares make one, so
+each shadow is root two over two.
+
+31
+00:01:49,857 --> 00:01:54,207
+Every number on the sheet, from a
+hexagon, a mirror and Pythagoras.
+
+32
+00:01:55,757 --> 00:02:00,217
+The table's last column is tangent,
+and tangent lives outside the circle.
+
+33
+00:02:00,277 --> 00:02:05,047
+Stand a wall against the circle, touching
+it at one point. Tangent means touching.
+
+34
+00:02:05,097 --> 00:02:09,036
+Extend the radius to the wall. The
+height where it hits is the tangent.
+
+35
+00:02:09,086 --> 00:02:11,777
+The small triangle and the
+big one have the same shape,
+
+36
+00:02:11,827 --> 00:02:16,137
+and the big one's floor is one, so
+the tangent is sine over cosine.
+
+37
+00:02:16,187 --> 00:02:20,017
+Divide the line by its reverse,
+and the tangent row writes itself.
+
+38
+00:02:21,567 --> 00:02:26,277
+At ninety, that's root four over
+root zero. Division by zero.
+
+39
+00:02:26,579 --> 00:02:30,360
+At eighty-nine degrees, the ray
+hits the wall about fifty-seven up.
+
+40
+00:02:30,410 --> 00:02:33,849
+At eighty-nine point nine, about
+five hundred and seventy-three.
+
+41
+00:02:33,899 --> 00:02:36,670
+At ninety, the ray runs
+parallel to the wall,
+
+42
+00:02:36,720 --> 00:02:40,700
+and they never meet. That's
+division by zero, as a picture.
+
+43
+00:02:43,070 --> 00:02:47,470
+One degree further, the line through the
+centre hits the wall below the floor:
+
+44
+00:02:47,680 --> 00:02:51,630
+the tangent jumps from huge and
+positive to huge and negative.
+
+45
+00:02:51,898 --> 00:02:58,578
+Sine, cosine, tangent, all from one circle.
+But why does the line count so neatly?
+
+46
+00:03:00,128 --> 00:03:03,298
+Square the sines, and they
+climb in even quarters.
+
+47
+00:03:03,478 --> 00:03:07,178
+Now double each angle, and drop
+each doubled point to the floor.
+
+48
+00:03:07,393 --> 00:03:12,933
+The shadows land in four equal steps, because
+sixty degrees is the hexagon's corner.
+
+49
+00:03:14,853 --> 00:03:19,364
+From the far end of the floor, each doubled
+point is seen at the original angle,
+
+50
+00:03:19,494 --> 00:03:22,463
+so the line from the near
+end is two sines long,
+
+51
+00:03:22,513 --> 00:03:25,293
+and its shadow is two sines times a sine.
+
+52
+00:03:25,567 --> 00:03:29,327
+That's the double-angle formula from
+your syllabus, drawn as a length.
+
+53
+00:03:29,567 --> 00:03:32,797
+Halve each step, and you get
+the squares of the sines.
+
+54
+00:03:32,957 --> 00:03:38,017
+The hexagon cuts the floor into four equal
+steps, and the cheat line reads them off.
+
+55
+00:03:39,867 --> 00:03:42,157
+No table. One circle.
+
+56
+00:03:43,707 --> 00:03:48,207
+Now flip one sign in the circle's
+equation, and it opens into a hyperbola.
+
+57
+00:03:48,497 --> 00:03:51,962
+The same two shadows become
+hyperbolic cosine and sine.
+
+58
+00:03:52,012 --> 00:03:57,192
+But on a hyperbola there's no angle to
+turn. So what are they measured by?
