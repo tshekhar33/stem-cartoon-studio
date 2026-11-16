@@ -5,8 +5,9 @@ Happens When Area Goes Negative?"), package 1, hook option 2 and its outline. **
 word for word, as the owner chose it**; the lines Claude would query are listed in `research/STUDIO-AI-REVIEW.md` for
 the owner to decide. It answers a viewer's question on the channel's biggest video: what if the tank drains?
 
-**Status:** script, recording script, storyboard, maths check and covers are ready. **Waiting for the owner's
-ElevenLabs recording** (`audio/ELEVENLABS-SCRIPT.md`). Nothing is rendered or published.
+**Status:** film v1 is rendered and audited from the owner's recording (Joseff Novak, 3:41 of voice; 4:00 with the
+payoff silences and the end screen). See `FINAL-QA-REPORT.md`. **Nothing is published.** It is waiting for the
+owner's review.
 
 | File | What it is |
 |---|---|
@@ -17,17 +18,15 @@ ElevenLabs recording** (`audio/ELEVENLABS-SCRIPT.md`). Nothing is rendered or pu
 | `design/STORYBOARD.md` | Studio's outline beats with planned times and Pip's job in each |
 | `research/STUDIO-AI-REVIEW.md` | What changed (only off the voice-over) and the lines to query |
 | `tools/verify_math.py` | 23 checks of every number in the script and covers |
+| `audio/timing.forced.json`, `audio/timing.json`, `audio/pause_edits.json` | Measured word times; the same after the payoff silences |
+| `ledger.py`, `sh_hook.py`, `sh_slice.py`, `sh_two.py`, `sh_car.py`, `sh_meter.py`, `sh_close.py`, `film.py` | The Ledger Line kit, the six shots on Studio's beats, and their assembly |
+| `tools/make_audio.py`, `captions.srt` | The mix (voice chain, pad, cue-keyed SFX); 65 captions from the measured times |
 | `covers.py`, `PACKAGING.md` | Covers A and B on the exact curve (+3 and −5); title, description, pinned comment, end screen |
 
-## Gates (planned timing, Studio's text)
+## Gates (the recording)
 
-| Gate | Result |
-|---|---|
-| `tools/verify_math.py` | 23 / 23 pass |
-| `hook_lint.py` | **FAIL** B8 ("simple" at 0:53); **WARN** A3 (no "by the end" promise by 0:45). PASS A1, A2, B1. |
-| `structure_lint.py` | **WARN** S3: 146 words a minute (target 130–140). PASS S1, S2, S4, S7. |
-| `tools/check_elevenlabs.py` | PASS: the six blocks speak exactly the script's words |
-| `title_lint.py` | A: WARN (repeats "area"); B: PASS |
+All master gates pass: 0 black, 0 freezes, 0 low-motion runs, −14.9 LUFS, −4.9 dBTP. Hook lint FAIL B8 ("simple",
+recorded as written) and WARN A3; structure lint WARN S3 (163 words a minute). Details in `FINAL-QA-REPORT.md`.
 
 ## Commands
 

@@ -173,6 +173,16 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**Signed area (16 Nov 2026, Studio's script word for word).** Built from the owner's Joseff Novak recording of
+Studio's chosen hook and outline.
+- The planner's 0.205 s a syllable still ran long: 613 words were planned at 4:13 of voice and recorded in 3:41.
+  Joseff Novak reads about 12 % faster; plan this voice at about 0.18 s a syllable. Both recordings ran at 163 words
+  a minute.
+- `freezedetect` compares whole frames: small moving things (thin road dashes, a 2 px engine shake) do not break a
+  freeze. A hold needs motion over a real area: the car driving into place, light pulses, a breathing glow.
+- One exact curve for every number (`curve.py`) made the covers, the screens and the narration agree; when the
+  script's numbers and a chosen cover disagree, relabel the cover, never the owner's script.
+
 **Trig shortcut (16 Nov 2026, scripted before recording, then built).** The first film planned from the Studio prompt chain.
 - Review everything Studio's AI writes as a draft: its outline never delivered the shortcut its own title promised,
   and it had maths errors (the tangent "shoots to infinity" at 0°, the sine "leaves the circle").
