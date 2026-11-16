@@ -1,0 +1,310 @@
+1
+00:00:00,420 --> 00:00:03,270
+Calculate the area of this
+wave like a normal shape,
+
+2
+00:00:03,320 --> 00:00:06,470
+and you'll fail your calculus
+exam every single time.
+
+3
+00:00:06,770 --> 00:00:09,500
+Geometry says area is always positive.
+
+4
+00:00:09,670 --> 00:00:14,520
+Calculus says area can be negative,
+cancel out your work, or vanish entirely.
+
+5
+00:00:14,740 --> 00:00:17,150
+But if the math can erase physical space,
+
+6
+00:00:17,200 --> 00:00:21,010
+what is this integral actually tracking
+when the curve sinks beneath the floor?
+
+7
+00:00:21,760 --> 00:00:25,420
+Every integral is just an
+infinite sum of tiny rectangles.
+
+8
+00:00:25,580 --> 00:00:29,010
+Up here on the green hill, the
+width is a positive step forward,
+
+9
+00:00:29,060 --> 00:00:31,000
+and the height is a positive number.
+
+10
+00:00:31,080 --> 00:00:33,910
+Multiply them together, and
+you get positive space.
+
+11
+00:00:34,040 --> 00:00:36,120
+But slide beneath the horizontal axis,
+
+12
+00:00:36,170 --> 00:00:39,950
+and the rules of multiplication
+don't change, the geometry does.
+
+13
+00:00:40,120 --> 00:00:43,210
+The width step is still moving
+to the right, which is positive.
+
+14
+00:00:43,290 --> 00:00:46,040
+But the curve is down
+here at negative five.
+
+15
+00:00:46,110 --> 00:00:50,700
+Positive width times negative height
+creates negative area by simple arithmetic.
+
+16
+00:00:50,810 --> 00:00:55,450
+Your integral isn't measuring floor space;
+it's multiplying signed coordinates.
+
+17
+00:00:55,560 --> 00:00:59,630
+That's why the negative rectangle literally
+deletes part of your positive shape.
+
+18
+00:01:01,180 --> 00:01:02,750
+Which means on your next exam,
+
+19
+00:01:02,800 --> 00:01:05,220
+two questions that sound
+completely identical
+
+20
+00:01:05,270 --> 00:01:07,860
+will give you two completely
+different answers.
+
+21
+00:01:08,040 --> 00:01:10,740
+If a question asks for
+total geometric area,
+
+22
+00:01:10,790 --> 00:01:14,210
+the painter doesn't care if the paint
+is above the floor or on the ceiling,
+
+23
+00:01:14,280 --> 00:01:17,020
+it takes eight liters of
+paint to cover both hills.
+
+24
+00:01:17,100 --> 00:01:19,580
+But if the question asks
+for the definite integral,
+
+25
+00:01:19,630 --> 00:01:23,770
+the red valley cancels out the green
+peak, leaving you with negative two.
+
+26
+00:01:25,320 --> 00:01:27,380
+To find actual geometric area,
+
+27
+00:01:27,430 --> 00:01:31,221
+calculus requires you to cut the integral
+right where the curve hits zero.
+
+28
+00:01:31,290 --> 00:01:35,471
+You reflect the bottom half into the
+positive sky using absolute value bars.
+
+29
+00:01:35,560 --> 00:01:39,710
+If you forget to make this split, the
+negative half eats your positive work.
+
+30
+00:01:39,880 --> 00:01:42,111
+But this raises a much deeper problem:
+
+31
+00:01:42,281 --> 00:01:45,551
+why did mathematicians create
+signed area in the first place?
+
+32
+00:01:46,301 --> 00:01:49,641
+Because calculus wasn't invented
+to measure carpet in a house.
+
+33
+00:01:49,711 --> 00:01:52,931
+It was built to track something
+constantly moving in time.
+
+34
+00:01:53,081 --> 00:01:55,131
+When your vertical axis is velocity,
+
+35
+00:01:55,181 --> 00:01:59,861
+the area under the curve isn't a physical
+slab of dirt, it's distance traveled.
+
+36
+00:01:59,931 --> 00:02:04,261
+When the car drives forward at positive
+speed, you accumulate forward position.
+
+37
+00:02:04,351 --> 00:02:06,401
+But when velocity drops below zero,
+
+38
+00:02:06,451 --> 00:02:09,841
+the car isn't upside down.
+It's driving in reverse.
+
+39
+00:02:09,911 --> 00:02:12,791
+The negative area must subtract
+your forward progress,
+
+40
+00:02:12,841 --> 00:02:15,431
+or your GPS is completely useless.
+
+41
+00:02:16,981 --> 00:02:19,622
+Your odometer measures
+total geometric area:
+
+42
+00:02:19,752 --> 00:02:22,111
+eighty miles driven,
+regardless of direction.
+
+43
+00:02:22,161 --> 00:02:26,202
+But your displacement, where you
+actually stand relative to home,
+
+44
+00:02:26,252 --> 00:02:29,851
+is the definite integral. It
+has to be negative twenty.
+
+45
+00:02:30,118 --> 00:02:34,108
+If calculus didn't allow area to go
+negative, you couldn't track orbits,
+
+46
+00:02:34,158 --> 00:02:37,718
+battery drain, or water flow
+in any system on earth.
+
+47
+00:02:39,058 --> 00:02:41,888
+Which brings us directly to
+the question from the opening:
+
+48
+00:02:42,138 --> 00:02:46,078
+what is the integral actually tracking
+when the curve sinks beneath the floor?
+
+49
+00:02:46,828 --> 00:02:50,138
+Here is the truth textbooks
+hide behind formal symbols:
+
+50
+00:02:50,458 --> 00:02:53,328
+an integral is not an area calculator.
+
+51
+00:02:53,508 --> 00:02:55,708
+It is a net accumulation meter.
+
+52
+00:02:56,058 --> 00:02:59,118
+Area is just the visual
+picture we use on paper.
+
+53
+00:02:59,438 --> 00:03:04,698
+The math doesn't see squares or boundaries;
+it sees rate multiplied by change.
+
+54
+00:03:04,976 --> 00:03:09,226
+Green adds to the inventory;
+red draws from the inventory.
+
+55
+00:03:09,456 --> 00:03:13,726
+It isn't destroying physical space,
+it's tracking the true balance.
+
+56
+00:03:15,606 --> 00:03:18,386
+The next time you see an integral
+produce a negative number,
+
+57
+00:03:18,436 --> 00:03:20,756
+don't assume you made
+a calculation mistake.
+
+58
+00:03:20,986 --> 00:03:23,716
+Don't panic and slap on
+absolute value signs.
+
+59
+00:03:23,994 --> 00:03:26,304
+Ask what the system is giving up.
+
+60
+00:03:26,554 --> 00:03:29,054
+The negative sign isn't
+an error in the math,
+
+61
+00:03:29,164 --> 00:03:32,314
+it's the only reason calculus
+can model the real world.
+
+62
+00:03:33,864 --> 00:03:36,304
+Now you know what happens
+when area goes negative.
+
+63
+00:03:36,634 --> 00:03:39,154
+But what happens when
+area never goes negative,
+
+64
+00:03:39,204 --> 00:03:43,124
+stretches all the way to infinity,
+and still cannot be calculated?
+
+65
+00:03:43,254 --> 00:03:45,894
+Click here to see calculus break down.

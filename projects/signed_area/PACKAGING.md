@@ -15,7 +15,7 @@ for word). **Nothing is published.** The owner decides.
 Both are drawn from `curve.py`, so +3 and −5 are the curve's real areas. Run A against B in Test & Compare under the
 one title. Both read at 160 px (`legibility_160px.png`).
 
-## Description draft (planned chapters; re-timed from the recording)
+## Description draft (chapters measured from the recording)
 
 ```
 Calculate the area of this wave like a normal shape and you get 8. The definite integral says −2. Below the axis the
@@ -23,11 +23,11 @@ integral doesn't add area, it takes it away. Thin rectangles with a signed heigh
 and a tank that drains show what the integral is really tracking.
 
 0:00 The exam trap
-0:24 The minus sign in the slice
-1:18 Two different questions
-2:11 Net accumulation
-3:12 The final answer
-3:59 What 1/x does
+0:22 The minus sign in the slice
+1:08 Two different questions
+1:53 Net accumulation
+2:47 The final answer
+3:34 What 1/x does
 ```
 
 **Pinned comment:** "Quick check: a car drives 7 miles forward, then 7 miles back. What's the integral of its velocity, and
