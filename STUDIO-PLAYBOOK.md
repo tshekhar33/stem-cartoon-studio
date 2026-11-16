@@ -89,6 +89,9 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
   background, our teal mark left of YouTube's duration badge. Four cover/title pairs; a light-theme feed mock-up
   and a 160 px legibility strip. Titles are calm and do not repeat the cover. Run `title_lint.py` and report.
 - `PACKAGING.md` (ranking, Test & Compare plan, description draft with chapters).
+- Before upload, the owner runs prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 (keywords, description, three
+  hashtags, tags, pinned comment, end screen, publish time) with the film's measured chapters; Claude checks the
+  answer against the film (no claim the video does not show) and merges it into `PACKAGING.md`.
 
 ## 8. Deliver
 

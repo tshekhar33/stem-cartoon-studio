@@ -122,11 +122,13 @@ Hyperbolic film retention mapped to the narration (`projects/hyperbolic_function
 | Rewatch 7:26–7:37 | Replace x with ix: cos x = cosh(ix) | The climax. Promise it in the first 30 s. |
 | End ~6% | "I hope you enjoyed this video. If you have any questions…" at 8:16 | Wrap-up cue. Use a handoff instead (`STUDIO-PLAYBOOK.md` section 10). |
 
-## 9. Asking Studio's AI: idea to outline (prompt chain, 16 Nov 2026)
+## 9. Asking Studio's AI: idea to upload (prompt chain, 16 Nov 2026)
 
-Paste one prompt at a time in the same Studio chat; each builds on the answer before. Bring the answers to Claude,
-who writes the script and storyboard to `STUDIO-PLAYBOOK.md` section 10, runs `hook_lint.py`, `structure_lint.py`
-and the maths checks, and only then is the narration recorded.
+Paste one prompt at a time in the same Studio chat; each builds on the answer before. Prompts 1–4 come before
+recording: bring the answers to Claude, who writes the script and storyboard to `STUDIO-PLAYBOOK.md` section 10, runs
+`hook_lint.py`, `structure_lint.py` and the maths checks, and only then is the narration recorded. Prompt 5 runs when
+the film is cut (the chapters are known), before upload. Prompt 6 runs seven days after publishing; its answer goes
+into section 8 and the lessons ledger.
 
 **1. Idea (trend and demand)**
 ```
@@ -148,5 +150,29 @@ For package number [K], write three versions of the first 30 seconds: the voice-
 Now outline the rest of the video, [X] minutes long, for the highest average view duration: 3 or 4 chapters, each harder than the last; a small payoff every 60-90 seconds; a pattern interrupt every 20-30 seconds (say what changes on screen); a bridge sentence between chapters that turns the last payoff into the next question; a climax that answers the opening question; and a final 15 seconds that pitches my next video as an open problem instead of a wrap-up. For each beat give the timestamp, what the viewer sees, the voice-over at about 130-140 words a minute, and the retention risk, using where my past videos lost viewers (slow openings, long formulas read aloud, side notes right after a payoff, wrap-up lines at the end).
 ```
 
+**5. SEO metadata: keywords, description, hashtags, tags (before upload)**
+```
+Now research the SEO metadata for this video before I upload it. Title: "[TITLE]". Thumbnail text: "[THUMBNAIL TEXT]". What the video shows: [2-3 sentences]. Chapters: [paste the chapters]. Use my channel's search data (the terms that already bring me views), what people search for on YouTube around this topic right now, and the videos that rank at the top for it. Give me:
+1. Keywords: one primary search phrase and 5-8 secondary phrases, each with its evidence (my data, a search trend, or a top-ranking video) and how crowded it is.
+2. Title check: is my title searchable as it is? If an important keyword is missing, suggest at most two variants under 55 characters that keep the same hook and promise. No emoji, no hashtags in the title.
+3. Description, ready to paste: two opening lines under 150 characters in total that state the payoff and contain the primary keyword (they show in search results and above "...more"); then 3-4 plain sentences that use the secondary phrases naturally; then my chapters exactly as given; then two related videos from my channel and one playlist to link; then a one-line subscribe ask. No keyword stuffing, and nothing the video does not show.
+4. Hashtags: exactly 3, for the end of the description (YouTube shows the first three above the title): one broad, one topic, one niche, each with the reason. Never #vedicmath, #ssc or #shorts on this video.
+5. Tags: up to 500 characters in total, most important first: the primary phrase, close variants, common misspellings, and related searches my audience makes. Tell me honestly how much tags matter compared with the title, thumbnail and description.
+6. A pinned comment that asks a question viewers can answer in one line; which video of mine to put in the end screen and in a card, and at what timestamp.
+7. The best day and hour to publish, from when my viewers are on YouTube, and which playlist to add it to.
+Finish by ranking items 1-7 by how much each will change impressions and click-through for this video.
+```
+
+**6. Day-7 review (after publishing)**
+```
+It has been 7 days since I published "[TITLE]". For this video give me: impressions, impressions CTR, views and average view duration, compared with my last 10 long videos; the traffic sources (Browse, Suggested, Search, external) and the search terms that brought views; retention at 0:30, 1:00, 2:00 and the end, the three biggest drops and any spikes with timestamps, and how it compares with typical retention for similar videos; which thumbnail won if a Test & Compare ran, with the watch-time share. Then name the single change that would most improve my next video, and the next topic my audience is most likely to watch.
+```
+
 Also screenshot the Research tab for the chosen topic ("Searches across YouTube" and "Content gaps"); Studio's AI
 says those search logs are not available to it.
+
+**What the metadata can and cannot do** (YouTube Help, checked against our data): the title, thumbnail and the first
+lines of the description carry search and suggestion; chapters (from 0:00, at least three, each 10 s or longer) give
+Key Moments in Google and YouTube search; the first three description hashtags show above the title, and more than
+60 hashtags makes YouTube ignore all of them; YouTube says tags play a minimal role, mostly for common misspellings,
+and allows 500 characters. So spend the effort on prompts 2 and 5's title, description and chapters, not on tags.
