@@ -31,7 +31,7 @@ Default source of long videos: our own Shorts outliers (i^i 161k, derivative 112
 - [ ] Is it free of emoji, hashtags, "99%", "Teachers lied", "No one told you", invented words (Flummox…), and shouting capitals?
 - [ ] Does the video actually prove what the title claims (read first and last narration lines together)?
 - [ ] Repeat or complement? Median's top videos repeat the title's core on the thumbnail every time (`MEDIAN_TEARDOWN.md`), so this is a Test & Compare question, not a ban. `title_lint.py` only warns on overlap.
-- [ ] Does it follow a proven form: "Why [familiar object] [is/does …]", "What [object] really is", or an equation dispute ("… 1 or 9?"), optionally with " – [stance]"?
+- [ ] Does it follow a proven form: "Why [familiar object] [is/does …]", "What [object] really is", or an equation dispute ("… 1 or 9?"), optionally with " – [stance]"? (16 Nov data: the last five "Why …" titles averaged 1.8% CTR against 3.4% for the others; test an outcome promise such as "… Feels Like Cheating" against it; section 8.)
 - [ ] Shorts: at most one hashtag (#math); never #vedicmath / #ssc / #harvard on calculus or geometry?
 
 ## 4. Thumbnail gate
@@ -71,3 +71,82 @@ Long outline (6–10 min): broken rule/bet + promise (0:00–0:20) → first sma
 - [ ] Were the first 20 comments answered and a question pinned?
 
 House targets (recommendations, not platform rules): long videos ≥ 4.5% CTR in week one and ≥ 40% average viewed at 4–6 minutes.
+
+## 8. Data update, 16 Nov 2026 (last 10 long videos, first 24 hours; from Studio's AI)
+
+| Video (as titled on YouTube) | Impr. | CTR | Views | AVD | % viewed | Length* |
+|---|---|---|---|---|---|---|
+| Why Folding Pizza Fixes a Law of Geometry | 5,280 | 1.02% | 195 | 1:32 | 35.1% | ~4:22 |
+| Why Memorizing Trigonometry Identities Is a Mistake | 3,967 | 1.26% | 183 | 1:20 | 22.1% | ~6:03 |
+| Why Does The Product Rule 'ADD' Instead of Multiplication | 3,674 | 2.20% | 233 | 1:24 | 27.8% | ~5:02 |
+| Is AI About to Rewrite Number Theory | 2,929 | 2.01% | 275 | 1:55 | 37.4% | ~5:08 |
+| What is (-1)^Pi? It's way weirder than you think | 2,808 | 4.17% | 438 | 1:12 | 38.7% | ~3:06 |
+| This Is Ridiculous! Why Calculus Fails For 1/x (Visual Proof) | 2,234 | 2.51% | 239 | 1:35 | 42.2% | ~3:45 |
+| Absolute Value in Calculus: An elegant way to use \|x\| | 2,157 | 2.74% | 265 | 1:31 | 42.4% | ~3:35 |
+| Why 0/0 Isn't Impossible: The Speedometer Secret (**our calculus film**) | 1,974 | 1.93% | 204 | **2:11** | 30.5% | ~7:09 |
+| This Integration by Parts Shortcut Feels Like Cheating | 1,552 | **4.90%** | 343 | 1:39 | 30.1% | ~5:29 |
+| The Hidden Geometry Behind Hyperbolic Functions (**our hyperbolic film**) | 1,217 | 2.96% | 182 | 1:42 | **20.1%** | ~8:29 |
+
+*Length = AVD ÷ % viewed.
+
+What the numbers say (ten videos, so these are leads to test, not laws):
+- **Viewers watch about 1:10–2:10 whatever the length.** Longer films get a lower percentage, not many more minutes.
+  The first two minutes decide watch time; a long film must earn every extra minute.
+- **Our calculus film has the channel's best AVD (2:11)** but a low CTR (1.93%). Our hyperbolic film had the fewest
+  impressions and the lowest percentage viewed, with only ~6% at the end.
+- **Titles:** the five "Why …" titles averaged 1.8% CTR, the other five 3.4%. The two best (4.90%, 4.17%) promise an
+  immediate payoff or a bizarre result ("Shortcut Feels Like Cheating", "way weirder than you think"). Broad or
+  abstract statements did worst. This updates the "Why [object] …" form in section 3: test an outcome-promise form
+  against it.
+- **Openings:** Studio reports a 45–50% loss before 0:30 on slow openings; the best skip greetings and show a
+  contradiction or visual problem within 5 s.
+- **Search brings views for:** logarithm (1,110) and logarithms (643), Navier–Stokes (531 + 512), trigonometry (440),
+  calculus (364). Requested gaps: Euler's identity, intuitive Navier–Stokes, geometric proofs of calculus formulas.
+- **The audience also watches:** visual geometric proofs (circle area, tangrams), calculus shortcuts (Feynman's
+  trick, integration shortcuts), counter-intuitive paradoxes. Channels: Gravity Assist, Drinking Math, polymathematic,
+  Dev Sir (MGD), Math Scribbles, QED Rendered, Transcendental Space, Mathvengers.
+- **Audience (28 days):** 89.5% not subscribed; 45% new viewers, so every video must stand alone. India 26%, US 13%.
+  Ages 25–34 lead. **77.6% on phones**: text sizes and one-object frames matter more than ever.
+- **Discovery:** Browse, then Suggested, then Search. Impressions fade after 24–48 h unless search or suggested
+  traffic keeps them going, so search-term topics (logarithm) have a longer tail.
+
+Hyperbolic film retention mapped to the narration (`projects/hyperbolic_functions/audio/timing.json`):
+
+| Studio's mark | Narration at that time | Cause and rule |
+|---|---|---|
+| Drop 0:00–0:15 (46% left at 0:30) | "This video is about hyperbolic functions, and all of us usually get introduced to them…" then a 9 s sentence reading a formula aloud | Agenda opener. Open on the contradiction instead (`structure_lint.py` S1). |
+| Drop 2:39–3:00 | A 10 s sentence repeating the cosh construction for sinh, spoken in words ("the e to the power of x curve and the negative e to the power of negative x curve…") | A repeat said in full. Show the second case fast, with fewer words. |
+| Drop 5:03–5:13 | "One more thing you can see: x and y differ by cosh a minus sinh a, which equals…": a side note just after the payoff (the point is on the hyperbola) | A detour after a payoff reads as an ending. Cut it or make it the bridge to the next question. |
+| Rewatch 1:17–1:22 | The even part defined: (f(x) + f(−x))/2, shown as the halfway point | A definition that becomes a picture is worth rewatching. |
+| Rewatch 3:56–4:01 | "Then why are these functions called hyperbolic?" | The title's question (people may also seek to it). Ask it earlier. |
+| Rewatch 7:26–7:37 | Replace x with ix: cos x = cosh(ix) | The climax. Promise it in the first 30 s. |
+| End ~6% | "I hope you enjoyed this video. If you have any questions…" at 8:16 | Wrap-up cue. Use a handoff instead (`STUDIO-PLAYBOOK.md` section 10). |
+
+## 9. Asking Studio's AI: idea to outline (prompt chain, 16 Nov 2026)
+
+Paste one prompt at a time in the same Studio chat; each builds on the answer before. Bring the answers to Claude,
+who writes the script and storyboard to `STUDIO-PLAYBOOK.md` section 10, runs `hook_lint.py`, `structure_lint.py`
+and the maths checks, and only then is the narration recorded.
+
+**1. Idea (trend and demand)**
+```
+Act as a YouTube strategist for my channel. Use my channel's data (the search terms that bring me views, the channels and topics my audience also watches, my best and worst videos by CTR and retention) and what is trending right now with viewers of math channels like mine. Give me 10 ideas for a 4-6 minute visual math video. For each idea give: the one-sentence promise; the search term or trend it rides, with the evidence from my data or from trends; why my audience would click; how crowded the topic is; and which of my past videos it should perform like. Favour a counter-intuitive result, a shortcut that feels like cheating, or a visual proof of a formula students already use. Rank the ideas by expected watch time per impression (CTR times average view duration), and tell me which one to make first.
+```
+
+**2. Thumbnail and title as one package**
+```
+For idea number [N], write 4 different title and thumbnail packages. Use what my data shows: my high-CTR packages promise a shortcut, a secret or a bizarre result ("Shortcut Feels Like Cheating" 4.9%, "way weirder than you think" 4.17%), my "Why ..." titles averaged under 2%, and 77.6% of my viewers watch on phones. For each package give: the title (under 55 characters); the thumbnail described element by element (the one formula or picture, at most 4 words of text, what is circled or crossed out, the colours); how the title and thumbnail work together without repeating each other; the curiosity gap it opens; and the moment in the first 20 seconds of the video that pays it off. Rank the 4 and say which 2 to run in Test & Compare.
+```
+
+**3. Hook that confirms the click**
+```
+For package number [K], write three versions of the first 30 seconds: the voice-over, plus what is on screen every 5 seconds. Rules: no greeting and no "this video is about"; show the thumbnail's promise within 5 seconds and say it by 20; state what seems broken or what is at stake; end on one question that the video answers only at the end. At most 70 words. For each version, say which of my past openings it resembles and why it should beat the 0:00-0:15 drop on my hyperbolic functions video.
+```
+
+**4. Outline for watch time**
+```
+Now outline the rest of the video, [X] minutes long, for the highest average view duration: 3 or 4 chapters, each harder than the last; a small payoff every 60-90 seconds; a pattern interrupt every 20-30 seconds (say what changes on screen); a bridge sentence between chapters that turns the last payoff into the next question; a climax that answers the opening question; and a final 15 seconds that pitches my next video as an open problem instead of a wrap-up. For each beat give the timestamp, what the viewer sees, the voice-over at about 130-140 words a minute, and the retention risk, using where my past videos lost viewers (slow openings, long formulas read aloud, side notes right after a payoff, wrap-up lines at the end).
+```
+
+Also screenshot the Research tab for the chosen topic ("Searches across YouTube" and "Content gaps"); Studio's AI
+says those search logs are not available to it.

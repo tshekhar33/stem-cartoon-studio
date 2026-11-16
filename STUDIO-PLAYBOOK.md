@@ -109,6 +109,10 @@ Advanced mode, as CSV) for:
 How to use it: map every retention drop to the beat at that time in `audio/timing.json` and the shot list, and
 record the cause in the lessons ledger. Low impressions means a topic and packaging problem, not a retention one.
 
+The first data came back on 16 Nov 2026 and is in `CHANNEL_GROWTH_PLAYBOOK.md` section 8 (the last 10 long videos, our
+two films among them, and the hyperbolic retention curve mapped to the narration). The prompt chain for Studio's AI,
+from a trending idea to the thumbnail, title, hook and outline, is section 9 of that file.
+
 Visual-first writing (YouTube's own guidance, which matches our audits): the picture leads and the voice annotates;
 about 130–140 words a minute instead of the 170–185 of our recordings; a 1–2 s silence with a sound cue after each
 "aha"; nothing static for more than 3 s. We can add those silences in the edit even to an existing recording, since
@@ -175,7 +179,13 @@ time, stagehand and typesetter roles, close-ups, callbacks).
 - Transcript: JSGF alternatives plus an allphone decode settled 45 of 47 unclear windows; record the rest and ask
   for the script text.
 
-**Hyperbolic functions (3 Nov 2026).**
+**Hyperbolic functions (3 Nov 2026).** Audience data (16 Nov, `CHANNEL_GROWTH_PLAYBOOK.md` section 8): 20% viewed,
+54% gone by 0:30, ~6% at the end. The drops sit on the agenda opener, a repeat construction read aloud in full, a
+side note right after a payoff, and the wrap-up lines; the rewatches sit on pictures that define something and on
+the cos x = cosh(ix) climax.
+- Never open with an agenda; never read a long formula aloud when the screen can show it; no side notes after a
+  payoff; no wrap-up lines.
+
 - The proof's contact sheet revealed weak beats the stills review missed (empty first seconds of a shot, small
   corner formulas); always read it.
 - A freeze hides where a formula waits for the narration; build formulas word by word.
@@ -183,7 +193,9 @@ time, stagehand and typesetter roles, close-ups, callbacks).
 - End-screen slots must stay clear of the character and scenery.
 - Labels must be checked against moving points over the whole sweep, not one still.
 
-**Calculus (1–2 Nov 2026).**
+**Calculus (1–2 Nov 2026).** Audience data (16 Nov): the channel's best AVD of the last ten (2:11 of ~7:09) but a
+1.93% CTR, as "Why 0/0 Isn't Impossible: The Speedometer Secret".
+
 - First thumbnails were "not impressive": heroes must be famous formulas shown broken or questioned (v2 rules).
 - Plots in the left two thirds left the right third empty; compose to the centre.
 - Labels at 20–26 px are unreadable on phones; 30 px minimum.
