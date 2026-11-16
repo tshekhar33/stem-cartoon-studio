@@ -3,54 +3,65 @@
 Narrator: ElevenLabs, the trig film's voice (to be recorded from audio/ELEVENLABS-SCRIPT.md).
 Numbers are written as spoken. `[tag]` marks a word-level visual trigger. Times are *planned*, not measured.
 
-## HOOK — the exam trap  (0.3–34.7 s)
+## HOOK — the exam trap (option 2)  (0.3–23.6 s)
 
-- **h1** `0.30–8.32` ⟦wave⟧What's the integral under this curve? ⟦plus5⟧Above the axis, it holds an area of five. ⟦minus8⟧Below the axis, an area of eight.
-- **h2** `8.92–9.61` ⟦ask⟧Add them up.
-- **h3** `11.21–14.99` ⟦thirteen⟧Thirteen sounds right. ⟦stamp⟧It's wrong. ⟦minus3⟧The integral is minus three.
-- **h4** `15.99–19.99` ⟦drain⟧The part below the axis doesn't add to your total. It drains it.
-- **h5** `20.39–24.93` ⟦cant⟧But area can't be negative. ⟦tiles⟧Nobody can lay minus eight tiles.
-- **h6** `25.34–29.20` ⟦q⟧So what is the integral really counting when the curve dips below?
-- **h7** `29.61–34.73` ⟦promise⟧By the end, you'll see what it counts, and why the minus sign is its most useful part.
+- **h1** `0.30–6.99` ⟦wave⟧Calculate the area of this wave like a normal shape, and you'll fail your calculus exam every single time.
+- **h2** `7.38–10.22` ⟦geo⟧Geometry says area is always positive.
+- **h3** `10.62–16.18` ⟦calc⟧Calculus says area can be negative, ⟦cancel⟧cancel out your work, ⟦vanish⟧or vanish entirely.
+- **h4** `16.68–23.64` ⟦q⟧But if the math can erase physical space, what is this integral actually tracking when the curve sinks beneath the floor?
 
-## STRIPS — width times a signed height  (35.7–68.8 s)
+## SLICE — the minus sign in the slice  (24.6–78.3 s)
 
-- **s1** `35.73–37.54` ⟦slice⟧Cut the region into thin strips.
-- **s2** `38.34–43.50` ⟦up⟧On the hump, each strip is a step right times a height above the axis: positive.
-- **s3** `44.10–50.26` ⟦down⟧In the dip, the step still goes right, but the height is below the axis, ⟦neg⟧so the strip counts as negative.
-- **s3b** `50.85–58.13` ⟦one⟧A strip a tenth wide and three high adds three tenths. ⟦two⟧A strip a tenth wide in the dip, four below the axis, adds minus four tenths.
-- **s4** `59.34–63.59` ⟦sum⟧The integral adds every strip. ⟦cancel⟧Five, then minus eight: minus three.
-- **s5** `65.19–68.83` ⟦exam⟧So two exam questions that sound the same have different answers.
+- **s1** `24.64–28.65` ⟦rects⟧Every integral is just an infinite sum of tiny rectangles.
+- **s2** `29.05–35.27` ⟦hill⟧Up here on the green hill, the width is a positive step forward, and the height is a positive number.
+- **s3** `35.66–38.89` ⟦mult⟧Multiply them together, and you get positive space.
+- **s4** `39.39–45.88` ⟦below⟧But slide beneath the horizontal axis, and the rules of multiplication don't change, ⟦geom⟧the geometry does.
+- **s5** `46.48–50.05` ⟦width⟧The width step is still moving to the right, which is positive.
+- **s6** `50.45–52.98` ⟦neg5⟧But the curve is down here at negative five.
+- **s7** `53.38–58.85` ⟦negarea⟧Positive width times negative height creates negative area by simple arithmetic.
+- **s8** `59.26–63.67` ⟦signed⟧Your integral isn't measuring floor space; it's multiplying signed coordinates.
+- **s9** `64.07–69.17` ⟦delete⟧That's why the negative rectangle literally deletes part of your positive shape.
+- **s10** `70.77–78.28` ⟦exam⟧Which means on your next exam, two questions that sound completely identical will give you two completely different answers.
 
-## TWO — the integral and the area  (69.3–98.1 s)
+## TWO — the two different questions  (78.9–130.9 s)
 
-- **e1** `69.33–75.75` ⟦integral⟧The integral from start to end: minus three. ⟦area⟧The area between the curve and the axis: thirteen.
-- **e2** `76.55–81.33` ⟦paint⟧Area is paint: covering both regions takes thirteen, above or below.
-- **e3** `81.93–88.92` ⟦cut⟧To get it from integrals, find where the curve crosses zero and cut there. ⟦flip⟧Flip the dip above the axis, ⟦add⟧and add.
-- **e4** `90.12–93.25` ⟦abs⟧That's the integral of the absolute value: thirteen.
-- **e5** `94.86–98.08` ⟦why⟧So why keep a total that can go negative at all?
+- **e1** `78.88–89.44` ⟦painter⟧If a question asks for total geometric area, the painter doesn't care if the paint is above the floor or on the ceiling, ⟦eight⟧it takes eight liters of paint to cover both hills.
+- **e2** `89.84–97.36` ⟦integral⟧But if the question asks for the definite integral, the red valley cancels out the green peak, ⟦minus2⟧leaving you with negative two.
+- **e3** `98.75–105.61` ⟦cut⟧To find actual geometric area, calculus requires you to cut the integral right where the curve hits zero.
+- **e4** `106.01–110.73` ⟦reflect⟧You reflect the bottom half into the positive sky using absolute value bars.
+- **e5** `111.14–115.59` ⟦forget⟧If you forget to make this split, the negative half eats your positive work.
+- **e6** `116.09–122.41` ⟦deeper⟧But this raises a much deeper problem: why did mathematicians create signed area in the first place?
+- **e7** `123.41–130.94` ⟦carpet⟧Because calculus wasn't invented to measure carpet in a house. ⟦moving⟧It was built to track something constantly moving in time.
 
-## CAR — velocity and displacement  (98.7–127.1 s)
+## CAR — the true purpose: net accumulation  (131.7–191.4 s)
 
-- **m1** `98.67–105.44` ⟦car⟧Let the curve be a car's velocity. ⟦fwd⟧While it's above the axis, the car drives forward: five metres.
-- **m2** `106.64–113.86` ⟦rev⟧Below the axis, the velocity is negative. ⟦reverse⟧The car isn't upside down. It's reversing: eight metres back.
-- **m3** `115.27–121.92` ⟦odo⟧Its odometer counts every metre: thirteen. ⟦where⟧But where is the car now? ⟦behind⟧Three metres behind where it started.
-- **m4** `122.72–127.07` ⟦match⟧That's the integral: minus three. ⟦dir⟧The minus sign is the direction.
+- **m1** `131.74–139.59` ⟦velocity⟧When your vertical axis is velocity, the area under the curve isn't a physical slab of dirt, ⟦distance⟧it's distance traveled.
+- **m2** `139.99–145.00` ⟦forward⟧When the car drives forward at positive speed, you accumulate forward position.
+- **m3** `145.40–151.01` ⟦drops⟧But when velocity drops below zero, the car isn't upside down. ⟦reverse⟧It's driving in reverse.
+- **m4** `151.41–157.31` ⟦subtract⟧The negative area must subtract your forward progress, or your GPS is completely useless.
+- **m5** `158.71–165.37` ⟦odo⟧Your odometer measures total geometric area: ⟦eighty⟧eighty miles driven, regardless of direction.
+- **m6** `165.76–173.72` ⟦disp⟧But your displacement, where you actually stand relative to home, is the definite integral. ⟦minus20⟧It has to be negative twenty.
+- **m7** `174.22–182.46` ⟦orbits⟧If calculus didn't allow area to go negative, you couldn't track orbits, battery drain, or water flow in any system on earth.
+- **m8** `183.46–191.41` ⟦back⟧Which brings us directly to the question from the opening: what is the integral actually tracking when the curve sinks beneath the floor?
 
-## TANK — the tank that drains  (128.7–174.1 s)
+## METER — the climax and the final answer  (192.4–237.8 s)
 
-- **k1** `128.67–133.38` ⟦tank⟧In my water tank video, one of you asked: what if the tank starts draining?
-- **k2** `133.99–142.57` ⟦rate⟧Now the curve is the flow through the pipe. ⟦fill⟧Positive, water flows in: five litres. ⟦drain2⟧Below zero, the flow reverses: eight litres out.
-- **k3** `143.38–148.12` ⟦sweep⟧Sweep along the curve and watch the level: ⟦up5⟧up to five, ⟦down3⟧then down to minus three.
-- **k3b** `149.53–154.99` ⟦peak⟧The level peaks exactly where the curve crosses zero: ⟦stop⟧the tank stops filling and starts draining.
-- **k3c** `155.59–162.04` ⟦zero⟧And if the dip held exactly five, ⟦back⟧the level would end where it began, ⟦moved⟧though ten litres moved through the pipe.
-- **k4** `163.04–169.13` ⟦answer⟧That's what the integral counts: not area, but total change, ⟦neg2⟧and a negative rate takes away.
-- **k5** `170.13–174.09` ⟦final⟧Area is what you paint. The integral is what you're left with.
+- **k1** `192.41–198.69` ⟦truth⟧Here is the truth textbooks hide behind formal symbols: an integral is not an area calculator.
+- **k2** `199.09–201.53` ⟦meter⟧It is a net accumulation meter.
+- **k3** `201.93–205.31` ⟦picture⟧Area is just the visual picture we use on paper.
+- **k4** `205.72–209.82` ⟦rate⟧The math doesn't see squares or boundaries; it sees rate multiplied by change.
+- **k5** `210.22–213.82` ⟦green⟧Green adds to the inventory; ⟦red⟧red draws from the inventory.
+- **k6** `214.22–217.72` ⟦balance⟧It isn't destroying physical space, it's tracking the true balance.
+- **k7** `219.12–225.77` ⟦nexttime⟧The next time you see an integral produce a negative number, don't assume you made a calculation mistake.
+- **k8** `226.17–228.67` ⟦panic⟧Don't panic and slap on absolute value signs.
+- **k9** `229.07–231.12` ⟦giving⟧Ask what the system is giving up.
+- **k10** `231.53–237.80` ⟦reason⟧The negative sign isn't an error in the math, it's the only reason calculus can model the real world.
 
-## CLOSE — handoff  (175.9–189.2 s)
+## CLOSE — next video pitch and open problem  (239.2–252.8 s)
 
-- **c1** `175.90–186.32` ⟦next⟧Now a curve that never dips below: one over x. ⟦rule⟧The power rule finds the area under every power of x except this one, ⟦zero⟧where it divides by zero.
-- **c2** `187.12–189.18` ⟦how⟧So how do you find that area?
+- **c1** `239.20–242.35` ⟦now⟧Now you know what happens when area goes negative.
+- **c2** `242.75–250.37` ⟦never⟧But what happens when area never goes negative, stretches all the way to infinity, and still cannot be calculated?
+- **c3** `250.76–252.82` ⟦click⟧Click here to see calculus break down.
 
 ---
-Words: 469. Narration ends at 189.2 s; end-screen hold to 204.2 s (3:24.2). Mean pace 149 wpm including pauses.
+Words: 613. Narration ends at 252.8 s; end-screen hold to 267.8 s (4:27.8). Mean pace 145 wpm including pauses.

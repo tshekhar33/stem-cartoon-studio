@@ -4,48 +4,37 @@ Idea 5, "What Happens When Area Goes Negative?", answers a viewer's question on 
 the tank begins draining?"). The owner chose package 1's title, the covers of packages 1 and 4, hook option 2 ("Exam
 Trap") and its outline.
 
-## Kept
+## Decision: Studio's script is used word for word
 
-- Title: **The Calculus Secret That Drains Your Area** (41 characters).
-- Covers: "AREA CAN DECREASE" and "CURVE DIPS BELOW" (rebuilt, below).
-- The exam-trap opening; the two exam questions (integral against area); paint for area; cutting at the crossing and
-  flipping with absolute value; the car's velocity with an odometer and displacement; the tank as the climax; the
-  handoff to the 1/x film.
+`script_source.py` is Studio's hook option 2 and outline voice-over, all 613 words, unchanged (a script check compares
+it word by word). An earlier draft rewrote it (commit 8582a2b); the owner rejected that, rightly: the owner chose this
+script. Claude's role here is to build it faithfully and to flag, not to rewrite.
 
-## Changed, and why
+## What changed, all off the voice-over
 
-| Studio's version | Script | Why |
+- **Cover B's numbers**: the AI image said +5 and −8, the script says 3 and 5 (integral −2, area 8). The cover now
+  reads +3 and −5 so the film confirms it; the design is unchanged.
+- **The car's units on screen**: the outline's screens said "+30 meters", "−50 meters", then "mile marker 30" and
+  "80 miles"; the voice says "eighty miles" and "negative twenty". The screens use miles throughout.
+- **Every picture is true**: one curve (`curve.py`) has a hill of area exactly 3 and a valley of area exactly 5, depth
+  exactly 5 at the bottom ("the curve is down here at negative five"); the car reads it at ten times the scale.
+- **Cover A's strips**: the AI image stacked loose cubes; real integral strips are upright and share one width.
+
+## Lines to query (the owner decides; none is changed)
+
+| Line | Issue | Smallest fix, if wanted |
 |---|---|---|
-| Hook numbers +3 and −5 (net −2, area 8); cover B says +5 and −8 | +5 and −8 everywhere (net −3, area 13), from one exact curve (`curve.py`) | The opening must confirm the cover, and every number must be true for the curve on screen. |
-| Studio ranked package 1 against package 3 for Test & Compare | Cover A (package 1) against cover B (package 4), as the owner chose, under package 1's title | Package 4's cover is the clearest at phone size; its title is the weakest, so only its cover is used. |
-| 5:00 | 3:24 planned | Viewers watch about 1:10–2:10 whatever the length; the trig recording ran fast, so 469 words fill 3:09 of voice. |
-| The tank only in the outline's climax, without the viewer | "In my water tank video, one of you asked: what if the tank starts draining?" | Answering a named viewer question is the strongest reason this video exists, and gives the one first-person line. |
-| A recap card at 4:10 ("The next time you see an integral…") | Cut; a one-line punchline instead | A wrap-up cue (`structure_lint.py` S6). |
-| — | Added: the level peaks exactly where the curve crosses zero; a dip of exactly 5 gives a total of 0 although 10 litres moved | Two extra payoffs that make the climax more than a restatement of the hit video's "area is only the picture". |
+| "Calculus says area can be negative" (0:10) | Area itself is never negative; the integral counts area below the axis as negative ("signed area"). | "Calculus says signed area can be negative" |
+| "creates negative area by simple arithmetic" (0:53) | `hook_lint.py` FAILs "simple" in the first minute (a talk-down word on the channel's list). | "…by plain arithmetic" |
+| "Because calculus wasn't invented to measure carpet in a house" (2:03) | Historically, integration grew out of area problems (Archimedes onward). | "Because calculus isn't only for measuring carpet in a house" |
+| "the area under the curve … it's distance traveled" (2:11) | Under a velocity curve the integral is displacement; distance is the odometer's total, as the script itself says at 2:38. | "it's how far you've moved" |
+| "Here is the truth textbooks hide behind formal symbols" (3:12) | The channel's narration gate bans teacher-blame lines. | "Here is what the formal symbols are really saying" |
+| "The next time you see an integral produce a negative number…" (3:34) and "Now you know what happens when area goes negative." (3:59) | Recap and wrap-up lines; the blueprint says they signal the end and lose viewers before the end screen. | Cut "Now you know what happens when area goes negative." |
+| "stretches all the way to infinity, and still cannot be calculated" (4:02) | The area under 1/x from 1 to infinity is infinite; the linked 1/x film is about the power rule failing for an area that does exist (from 1 to 2). | "never goes negative, and still breaks the rule for areas?" |
 
-## Errors found
+## Gates on the planned timing (Studio's text)
 
-**Covers (AI images).**
-- Cover 1 stacks loose cubes of different sizes, some poking above the curve. Integral strips are upright, share one
-  width and reach the curve. `covers.py` draws real strips.
-- Cover 2's +5 and −8 were not tied to any curve. `covers.py` draws the film's curve, whose areas really are 5 and 8.
-
-**Hook and outline.**
-- "Calculus says area can be negative": area is never negative; the integral counts area below the axis as negative.
-  The script keeps the two words apart.
-- "You'll fail your calculus exam every single time": an overclaim. Cut.
-- Chapter 3 mixes units: "+30 meters", "−50 meters", then "mile marker 30" and "80 miles". The script uses metres
-  throughout, on the same curve (5 m forward, 8 m back).
-- "Calculus wasn't invented to measure carpet": historically wrong (area problems drove integration from Archimedes
-  on). Cut.
-- "Here is the truth textbooks hide": a teacher-blame line the channel's narration gate bans. Cut.
-- The handoff said the area under 1/x "never goes negative, stretches all the way to infinity, and still cannot be
-  calculated". The 1/x film (transcript in `courses/calculus_visual_intuition/data/transcripts/`) is about the power
-  rule failing at n = −1 for an area that clearly exists. The script says exactly that.
-- The outline's formulas are garbled ("$(dx)(+3) = +3,dx$"); the screen shows them correctly.
-
-## Overlap (for the owner)
-
-"Why Integrals Are More Than Just Area?" and the tank video already say "area is only the picture". This film keeps
-to what they did not cover: the sign. Its new payoffs are the exam trap, the car that reverses, the level peaking at
-the crossing, and a total of zero with water still moving.
+- `hook_lint.py`: **FAIL** B8 ("simple" at 0:53); **WARN** A3 (no explicit "by the end" promise by 0:45; the opening
+  question is answered at the climax, which the rule accepts when checked by hand). PASS A1, A2, B1.
+- `structure_lint.py`: **WARN** S3 (146 words a minute, planned at the voice's real speed). PASS S1, S2 (question at
+  0:17), S4 (10 pauses), S7.

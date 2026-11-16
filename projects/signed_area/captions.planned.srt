@@ -1,123 +1,167 @@
 1
-00:00:00,300 --> 00:00:08,470
-What's the integral under this curve? Above the axis, it holds an area of five. Below the axis, an area of eight.
+00:00:00,300 --> 00:00:07,135
+Calculate the area of this wave like a normal shape, and you'll fail your calculus exam every single time.
 
 2
-00:00:08,920 --> 00:00:09,755
-Add them up.
+00:00:07,385 --> 00:00:10,375
+Geometry says area is always positive.
 
 3
-00:00:11,205 --> 00:00:15,140
-Thirteen sounds right. It's wrong. The integral is minus three.
+00:00:10,625 --> 00:00:16,335
+Calculus says area can be negative, cancel out your work, or vanish entirely.
 
 4
-00:00:15,990 --> 00:00:20,140
-The part below the axis doesn't add to your total. It drains it.
+00:00:16,685 --> 00:00:23,795
+But if the math can erase physical space, what is this integral actually tracking when the curve sinks beneath the floor?
 
 5
-00:00:20,390 --> 00:00:25,085
-But area can't be negative. Nobody can lay minus eight tiles.
+00:00:24,645 --> 00:00:28,800
+Every integral is just an infinite sum of tiny rectangles.
 
 6
-00:00:25,335 --> 00:00:29,355
-So what is the integral really counting when the curve dips below?
+00:00:29,050 --> 00:00:35,415
+Up here on the green hill, the width is a positive step forward, and the height is a positive number.
 
 7
-00:00:29,605 --> 00:00:34,875
-By the end, you'll see what it counts, and why the minus sign is its most useful part.
+00:00:35,665 --> 00:00:39,040
+Multiply them together, and you get positive space.
 
 8
-00:00:35,725 --> 00:00:37,690
-Cut the region into thin strips.
+00:00:39,390 --> 00:00:46,025
+But slide beneath the horizontal axis, and the rules of multiplication don't change, the geometry does.
 
 9
-00:00:38,340 --> 00:00:43,650
-On the hump, each strip is a step right times a height above the axis: positive.
+00:00:46,475 --> 00:00:50,195
+The width step is still moving to the right, which is positive.
 
 10
-00:00:44,100 --> 00:00:50,405
-In the dip, the step still goes right, but the height is below the axis, so the strip counts as negative.
+00:00:50,445 --> 00:00:53,130
+But the curve is down here at negative five.
 
 11
-00:00:50,855 --> 00:00:58,285
-A strip a tenth wide and three high adds three tenths. A strip a tenth wide in the dip, four below the axis, adds minus four tenths.
+00:00:53,380 --> 00:00:59,005
+Positive width times negative height creates negative area by simple arithmetic.
 
 12
-00:00:59,335 --> 00:01:03,745
-The integral adds every strip. Five, then minus eight: minus three.
+00:00:59,255 --> 00:01:03,820
+Your integral isn't measuring floor space; it's multiplying signed coordinates.
 
 13
-00:01:05,195 --> 00:01:08,975
-So two exam questions that sound the same have different answers.
+00:01:04,070 --> 00:01:09,320
+That's why the negative rectangle literally deletes part of your positive shape.
 
 14
-00:01:09,325 --> 00:01:15,900
-The integral from start to end: minus three. The area between the curve and the axis: thirteen.
+00:01:10,770 --> 00:01:18,425
+Which means on your next exam, two questions that sound completely identical will give you two completely different answers.
 
 15
-00:01:16,550 --> 00:01:21,480
-Area is paint: covering both regions takes thirteen, above or below.
+00:01:18,875 --> 00:01:29,590
+If a question asks for total geometric area, the painter doesn't care if the paint is above the floor or on the ceiling, it takes eight liters of paint to cover both hills.
 
 16
-00:01:21,930 --> 00:01:29,075
-To get it from integrals, find where the curve crosses zero and cut there. Flip the dip above the axis, and add.
+00:01:29,840 --> 00:01:37,505
+But if the question asks for the definite integral, the red valley cancels out the green peak, leaving you with negative two.
 
 17
-00:01:30,125 --> 00:01:33,405
-That's the integral of the absolute value: thirteen.
+00:01:38,755 --> 00:01:45,760
+To find actual geometric area, calculus requires you to cut the integral right where the curve hits zero.
 
 18
-00:01:34,855 --> 00:01:38,225
-So why keep a total that can go negative at all?
+00:01:46,010 --> 00:01:50,885
+You reflect the bottom half into the positive sky using absolute value bars.
 
 19
-00:01:38,675 --> 00:01:45,585
-Let the curve be a car's velocity. While it's above the axis, the car drives forward: five metres.
+00:01:51,135 --> 00:01:55,745
+If you forget to make this split, the negative half eats your positive work.
 
 20
-00:01:46,635 --> 00:01:54,015
-Below the axis, the velocity is negative. The car isn't upside down. It's reversing: eight metres back.
+00:01:56,095 --> 00:02:02,560
+But this raises a much deeper problem: why did mathematicians create signed area in the first place?
 
 21
-00:01:55,265 --> 00:02:02,065
-Its odometer counts every metre: thirteen. But where is the car now? Three metres behind where it started.
+00:02:03,410 --> 00:02:11,085
+Because calculus wasn't invented to measure carpet in a house. It was built to track something constantly moving in time.
 
 22
-00:02:02,715 --> 00:02:07,220
-That's the integral: minus three. The minus sign is the direction.
+00:02:11,735 --> 00:02:19,740
+When your vertical axis is velocity, the area under the curve isn't a physical slab of dirt, it's distance traveled.
 
 23
-00:02:08,670 --> 00:02:13,535
-In my water tank video, one of you asked: what if the tank starts draining?
+00:02:19,990 --> 00:02:25,145
+When the car drives forward at positive speed, you accumulate forward position.
 
 24
-00:02:13,985 --> 00:02:22,725
-Now the curve is the flow through the pipe. Positive, water flows in: five litres. Below zero, the flow reverses: eight litres out.
+00:02:25,395 --> 00:02:31,160
+But when velocity drops below zero, the car isn't upside down. It's driving in reverse.
 
 25
-00:02:23,375 --> 00:02:28,275
-Sweep along the curve and watch the level: up to five, then down to minus three.
+00:02:31,410 --> 00:02:37,455
+The negative area must subtract your forward progress, or your GPS is completely useless.
 
 26
-00:02:29,525 --> 00:02:35,135
-The level peaks exactly where the curve crosses zero: the tank stops filling and starts draining.
+00:02:38,705 --> 00:02:45,515
+Your odometer measures total geometric area: eighty miles driven, regardless of direction.
 
 27
-00:02:35,585 --> 00:02:42,190
-And if the dip held exactly five, the level would end where it began, though ten litres moved through the pipe.
+00:02:45,765 --> 00:02:53,865
+But your displacement, where you actually stand relative to home, is the definite integral. It has to be negative twenty.
 
 28
-00:02:43,040 --> 00:02:49,280
-That's what the integral counts: not area, but total change, and a negative rate takes away.
+00:02:54,215 --> 00:03:02,605
+If calculus didn't allow area to go negative, you couldn't track orbits, battery drain, or water flow in any system on earth.
 
 29
-00:02:50,130 --> 00:02:54,245
-Area is what you paint. The integral is what you're left with.
+00:03:03,455 --> 00:03:11,565
+Which brings us directly to the question from the opening: what is the integral actually tracking when the curve sinks beneath the floor?
 
 30
-00:02:55,895 --> 00:03:06,470
-Now a curve that never dips below: one over x. The power rule finds the area under every power of x except this one, where it divides by zero.
+00:03:12,415 --> 00:03:18,845
+Here is the truth textbooks hide behind formal symbols: an integral is not an area calculator.
 
 31
-00:03:07,120 --> 00:03:09,575
-So how do you find that area?
+00:03:19,095 --> 00:03:21,675
+It is a net accumulation meter.
+
+32
+00:03:21,925 --> 00:03:25,465
+Area is just the visual picture we use on paper.
+
+33
+00:03:25,715 --> 00:03:29,975
+The math doesn't see squares or boundaries; it sees rate multiplied by change.
+
+34
+00:03:30,225 --> 00:03:33,970
+Green adds to the inventory; red draws from the inventory.
+
+35
+00:03:34,220 --> 00:03:37,870
+It isn't destroying physical space, it's tracking the true balance.
+
+36
+00:03:39,120 --> 00:03:45,920
+The next time you see an integral produce a negative number, don't assume you made a calculation mistake.
+
+37
+00:03:46,170 --> 00:03:48,820
+Don't panic and slap on absolute value signs.
+
+38
+00:03:49,070 --> 00:03:51,275
+Ask what the system is giving up.
+
+39
+00:03:51,525 --> 00:03:57,950
+The negative sign isn't an error in the math, it's the only reason calculus can model the real world.
+
+40
+00:03:59,200 --> 00:04:02,500
+Now you know what happens when area goes negative.
+
+41
+00:04:02,750 --> 00:04:10,515
+But what happens when area never goes negative, stretches all the way to infinity, and still cannot be calculated?
+
+42
+00:04:10,765 --> 00:04:13,220
+Click here to see calculus break down.

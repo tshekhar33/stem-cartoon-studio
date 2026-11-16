@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every number and claim in the signed-area script, storyboard and covers.
+"""Check every number in Studio's chosen script against the film's curve (curve.py), and the covers.
 Run: python3 projects/signed_area/tools/verify_math.py"""
 import math
 import sys
@@ -21,56 +21,37 @@ def integrate(g, a, b, n=200000):
 
 
 close = lambda a, b, tol=1e-6: abs(a - b) <= tol
-
-A_pos = integrate(f, 0, W1)
-A_neg = integrate(f, W1, X_END)
-ok("hump area above the axis is 5", close(A_pos, 5.0))
-ok("dip area below the axis is 8 (integral -8)", close(A_neg, -8.0))
-ok("integral over the whole curve is -3", close(integrate(f, 0, X_END), -3.0))
-ok("area between curve and axis is 13 (integral of |f|)", close(integrate(lambda x: abs(f(x)), 0, X_END), 13.0))
-ok("thirteen is 5 + 8", 5 + 8 == 13)
-ok("minus three is 5 - 8", 5 - 8 == -3)
-ok("f >= 0 on the hump, f <= 0 on the dip", all(f(W1 * i / 100) >= 0 for i in range(101)) and
-   all(f(W1 + W2 * i / 100) <= 1e-12 for i in range(101)))
-ok("the curve crosses zero once inside, at x = W1", close(f(W1), 0.0, 1e-9))
-hl = H1 * math.pi / W1 * math.cos(math.pi)
-hr = -H2 * math.pi / W2
-ok("slopes match at the crossing (smooth curve)", close(hl, hr, 1e-9))
-# strips
-for n in (8, 20, 100):
+P, N = integrate(f, 0, W1), integrate(f, W1, X_END)
+ok("green hill above the axis has area 3", close(P, 3.0))
+ok("red valley below the axis has area 5 (integral -5)", close(N, -5.0))
+ok("definite integral: the valley cancels the peak, leaving negative two", close(integrate(f, 0, X_END), -2.0))
+ok("total geometric area: eight (liters of paint for both hills)", close(integrate(lambda x: abs(f(x)), 0, X_END), 8.0))
+ok("the curve hits zero once inside, where the integral is cut", close(f(W1), 0.0, 1e-9))
+ok("cut at the zero and reflect the bottom half: 3 + 5 = 8", close(P - N, 8.0))
+ok("slopes match at the crossing (smooth curve)", close(H1 * math.pi / W1 * math.cos(math.pi), -H2 * math.pi / W2, 1e-9))
+ok("a rectangle of height +3 fits on the hill (max about 3.87)", H1 > 3)
+ok("the curve is down at negative five at the bottom of the valley", close(f(W1 + W2 / 2), -5.0, 1e-9))
+ok("positive width times negative height is negative: dx * (-5) < 0", 0.1 * -5 < 0)
+for n in (10, 40, 200):
     h = X_END / n
     rs = sum(f((i + 0.5) * h) * h for i in range(n))
-    ok(f"{n} midpoint strips sum to about -3 ({rs:.3f})", abs(rs + 3) < (0.2 if n == 8 else 0.05 if n == 20 else 0.003))
-ok("a height of 3 occurs on the hump (max about 3.93)", H1 > 3)
-ok("a depth of 4 occurs in the dip (min about -4.97)", H2 > 4)
-ok("a strip 0.1 wide and 3 high adds 0.3", close(0.1 * 3, 0.3, 1e-12))
-ok("a strip 0.1 wide, 4 below the axis, adds -0.4", close(0.1 * -4, -0.4, 1e-12))
-# split at the crossing and flip
-ok("cut at the crossing, flip, add: 5 + 8 = 13", close(integrate(f, 0, W1) - integrate(f, W1, X_END), 13.0))
-# car: velocity f in m/s
-ok("car: forward 5 m while velocity is positive", close(A_pos, 5.0))
-ok("car: 8 m back while velocity is negative", close(-A_neg, 8.0))
-ok("car: odometer 13 m", close(integrate(lambda x: abs(f(x)), 0, X_END), 13.0))
-ok("car: ends 3 m behind the start (displacement -3)", close(integrate(f, 0, X_END), -3.0))
-# tank: rate f in litres per second
-xs = [X_END * i / 2000 for i in range(2001)]
-lv = [running(x) for x in xs]
+    ok(f"{n} rectangles sum to about -2 ({rs:.3f})", abs(rs + 2) < (0.1 if n == 10 else 0.01 if n == 40 else 0.001))
+# the car: the same shape at ten times the scale (miles)
+ok("car: 30 miles forward while the velocity is positive", close(10 * P, 30.0, 1e-5))
+ok("car: 50 miles in reverse while the velocity is negative", close(-10 * N, 50.0, 1e-5))
+ok("odometer: eighty miles driven, regardless of direction", close(10 * (P - N), 80.0, 1e-5))
+ok("displacement: negative twenty", close(10 * integrate(f, 0, X_END), -20.0, 1e-5))
+# the accumulation meter
+lv = [running(X_END * i / 4000) for i in range(4001)]
+ok("the meter rises to 3, then falls to -2", close(max(lv), 3.0, 1e-4) and close(lv[-1], -2.0, 1e-9))
 ok("running total closed form matches the integral", all(close(running(x), integrate(f, 0, x, 20000), 1e-5)
-                                                       for x in (0.5, 1.7, 2.0, 3.1, X_END)))
-ok("level rises to 5", close(max(lv), 5.0, 1e-4) and close(running(W1), 5.0, 1e-12))
-ok("level peaks where the curve crosses zero", close(xs[lv.index(max(lv))], W1, X_END / 2000 + 1e-9))
-ok("level ends at -3", close(lv[-1], -3.0, 1e-9))
-ok("if the dip held 5: the level ends where it began", close(5 - 5, 0))
-ok("... though 10 litres moved through the pipe", 5 + 5 == 10)
-# 1/x and the power rule
-for n in (-3, -2, -0.5, 0, 1, 2, 5):
-    a, b = 1.0, 2.0
-    ok(f"power rule for x^{n} on [1,2]", close(integrate(lambda x: x ** n, a, b), (b ** (n + 1) - a ** (n + 1)) / (n + 1)))
-ok("power rule at n = -1 divides by zero (n + 1 = 0)", -1 + 1 == 0)
+                                                       for x in (0.4, 1.0, W1, 2.0, X_END)))
+# the outro: 1/x never goes negative and its area to infinity is infinite
 ok("1/x never dips below the axis for x > 0", all(1 / x > 0 for x in (0.01, 1, 10, 1e6)))
-ok("area under 1/x from 1 to 2 exists: ln 2", close(integrate(lambda x: 1 / x, 1, 2), math.log(2)))
-# covers
-ok("cover B labels +5 and -8 match the curve", close(A_pos, 5) and close(A_neg, -8))
+ok("area under 1/x from 1 to X is ln X, which grows without bound",
+   all(close(integrate(lambda x: 1 / x, 1, X, 400000), math.log(X), 1e-4) for X in (2, 10, 100)))
+ok("power rule x^(n+1)/(n+1) divides by zero at n = -1", -1 + 1 == 0)
+ok("cover B labels +3 and -5 match the curve", close(P, 3) and close(N, -5))
 bad = [n for n, c in checks if not c]
 print(f"{len(checks) - len(bad)} / {len(checks)} checks pass")
 for n in bad:

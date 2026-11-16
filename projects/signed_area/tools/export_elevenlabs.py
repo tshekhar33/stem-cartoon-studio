@@ -12,7 +12,7 @@ spec = importlib.util.spec_from_file_location("script_source", HERE / "script_so
 src = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(src)
 
-MOOD = {"h1": "[curious]", "h3": "[serious]", "e5": "[curious]", "k1": "[warm]", "c2": "[curious]"}
+MOOD = {"h4": "[curious]", "e6": "[curious]", "m8": "[curious]", "k1": "[serious]", "c2": "[curious]"}
 
 HEADER = """# ElevenLabs script: The Calculus Secret That Drains Your Area
 
@@ -29,9 +29,9 @@ also works. Do not add gaps between acts: the edit adds them.
 | Stability | **Natural**. "Creative" overacts the tags; "Robust" ignores them. |
 | Speed | Default |
 
-**Pace.** The trig recording ran at about 163 words a minute whatever the Speed setting, so this script is shorter
-(469 words) and leaves the picture its silences: keep the pause tags. The edit inserts the payoff silences at
-sentence boundaries even if the voice runs on.
+**This is Studio's script word for word** (hook option 2 and its outline, 613 words), as chosen. Keep the pause tags:
+the trig recording ran at about 163 words a minute whatever the Speed setting, and the picture needs its silences.
+The edit also inserts the payoff silences at sentence boundaries.
 
 | Tag | Length | Use |
 |---|---|---|

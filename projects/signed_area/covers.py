@@ -3,7 +3,7 @@ film's exact curve (curve.py: a hump of area 5 above the axis, a dip of area 8 b
 
   A  "AREA CAN DECREASE": thin strips under the hump in green and in the dip in red, the dip circled in red.
      (The AI image stacked loose cubes of different sizes; real integral strips are upright and share one width.)
-  B  "CURVE DIPS BELOW": the hump filled cyan and labelled +5, the dip filled red and labelled -8, an arrow down.
+  B  "CURVE DIPS BELOW": the hump filled cyan and labelled +3, the dip filled red and labelled -5, an arrow down.
 
 One title for both (Test & Compare tests thumbnails under one title). Values checked in tools/verify_math.py.
 Run:  PYTHONPATH=src .venv/bin/python projects/signed_area/covers.py   ->  renders/signed_area_v1/covers/
@@ -233,8 +233,8 @@ def cover_b(c):
     axis(c, ay)
     p = curve_path(ay, u)
     glow_stroke(c, p, (0x9A, 0xF3, 0xFF), 5)
-    text(c, "+5", X(W1 / 2), ay - 62, "black", 64, (0x0A, 0x14, 0x20), "c")
-    text(c, "−8", X(W1 + W2 / 2), ay + 132, "black", 74, (0x0A, 0x0A, 0x10), "c")
+    text(c, "+3", X(W1 / 2), ay - 62, "black", 64, (0x0A, 0x14, 0x20), "c")
+    text(c, "−5", X(W1 + W2 / 2), ay + 132, "black", 74, (0x0A, 0x0A, 0x10), "c")
     arrow(c, X(W1 + W2 / 2) - 80, 300, X(W1 + W2 / 2) - 80, ay + 40, WHITE, 8, head=34, glow=6)
     headline(c, [("CURVE DIPS", WHITE), ("BELOW", YELLOW)], 0, 160, 136)
     mark(c)
@@ -292,7 +292,7 @@ def main():
         fc.restore()
         bx = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x + tw - 62, y + th - 34, 54, 26), 5, 5)
         fc.drawRRect(bx, skia.Paint(AntiAlias=True, Color4f=skia.Color4f(0, 0, 0, 0.8)))
-        fc.drawString("3:24", x + tw - 54, y + th - 15, cf, skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))
+        fc.drawString("4:28", x + tw - 54, y + th - 15, cf, skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))
         fc.drawString(TITLE, x, y + th + 34, tf, skia.Paint(AntiAlias=True, Color4f=col((0x0F, 0x0F, 0x0F))))
         fc.drawString("Neutron & Numbers", x, y + th + 62, cf, skia.Paint(AntiAlias=True, Color4f=col((0x60, 0x60, 0x60))))
     feed.makeImageSnapshot().save(str(OUT / "feed_check_light.png"), skia.kPNG)

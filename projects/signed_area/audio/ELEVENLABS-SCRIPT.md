@@ -13,9 +13,9 @@ also works. Do not add gaps between acts: the edit adds them.
 | Stability | **Natural**. "Creative" overacts the tags; "Robust" ignores them. |
 | Speed | Default |
 
-**Pace.** The trig recording ran at about 163 words a minute whatever the Speed setting, so this script is shorter
-(469 words) and leaves the picture its silences: keep the pause tags. The edit inserts the payoff silences at
-sentence boundaries even if the voice runs on.
+**This is Studio's script word for word** (hook option 2 and its outline, 613 words), as chosen. Keep the pause tags:
+the trig recording ran at about 163 words a minute whatever the Speed setting, and the picture needs its silences.
+The edit also inserts the payoff silences at sentence boundaries.
 
 | Tag | Length | Use |
 |---|---|---|
@@ -30,79 +30,80 @@ captions and the alignment come from this text.
 
 `tools/check_elevenlabs.py` checks that these blocks speak exactly the words of `script_source.py`.
 
-## Act 1: Hook (the exam trap)
+## Act 1: Hook (the exam trap (option 2))
 
 ```
-[curious] What's the integral under this curve? Above the axis, it holds an area of five. Below the axis, an area of eight.
-Add them up.
+Calculate the area of this wave like a normal shape, and you'll fail your calculus exam every single time.
+Geometry says area is always positive.
+Calculus says area can be negative, cancel out your work, or vanish entirely.
+[curious] But if the math can erase physical space, what is this integral actually tracking when the curve sinks beneath the floor?
+```
+
+## Act 2: Slice (the minus sign in the slice)
+
+```
+Every integral is just an infinite sum of tiny rectangles.
+Up here on the green hill, the width is a positive step forward, and the height is a positive number.
+Multiply them together, and you get positive space.
+But slide beneath the horizontal axis, and the rules of multiplication don't change, the geometry does.
+The width step is still moving to the right, which is positive.
+But the curve is down here at negative five.
+Positive width times negative height creates negative area by simple arithmetic.
+Your integral isn't measuring floor space; it's multiplying signed coordinates.
+That's why the negative rectangle literally deletes part of your positive shape.
 [long pause]
-[serious] Thirteen sounds right. It's wrong. The integral is minus three.
-[pause]
-The part below the axis doesn't add to your total. It drains it.
-But area can't be negative. Nobody can lay minus eight tiles.
-So what is the integral really counting when the curve dips below?
-By the end, you'll see what it counts, and why the minus sign is its most useful part.
+Which means on your next exam, two questions that sound completely identical will give you two completely different answers.
 ```
 
-## Act 2: Strips (width times a signed height)
+## Act 3: Two (the two different questions)
 
 ```
-Cut the region into thin strips.
-[pause]
-On the hump, each strip is a step right times a height above the axis: positive.
-In the dip, the step still goes right, but the height is below the axis, so the strip counts as negative.
-A strip a tenth wide and three high adds three tenths. A strip a tenth wide in the dip, four below the axis, adds minus four tenths.
-[pause]
-The integral adds every strip. Five, then minus eight: minus three.
+If a question asks for total geometric area, the painter doesn't care if the paint is above the floor or on the ceiling, it takes eight liters of paint to cover both hills.
+But if the question asks for the definite integral, the red valley cancels out the green peak, leaving you with negative two.
 [long pause]
-So two exam questions that sound the same have different answers.
+To find actual geometric area, calculus requires you to cut the integral right where the curve hits zero.
+You reflect the bottom half into the positive sky using absolute value bars.
+If you forget to make this split, the negative half eats your positive work.
+[curious] But this raises a much deeper problem: why did mathematicians create signed area in the first place?
+[pause]
+Because calculus wasn't invented to measure carpet in a house. It was built to track something constantly moving in time.
 ```
 
-## Act 3: Two (the integral and the area)
+## Act 4: Car (the true purpose: net accumulation)
 
 ```
-The integral from start to end: minus three. The area between the curve and the axis: thirteen.
-[pause]
-Area is paint: covering both regions takes thirteen, above or below.
-To get it from integrals, find where the curve crosses zero and cut there. Flip the dip above the axis, and add.
-[pause]
-That's the integral of the absolute value: thirteen.
+When your vertical axis is velocity, the area under the curve isn't a physical slab of dirt, it's distance traveled.
+When the car drives forward at positive speed, you accumulate forward position.
+But when velocity drops below zero, the car isn't upside down. It's driving in reverse.
+The negative area must subtract your forward progress, or your GPS is completely useless.
 [long pause]
-[curious] So why keep a total that can go negative at all?
-```
-
-## Act 4: Car (velocity and displacement)
-
-```
-Let the curve be a car's velocity. While it's above the axis, the car drives forward: five metres.
+Your odometer measures total geometric area: eighty miles driven, regardless of direction.
+But your displacement, where you actually stand relative to home, is the definite integral. It has to be negative twenty.
+If calculus didn't allow area to go negative, you couldn't track orbits, battery drain, or water flow in any system on earth.
 [pause]
-Below the axis, the velocity is negative. The car isn't upside down. It's reversing: eight metres back.
+[curious] Which brings us directly to the question from the opening: what is the integral actually tracking when the curve sinks beneath the floor?
+```
+
+## Act 5: Meter (the climax and the final answer)
+
+```
+[serious] Here is the truth textbooks hide behind formal symbols: an integral is not an area calculator.
+It is a net accumulation meter.
+Area is just the visual picture we use on paper.
+The math doesn't see squares or boundaries; it sees rate multiplied by change.
+Green adds to the inventory; red draws from the inventory.
+It isn't destroying physical space, it's tracking the true balance.
 [long pause]
-Its odometer counts every metre: thirteen. But where is the car now? Three metres behind where it started.
-[pause]
-That's the integral: minus three. The minus sign is the direction.
+The next time you see an integral produce a negative number, don't assume you made a calculation mistake.
+Don't panic and slap on absolute value signs.
+Ask what the system is giving up.
+The negative sign isn't an error in the math, it's the only reason calculus can model the real world.
 ```
 
-## Act 5: Tank (the tank that drains)
+## Act 6: Close (next video pitch and open problem)
 
 ```
-[warm] In my water tank video, one of you asked: what if the tank starts draining?
-Now the curve is the flow through the pipe. Positive, water flows in: five litres. Below zero, the flow reverses: eight litres out.
-[pause]
-Sweep along the curve and watch the level: up to five, then down to minus three.
-[long pause]
-The level peaks exactly where the curve crosses zero: the tank stops filling and starts draining.
-And if the dip held exactly five, the level would end where it began, though ten litres moved through the pipe.
-[pause]
-That's what the integral counts: not area, but total change, and a negative rate takes away.
-[pause]
-Area is what you paint. The integral is what you're left with.
-```
-
-## Act 6: Close (handoff)
-
-```
-Now a curve that never dips below: one over x. The power rule finds the area under every power of x except this one, where it divides by zero.
-[pause]
-[curious] So how do you find that area?
+Now you know what happens when area goes negative.
+[curious] But what happens when area never goes negative, stretches all the way to infinity, and still cannot be calculated?
+Click here to see calculus break down.
 ```
