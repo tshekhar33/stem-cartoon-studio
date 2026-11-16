@@ -93,7 +93,29 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
 - Commit in logical steps on the working branch with the session trailers; push; never open a PR unless asked.
 - Send the master, the cover feed mock-up and the QA report to the owner, with a short summary of what improved.
 
-## 9. Lessons ledger (newest first; add one block per film)
+## 9. Feedback loop: what the audience data says (added 16 Nov 2026)
+
+The owner reported the videos get almost no views. Craft alone cannot fix that; the next film must be decided by
+the channel's own data. After every upload (wait 7 days), the owner asks YouTube Studio's AI (or exports Analytics,
+Advanced mode, as CSV) for:
+1. **Discovery:** per video, impressions, impressions CTR, views, average view duration; traffic sources (Browse,
+   Suggested, Search, external); when impressions stopped.
+2. **Retention:** per video, retention at 0:30, 1:00, 2:00 and the end; the three biggest drops and any spikes, with
+   timestamps; the "typical retention" benchmark comparison.
+3. **Audience:** other channels and videos they watch; what they search for (Research tab); new vs returning;
+   country, age, device.
+4. **Packaging:** which titles and thumbnails had the highest and lowest CTR.
+
+How to use it: map every retention drop to the beat at that time in `audio/timing.json` and the shot list, and
+record the cause in the lessons ledger. Low impressions means a topic and packaging problem, not a retention one.
+
+Visual-first writing (YouTube's own guidance, which matches our audits): the picture leads and the voice annotates;
+about 130–140 words a minute instead of the 170–185 of our recordings; a 1–2 s silence with a sound cue after each
+"aha"; nothing static for more than 3 s. We can add those silences in the edit even to an existing recording, since
+every visual is keyed to measured word times. Better still, write the script with the storyboard before the owner
+records it (CLAUDE.md asks for the hook test before recording).
+
+## 10. Lessons ledger (newest first; add one block per film)
 
 **Three slopes (4 Nov 2026).** The owner asked for Pip to hold attention the way Median's figure does (38 % screen
 time, stagehand and typesetter roles, close-ups, callbacks).
