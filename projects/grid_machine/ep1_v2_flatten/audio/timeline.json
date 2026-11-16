@@ -1,0 +1,61 @@
+{
+ "duration": 61.409,
+ "lines": [
+  {
+   "id": "h1",
+   "text": "These four numbers just flattened an entire sheet into one line.",
+   "start": 0.0,
+   "end": 4.03
+  },
+  {
+   "id": "s1",
+   "text": "This machine moves every point. Watch the yellow square.",
+   "start": 4.58,
+   "end": 8.07
+  },
+  {
+   "id": "t1",
+   "text": "Every square stretches the same way, and the yellow one now covers exactly five.",
+   "start": 10.27,
+   "end": 15.36
+  },
+  {
+   "id": "t2",
+   "text": "Five. Where is that hiding in these four numbers?",
+   "start": 17.36,
+   "end": 20.87
+  },
+  {
+   "id": "r1",
+   "text": "Multiply this diagonal: six. The other diagonal: one. Six minus one: five.",
+   "start": 22.17,
+   "end": 28.88
+  },
+  {
+   "id": "e1",
+   "text": "But try two, three, four, six. Grow, or shrink? Lock in your guess.",
+   "start": 30.88,
+   "end": 36.33
+  },
+  {
+   "id": "e2",
+   "text": "This diagonal: twelve. The other: twelve. Twelve minus twelve. Zero.",
+   "start": 39.63,
+   "end": 45.83
+  },
+  {
+   "id": "e3",
+   "text": "Both arrows land on the same line, so the square has nowhere to go. The whole sheet folds flat.",
+   "start": 47.63,
+   "end": 54.49
+  },
+  {
+   "id": "lp",
+   "text": "That zero has a name: the determinant. And it's exactly why",
+   "start": 56.89,
+   "end": 61.409
+  }
+ ],
+ "voice": "owner-supplied",
+ "source": "owner_vo.mp3"
+}

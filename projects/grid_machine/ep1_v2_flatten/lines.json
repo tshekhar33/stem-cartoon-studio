@@ -1,11 +1,47 @@
 [
- {"id": "h1", "text": "These four numbers just flattened an entire sheet into one line.", "pause": 0.4},
- {"id": "s1", "text": "Rewind. This machine moves every point. Watch the yellow square.", "pause": 1.5},
- {"id": "t1", "text": "Pull. Every square stretches the same way, and the yellow one now covers exactly five.", "pause": 1.4},
- {"id": "t2", "text": "Five. Where is that hiding in these four numbers?", "pause": 1.0},
- {"id": "r1", "text": "Multiply this diagonal: six. The other diagonal: one. Six minus one: five.", "pause": 1.4},
- {"id": "e1", "text": "But try two, three, four, six. Grow, or shrink? Lock in your guess.", "pause": 3.0},
- {"id": "e2", "text": "This diagonal: twelve. The other: twelve. Twelve minus twelve. Zero.", "pause": 0.6},
- {"id": "e3", "text": "Pull. Both arrows land on the same line, so the square has nowhere to go. The whole sheet folds flat.", "pause": 2.4},
- {"id": "lp", "text": "That zero has a name: the determinant. And it's exactly why", "pause": 0.0}
+ {
+  "id": "h1",
+  "text": "These four numbers just flattened an entire sheet into one line.",
+  "pause": 0.55
+ },
+ {
+  "id": "s1",
+  "text": "This machine moves every point. Watch the yellow square.",
+  "pause": 2.2
+ },
+ {
+  "id": "t1",
+  "text": "Every square stretches the same way, and the yellow one now covers exactly five.",
+  "pause": 2.0
+ },
+ {
+  "id": "t2",
+  "text": "Five. Where is that hiding in these four numbers?",
+  "pause": 1.3
+ },
+ {
+  "id": "r1",
+  "text": "Multiply this diagonal: six. The other diagonal: one. Six minus one: five.",
+  "pause": 2.0
+ },
+ {
+  "id": "e1",
+  "text": "But try two, three, four, six. Grow, or shrink? Lock in your guess.",
+  "pause": 3.3
+ },
+ {
+  "id": "e2",
+  "text": "This diagonal: twelve. The other: twelve. Twelve minus twelve. Zero.",
+  "pause": 1.8
+ },
+ {
+  "id": "e3",
+  "text": "Both arrows land on the same line, so the square has nowhere to go. The whole sheet folds flat.",
+  "pause": 2.4
+ },
+ {
+  "id": "lp",
+  "text": "That zero has a name: the determinant. And it's exactly why",
+  "pause": 0.0
+ }
 ]

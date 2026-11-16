@@ -167,7 +167,8 @@ class Panel:
         if r is None: return None
         return Line([*r[0], 0], [*r[1], 0], color=color, stroke_width=sw).set_opacity(op)
 
-    def grid(self, cam, op=1., L=None):
+    def grid(self, cam, op=1., L=None, col=None, axis_col=None, sw=2.2, axis_sw=4.):
+        col = col or PANEL_GRID; axis_col = axis_col or PANEL_AXIS
         g = VGroup(); cam = np.array(cam, float)
         sv = 1. if L is None else max(.22, np.linalg.svd(np.array(L, float), compute_uv=False)[-1])
         hx = ((self.x1 - self.x0) / 2 + abs(self.A[0] - (self.x0 + self.x1) / 2)) / self.U / sv + 2
@@ -175,11 +176,11 @@ class Panel:
         R = max(hx, hy) * 1.6
         for k in range(int(np.floor(cam[0] - hx)), int(np.ceil(cam[0] + hx)) + 1):
             ax = k == 0
-            m = self.seg(self.S((k, cam[1] - R), cam, L), self.S((k, cam[1] + R), cam, L), PANEL_AXIS if ax else PANEL_GRID, 4 if ax else 2.2, op)
+            m = self.seg(self.S((k, cam[1] - R), cam, L), self.S((k, cam[1] + R), cam, L), axis_col if ax else col, axis_sw if ax else sw, op)
             if m: g.add(m)
         for k in range(int(np.floor(cam[1] - hy)), int(np.ceil(cam[1] + hy)) + 1):
             ax = k == 0
-            m = self.seg(self.S((cam[0] - R, k), cam, L), self.S((cam[0] + R, k), cam, L), PANEL_AXIS if ax else PANEL_GRID, 4 if ax else 2.2, op)
+            m = self.seg(self.S((cam[0] - R, k), cam, L), self.S((cam[0] + R, k), cam, L), axis_col if ax else col, axis_sw if ax else sw, op)
             if m: g.add(m)
         return g
 
