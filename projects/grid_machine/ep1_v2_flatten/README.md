@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Master | `../../../renders/grid_machine_ep1_v2_1080x1920_60fps.mp4` (QA below) |
+| Master | `../../../renders/grid_machine_ep1_v2_1080x1920_60fps.mp4` (61.8 s; 1080×1920, 60 fps); proof `output/proof_540x960_30fps.mp4` |
 | Voice | Owner-supplied ElevenLabs take (`audio/source/owner_vo.mp3`, 48.0 s, voice "Jerry B."). The take left out "Rewind." and both "Pull." lines; `lines.json` matches what was said. `tools/owner_vo.py` force-aligned all 108 words (PocketSphinx, offline), cut the take per line and re-spaced it with the silent beats in `lines.json`: 61.4 s, plus a 0.35 s tail into the loop |
 | Script | `SCRIPT.md` (why the remake, beats, delivery notes) |
 | Look | Midnight palette (`src/shorts_style.py`): a full-bleed sheet warping on a dark vignette. A test against the cream-paper series |
@@ -21,6 +21,19 @@
 | 39.6–45.8 s | 12 coral tiles, 12 teal tiles, cancelling in pairs; "→ 0" before the lever |
 | 45.8–54.5 s | Lever: both arrows turn onto one line, the square becomes a sliver, AREA 0; the sheet stretches flat; sparks run along the line |
 | 56.9–61.8 s | "That zero has a name: the determinant" (the meter reads DETERMINANT 0). "And it's exactly why…": rewind, Pip pulls again, and the reel ends on frame 0's picture, so it loops |
+
+## QA (final master; `output/qa.json`)
+| Check | Result |
+|---|---|
+| Duration (ffprobe) | 61.77 s (gate ≥ 61 s) |
+| Frames, decode errors | 3,706; 0 |
+| Border check | PASS (right edge flat in 21.8% of frames while the sheet is collapsed; limit 50%) |
+| Text safe zone (text-only proof against `BgOnly`, 10 fps) | PASS |
+| Still holds ≥ 2.5 s | 0 |
+| Loudness, LRA, true peak | −15.3 LUFS, 6.6 LU, −3.8 dBFS (gate ≤ −1) |
+| Drift from the word clock | none |
+| Captions | burned in; `captions.srt` (9 cues) |
+| SHA-256 | `138628af638c1286181c913136f2070ecf2bfc0e35984b39c6b8e1d377eef54b` |
 
 ## Commands
 ```

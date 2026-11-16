@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,280
+These 4 numbers just flattened an entire sheet into one line.
+
+2
+00:00:04,580 --> 00:00:08,320
+This machine moves every point. Watch the yellow square.
+
+3
+00:00:10,270 --> 00:00:15,610
+Every square stretches the same way, and the yellow one now covers exactly 5.
+
+4
+00:00:17,360 --> 00:00:21,120
+5. Where is that hiding in these 4 numbers?
+
+5
+00:00:22,170 --> 00:00:29,130
+Multiply this diagonal: six. The other diagonal: one. Six minus one: 5.
+
+6
+00:00:30,880 --> 00:00:36,580
+But try 2, 3, 4, 6. Grow, or shrink? Lock in your guess.
+
+7
+00:00:39,630 --> 00:00:46,080
+This diagonal: 12. The other: 12. 12 − 12. Zero.
+
+8
+00:00:47,630 --> 00:00:54,740
+Both arrows land on the same line, so the square has nowhere to go. The whole sheet folds flat.
+
+9
+00:00:56,890 --> 00:01:02,009
+That zero has a name: the determinant. And it's exactly why
