@@ -6,7 +6,7 @@ Drafted 16 Nov 2026 from the owner's Studio chain (package 1). **Nothing is publ
 
 It follows the channel's best-CTR pattern ("This Integration by Parts Shortcut Feels Like Cheating", 4.90 %) and avoids
 the "Why …" opening that averaged 1.8 % (`CHANNEL_GROWTH_PLAYBOOK.md` section 8). The film pays the shortcut off at
-0:09–0:22: the whole table from one line.
+0:09–0:20: the whole table from one line.
 
 ## Covers (`covers.py`, `renders/trig_shortcut_v1/covers/`)
 
@@ -26,13 +26,13 @@ Read the line backwards for the cosines, divide it by its reverse for the tangen
 pattern works, from one circle: two shadows, a hexagon, a mirror, a wall, and the angles doubled.
 
 0:00 One line for the whole table
-0:42 Two shadows
-1:24 Where the numbers come from
-2:16 Tangent on the wall
-3:22 Why the line counts
-4:10 The hyperbola
+0:38 Two shadows
+1:15 Where the numbers come from
+2:00 Tangent on the wall
+3:00 Why the line counts
+3:43 The hyperbola
 ```
-(Chapter times are planned; they are re-timed from the recording.)
+(Chapter times are measured from the recording, after the payoff silences were inserted.)
 
 **Pinned comment (engagement):** "Your turn: sin 75°. 75 = 45 + 30, but the circle alone can't add angles. What's the
 second picture you'd draw?"

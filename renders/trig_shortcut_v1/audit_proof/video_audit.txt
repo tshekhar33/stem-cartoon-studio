@@ -1,0 +1,30 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '251.800000', 'nb_frames': '7554'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 7554; motion density mean 0.299 median 0.103 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.030): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 23 of 74
+  roots      11.02s  pre 0.05  post 0.05
+  over2      13.56s  pre 0.14  post 0.11
+  cos        43.95s  pre 0.06  post 0.07
+  sin        46.21s  pre 0.07  post 0.08
+  tri        47.94s  pre 0.05  post 0.05
+  pyth       51.84s  pre 1.49  post 0.13
+  m150       56.26s  pre 0.06  post 0.04
+  same       59.59s  pre 0.09  post 0.07
+  left       61.26s  pre 0.08  post 0.05
+  signs      64.71s  pre 0.09  post 0.08
+  bridge1    70.52s  pre 0.09  post 0.06
+  half_q     73.57s  pre 0.06  post 0.07
+  ray       125.10s  pre 0.12  post 0.06
+  div0      144.80s  pre 0.16  post 0.11
+  t899      150.41s  pre 0.06  post 0.04
+  neg       167.68s  pre 0.09  post 0.08
+  sq        180.13s  pre 0.24  post 0.07
+  quarters  181.20s  pre 0.15  post 0.04
+  double    183.48s  pre 0.12  post 0.05
+  drop      184.85s  pre 0.25  post 0.08
+  ruler     187.39s  pre 0.10  post 0.10
+  chord     199.49s  pre 0.11  post 0.12
+  halve     209.57s  pre 0.16  post 0.13

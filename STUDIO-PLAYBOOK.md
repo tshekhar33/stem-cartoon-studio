@@ -166,7 +166,7 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
-**Trig shortcut (16 Nov 2026, scripted before recording).** The first film planned from the Studio prompt chain.
+**Trig shortcut (16 Nov 2026, scripted before recording, then built).** The first film planned from the Studio prompt chain.
 - Review everything Studio's AI writes as a draft: its outline never delivered the shortcut its own title promised,
   and it had maths errors (the tangent "shoots to infinity" at 0°, the sine "leaves the circle").
 - AI-generated covers need a maths check: the chosen image's table had sin 45° = 1/2, tan 45° = √2, tan 60° = √3/2 and
@@ -177,6 +177,19 @@ after both pass.
   took the planned pace from 161 to 141 words a minute without cutting more content.
 - Check the channel for older videos on the same topic before committing (two trig videos exist; see
   `research/STUDIO-AI-REVIEW.md`).
+- **Built 16 Nov** from the owner's recording (Joseff Novak, 3:52). Aligning to a known script took 2 minutes: 42/42
+  sentences forced, 81 % of tokens anchored, no transcript reconstruction. Use word ids as `C.word_time` strips
+  apostrophes ("hexagons") and keeps hyphens ("sixty-degree").
+- ElevenLabs kept most planned pauses, but the read still ran at 163 words a minute; inserting the payoff silences
+  (`tools/insert_pauses.py`, 10 cuts at sentence gaps, 5.4 s) took it to 159. To reach 140 next time, write about
+  540 words for a 4-minute film rather than counting on the Speed setting.
+- A rider on top of the moving point (a cart under Pip's feet) keeps the sine leg visible; a hanging gondola would
+  cover it.
+- Deep zoom-outs (the tangent racing to 573) need an explicit projection with constant line widths and screen-space
+  labels; `kit.cam` scales strokes away.
+- Fast camera moves smear text into triple images with the 3-sample blur: keep pans and zooms at 1–2 s or longer.
+- The proof's audit caught a 1.47 s freeze on a held picture (the parallel lines) and a 1.0 s low-motion run (the
+  45° hold); travelling light pulses and a breathing fill fixed both. Every hold needs something moving.
 
 **Three slopes (4 Nov 2026).** The owner asked for Pip to hold attention the way Median's figure does (38 % screen
 time, stagehand and typesetter roles, close-ups, callbacks).

@@ -306,7 +306,7 @@ def main():
         fc.restore()
         bx = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x + tw - 62, y + th - 34, 54, 26), 5, 5)
         fc.drawRRect(bx, skia.Paint(AntiAlias=True, Color4f=skia.Color4f(0, 0, 0, 0.8)))
-        fc.drawString("4:41", x + tw - 54, y + th - 15, cf, skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))
+        fc.drawString("4:12", x + tw - 54, y + th - 15, cf, skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))
         fc.drawString(TITLE, x, y + th + 34, tf, skia.Paint(AntiAlias=True, Color4f=col((0x0F, 0x0F, 0x0F))))
         fc.drawString("Neutron & Numbers", x, y + th + 62, cf, skia.Paint(AntiAlias=True, Color4f=col((0x60, 0x60, 0x60))))
     feed.makeImageSnapshot().save(str(OUT / "feed_check_light.png"), skia.kPNG)

@@ -54,6 +54,9 @@ pip.key(T_FLIP - 0.25, WIND)
 pip.key(T_FLIP + 0.3, P(sN=170, eN=10, sF=150, eF=10, head=-28, lean=-6), hold=0.4)
 pip.key(T_FLIP + 1.3, POSES["stand"])
 pip.look(T_FLIP, T_SQ2 + 2.0, (O[0] + 150, O[1] - 150))
+pip.key(T_SQ2 + 0.3, POSES["point"], hold=1.4)
+pip.key(T_SQ2 + 2.1, POSES["stand"])
+pip.add(T_P45 + 1.6, T_SQ2 + 0.2, lambda t: {"head": 8 * math.sin(2 * math.pi * 1.4 * (t - T_P45))})
 t_mid = pip.walk(T_FILL + 0.1, 690.0, pace="brisk")
 pip.turn(t_mid + 0.05, -1.0)
 pip.key(T_FILL + 1.0, POSES["point"], hold=2.0)
@@ -184,8 +187,9 @@ def draw_NUMBERS(ctx, t):
             s_ = P45[0] - O[0]
             if t > T_SQ2:
                 qa = a45 * appear(t, T_SQ2 + 0.1)
-                B.tri(ctx, [O, m45, (m45[0], O[1] + s_), (O[0], O[1] + s_)], CYAN, qa, 0.18, 3)
-                B.tri(ctx, [m45, P45, (P45[0] + s_, P45[1]), (m45[0] + s_, O[1])], LIME, qa, 0.18, 3)
+                br = 0.18 + 0.10 * math.sin(2 * math.pi * 0.9 * (t - T_SQ2)) ** 2
+                B.tri(ctx, [O, m45, (m45[0], O[1] + s_), (O[0], O[1] + s_)], CYAN, qa, br, 3)
+                B.tri(ctx, [m45, P45, (P45[0] + s_, P45[1]), (m45[0] + s_, O[1])], LIME, qa, br, 3)
             B.seg(ctx, O, m45, CYAN, a45, 10, 0.6, smoother(clamp((t - T_P45 - 0.3) / 0.4)))
             B.seg(ctx, m45, P45, LIME, a45, 10, 0.6, smoother(clamp((t - T_P45 - 0.5) / 0.4)))
             c.drawLine(*O, *P45, kit.paint(YEL, a45, 5))

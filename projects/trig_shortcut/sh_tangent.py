@@ -201,9 +201,17 @@ def draw_TANGENT(ctx, t):
         if ray_u > 0:
             c.drawLine(*ps, *q, kit.paint(YEL, 0.85, 3.5))
         if th > 89.95 and t > T_90:
-            # parallel: ray and wall run off the top together
-            pa = appear(t, T_90 + 0.6, 0.5)
+            # parallel: ray and wall run off the top together; light pulses climb both, forever apart
+            pa = appear(t, T_90 + 0.6, 0.5) * (1 - smooth(clamp((t - T_91) / 0.4)))
             ctx.g.drawLine(ps[0], ps[1], ps[0], -60, kit.paint(YEL, 0.4 * pa, 10))
+            wxs = S((WX, OT[1]))[0]
+            for k in range(6):
+                yk = ps[1] - ((t - T_90) * 260 + k * 150) % 900
+                if yk > -40:
+                    ctx.c.drawCircle(ps[0], yk, 7, kit.paint(YEL, 0.9 * pa))
+                    ctx.g.drawCircle(ps[0], yk, 18, kit.paint(YEL, 0.6 * pa))
+                    ctx.c.drawCircle(wxs, yk - 40, 7, kit.paint(B.AMBER, 0.9 * pa))
+                    ctx.g.drawCircle(wxs, yk - 40, 18, kit.paint(B.AMBER, 0.6 * pa))
     else:
         # past 90°: the line through the centre, extended backward, meets the wall below the floor
         back = (WX, OT[1] - hit_h(th))

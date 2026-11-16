@@ -1,0 +1,39 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '251.800000', 'nb_frames': '7554'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 7554; motion density mean 0.550 median 0.363 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.091): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 32 of 74
+  roots      11.02s  pre 0.33  post 0.31
+  over2      13.56s  pre 0.42  post 0.37
+  circle     38.55s  pre 0.47  post 0.32
+  radius     39.70s  pre 0.34  post 0.37
+  walk       40.90s  pre 0.35  post 0.35
+  cos        43.95s  pre 0.32  post 0.35
+  sin        46.21s  pre 0.35  post 0.35
+  tri        47.94s  pre 0.32  post 0.32
+  pyth       51.84s  pre 1.69  post 0.40
+  m150       56.26s  pre 0.34  post 0.30
+  same       59.59s  pre 0.36  post 0.34
+  left       61.26s  pre 0.34  post 0.33
+  signs      64.71s  pre 0.34  post 0.34
+  bridge1    70.52s  pre 0.35  post 0.33
+  half_q     73.57s  pre 0.34  post 0.32
+  half       89.60s  pre 0.31  post 0.33
+  ray       125.10s  pre 0.37  post 0.31
+  ninety    141.57s  pre 0.32  post 0.37
+  div0      144.80s  pre 0.42  post 0.35
+  t899      150.41s  pre 0.33  post 0.30
+  neg       167.68s  pre 0.37  post 0.34
+  sq        180.13s  pre 0.45  post 0.33
+  quarters  181.20s  pre 0.41  post 0.32
+  double    183.48s  pre 0.37  post 0.31
+  drop      184.85s  pre 0.51  post 0.33
+  ruler     187.39s  pre 0.37  post 0.36
+  far       194.85s  pre 0.34  post 0.38
+  chord     199.49s  pre 0.37  post 0.37
+  halve     209.57s  pre 0.41  post 0.37
+  answer    212.96s  pre 0.40  post 0.41
+  bend      223.71s  pre 0.79  post 0.37
+  hyper     226.26s  pre 0.31  post 0.33
