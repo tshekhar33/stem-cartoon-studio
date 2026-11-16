@@ -10,6 +10,10 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
 
 - **Input:** an ElevenLabs narration MP3 (voice "Liam – Energetic Social Media Creator"), usually with no script
   text; sometimes a reference video from Median (a Vietnamese maths channel) to learn editing from.
+- **New route (from 16 Nov 2026):** the owner runs the Studio prompt chain (`CHANNEL_GROWTH_PLAYBOOK.md` section 9)
+  and sends the answers and the chosen cover; Claude reviews them, writes `script_source.py`, the storyboard and
+  `audio/ELEVENLABS-SCRIPT.md`, and the owner records after the gates pass (`projects/trig_shortcut/` is the
+  template). With the script known, section 2's transcript reconstruction is skipped: align straight to the script.
 - **Expectation:** analyse deeply, plan, build and render a finished film in the house style, and improve on the
   previous film every time. Then a 1080p master, review copies, thumbnails with titles, and an honest QA report.
 - **Communication:** the owner often asks for the "caveman" voice in chat (terse). Code, docs and commits stay in
@@ -161,6 +165,18 @@ to this blueprint, runs `hook_lint.py` and `structure_lint.py` on the planned ti
 after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
+
+**Trig shortcut (16 Nov 2026, scripted before recording).** The first film planned from the Studio prompt chain.
+- Review everything Studio's AI writes as a draft: its outline never delivered the shortcut its own title promised,
+  and it had maths errors (the tangent "shoots to infinity" at 0°, the sine "leaves the circle").
+- AI-generated covers need a maths check: the chosen image's table had sin 45° = 1/2, tan 45° = √2, tan 60° = √3/2 and
+  "tat 20°". Rebuild the design in `covers.py` with values from `verify_math.py`.
+- Put a check in `verify_math.py` for every geometric sentence, not only every number: it caught a wrong sentence in
+  the first draft ("the point at 30° sits halfway up a hexagon side" is only true with the corners at ±30°).
+- Plan the pace with the voice's real speed: the planner modelled Liam at Speed 0.88 plus the payoff silences, which
+  took the planned pace from 161 to 141 words a minute without cutting more content.
+- Check the channel for older videos on the same topic before committing (two trig videos exist; see
+  `research/STUDIO-AI-REVIEW.md`).
 
 **Three slopes (4 Nov 2026).** The owner asked for Pip to hold attention the way Median's figure does (38 % screen
 time, stagehand and typesetter roles, close-ups, callbacks).

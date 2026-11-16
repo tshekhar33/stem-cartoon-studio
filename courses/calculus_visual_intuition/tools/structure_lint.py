@@ -21,7 +21,7 @@ import re
 import sys
 
 INTRO = r"^(this video is about|in this video|welcome|hi |hello|hey |today,? we|today i)"
-TENSION = r"(\?|why|impossible|wrong|paradox|claims|but |breaks|fails|still be different|different)"
+TENSION = r"(\?|why|impossible|wrong|paradox|claims|but |breaks|fails|different|never|can't|isn't|doesn't)"
 FLAT = r"(let's start with|now let's (move|look at|talk)|part (one|two|three|four)|next,? let's|moving on|let's see the)"
 WRAP = r"(hope you enjoyed|in conclusion|that wraps|thanks for watching|see you in the next|leave (them|a comment|your)" \
        r"[^.]*comments|don't forget to subscribe)"
