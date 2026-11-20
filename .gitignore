@@ -19,6 +19,7 @@ renders/*/hyperbolic_upload_master_*.mp4
 renders/*/three_slopes_upload_master_*.mp4
 renders/*/trig_shortcut_upload_master_*.mp4
 renders/*/signed_area_upload_master_*.mp4
+renders/*/chain_rule_upload_master_*.mp4
 
 # solved-walk cache (deterministic; rebuilt on first import)
 projects/*/.walk_cache.json

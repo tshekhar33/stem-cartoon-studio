@@ -1,0 +1,143 @@
+1
+00:00:00,300 --> 00:00:03,070
+Turn this first gear once, and the middle gear turns twice.
+
+2
+00:00:03,420 --> 00:00:06,550
+Turn that middle gear, and the final gear spins five times.
+
+3
+00:00:07,000 --> 00:00:12,575
+Everyone memorizes the chain rule formula, but nobody stops to ask why rates multiply.
+
+4
+00:00:12,825 --> 00:00:15,850
+If intermediate changes were distances, they'd add up.
+
+5
+00:00:16,200 --> 00:00:21,270
+So what physical reality turns calculus into a transmission box that multiplies instead?
+
+6
+00:00:22,320 --> 00:00:23,510
+Our brains think in steps.
+
+7
+00:00:23,760 --> 00:00:28,830
+Walk two miles to a station, then three miles on a trail, and you traveled five miles.
+
+8
+00:00:29,080 --> 00:00:29,985
+That's addition.
+
+9
+00:00:30,335 --> 00:00:37,095
+In calculus, when two processes connect in sequence, our intuition expects their rates of change to simply add together.
+
+10
+00:00:37,845 --> 00:00:39,825
+Functions don't add distance; they stretch space.
+
+11
+00:00:40,075 --> 00:00:45,110
+As we proved when exploring stretch factors, a derivative is a local scaling ratio.
+
+12
+00:00:45,460 --> 00:00:50,600
+If step one doubles your input and step two triples that result, you haven't added three units.
+
+13
+00:00:50,850 --> 00:00:53,585
+You've scaled an already stretched piece of rubber.
+
+14
+00:00:54,935 --> 00:01:01,370
+Stretching explains why two scale factors compound, but what happens when the stretching changes at every single millimeter?
+
+15
+00:01:02,220 --> 00:01:04,310
+Real functions aren't static multipliers.
+
+16
+00:01:04,560 --> 00:01:07,765
+With non-linear curves, the gear ratio shifts continuously.
+
+17
+00:01:08,115 --> 00:01:10,205
+Picture two elliptical gears meshing.
+
+18
+00:01:10,555 --> 00:01:14,870
+When teeth meet far from the axle, the ratio surges; when they meet close, it crawls.
+
+19
+00:01:15,320 --> 00:01:20,495
+The derivative d-u d-x is just the instant gear radius at that exact point of contact.
+
+20
+00:01:21,245 --> 00:01:22,830
+Look right at the contact point.
+
+21
+00:01:23,080 --> 00:01:27,035
+The intermediate variable u is simply the linear speed where teeth touch.
+
+22
+00:01:27,385 --> 00:01:32,920
+Because the contact speed must match on both gears, that intermediate speed cancels right out of the equation.
+
+23
+00:01:33,270 --> 00:01:37,300
+What remains isn't magic fraction canceling—it's pure mechanical transmission.
+
+24
+00:01:38,650 --> 00:01:45,010
+Canceling gear teeth works smoothly in one dimension, but what happens when you feed one gear into two directions at once?
+
+25
+00:01:45,860 --> 00:01:49,385
+Now we can answer why calculus forces rates to multiply.
+
+26
+00:01:49,635 --> 00:01:55,350
+When changes happen along the same chain of dependencies, each layer scales the output of the previous layer.
+
+27
+00:01:55,700 --> 00:01:58,365
+Multiplication is the geometry of scaling.
+
+28
+00:01:59,115 --> 00:02:07,060
+When paths split, those distinct geometric stretches add together, but within any single chain, every link multiplies the stretch of the link before it.
+
+29
+00:02:07,910 --> 00:02:10,680
+That is the hidden geometry of the chain rule.
+
+30
+00:02:11,030 --> 00:02:17,285
+Leibniz's notation didn't invent fractions that magically cancel; it described a cascade of physical gear ratios.
+
+31
+00:02:17,635 --> 00:02:20,980
+When you chain two functions, you aren't laying rulers side by side.
+
+32
+00:02:21,230 --> 00:02:26,405
+You're building a transmission box where every link multiplies the speed of the universe behind it.
+
+33
+00:02:27,855 --> 00:02:30,445
+Gears multiply smoothly as long as space stays flat.
+
+34
+00:02:30,695 --> 00:02:35,695
+But twist that transmission onto a curved surface, and standard calculus jams completely.
+
+35
+00:02:36,045 --> 00:02:38,925
+When space itself bends, what replaces the chain rule?
+
+36
+00:02:39,275 --> 00:02:42,550
+That answer breaks ordinary calculus entirely.
