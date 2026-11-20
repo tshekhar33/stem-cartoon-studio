@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Sound for "The Calculus Secret That Drains Your Area": the ElevenLabs narration (voice only, Joseff Novak) with the
-payoff silences already inserted (tools/insert_pauses.py), a quiet synthesised pad per act, and synthesised sound
+"""Sound for "The Chain Rule Is Way Weirder Than You Think": the ElevenLabs narration (voice only, Joseff Novak) with
+the payoff silences already inserted (tools/insert_pauses.py), a quiet synthesised pad per act, and synthesised sound
 effects keyed to the same measured word times and derived times as the picture.
 
-The palette follows Studio's beats and Pip's jobs: the EXAM TRAP stamp, pops for the numbers, slicing ticks for the
-rectangles, a crimson drop under the axis, the tape, the collision, the roller, the snip and the flip, the buzzer and
-the bell, the car's engine, reverse beeper and odometer, the faucet and the drain, and a chime on each payoff.
+The palette follows Studio's beats and Pip's jobs: tooth ticks at the train's real tooth-passing times (one stream,
+since every mesh of a simple train passes teeth at the same rate), pops for the counters and chips, the formula
+slamming down, rulers set down and shattering, footsteps on the walk, the paper sheet, the rubber stretching, the x6
+stamp, the elliptical pair's surge and crawl, the gearbox hum, the cascade, the transmission box, the curling grid,
+the jam's grinding sparks, and a chime on each payoff.
 
 Voice chain as the earlier films (70 Hz high-pass, 3:1 compressor, fixed gain, limiter); SFX ducked 10 dB and the
 pad 7 dB under the voice; gate -15 to -13 LUFS and true peak at or below -1 dBTP.
@@ -28,7 +30,7 @@ rng = np.random.default_rng(31)
 
 from film_base import C                                    # noqa: E402
 import film as FILM                                        # noqa: E402
-import sh_hook as HK, sh_slice as SL, sh_two as TW, sh_car as CA, sh_meter as ME, sh_close as CL  # noqa: E402
+import sh_hook as HK, sh_linear as LI, sh_gearbox as GB, sh_climax as CM, sh_close as CL  # noqa: E402
 
 DUR = C.duration
 N = int(round(DUR * SR))
@@ -200,11 +202,12 @@ NOTE = {"A2": 110.0, "C3": 130.81, "D3": 146.83, "E3": 164.81, "F2": 87.31, "F3"
 def pad_bus():
     """slow, low chords per act, crossfaded over 3 s; heavily low-passed detuned partials"""
     acts = [(0.0, ["A2", "E3", "C4", "E4"]), (C("q") - 0.5, ["F2", "C3", "A3", "E4"]),
-            (C("s1") - 0.5, ["C3", "G3", "E4", "G4"]), (C("below") - 0.5, ["D3", "A3", "F4", "A4"]),
-            (C("delete") - 0.5, ["C3", "G3", "E4", "G4"]), (C("e1") - 0.5, ["G2", "D3", "B3", "G4"]),
-            (C("reflect") - 0.5, ["C3", "G3", "E4", "G4"]), (C("m1") - 0.5, ["F2", "C3", "A3", "F4"]),
-            (C("drops") - 0.5, ["D3", "A3", "F4", "A4"]), (C("odo") - 0.5, ["A2", "E3", "C4", "E4"]),
-            (C("k1") - 0.5, ["F2", "C3", "A3", "C4"]), (C("nexttime") - 0.5, ["C3", "G3", "E4", "G4"]),
+            (C("s1") - 0.5, ["C3", "G3", "E4", "G4"]), (C("rubber") - 0.5, ["D3", "A3", "F4", "A4"]),
+            (C("scaled") - 0.5, ["C3", "G3", "E4", "G4"]), (C("bridge1") - 0.5, ["F2", "C3", "A3", "F4"]),
+            (C("g1") - 0.5, ["G2", "D3", "B3", "G4"]), (C("zoom") - 0.5, ["D3", "A3", "F4", "A4"]),
+            (C("remains") - 0.5, ["C3", "G3", "E4", "G4"]), (C("bridge2") - 0.5, ["F2", "C3", "A3", "F4"]),
+            (C("k1") - 0.5, ["A2", "E3", "C4", "E4"]), (C("geometry") - 0.5, ["C3", "G3", "E4", "G4"]),
+            (C("hidden") - 0.5, ["F2", "C3", "A3", "C4"]), (C("box") - 0.5, ["C3", "G3", "E4", "G4"]),
             (C("c1") - 0.5, ["A2", "E3", "C4", "E4"]), (C.narration_end + 0.2, ["C3", "G3", "C4", "E4"])]
     PL = np.zeros(N, np.float32); PR = np.zeros(N, np.float32)
     XF = 3.0
@@ -252,78 +255,90 @@ def chime(t, f=1046.5, g=0.7):
     ev(t, bell(f, 1.6), g, 0.15); ev(t + 0.09, bell(f * 1.5, 1.4), g * 0.6, -0.15)
 
 
+def teeth_ticks(theta, t0, t1, teeth=60, g=0.22, pan=0.0, step=1 / 240):
+    """a tick each time a tooth passes the mesh (theta: the first gear's angle); at most 28 a second"""
+    last, prev = -1.0, None
+    t = t0
+    while t < t1:
+        k = math.floor(theta(t) * teeth / (2 * math.pi))
+        if prev is not None and k != prev and t - last > 1 / 28:
+            ev(t, tick(2600 + 300 * math.sin(k)), g, pan)
+            last = t
+        prev = k
+        t += step
+
+
 def build_events():
-    W = C.word_time
     for name, ts, kind in FILM.SHOTS[1:]:
-        ev(ts - 0.2, swish(0.5), 0.45)
+        if kind != "cut":
+            ev(ts - 0.2, swish(0.5), 0.45)
     # ---- HOOK
-    ev(HK.T_SHAPE, pop(660), 0.5, -0.5)
-    ev(HK.T_FAIL, pop(330), 0.5, 0.5)
-    ev(HK.T_TIME, thud(70, 0.45, 1.0), 1.0); ev(HK.T_TIME + 0.05, strike(), 0.5)
-    ev(HK.T_GEO + 0.3, pop(880), 0.4, -0.5)
-    ev(HK.T_CALC + 0.1, pop(784), 0.5, -0.2); ev(HK.T_CALC + 0.3, pop(392), 0.5, 0.3)
-    ev(HK.T_CANCEL + 0.7, clack(), 0.8); chime(HK.T_CANCEL + 0.75, 880, 0.5)
-    ev(HK.T_VANISH + 0.2, glide(0.6, 600, 300, 0.6), 0.5)
-    ev(HK.T_Q + 0.3, glide(2.3, 300, 900, 0.6), 0.4); ev(HK.T_Q + 2.6, glide(1.0, 900, 500, 0.6), 0.4)
-    ev(HK.T_FLOOR - 0.8, click(), 0.8, 0.3); ev(HK.T_FLOOR - 0.3, bell(247, 1.8), 0.5)
-    # ---- SLICE
-    for i in range(SL.N):
-        ev(SL.T_RECTS + 1.4 * i / SL.N, tick(1800 + 60 * i), 0.4, -0.6 + 1.2 * i / SL.N)
-    ev(SL.T_HILL + 1.2, pop(660), 0.5); ev(SL.T_HILL + 2.6, pop(784), 0.5)
-    chime(SL.T_MULT + 0.3, 1046.5, 0.5)
-    ev(SL.T_BELOW + 0.1, whoosh(0.8, 1200, 200), 0.6); ev(SL.T_BELOW + 0.2, thud(55, 0.6, 0.8), 0.6)
-    ev(SL.T_WIDTH + 0.6, pop(523), 0.5)
-    ev(SL.T_NEG5, zip_snd(0.9, 0.8), 0.7, 0.3); ev(SL.T_NEG5 + 0.8, pop(330), 0.6)
-    chime(SL.T_NEGAREA + 0.3, 880, 0.5)
-    for i in range(SL.N):
-        ev(SL.T_SIGNED + 0.06 * i, pop(700 + (0 if i < 8 else -300)), 0.25, -0.6 + 1.2 * i / SL.N)
-    ev(SL.T_DELETE + 0.85, thud(90, 0.4, 1.0), 0.9); ev(SL.T_DELETE + 0.9, strike(), 0.5)
-    chime(SL.T_DELETE + 1.3, 1046.5)
-    ev(SL.T_EXAM, swish(0.5), 0.6, 0.6); ev(SL.T_EXAM + 0.9, chalk(0.4), 0.5, 0.4); ev(SL.T_EXAM + 1.8, chalk(0.4), 0.5, 0.4)
-    # ---- TWO
-    for k in range(12):
-        ev(TW.T_P0 + 0.45 * k, (noise(0.3) * env(0.3, 0.05, 0.12)) * 0.12, 0.6, -0.6 + 0.1 * k)
-    footsteps(TW.pip, 0.6, xpan)
-    chime(TW.T_EIGHT + 0.05, 1046.5)
-    ev(TW.T_M2, (np.sin(2 * np.pi * 110 * tt(0.45)) * env(0.45, 0.01, 0.3)) * 0.35, 0.8)      # buzzer
-    ev(TW.T_CUT + 0.9, pop(660), 0.5)
-    for k in range(4):
-        ev(TW.T_CUT + 1.7 + 0.35 * k, click(), 0.7)
-    ev(TW.T_REFL + 0.25, flip_snd(0.9, 1.0), 0.9); chime(TW.T_REFL + 1.8, 1174.7)
-    ev(TW.T_FORGET + 0.7, glide(1.0, 500, 200, 0.7), 0.5)
-    ev(TW.T_DEEP + 0.6, bell(247, 1.8), 0.5)
-    ev(TW.T_MOVING + 0.3, whirr(1.5, 0.8), 0.6)
-    # ---- CAR
-    ev(CA.T_VEL, pop(660), 0.4)
-    ev(CA.SW0, whirr(CA.SW1 - CA.SW0 + 0.3, 0.9), 0.8, 0.2)
-    chime(CA.SW1 - 0.2, 880, 0.5)
-    t_ = CA.SW2
-    while t_ < CA.SW3:
-        ev(t_, (np.sin(2 * np.pi * 1000 * tt(0.22)) * env(0.22, 0.005, 0.15)) * 0.3, 0.6, -0.2)        # reverse beeper
-        t_ += 0.6
-    ev(CA.SW2, whirr(CA.SW3 - CA.SW2, 0.8), 0.7, -0.2)
-    ev(CA.T_SUB + 0.1, pop(330), 0.6)
-    for k in range(8):
-        ev(CA.T_ODO + 0.3 + (CA.T_EIGHTY - CA.T_ODO) * k / 8, tick(2200), 0.5, 0.5)
-    chime(CA.T_EIGHTY + 0.05, 1046.5)
-    ev(CA.T_DISP, swish(0.4), 0.5); chime(CA.T_M20, 880)
-    for k, tt_ in enumerate((CA.T_ORB + 0.3, CA.T_BAT, CA.T_WATER)):
-        ev(tt_, pop(660 + 110 * k), 0.5, 0.6)
-    ev(CA.T_BACK + 0.3, bell(247, 1.8), 0.5)
-    # ---- METER
-    ev(ME.T_METER, thud(70, 0.45, 1.0), 0.8); ev(ME.T_METER + 0.05, strike(), 0.4)
-    ev(ME.T_RATE + 0.1, pop(784), 0.5)
-    ev(ME.S0, (noise(ME.S1 - ME.S0) * env(ME.S1 - ME.S0, 0.2, 2.0)) * 0.05, 0.8, 0.6)               # faucet
-    ev(ME.S2, (bp(noise(ME.S3 - ME.S2), 200, 900) * env(ME.S3 - ME.S2, 0.2, 2.0)) * 0.12, 0.8, 0.6)  # drain
-    ev(ME.S0 - 0.2, click(), 0.6, 0.5); ev(ME.S2 - 0.1, click(), 0.6, 0.5)
-    chime(ME.T_BAL + 0.1, 880)
-    for tt_ in (ME.T_NEXT + 0.2, ME.T_PANIC, ME.T_GIVE):
-        ev(tt_, pop(880), 0.4, -0.3)
-    ev(ME.T_REASON + 0.4, shimmer(1.6), 0.5); chime(C.end("k10") + 0.1, 1046.5, 0.7)
+    teeth_ticks(HK.theta, 0.0, LI.T0 + 0.6, g=0.22, pan=-0.2)
+    ev(HK.T_G1, click(), 0.6, -0.3)
+    ev(HK.T_G2, pop(784), 0.5, 0.2); ev(HK.T_G2T, whoosh(0.8, 500, 1600, 0.6), 0.4, 0.3)
+    chime(HK.T_G2T + 2.0, 1046.5, 0.5)
+    ev(HK.T_FORM, pop(660), 0.5); ev(HK.T_FORM + 1.05, thud(70, 0.45, 1.0), 0.9); ev(HK.T_FORM + 1.1, strike(), 0.45)
+    for k, dt in enumerate((0.2, 0.45, 0.7, 1.6, 2.0)):
+        ev(HK.T_FORM + dt, pop(700 + 90 * k), 0.35, -0.4 + 0.2 * k)
+    chime(HK.T_WHY, 880, 0.55)
+    ev(HK.T_RUL + 0.1, clack(), 0.7, 0.4); ev(HK.T_RUL + 0.9, clack(), 0.7, 0.5)
+    ev(HK.T_ADD, pop(330), 0.5, 0.5); ev(HK.T_ADD + 0.25, pop(247), 0.5, 0.5)
+    ev(HK.T_ADD + 0.5, glass(1.1, 1.0), 0.9, 0.5)
+    ev(HK.T_Q, glide(1.2, 300, 900, 0.6), 0.4); ev(HK.T_Q + 0.6, bell(247, 1.8), 0.5)
+    # ---- LINEAR
+    footsteps(LI.pip, 0.7, xpan, t0=LI.T_WALK - 0.2, t1=LI.T_SEQ)
+    chime(LI.T_FIVE, 880, 0.5); ev(LI.T_ADDN, pop(660), 0.5)
+    for k in range(5):
+        ev(LI.T_SEQ + 0.3 * k, pop(520 + 80 * k), 0.35, -0.6 + 0.3 * k)
+    ev(LI.T_EXPECT + 0.3, glide(1.0, 400, 800, 0.6), 0.4)
+    ev(LI.T_PAPER_IN, flip_snd(0.8, 1.0), 0.9)
+    footsteps(LI.pip, 0.6, xpan, t0=LI.T_RUB, t1=LI.T_STR - 0.3)
+    ev(LI.T_STR, stretch(2.0, 1.0), 0.8, 0.2)
+    ev(LI.T_FACT, pop(784), 0.45); ev(LI.T_LOCAL, pop(880), 0.45)
+    ev(LI.T_DBL + 0.3, stretch(1.0, 0.8), 0.7, -0.3); ev(LI.T_TRI + 0.2, stretch(1.2, 0.9), 0.7, 0.0)
+    ev(LI.T_NOT, pop(330), 0.5, 0.4); ev(LI.T_NOT + 0.6, strike(), 0.6, 0.4)
+    ev(LI.T_SCALED, thud(70, 0.45, 1.0), 0.9, 0.2); ev(LI.T_SCALED + 0.05, strike(), 0.4); chime(LI.T_SCALED + 0.4, 1046.5)
+    ev(LI.T_PAPER_OUT, flip_snd(0.8, 1.0), 0.9)
+    footsteps(LI.pip2, 0.5, xpan, t0=LI.T_BR, t1=LI.T_END)
+    for j in range(4):
+        ev(LI.T_VAR - 0.2 + 0.25 * j, pop(600 + 150 * (j % 2)), 0.35, -0.5 + 0.3 * j)
+    ev(LI.T_BR + 1.0, bell(247, 1.8), 0.45)
+    # ---- GEARBOX
+    ev(GB.T_STATIC + 0.2, pop(660), 0.45)
+    ev(GB.MORPH[0], glide(1.4, 300, 600, 0.6), 0.45)
+    ev(GB.T_ELL, whirr(GB.T_BR2 - GB.T_ELL, 0.9, 70.0), 0.7)
+    ev(GB.T_FAR + 0.4, glide(1.0, 500, 1100, 0.7), 0.45, -0.3)
+    ev(GB.T_CLOSE + 0.4, glide(1.2, 900, 350, 0.7), 0.45, -0.3)
+    ev(GB.T_DUDX, pop(880), 0.5); ev(GB.T_CONTACT, bell(1318.5, 0.9), 0.35)
+    ev(GB.ZOOM_IN, whoosh(0.9, 400, 2200, 0.7), 0.5); ev(GB.ZOOM_OUT, whoosh(0.9, 2200, 400, 0.7), 0.5)
+    ev(GB.T_U + 0.2, clunk(), 0.7, 0.3); ev(GB.T_U + 0.6, pop(784), 0.45, 0.4)
+    ev(GB.T_MATCH, pop(660), 0.4, -0.2); ev(GB.T_MATCH + 0.12, pop(660), 0.4, 0.2)
+    ev(GB.T_CANCEL, chalk(0.6, 0.8), 0.5, 0.5); ev(GB.T_CANCEL + 0.35, chalk(0.6, 0.8), 0.5, 0.6)
+    ev(GB.T_TRANS, thud(70, 0.45, 1.0), 0.9, -0.3); ev(GB.T_TRANS + 0.05, strike(), 0.4); chime(GB.T_TRANS + 0.4, 1046.5)
+    ev(GB.T_TWO, pop(784), 0.45, 0.4); ev(GB.T_TWO + 0.1, pop(587), 0.45, 0.6)
+    ev(GB.T_TWO + 0.4, glide(1.0, 400, 800, 0.6), 0.4)
+    # ---- CLIMAX
+    ev(CM.T0 + 0.2, whirr(CM.T_SWAP - CM.T0, 0.8, 58.0), 0.6)
+    for tt_, f in ((CM.T_CHAIN, 523), (CM.T_CHAIN + 0.6, 659), (CM.T_LAYER, 784), (CM.T_SPLIT + 0.4, 587)):
+        ev(tt_, pop(f), 0.45, -0.2)
+    ev(CM.T_GEOM + 0.2, stretch(0.8, 0.7), 0.6, 0.6); ev(CM.T_GEOM + 1.2, stretch(1.0, 0.7), 0.6, 0.6)
+    chime(CM.T_GEOM + 2.3, 880, 0.45)
+    ev(CM.T_SUM, pop(880), 0.5, 0.5); chime(CM.T_SUM + 0.3, 1046.5, 0.55)
+    ev(CM.T_LINK, pop(784), 0.5)
+    ev(CM.T_HID, whoosh(1.6, 300, 1200, 0.7), 0.45); ev(CM.T_HID + 0.2, shimmer(1.6), 0.4)
+    teeth_ticks(CM.th_train, CM.T_SWAP, CL.T0, g=0.2, pan=-0.2)
+    ev(CM.T_CASC, pop(659), 0.5, -0.1); ev(CM.T_CASC + 0.6, pop(784), 0.5, 0.1); chime(CM.T_CASC + 1.3, 1046.5, 0.55)
+    ev(CM.T_RUL2, clack(), 0.6, 0.5); ev(CM.T_RUL2 + 1.2, strike(), 0.6, 0.5)
+    ev(CM.T_BOX, glide(1.2, 300, 600, 0.5), 0.4)
+    chime(CM.T_MULT, 1046.5, 0.8); ev(CM.T_MULT + 0.1, shimmer(2.0), 0.5); ev(CM.T_MULT + 0.3, pop(988), 0.5, -0.3)
     # ---- CLOSE
-    ev(CL.T_NEVER + 0.3, glide(2.5, 300, 900, 0.6), 0.5)
-    ev(CL.T_CALC, bell(247, 2.0), 0.6)
-    ev(CL.T_CLICK, pop(784), 0.6, 0.5)
+    ev(CL.T0, thud(55, 0.6, 1.0), 0.8); ev(CL.T0 + 0.1, hum(CL.T_ES - CL.T0, 0.7), 0.5)
+    ev(CL.T_TWIST + 0.2, glide(2.6, 700, 250, 0.7), 0.5)
+    ev(CL.T_JAM, clunk(), 0.9); ev(CL.T_JAM + 0.02, thud(90, 0.4, 1.0), 0.7)
+    for k in range(24):
+        ev(CL.T_JAM + 0.05 + 0.06 * k + 0.02 * math.sin(k * 7.1), tick(1800 + 900 * (k % 3)), 0.35 * (1 - k / 30), 0.1)
+    ev(CL.T_BENDS, bell(247, 2.0), 0.55)
+    ev(CL.T_BREAKS + 0.2, thud(60, 0.5, 0.8), 0.6)
     ev(CL.T_ES, shimmer(2.0), 0.5)
 
 

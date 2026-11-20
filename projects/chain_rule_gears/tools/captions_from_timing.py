@@ -36,6 +36,10 @@ def wrap(txt, width=42):
 def f(t):
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+SHOW = {"d-u d-x": "du/dx", "\u2014": " \u2014 "}          # symbols as the screen shows them (the voice spells du/dx out)
+for c_ in cues:
+    for k_, v_ in SHOW.items():
+        c_[2] = c_[2].replace(k_, v_)
 out = "\n".join(f"{i}\n{f(a)} --> {f(b)}\n{wrap(txt)}\n" for i, (a, b, txt) in enumerate(cues, 1))
 (HERE / "captions.srt").write_text(out)
 print(len(cues), "cues; last ends", f(cues[-1][1]))

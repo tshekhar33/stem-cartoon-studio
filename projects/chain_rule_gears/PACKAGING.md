@@ -1,7 +1,7 @@
 # Packaging: The Chain Rule Is Way Weirder Than You Think
 
 Drafted 20 Nov 2026 from the owner's Studio chain (package 3 title and cover; hook version 2; Studio's script word for
-word). **Nothing is published.** The owner decides. Chapters and the description are finished after the recording.
+word). **Nothing is published.** The owner decides. The film is built (3:14); see `FINAL-QA-REPORT.md`.
 
 **Title (44 characters):** The Chain Rule Is Way Weirder Than You Think (`title_lint.py`: PASS with both covers)
 
@@ -18,18 +18,25 @@ It reuses the wording of the channel's 4.17 % click-through package ("way weirde
 Both are drawn from `gears.py`, so 2 × 5 = 10 is the train's real ratio. Run A against B in Test & Compare under the one
 title. Both read at 160 px (`legibility_160px.png`); `feed_check_light.png` shows them in a light feed with the title.
 
-## Chapters (planned; replaced by measured times after the recording)
+## Chapters (measured from the recording, after the payoff silences)
 
 ```
 0:00 They multiply
-0:22 The linear illusion
-1:02 The variable gearbox
-1:46 Why rates multiply
-2:28 When space bends
+0:23 The linear illusion
+1:06 The variable gearbox
+1:56 Why rates multiply
+2:42 When space bends
 ```
+
+**Pinned comment (draft):** "Quick check: a 40-tooth gear drives a 10-tooth gear, which drives a 30-tooth gear. One turn
+of the first: how many turns of the last? (Hint: the middle one cancels.)" (Answer: 4/3, since 40/10 x 10/30 = 40/30.)
+
+**End screen:** left slot, best for viewer ("Neutron & Numbers"); right slot, "Watch next": the owner's choice. The close
+pitches curved space; "Why Derivatives Are Actually Stretch Factors" (the prequel) fits too.
 
 ## Still to do
 
-- The owner decides the queried lines (`research/STUDIO-AI-REVIEW.md`) and the next video for the end screen.
-- After the film: run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with the measured chapters for the
-  description, hashtags, tags and pinned comment; Claude checks it against the film.
+- The queried lines were recorded as Studio wrote them (`research/STUDIO-AI-REVIEW.md`); the screen shows the true
+  relations. The owner names the next video for the right end-screen slot.
+- Before upload: run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with the chapters above for the description,
+  hashtags, tags and pinned comment; Claude checks it against the film.

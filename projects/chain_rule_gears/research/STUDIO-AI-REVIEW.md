@@ -68,3 +68,11 @@ shown as ×2 then ×3 = ×6 against 2 + 3 = 5.
 - **Package 2** (`IT'S JUST GEARS`): its payoff (the formula over the gears) is in the chosen hook at 0:07, so its
   design is cover B under the chosen title.
 - **Package 4** ("How Gears Secretly Solve the Chain Rule"): Studio's rank 4.
+
+## After the recording (20 Nov 2026)
+
+The owner recorded Studio's text as written (voice Joseff Novak, "Calm and Professional", 2:56): every queried line is
+in the recording unchanged, so the film follows Studio's words and the screen shows the true relations
+(du/dx = r₁/r₂ at the contact; u labels the middle gear; the close draws the gears grinding as the voice says, with no
+claim on screen). Measured gates: hook **FAIL** B8 ("simply" at 0:32), WARN A1, A3, B1; structure PASS (144 words a
+minute: this voice preset reads slower than the last two recordings).
