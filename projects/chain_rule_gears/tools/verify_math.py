@@ -48,8 +48,8 @@ ok("a derivative is a local scaling ratio: (u(1 + h) - u(1)) / h -> 2", abs((u(1
 
 # --- chapter 2: the elliptical pair ------------------------------------------------------------------------------------
 lo, hi = Gm.ratio_at(0.0), Gm.ratio_at(math.pi)
-ok("the ratio crawls when the contact is close to the driver's axle: (1 - e)/(1 + e) = 1/3", close(lo, 1 / 3, 1e-12))
-ok("the ratio surges when the contact is far from the driver's axle: (1 + e)/(1 - e) = 3", close(hi, 3.0, 1e-12))
+ok("the ratio crawls when the contact is close to the driver's axle: (1 - e)/(1 + e) = 1/4", close(lo, 1 / 4, 1e-12))
+ok("the ratio surges when the contact is far from the driver's axle: (1 + e)/(1 - e) = 4", close(hi, 4.0, 1e-12))
 ok("contact stays on the line of axles: r1 + r2 = 2a",
    all(close(Gm.rho(a) + Gm.rho(Gm.driven_angle(a)), 2 * Gm.EA, 1e-9) for a in (0.1, 0.9, 1.7, 2.6, 3.0)))
 # rolling without slip: the arcs that pass the contact are equal, and the speed ratio is r1 / r2

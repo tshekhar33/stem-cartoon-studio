@@ -47,7 +47,7 @@ them: `du/dx` is written "d-u d-x", and `u` is the letter u. Captions and the sc
 | "…multiplies the speed of the universe behind it." (2:21) | Vague: the speed behind each link is the previous link's. | "universe" → "**link**" |
 
 **Fine as spoken** (noted, no change): "when teeth meet far from the axle, the ratio surges" is true for the driving gear's
-axle (ratio 3 at the far vertex, 1/3 at the near one, for the film's ellipses); "you haven't added three units" is
+axle (ratio 4 at the far vertex, 1/4 at the near one, for the film's ellipses); "you haven't added three units" is
 shown as ×2 then ×3 = ×6 against 2 + 3 = 5.
 
 ## Gates on the planned timing (Studio's text)

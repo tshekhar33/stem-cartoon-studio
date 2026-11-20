@@ -38,7 +38,7 @@ def stage_ratios(teeth=TEETH):
 
 
 # --- the elliptical pair ---------------------------------------------------------------------------------------------
-EA, EE = 150.0, 0.5                            # semi-major axis (px) and eccentricity
+EA, EE = 150.0, 0.6                            # semi-major axis (px) and eccentricity
 EC = EA * EE                                   # focus offset from the centre
 EP = EA * (1 - EE * EE)                        # semi-latus rectum
 

@@ -8,7 +8,7 @@ every number (`gears.py`), and Pip's job in each beat.
 ## Numbers on screen (all true for gears.py)
 
 The train: 60, 30 and 6 teeth; tags ×1, ×2, ×10; mesh ratios ×2 and ×5. The walk: 2 mi + 3 mi = 5 mi. The rubber:
-×2 then ×3 = ×6. The elliptical pair: ratio r₁/r₂ from 1/3 to 3. The split: ×2·×3 = 6 plus ×4 = 10.
+×2 then ×3 = ×6. The elliptical pair: ratio r₁/r₂ from 1/4 to 4. The split: ×2·×3 = 6 plus ×4 = 10.
 
 ## Beats
 

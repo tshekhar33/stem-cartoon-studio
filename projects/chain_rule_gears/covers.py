@@ -129,11 +129,11 @@ def draw_gear(c, cx, cy, n, m, phase, rgb, holes=0, a=1.0, glow=10.0, blur_copie
 
 
 def mesh_phase(phase_a, n_a, n_b, theta):
-    """phase for gear b so that it meshes with gear a, b's centre in direction theta from a's"""
-    pa = 2 * math.pi / n_a
-    delta = ((theta - phase_a) / pa) % 1.0           # where a's tooth pattern sits on the line of centres
-    pb = 2 * math.pi / n_b
-    return theta + math.pi + (0.5 - delta) * pb * -1 + 0.5 * pb
+    """phase for gear b so that its gaps take gear a's teeth, b's centre in direction theta from a's: a tooth of a
+    at angle theta + d meets b at theta + pi - d (n_a / n_b), where b has a gap"""
+    pa, pb = 2 * math.pi / n_a, 2 * math.pi / n_b
+    delta = ((theta - phase_a) / pa) % 1.0
+    return theta + math.pi + (0.5 - delta) * pb
 
 
 def train_layout(x1, y1, m, th12, th23):
