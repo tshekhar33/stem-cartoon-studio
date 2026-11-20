@@ -427,9 +427,8 @@ def differential(ctx, cx, cy, ang_l, ang_r, ang_c, a=1.0, size=150.0):
 
 # ================================================================================================ the close
 def curved_grid(ctx, cx, cy, R, bend, t, a=1.0, rgb=CYAN):
-    """a grid plane (bend 0) that curls into the cap of a sphere (bend 1), seen from above at an angle"""
-    if a <= 0.003:
-        return
+    """a grid plane (bend 0) that curls into the cap of a sphere (bend 1), seen from above at an angle; returns the
+    plane-to-screen map P(u, w) even when the grid itself is invisible"""
     c = ctx.c
     tilt = 0.42
 
@@ -450,6 +449,8 @@ def curved_grid(ctx, cx, cy, R, bend, t, a=1.0, rgb=CYAN):
             yv = 0.0
         return cx + x, cy + z * tilt + yv * 0.9
 
+    if a <= 0.003:
+        return P
     n = 12
     for i in range(n + 1):
         u = -1 + 2 * i / n
