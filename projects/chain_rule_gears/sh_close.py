@@ -61,7 +61,7 @@ pipE.look(T_ES, C.duration, (1410.0, 500.0))
 pipE.bake(t_end=C.duration + 0.5)
 
 
-END_TRAIN = K.Train(560.0, 830.0, 3.2, [0.0, 0.0])
+END_TRAIN = K.Train(470.0, 840.0, 4.6, [0.0, 0.0])
 
 
 def spark(ctx, x, y, t, seed, a):
@@ -117,6 +117,19 @@ def draw_CLOSE(ctx, t):
             c.drawRRect(rr, kit.paint(kit.CREAM, 0.3 * es, 2))
         kit.text(ctx, "Neutron & Numbers", (LEFT_SLOT[0] + LEFT_SLOT[2]) / 2, 262, 44, kit.CREAM, 0.85 * es, "c", "disp_m")
         kit.text(ctx, "Watch next", (RIGHT_SLOT[0] + RIGHT_SLOT[2]) / 2, 262, 48, YEL, es, "c", "disp_sb")
+        # the next-video slot breathes, and a light runs round its border
+        br_ = 0.5 + 0.5 * math.sin(2 * math.pi * 0.6 * (t - T_ES))
+        x0, y0, x1, y1 = RIGHT_SLOT
+        rr = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0, y0, x1, y1), 16, 16)
+        ctx.g.drawRRect(rr, kit.paint(YEL, (0.25 + 0.45 * br_) * es, 12))
+        c.drawRRect(rr, kit.paint(YEL, (0.35 + 0.4 * br_) * es, 3))
+        pth = skia.Path(); pth.addRRect(rr)
+        meas = skia.PathMeasure(pth, False)
+        Lp = meas.getLength()
+        seg = skia.Path()
+        s0 = ((t - T_ES) * 520.0) % Lp
+        meas.getSegment(s0, min(Lp, s0 + 260), seg, True)
+        c.drawPath(seg, kit.paint(YEL, es, 6)); ctx.g.drawPath(seg, kit.paint(YEL, 0.8 * es, 16))
         # a small turning train beside Pip keeps the frame alive
-        END_TRAIN.draw(ctx, 0.6 * (t - T_ES), a=0.7 * es, glow=0.2)
+        END_TRAIN.draw(ctx, 1.1 * (t - T_ES), a=0.8 * es, glow=0.3)
         pipE.draw(c, t, alpha=es)

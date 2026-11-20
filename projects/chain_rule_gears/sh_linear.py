@@ -33,9 +33,12 @@ BAND_Y = 600.0                                      # the varying strip of the b
 pip = hk.pip_at(220.0, X0, LINE_Y, 1.0)
 pip.key(T0, POSES["stand"])
 pip.look(T_STEPS, T_WALK, (X0 + 2 * MI, LINE_Y - 120))
+pip.add(T0, T_WALK, lambda t: {"head": 6 * math.sin(2 * math.pi * 1.1 * t), "sN": 10 * math.sin(2 * math.pi * 1.1 * t),
+                               "sF": -10 * math.sin(2 * math.pi * 1.1 * t)})
 t_a = pip.walk(T_WALK, X0 + 2 * MI, pace="brisk", cadence=230)
 t_b = pip.walk(max(t_a + 0.05, T_TRAIL), X0 + 5 * MI, pace="brisk", cadence=230)
-pip.key(t_b + 0.2, POSES["stand"])
+pip.key(t_b + 0.15, P(sN=165, eN=25, sF=160, eF=25, head=-12, lean=-3), hold=0.5)     # arrives: arms up
+pip.key(t_b + 1.1, POSES["stand"])
 pip.turn(T_SEQ - 0.2, -1.0)
 pip.look(T_SEQ, T_RUB, (960.0, 450.0))
 pip.key(T_EXPECT + 0.3, POSES["shrug"], hold=1.2)
@@ -153,19 +156,44 @@ def draw_LINEAR(ctx, t):
         wa = (1 - pin) * (1 - smooth(clamp((t - T_BR) / 0.5)))
         la = wa * (1 - smooth(clamp((t - T_SEQ + 0.2) / 0.6)))        # the walk clears for the machines
         if wa > 0 and t < T_BR + 0.6:
-            c.drawLine(X0 - 60, LINE_Y, X0 + 5 * MI + 120, LINE_Y, kit.paint(WHITE, 0.8 * la, 4))
+            dr = smoother(clamp((t - T_STEPS + 0.3) / 2.2))          # the line draws in, mile by mile
+            c.drawLine(X0 - 60, LINE_Y, lerp(X0 - 60, X0 + 5 * MI + 120, dr), LINE_Y, kit.paint(WHITE, 0.8 * la, 4))
             for k in range(6):
+                if dr * (5 * MI + 180) < k * MI + 60:
+                    continue
                 x = X0 + k * MI
+                sc_, al_ = kit.pop(t, T_STEPS - 0.3 + 2.2 * (k * MI + 60) / (5 * MI + 180))
+                ctx.c.drawCircle(x, LINE_Y, 9 * sc_, kit.paint(YEL, 0.8 * al_ * la))
                 c.drawLine(x, LINE_Y, x, LINE_Y + 22, kit.paint(WHITE, 0.8 * la, 3))
                 kit.text(ctx, f"{k} mi", x, LINE_Y + 70, 42, WHITE, 0.8 * la, "c", "disp_m")
+            # "steps": the mile segments light up one after another, then go quiet as Pip sets off
+            sa_ = la * vis(t, T_STEPS - 0.2, T_WALK + 0.2, 0.3, 0.4)
+            if sa_ > 0:
+                for k in range(5):
+                    ph = ((t - T_STEPS) * 2.4 - k) % 5.0
+                    gl = math.exp(-ph * 2.2)
+                    if dr * (5 * MI + 180) > (k + 1) * MI + 60:
+                        r_ = skia.Rect.MakeLTRB(X0 + k * MI + 10, LINE_Y - 30, X0 + (k + 1) * MI - 10, LINE_Y - 6)
+                        ctx.c.drawRoundRect(r_, 10, 10, kit.paint(YEL, sa_ * (0.15 + 0.75 * gl)))
+                        ctx.g.drawRoundRect(r_, 10, 10, kit.paint(YEL, sa_ * 0.6 * gl, 14))
             station(ctx, X0 + 2 * MI, LINE_Y, la * appear(t, T_WALK - 0.4))
             trees(ctx, X0 + 2 * MI + 60, X0 + 5 * MI, LINE_Y, la * appear(t, T_TRAIL - 0.2))
             arc_arrow(ctx, X0, X0 + 2 * MI, LINE_Y - 290, 90, "+2 mi", la, YEL, clamp((t - T_WALK) / 1.6))
             arc_arrow(ctx, X0 + 2 * MI, X0 + 5 * MI, LINE_Y - 290, 90, "+3 mi", la, YEL, clamp((t - T_TRAIL) / 1.9))
+            # a light runs along both hops as the total lands
+            if T_FIVE - 0.2 < t < T_ADDN + 0.6:
+                for k_, (xa, xb) in enumerate(((X0, X0 + 2 * MI), (X0 + 2 * MI, X0 + 5 * MI))):
+                    q = clamp((t - T_FIVE + 0.2 - 0.45 * k_) / 0.7)
+                    if 0 < q < 1:
+                        px, py = lerp(xa, xb, q), LINE_Y - 290 - 90 * 4 * q * (1 - q)
+                        ctx.c.drawCircle(px, py, 16, kit.paint(YEL, la))
+                        ctx.g.drawCircle(px, py, 40, kit.paint(YEL, 0.8 * la))
             if t > T_FIVE:
                 fa = la * appear(t, T_FIVE)
                 y = LINE_Y + 130
-                c.drawLine(X0, y, X0 + 5 * MI, y, kit.paint(ORANGE, fa, 4))
+                bu = smoother(clamp((t - T_FIVE) / 1.1))
+                c.drawLine(X0, y, X0 + 5 * MI * bu, y, kit.paint(ORANGE, fa, 4))
+                ctx.g.drawLine(X0, y, X0 + 5 * MI * bu, y, kit.paint(ORANGE, 0.5 * fa, 10))
                 for x in (X0, X0 + 5 * MI):
                     c.drawLine(x, y - 14, x, y + 14, kit.paint(ORANGE, fa, 4))
                 K.word(ctx, "5 mi", X0 + 2.5 * MI, y + 70, 60, ORANGE, t, T_FIVE, la)
@@ -185,6 +213,16 @@ def draw_LINEAR(ctx, t):
                 machine(ctx, 1140, ys, "×3", sa * appear(t, T_SEQ + 0.9), t)
                 kit.arrow(ctx, (1270, ys), (1370, ys), WHITE, sa, 4, 16)
                 node_dot(ctx, 1410, ys, "y", sa * appear(t, T_SEQ + 1.2))
+                # tokens flow through the chain: each box stretches the gap between them
+                for k in range(14):
+                    ph = ((t - T_SEQ) * 0.35 + k / 14.0) % 1.0
+                    xq = lerp(330, 1410, ph)
+                    rad = 7 + 6 * clamp((xq - 600) / 200) + 9 * clamp((xq - 1140) / 200)
+                    ctx.c.drawCircle(xq, ys + 110, rad, kit.paint(YEL, 0.85 * sa * appear(t, T_SEQ + 1.0)))
+                for mx in (600, 1140):
+                    g_ = 0.5 + 0.5 * math.sin(2 * math.pi * 0.8 * (t - T_SEQ) + mx)
+                    ctx.g.drawRoundRect(skia.Rect.MakeXYWH(mx - 125, ys - 75, 250, 150), 20, 20,
+                                        kit.paint(CYAN, 0.6 * g_ * sa, 10))
                 if t > T_EXPECT:
                     K.mlabel(ctx, Row(r("2"), op("+"), r("3"), op("="), r("5")), 870, 640, 100, YEL, t, T_EXPECT, wa)
                     K.question(ctx, 1150, 655, 120, t, T_EXPECT + 0.3, wa)
