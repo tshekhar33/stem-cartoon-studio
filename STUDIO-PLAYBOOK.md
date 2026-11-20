@@ -173,6 +173,27 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**Chain rule gears (20 Nov 2026, Studio's script word for word).** Built from the owner's Joseff Novak recording
+("Calm and Professional" preset) of Studio's package 3, hook version 2 and outline.
+- The 520-word cap worked: Studio wrote 432 words. This voice preset read at 144 words a minute (the earlier Joseff
+  recordings ran at 163), so the structure lint passed on pace for the first time; the plan (0.18 s a syllable)
+  undershot by 14 s. Plan per voice preset, not per voice.
+- The owner recorded every queried line as written. When the voice is loose (du/dx called "the gear radius", u
+  called "a speed", "calculus jams" on curved space), the screen shows the true relation (r1/r2 at the contact; u on
+  the middle gear) and draws the voice's image without putting a false claim in text.
+- Cue tags must never equal a sentence id: `C(name)` looks up tags first, so a tag "g1" in the hook hid sentence g1.
+- One gear train in `gears.py` (60, 30, 6 teeth) carried the hook, the climax and both covers; the middle gear's
+  teeth cancel (60/30 x 30/6 = 60/6), which is the chain rule's du cancelling, shown honestly.
+- Meshing: a tooth of gear a at theta + d meets gear b at theta + pi - d (n_a / n_b); put b's gap there. The first
+  cover formula put tooth on tooth; crop the mesh at 4K to check.
+- Elliptical gears at eccentricity 0.5 read as round on screen; 0.6 with a faint pitch ellipse reads. Check that a
+  shape reads before keeping a parameter, then re-run `verify_math.py`.
+- The quarter-second smoke test missed a crash on the first frame after a hard cut (a helper returned None while its
+  fade-in alpha was 0). Smoke-test every frame within 1.5 s of each shot change.
+- The proof had 11 low-motion runs (a number line before the walk, the machine boxes, the end screen). A thin line
+  drawing in is not motion; lit segments in sequence, tokens flowing, a breathing slot border are. Segment audits use
+  the segment's own median: re-check re-rendered segments against the full film's threshold.
+
 **Signed area (16 Nov 2026, Studio's script word for word).** Built from the owner's Joseff Novak recording of
 Studio's chosen hook and outline.
 - The planner's 0.205 s a syllable still ran long: 613 words were planned at 4:13 of voice and recorded in 3:41.
