@@ -5,8 +5,8 @@ Numbers are written as spoken. `[tag]` marks a word-level visual trigger. Times 
 
 ## HOOK — the gear train, hook version 2  (0.3–21.1 s)
 
-- **h1** `0.30–2.92` ⟦g1⟧Turn this first gear once, and the ⟦g2⟧middle gear turns twice.
-- **h2** `3.42–6.40` ⟦g2turn⟧Turn that middle gear, and the ⟦g3⟧final gear spins five times.
+- **h1** `0.30–2.92` ⟦gear1⟧Turn this first gear once, and the ⟦gear2⟧middle gear turns twice.
+- **h2** `3.42–6.40` ⟦g2turn⟧Turn that middle gear, and the ⟦gear3⟧final gear spins five times.
 - **h3** `7.00–12.43` ⟦formula⟧Everyone memorizes the chain rule formula, but nobody stops to ask ⟦why⟧why rates multiply.
 - **h4** `12.82–15.70` ⟦rulers⟧If intermediate changes were distances, they'd ⟦add⟧add up.
 - **h5** `16.20–21.12` ⟦q⟧So what physical reality turns calculus into a transmission box that multiplies instead?

@@ -23,7 +23,8 @@ CUSTOM = {"cosine": "K OW S AY N", "radian": "R EY D IY AH N", "reciprocals": "R
           "exponential's": "EH K S P OW N EH N SH AH L Z", "logarithm's": "L AA G ER IH DH AH M Z",
           "velocity's": "V AH L AA S AH T IY Z", "position's": "P AH Z IH SH AH N Z", "sine's": "S AY N Z",
           "function's": "F AH NG K SH AH N Z", "readouts": "R IY D AW T S", "flattens": "F L AE T AH N Z",
-          "hexagon's": "HH EH K S AH G AA N Z"}
+          "hexagon's": "HH EH K S AH G AA N Z", "leibniz's": "L AY B N IH T S IH Z",
+          "multipliers": "M AH L T AH P L AY ER Z"}
 # words missing from the bundled en-us dictionary
 
 def mkdec(**kw):

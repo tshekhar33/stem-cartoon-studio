@@ -19,8 +19,8 @@ TAIL_END_SCREEN = 15.0
 
 ACTS = [
     ("HOOK", "the gear train, hook version 2", [
-        ("h1", "[[g1]]Turn this first gear once, and the [[g2]]middle gear turns twice.", 0.3, "hook"),
-        ("h2", "[[g2turn]]Turn that middle gear, and the [[g3]]final gear spins five times.", 0.5, "hook"),
+        ("h1", "[[gear1]]Turn this first gear once, and the [[gear2]]middle gear turns twice.", 0.3, "hook"),
+        ("h2", "[[g2turn]]Turn that middle gear, and the [[gear3]]final gear spins five times.", 0.5, "hook"),
         ("h3", "[[formula]]Everyone memorizes the chain rule formula, but nobody stops to ask [[why]]why rates "
                "multiply.", 0.6, "hook"),
         ("h4", "[[rulers]]If intermediate changes were distances, they'd [[add]]add up.", 0.4, "hook"),

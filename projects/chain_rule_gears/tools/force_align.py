@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parents[1]
 SPOKEN = {"y": ["why"], "x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"], "ph": ["p", "h"], "oughtred": ["ought", "red"], "millimetre": ["millimeter"], "e": ["e"], "r": ["r"], "engineers'": ["engineers"], "seismograph": ["seismic", "graph"]}
 
 def tokens(word):
-    w = re.sub(r"[^a-z0-9\-']", "", word.lower())
+    w = re.sub(r"[^a-z0-9\-']", "", word.lower().replace("\u2014", "-"))
     if w in SPOKEN: return SPOKEN[w]
     return [p for p in w.split("-") if p]
 
