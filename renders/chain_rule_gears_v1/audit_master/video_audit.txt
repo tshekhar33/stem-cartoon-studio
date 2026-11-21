@@ -1,0 +1,27 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '193.900000', 'nb_frames': '5817'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 5817; motion density mean 1.763 median 1.037 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.259): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 20 of 59
+  gear2       2.38s  pre 4.48  post 1.11
+  five       30.11s  pre 0.72  post 0.62
+  addition   31.31s  pre 0.53  post 0.42
+  expect     38.09s  pre 1.07  post 1.14
+  triple     51.58s  pre 0.57  post 0.43
+  ellipse    74.45s  pre 1.05  post 1.07
+  match      96.76s  pre 0.90  post 0.94
+  remains   103.16s  pre 0.90  post 1.00
+  answer    117.25s  pre 1.81  post 1.00
+  chain     121.07s  pre 0.92  post 0.93
+  layer     124.70s  pre 0.93  post 0.97
+  geometry  127.37s  pre 0.99  post 0.99
+  sum       134.34s  pre 0.90  post 0.99
+  link      137.42s  pre 1.00  post 1.04
+  hidden    141.39s  pre 0.93  post 0.99
+  flat      162.81s  pre 0.74  post 0.74
+  twist     166.50s  pre 0.72  post 0.78
+  jam       170.56s  pre 0.52  post 0.55
+  bends     172.27s  pre 0.54  post 0.56
+  breaks    175.99s  pre 0.49  post 0.51
