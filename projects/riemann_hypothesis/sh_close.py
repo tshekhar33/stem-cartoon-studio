@@ -105,8 +105,8 @@ def draw_CLOSE(ctx, t):
         if t > T_TWIN + 1.1:
             k = appear(t, T_TWIN + 1.1)
             kp = R.paint(YEL, 0.7 * ta * k, 3); kp.setPathEffect(skia.DashPathEffect.Make([12, 9], -(t * 40) % 21))
-            c.drawLine(NX(81), LY - 20, 1440, 440, kp)
-            R.pop_chip(ctx, "1,000,037 and 1,000,039", 1640, 420, 44, t, T_TWIN + 1.2, YEL, YEL, ta)
+            c.drawLine(NX(81), LY - 20, NX(81), 450, kp)
+            R.pop_chip(ctx, "1,000,037 and 1,000,039", 1530, 420, 44, t, T_TWIN + 1.2, YEL, YEL, ta)
         if t > T_OPEN - 0.1:
             R.big(ctx, "∞", 900, 440, 150, WHITE, ta * appear(t, T_OPEN - 0.1), "c", 0.2)
             R.question(ctx, 1010, 420, 150, t, T_OPEN + 0.1, ta)
