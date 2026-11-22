@@ -1,0 +1,135 @@
+1
+00:00:00,300 --> 00:00:03,755
+Seventeen million lines of code just challenged mathematics.
+
+2
+00:00:04,005 --> 00:00:09,655
+On 20 November 2026, mathematician Levent Alpöge announced a claimed proof.
+
+3
+00:00:09,905 --> 00:00:13,360
+Built alongside AI, it has been fully checked by computer.
+
+4
+00:00:13,710 --> 00:00:16,805
+But this 112-year timeline holds a hidden catch.
+
+5
+00:00:17,055 --> 00:00:20,220
+The result is not yet accepted by the Clay Institute.
+
+6
+00:00:20,570 --> 00:00:24,600
+Can humans ever understand the logic, or will it remain unsolved?
+
+7
+00:00:25,650 --> 00:00:30,720
+Individual primes look random, but their total count follows a smooth curve with tiny wobbles.
+
+8
+00:00:30,970 --> 00:00:35,255
+At one million, the real count is 78,498.
+
+9
+00:00:35,405 --> 00:00:39,115
+The smooth estimate predicts 78,628.
+
+10
+00:00:39,865 --> 00:00:43,965
+The Riemann Hypothesis does not predict where every individual prime lands.
+
+11
+00:00:44,215 --> 00:00:47,810
+Instead, it limits how far the real count can stray from the smooth curve.
+
+12
+00:00:49,060 --> 00:00:54,735
+The question is how loud those wobbles can get—and the answer begins with a bizarre bridge built by Euler.
+
+13
+00:00:55,585 --> 00:01:00,115
+Euler proved a sum over all whole numbers equals a product over primes.
+
+14
+00:01:00,365 --> 00:01:03,855
+At input two, this zeta function equals pi squared over six.
+
+15
+00:01:04,605 --> 00:01:07,125
+Riemann extended this across the complex plane.
+
+16
+00:01:07,375 --> 00:01:10,435
+Inside the critical strip, the function drops to zero.
+
+17
+00:01:10,685 --> 00:01:14,355
+The very first zero appears at one-half plus 14.13i.
+
+18
+00:01:15,105 --> 00:01:16,870
+Each zero adds a single wave.
+
+19
+00:01:17,120 --> 00:01:24,595
+Combine the first 100 waves, and the jagged prime staircase rebuilds before your eyes—provided every zero sits in one exact place.
+
+20
+00:01:26,045 --> 00:01:27,345
+Why exactly one-half?
+
+21
+00:01:27,695 --> 00:01:32,365
+A zero on the line generates a wave that grows only like the square root of x.
+
+22
+00:01:32,615 --> 00:01:40,445
+But a single zero off the line adds a wave growing like x to the 0.75—a note far too loud that shatters prime distribution.
+
+23
+00:01:41,495 --> 00:01:44,700
+For a century, mathematicians pushed down that line.
+
+24
+00:01:44,950 --> 00:01:49,485
+In 1914, Hardy proved infinitely many zeros lie on it.
+
+25
+00:01:49,635 --> 00:01:52,660
+Levinson reached one third in 1974.
+
+26
+00:01:52,810 --> 00:01:55,475
+Conrey reached two fifths in 1989.
+
+27
+00:01:55,925 --> 00:02:00,240
+Computers checked the first ten trillion zeros, but checking points is not a proof.
+
+28
+00:02:00,490 --> 00:02:05,775
+Then in August 2026, Alpöge and Furman proved at least two thirds sit on the line.
+
+29
+00:02:06,625 --> 00:02:10,585
+On 20 November 2026, Alpöge claimed all of them.
+
+30
+00:02:10,835 --> 00:02:13,820
+The Lean check means the syntax contains no logical flaws.
+
+31
+00:02:14,070 --> 00:02:16,050
+But the proof is not yet accepted.
+
+32
+00:02:16,300 --> 00:02:23,130
+The Clay prize requires two full years of publication, and right now, no human has explained what Claude's code actually did.
+
+33
+00:02:24,580 --> 00:02:31,625
+If machine verification can conquer the Riemann Hypothesis without human words, what happens when we point it at twin primes?
+
+34
+00:02:31,875 --> 00:02:33,890
+That problem is still wide open.

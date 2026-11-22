@@ -1,0 +1,17 @@
+Seventeen million lines of code just challenged mathematics.
+On 20 November 2026, mathematician Levent Alpöge announced a claimed proof.
+Built alongside AI, it has been fully checked by computer.
+But this 112-year timeline holds a hidden catch.
+The result is not yet accepted by the Clay Institute.
+Can humans ever understand the logic, or will it remain unsolved?
+Individual primes look random, but their total count follows a smooth curve with tiny wobbles. At one million, the real count is 78,498. The smooth estimate predicts 78,628.
+The Riemann Hypothesis does not predict where every individual prime lands. Instead, it limits how far the real count can stray from the smooth curve.
+The question is how loud those wobbles can get—and the answer begins with a bizarre bridge built by Euler.
+Euler proved a sum over all whole numbers equals a product over primes. At input two, this zeta function equals pi squared over six.
+Riemann extended this across the complex plane. Inside the critical strip, the function drops to zero. The very first zero appears at one-half plus 14.13i.
+Each zero adds a single wave. Combine the first 100 waves, and the jagged prime staircase rebuilds before your eyes—provided every zero sits in one exact place.
+Why exactly one-half? A zero on the line generates a wave that grows only like the square root of x. But a single zero off the line adds a wave growing like x to the 0.75—a note far too loud that shatters prime distribution.
+For a century, mathematicians pushed down that line. In 1914, Hardy proved infinitely many zeros lie on it. Levinson reached one third in 1974. Conrey reached two fifths in 1989.
+Computers checked the first ten trillion zeros, but checking points is not a proof. Then in August 2026, Alpöge and Furman proved at least two thirds sit on the line.
+On 20 November 2026, Alpöge claimed all of them. The Lean check means the syntax contains no logical flaws. But the proof is not yet accepted. The Clay prize requires two full years of publication, and right now, no human has explained what Claude's code actually did.
+If machine verification can conquer the Riemann Hypothesis without human words, what happens when we point it at twin primes? That problem is still wide open.
