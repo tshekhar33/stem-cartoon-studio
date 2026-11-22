@@ -1,0 +1,167 @@
+[
+ {
+  "at": 0.0,
+  "insert": 0.4,
+  "why": "lead-in"
+ },
+ {
+  "at": 3.76,
+  "insert": 0.11,
+  "why": "h1->h2 hook: measured 0.34 s, now 0.45 s"
+ },
+ {
+  "at": 9.89,
+  "insert": 0.09,
+  "why": "h2->h3 hook: measured 0.36 s, now 0.45 s"
+ },
+ {
+  "at": 17.28,
+  "insert": 0.17,
+  "why": "h4->h5 hook: measured 0.28 s, now 0.45 s"
+ },
+ {
+  "at": 20.575,
+  "insert": 0.12,
+  "why": "h5->h6 hook: measured 0.33 s, now 0.45 s"
+ },
+ {
+  "at": 24.805,
+  "insert": 2.71,
+  "why": "h6->w1 chapter: measured 0.49 s, now 3.20 s"
+ },
+ {
+  "at": 30.775,
+  "insert": 0.454,
+  "why": "w1->w2 other: measured 0.33 s, now 0.78 s"
+ },
+ {
+  "at": 35.355,
+  "insert": 0.494,
+  "why": "w2->w3 other: measured 0.29 s, now 0.78 s"
+ },
+ {
+  "at": 39.463,
+  "insert": 0.773,
+  "why": "w3->w4 mid: measured 0.53 s, now 1.30 s"
+ },
+ {
+  "at": 43.907,
+  "insert": 0.544,
+  "why": "w4->w5 other: measured 0.24 s, now 0.78 s"
+ },
+ {
+  "at": 49.072,
+  "insert": 0.15,
+  "why": "w5->w6 long: measured 1.65 s, now 1.80 s"
+ },
+ {
+  "at": 55.827,
+  "insert": 2.64,
+  "why": "w6->e1 chapter: measured 0.56 s, now 3.20 s"
+ },
+ {
+  "at": 60.552,
+  "insert": 0.514,
+  "why": "e1->e2 other: measured 0.27 s, now 0.78 s"
+ },
+ {
+  "at": 65.249,
+  "insert": 0.337,
+  "why": "e2->e3 mid: measured 0.96 s, now 1.30 s"
+ },
+ {
+  "at": 68.5,
+  "insert": 0.484,
+  "why": "e3->e4 other: measured 0.30 s, now 0.78 s"
+ },
+ {
+  "at": 71.855,
+  "insert": 0.534,
+  "why": "e4->e5 other: measured 0.25 s, now 0.78 s"
+ },
+ {
+  "at": 76.98,
+  "insert": 0.4,
+  "why": "e5->e6 mid: measured 0.90 s, now 1.30 s"
+ },
+ {
+  "at": 79.515,
+  "insert": 0.474,
+  "why": "e6->e7 other: measured 0.31 s, now 0.78 s"
+ },
+ {
+  "at": 87.995,
+  "insert": 2.87,
+  "why": "e7->n1 chapter: measured 0.33 s, now 3.20 s"
+ },
+ {
+  "at": 89.81,
+  "insert": 0.384,
+  "why": "n1->n2 other: measured 0.40 s, now 0.78 s"
+ },
+ {
+  "at": 94.26,
+  "insert": 0.584,
+  "why": "n2->n3 other: measured 0.20 s, now 0.78 s"
+ },
+ {
+  "at": 103.268,
+  "insert": 0.384,
+  "why": "n3->n4 mid: measured 0.92 s, now 1.30 s"
+ },
+ {
+  "at": 106.856,
+  "insert": 0.424,
+  "why": "n4->n5 other: measured 0.36 s, now 0.78 s"
+ },
+ {
+  "at": 111.211,
+  "insert": 0.454,
+  "why": "n5->n6 other: measured 0.33 s, now 0.78 s"
+ },
+ {
+  "at": 114.456,
+  "insert": 0.444,
+  "why": "n6->n7 other: measured 0.34 s, now 0.78 s"
+ },
+ {
+  "at": 117.606,
+  "insert": 0.484,
+  "why": "n7->n8 other: measured 0.30 s, now 0.78 s"
+ },
+ {
+  "at": 122.68,
+  "insert": 0.397,
+  "why": "n8->n9 other: measured 0.39 s, now 0.78 s"
+ },
+ {
+  "at": 129.123,
+  "insert": 0.38,
+  "why": "n9->n10 mid: measured 0.92 s, now 1.30 s"
+ },
+ {
+  "at": 134.003,
+  "insert": 0.504,
+  "why": "n10->n11 other: measured 0.28 s, now 0.78 s"
+ },
+ {
+  "at": 137.689,
+  "insert": 0.553,
+  "why": "n11->n12 other: measured 0.23 s, now 0.78 s"
+ },
+ {
+  "at": 139.894,
+  "insert": 0.545,
+  "why": "n12->n13 other: measured 0.24 s, now 0.78 s"
+ },
+ {
+  "at": 147.433,
+  "insert": 2.961,
+  "why": "n13->c1 chapter: measured 0.24 s, now 3.20 s"
+ },
+ {
+  "at": 154.629,
+  "insert": 0.372,
+  "why": "c1->c2 other: measured 0.41 s, now 0.78 s"
+ }
+]

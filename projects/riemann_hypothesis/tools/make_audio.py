@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Sound for "The Chain Rule Is Way Weirder Than You Think": the ElevenLabs narration (voice only, Joseff Novak) with
-the payoff silences already inserted (tools/insert_pauses.py), a quiet synthesised pad per act, and synthesised sound
-effects keyed to the same measured word times and derived times as the picture.
+"""Sound for "The $1M Riemann Trap: Solved at Last?": the ElevenLabs narration (voice only, Dan) stretched to 3:00 with
+pauses and chapter interludes (tools/insert_pauses.py), a synthesised music bed, and a few effects keyed to the
+measured word times.
 
-The palette follows Studio's beats and Pip's jobs: tooth ticks at the train's real tooth-passing times (one stream,
-since every mesh of a simple train passes teeth at the same rate), pops for the counters and chips, the formula
-slamming down, rulers set down and shattering, footsteps on the walk, the paper sheet, the rubber stretching, the x6
-stamp, the elliptical pair's surge and crawl, the gearbox hum, the cascade, the transmission box, the curling grid,
-the jam's grinding sparks, and a chime on each payoff.
+The music bed (the owner asked for one): 96 BPM, a four-chord loop per act (pad, plucked arpeggio, sub bass, a soft
+kick and shaker from chapter 1 on), ducked under the voice, swelling in the pauses and the 3.2 s chapter interludes
+(a riser into each, a soft hit on each first word), and resolving over the 15 s end screen.
+
 
 Voice chain as the earlier films (70 Hz high-pass, 3:1 compressor, fixed gain, limiter); SFX ducked 10 dB and the
 pad 7 dB under the voice; gate -15 to -13 LUFS and true peak at or below -1 dBTP.
@@ -25,12 +24,11 @@ AUD = ROOT / "audio"
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parents[1] / "src"))
 SR = 48000
 SRC = AUD / "narration_edit.wav"
-VOICE_GAIN_DB = 12.0
+VOICE_GAIN_DB = 12.8
 rng = np.random.default_rng(31)
 
 from film_base import C                                    # noqa: E402
-import film as FILM                                        # noqa: E402
-import sh_hook as HK, sh_linear as LI, sh_gearbox as GB, sh_climax as CM, sh_close as CL  # noqa: E402
+import script_source as S                                  # noqa: E402
 
 DUR = C.duration
 N = int(round(DUR * SR))
@@ -194,152 +192,137 @@ def creak2(g=1.0):
     return bp(np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.6 * noise(d), 400, 1400) * np.sin(np.pi * x / d) * 0.04 * g
 
 
-# ---- the pad --------------------------------------------------------------------------------------------------------
-NOTE = {"A2": 110.0, "C3": 130.81, "D3": 146.83, "E3": 164.81, "F2": 87.31, "F3": 174.61, "G2": 98.0, "G3": 196.0,
-        "A3": 220.0, "B3": 246.94, "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.0, "A4": 440.0}
+
+# ---- the music bed ----------------------------------------------------------------------------------------------------
+NOTE = {"E2": 82.41, "F2": 87.31, "G2": 98.0, "A2": 110.0, "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61,
+        "G3": 196.0, "A3": 220.0, "B3": 246.94, "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.0,
+        "A4": 440.0, "B4": 493.88, "C5": 523.25, "D5": 587.33, "E5": 659.26}
+CH = {"Am": ("A2", ["A3", "C4", "E4", "A4"]), "F": ("F2", ["F3", "A3", "C4", "F4"]), "C": ("C3", ["C4", "E4", "G4", "C5"]),
+      "G": ("G2", ["G3", "B3", "D4", "G4"]), "Dm": ("D3", ["D4", "F4", "A4", "D5"]), "Em": ("E2", ["E3", "G3", "B3", "E4"]),
+      "E": ("E2", ["E3", "G3", "B3", "E4"])}
+BPM = 96.0
+BEAT = 60.0 / BPM
+BAR = 4 * BEAT
+# (start time, chord loop, intensity 0-1)
+SECTIONS = [(0.0, ["Am", "F", "C", "G"], 0.55), (C.start("w1") - 3.0, ["Am", "F", "C", "G"], 0.75),
+            (C.start("e1") - 3.0, ["F", "G", "Am", "Em"], 0.8), (C.start("n1") - 3.0, ["Dm", "Am", "E", "Am"], 0.85),
+            (C.start("n10") - 1.0, ["F", "G", "C", "Am"], 0.8), (C.start("c1") - 3.0, ["Am", "F", "C", "G"], 0.65),
+            (C.narration_end + 0.3, ["C", "G", "Am", "F"], 0.9)]
 
 
-def pad_bus():
-    """slow, low chords per act, crossfaded over 3 s; heavily low-passed detuned partials"""
-    acts = [(0.0, ["A2", "E3", "C4", "E4"]), (C("q") - 0.5, ["F2", "C3", "A3", "E4"]),
-            (C("s1") - 0.5, ["C3", "G3", "E4", "G4"]), (C("rubber") - 0.5, ["D3", "A3", "F4", "A4"]),
-            (C("scaled") - 0.5, ["C3", "G3", "E4", "G4"]), (C("bridge1") - 0.5, ["F2", "C3", "A3", "F4"]),
-            (C("g1") - 0.5, ["G2", "D3", "B3", "G4"]), (C("zoom") - 0.5, ["D3", "A3", "F4", "A4"]),
-            (C("remains") - 0.5, ["C3", "G3", "E4", "G4"]), (C("bridge2") - 0.5, ["F2", "C3", "A3", "F4"]),
-            (C("k1") - 0.5, ["A2", "E3", "C4", "E4"]), (C("geometry") - 0.5, ["C3", "G3", "E4", "G4"]),
-            (C("hidden") - 0.5, ["F2", "C3", "A3", "C4"]), (C("box") - 0.5, ["C3", "G3", "E4", "G4"]),
-            (C("c1") - 0.5, ["A2", "E3", "C4", "E4"]), (C.narration_end + 0.2, ["C3", "G3", "C4", "E4"])]
-    PL = np.zeros(N, np.float32); PR = np.zeros(N, np.float32)
-    XF = 3.0
-    for i, (ts, notes) in enumerate(acts):
-        te = acts[i + 1][0] if i + 1 < len(acts) else DUR
-        a, b = max(0.0, ts - XF / 2), min(DUR, te + XF / 2)
-        d = b - a
-        x = tt(d)
-        s = np.zeros_like(x)
-        for j, nm in enumerate(notes):
-            f = NOTE[nm]
-            for det, w in ((0.0, 1.0), (0.31, 0.6), (-0.27, 0.6)):
-                s += w * (np.sin(2 * np.pi * (f + det) * x + j) + 0.3 * np.sin(2 * np.pi * 2 * (f + det) * x + 0.5 * j))
-        s = lp(s, 700, 2) * (1 + 0.15 * np.sin(2 * np.pi * 0.07 * x))
-        fade = np.minimum(1, np.minimum(x / XF, (d - x) / XF))
-        fade = np.clip(fade, 0, 1) ** 1.2
-        s = s * fade * 0.010
-        put(s, a, 1.0, -0.25, (PL, PR)); put(s * 0.9, a + 0.013, 1.0, 0.25, (PL, PR))
-    g = np.ones(N, np.float32)
-    return np.stack([PL * g, PR * g], 1)
+def section_at(t):
+    cur = SECTIONS[0]
+    for sct in SECTIONS:
+        if t >= sct[0]:
+            cur = sct
+    return cur
 
 
-# ---- events -----------------------------------------------------------------------------------------------------------
+def pluck(f, d=0.55, bright=1.0):
+    x = tt(d)
+    s = np.sin(2 * np.pi * f * x) + 0.35 * bright * np.sin(2 * np.pi * 2 * f * x) + 0.12 * bright * np.sin(2 * np.pi * 3 * f * x)
+    return s * np.minimum(1, x / 0.004) * np.exp(-x / (0.16 + 0.1 * bright)) * 0.22
+
+
+def bass(f, d):
+    x = tt(d)
+    return np.sin(2 * np.pi * f * x) * np.minimum(1, x / 0.02) * np.exp(-x / (0.8 * d + 0.05)) * 0.35
+
+
+def kick():
+    d = 0.3; x = tt(d)
+    return np.sin(2 * np.pi * 55 * x * (1 + 1.5 * np.exp(-x * 40))) * np.exp(-x / 0.08) * 0.5
+
+
+def shaker():
+    d = 0.06; return hp(noise(d), 6000) * env(d, 0.002, 0.018) * 0.12
+
+
+def pad_tone(notes, d):
+    x = tt(d); s = np.zeros_like(x)
+    for j, nm in enumerate(notes):
+        f = NOTE[nm]
+        for det, w in ((0.0, 1.0), (0.35, 0.6), (-0.3, 0.6)):
+            s += w * (np.sin(2 * np.pi * (f + det) * x + j) + 0.25 * np.sin(2 * np.pi * 2 * (f + det) * x))
+    fade = np.clip(np.minimum(x / 0.4, (d - x) / 0.4), 0, 1)
+    return lp(s, 1200, 2) * fade * 0.012
+
+
+def riser(d=2.6):
+    x = tt(d); n = noise(d); out = np.zeros_like(n); k = 10
+    for i in range(k):
+        a, b = int(len(n) * i / k), int(len(n) * (i + 1) / k)
+        f = 400 * (12 ** ((i + 0.5) / k))
+        out[a:b] = bp(n[a:b], f * 0.7, min(18000, f * 1.4))
+    return out * (x / d) ** 2 * 0.10
+
+
+def music_bus():
+    ML = np.zeros(N, np.float32); MR = np.zeros(N, np.float32)
+    bus = (ML, MR)
+    nbars = int(DUR / BAR) + 2
+    for b in range(nbars):
+        t0 = b * BAR
+        if t0 >= DUR:
+            break
+        st, loop, inten = section_at(t0 + 0.01)
+        name = loop[b % len(loop)]
+        root, tones = CH[name]
+        put(pad_tone(tones, BAR + 0.4), t0, 0.9 * inten, -0.2, bus); put(pad_tone(tones, BAR + 0.4), t0 + 0.011, 0.8 * inten, 0.2, bus)
+        put(bass(NOTE[root], 2 * BEAT), t0, inten, 0.0, bus); put(bass(NOTE[root], 2 * BEAT), t0 + 2 * BEAT, 0.8 * inten, 0.0, bus)
+        pattern = [0, 2, 1, 3, 2, 1, 3, 2]               # an eighth-note arpeggio over the bar
+        for k, idx in enumerate(pattern):
+            tk = t0 + k * BEAT / 2
+            f = NOTE[tones[idx]] * (2 if (b % 4 == 3 and k >= 6) else 1)
+            put(pluck(f, 0.55, 0.6 + 0.6 * inten), tk, 0.55 + 0.45 * inten, -0.35 if k % 2 else 0.35, bus)
+        if inten >= 0.7:                                  # from chapter 1 on: a soft pulse
+            for k in range(4):
+                if k in (0, 2):
+                    put(kick(), t0 + k * BEAT, 0.55 * inten, 0.0, bus)
+            for k in range(8):
+                put(shaker(), t0 + k * BEAT / 2 + BEAT / 4, 0.8 * inten, 0.25, bus)
+    # a riser into each chapter interlude and a soft hit on each chapter's first word
+    for sid in ("w1", "e1", "n1", "c1"):
+        ts = C.start(sid)
+        put(riser(2.6), ts - 2.8, 0.9, 0.0, bus)
+        put(bell(523.25, 1.6), ts - 0.05, 0.25, 0.2, bus); put(bell(783.99, 1.4), ts, 0.15, -0.2, bus)
+        put(thud(60, 0.5, 0.7), ts - 0.05, 0.35, 0.0, bus)
+    # fade in at the very start and out at the end of the end screen
+    t = np.arange(N) / SR
+    g = np.clip(t / 0.6, 0, 1) * np.clip((DUR - t) / 3.0, 0, 1)
+    return np.stack([ML * g, MR * g], 1)
+
+
+# ---- a few effects on the spoken numbers and the claim ------------------------------------------------------------------
 EV = []
 def ev(t, sig, g=1.0, pan=0.0):
     EV.append((t, sig, g, pan))
-
-
-def footsteps(actor, g=0.8, pan_fn=lambda x: 0.0, sound=None, t0=-1e9, t1=1e9):
-    for sgm in actor.segs:
-        if sgm.kind != "walk":
-            continue
-        s0, dur, stride, n = sgm.fn.__defaults__
-        for k in range(1, n + 1):
-            tk = s0 + dur * (k - 0.35) / n
-            if t0 <= tk <= t1:
-                ev(tk, (sound or step_sfx)(g), 1.0, pan_fn(actor.root(tk)[0]))
-
-
-def xpan(x):
-    return float(np.clip((x - 960) / 960, -0.8, 0.8))
 
 
 def chime(t, f=1046.5, g=0.7):
     ev(t, bell(f, 1.6), g, 0.15); ev(t + 0.09, bell(f * 1.5, 1.4), g * 0.6, -0.15)
 
 
-def teeth_ticks(theta, t0, t1, teeth=60, g=0.22, pan=0.0, step=1 / 240):
-    """a tick each time a tooth passes the mesh (theta: the first gear's angle); at most 28 a second"""
-    last, prev = -1.0, None
-    t = t0
-    while t < t1:
-        k = math.floor(theta(t) * teeth / (2 * math.pi))
-        if prev is not None and k != prev and t - last > 1 / 28:
-            ev(t, tick(2600 + 300 * math.sin(k)), g, pan)
-            last = t
-        prev = k
-        t += step
-
-
 def build_events():
-    for name, ts, kind in FILM.SHOTS[1:]:
-        if kind != "cut":
-            ev(ts - 0.2, swish(0.5), 0.45)
-    # ---- HOOK
-    teeth_ticks(HK.theta, 0.0, LI.T0 + 0.6, g=0.22, pan=-0.2)
-    ev(HK.T_G1, click(), 0.6, -0.3)
-    ev(HK.T_G2, pop(784), 0.5, 0.2); ev(HK.T_G2T, whoosh(0.8, 500, 1600, 0.6), 0.4, 0.3)
-    chime(HK.T_G2T + 2.0, 1046.5, 0.5)
-    ev(HK.T_FORM, pop(660), 0.5); ev(HK.T_FORM + 1.05, thud(70, 0.45, 1.0), 0.9); ev(HK.T_FORM + 1.1, strike(), 0.45)
-    for k, dt in enumerate((0.2, 0.45, 0.7, 1.6, 2.0)):
-        ev(HK.T_FORM + dt, pop(700 + 90 * k), 0.35, -0.4 + 0.2 * k)
-    chime(HK.T_WHY, 880, 0.55)
-    ev(HK.T_RUL + 0.1, clack(), 0.7, 0.4); ev(HK.T_RUL + 0.9, clack(), 0.7, 0.5)
-    ev(HK.T_ADD, pop(330), 0.5, 0.5); ev(HK.T_ADD + 0.25, pop(247), 0.5, 0.5)
-    ev(HK.T_ADD + 0.5, glass(1.1, 1.0), 0.9, 0.5)
-    ev(HK.T_Q, glide(1.2, 300, 900, 0.6), 0.4); ev(HK.T_Q + 0.6, bell(247, 1.8), 0.5)
-    # ---- LINEAR
-    footsteps(LI.pip, 0.7, xpan, t0=LI.T_WALK - 0.2, t1=LI.T_SEQ)
-    chime(LI.T_FIVE, 880, 0.5); ev(LI.T_ADDN, pop(660), 0.5)
-    for k in range(5):
-        ev(LI.T_SEQ + 0.3 * k, pop(520 + 80 * k), 0.35, -0.6 + 0.3 * k)
-    ev(LI.T_EXPECT + 0.3, glide(1.0, 400, 800, 0.6), 0.4)
-    ev(LI.T_PAPER_IN, flip_snd(0.8, 1.0), 0.9)
-    footsteps(LI.pip, 0.6, xpan, t0=LI.T_RUB, t1=LI.T_STR - 0.3)
-    ev(LI.T_STR, stretch(2.0, 1.0), 0.8, 0.2)
-    ev(LI.T_FACT, pop(784), 0.45); ev(LI.T_LOCAL, pop(880), 0.45)
-    ev(LI.T_DBL + 0.3, stretch(1.0, 0.8), 0.7, -0.3); ev(LI.T_TRI + 0.2, stretch(1.2, 0.9), 0.7, 0.0)
-    ev(LI.T_NOT, pop(330), 0.5, 0.4); ev(LI.T_NOT + 0.6, strike(), 0.6, 0.4)
-    ev(LI.T_SCALED, thud(70, 0.45, 1.0), 0.9, 0.2); ev(LI.T_SCALED + 0.05, strike(), 0.4); chime(LI.T_SCALED + 0.4, 1046.5)
-    ev(LI.T_PAPER_OUT, flip_snd(0.8, 1.0), 0.9)
-    footsteps(LI.pip2, 0.5, xpan, t0=LI.T_BR, t1=LI.T_END)
-    for j in range(4):
-        ev(LI.T_VAR - 0.2 + 0.25 * j, pop(600 + 150 * (j % 2)), 0.35, -0.5 + 0.3 * j)
-    ev(LI.T_BR + 1.0, bell(247, 1.8), 0.45)
-    # ---- GEARBOX
-    ev(GB.T_STATIC + 0.2, pop(660), 0.45)
-    ev(GB.MORPH[0], glide(1.4, 300, 600, 0.6), 0.45)
-    ev(GB.T_ELL, whirr(GB.T_BR2 - GB.T_ELL, 0.9, 70.0), 0.7)
-    ev(GB.T_FAR + 0.4, glide(1.0, 500, 1100, 0.7), 0.45, -0.3)
-    ev(GB.T_CLOSE + 0.4, glide(1.2, 900, 350, 0.7), 0.45, -0.3)
-    ev(GB.T_DUDX, pop(880), 0.5); ev(GB.T_CONTACT, bell(1318.5, 0.9), 0.35)
-    ev(GB.ZOOM_IN, whoosh(0.9, 400, 2200, 0.7), 0.5); ev(GB.ZOOM_OUT, whoosh(0.9, 2200, 400, 0.7), 0.5)
-    ev(GB.T_U + 0.2, clunk(), 0.7, 0.3); ev(GB.T_U + 0.6, pop(784), 0.45, 0.4)
-    ev(GB.T_MATCH, pop(660), 0.4, -0.2); ev(GB.T_MATCH + 0.12, pop(660), 0.4, 0.2)
-    ev(GB.T_CANCEL, chalk(0.6, 0.8), 0.5, 0.5); ev(GB.T_CANCEL + 0.35, chalk(0.6, 0.8), 0.5, 0.6)
-    ev(GB.T_TRANS, thud(70, 0.45, 1.0), 0.9, -0.3); ev(GB.T_TRANS + 0.05, strike(), 0.4); chime(GB.T_TRANS + 0.4, 1046.5)
-    ev(GB.T_TWO, pop(784), 0.45, 0.4); ev(GB.T_TWO + 0.1, pop(587), 0.45, 0.6)
-    ev(GB.T_TWO + 0.4, glide(1.0, 400, 800, 0.6), 0.4)
-    # ---- CLIMAX
-    ev(CM.T0 + 0.2, whirr(CM.T_SWAP - CM.T0, 0.8, 58.0), 0.6)
-    for tt_, f in ((CM.T_CHAIN, 523), (CM.T_CHAIN + 0.6, 659), (CM.T_LAYER, 784), (CM.T_SPLIT + 0.4, 587)):
-        ev(tt_, pop(f), 0.45, -0.2)
-    ev(CM.T_GEOM + 0.2, stretch(0.8, 0.7), 0.6, 0.6); ev(CM.T_GEOM + 1.2, stretch(1.0, 0.7), 0.6, 0.6)
-    chime(CM.T_GEOM + 2.3, 880, 0.45)
-    ev(CM.T_SUM, pop(880), 0.5, 0.5); chime(CM.T_SUM + 0.3, 1046.5, 0.55)
-    ev(CM.T_LINK, pop(784), 0.5)
-    ev(CM.T_HID, whoosh(1.6, 300, 1200, 0.7), 0.45); ev(CM.T_HID + 0.2, shimmer(1.6), 0.4)
-    teeth_ticks(CM.th_train, CM.T_SWAP, CL.T0, g=0.2, pan=-0.2)
-    ev(CM.T_CASC, pop(659), 0.5, -0.1); ev(CM.T_CASC + 0.6, pop(784), 0.5, 0.1); chime(CM.T_CASC + 1.3, 1046.5, 0.55)
-    ev(CM.T_RUL2, clack(), 0.6, 0.5); ev(CM.T_RUL2 + 1.2, strike(), 0.6, 0.5)
-    ev(CM.T_BOX, glide(1.2, 300, 600, 0.5), 0.4)
-    chime(CM.T_MULT, 1046.5, 0.8); ev(CM.T_MULT + 0.1, shimmer(2.0), 0.5); ev(CM.T_MULT + 0.3, pop(988), 0.5, -0.3)
-    # ---- CLOSE
-    ev(CL.T0, thud(55, 0.6, 1.0), 0.8); ev(CL.T0 + 0.1, hum(CL.T_ES - CL.T0, 0.7), 0.5)
-    ev(CL.T_TWIST + 0.2, glide(2.6, 700, 250, 0.7), 0.5)
-    ev(CL.T_JAM, clunk(), 0.9); ev(CL.T_JAM + 0.02, thud(90, 0.4, 1.0), 0.7)
-    for k in range(24):
-        ev(CL.T_JAM + 0.05 + 0.06 * k + 0.02 * math.sin(k * 7.1), tick(1800 + 900 * (k % 3)), 0.35 * (1 - k / 30), 0.1)
-    ev(CL.T_BENDS, bell(247, 2.0), 0.55)
-    ev(CL.T_BREAKS + 0.2, thud(60, 0.5, 0.8), 0.6)
-    ev(CL.T_ES, shimmer(2.0), 0.5)
+    for k in range(6):                                    # "seventeen million lines": a burst of keystrokes
+        ev(C("lines") + 0.05 * k, tick(2400 + 200 * k), 0.4, -0.5 + 0.2 * k)
+    ev(C("claimed"), pop(660), 0.4)
+    ev(C("checked") + 0.2, bell(1318.5, 0.9), 0.3)
+    ev(C("catch"), thud(70, 0.45, 0.8), 0.6)
+    ev(C("clay"), clunk(), 0.6)
+    ev(C("count"), pop(784), 0.45, -0.3); ev(C("estimate") + 0.6, pop(587), 0.45, 0.3)
+    ev(C("limits"), whoosh(0.7, 1800, 500, 0.6), 0.4)
+    chime(C("pi2"), 1046.5, 0.45)
+    ev(C("z1"), pop(880), 0.5)
+    ev(C("rebuilds"), shimmer(1.6), 0.4)
+    ev(C("x75") + 0.3, glide(1.0, 300, 900, 0.6), 0.45)
+    for k, tg in enumerate(("hardy", "levinson", "conrey")):
+        ev(C(tg) + 0.2, pop(523 + 130 * k), 0.4, -0.3 + 0.3 * k)
+    ev(C("trillion"), glide(1.6, 400, 1600, 0.6), 0.35)
+    chime(C("twothirds"), 880, 0.45)
+    ev(C("all"), thud(70, 0.45, 1.0), 0.7); chime(C("all") + 0.1, 1046.5, 0.5)
+    ev(C("notyet"), bell(247, 1.8), 0.45)
+    ev(C("twin"), pop(784), 0.4, -0.2); ev(C("twin") + 0.15, pop(988), 0.4, 0.2)
 
 
 def ffmpeg_measure(path):
@@ -366,32 +349,37 @@ def write_wav(path, st):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(a.tobytes())
 
 
+
 def main():
-    use_pad = "--no-pad" not in sys.argv
+    use_music = "--no-music" not in sys.argv
     vp = AUD / "voice_proc.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(SRC), "-af",
                     "aresample=48000,highpass=f=70,acompressor=threshold=0.15:ratio=3:attack=4:release=80:knee=4,"
                     f"volume={VOICE_GAIN_DB}dB,alimiter=limit=0.71:attack=3:release=60:level=disabled", "-ac", "1",
                     str(vp)], check=True)
     voice = read_wav_f32(vp, 1)[:, 0]
+    if len(voice) < N:
+        voice = np.pad(voice, (0, N - len(voice)))
+    voice = voice[:N]
     build_events()
     for t, sig, g, pan in EV:
         put(sig, t, g, pan)
     sfx = np.stack([L, R], 1)
-    pad = pad_bus() if use_pad else np.zeros((N, 2), np.float32)
-    # voice activity from the processed voice (50 ms RMS)
+    music = music_bus() if use_music else np.zeros((N, 2), np.float32)
+    # voice activity from the processed voice (50 ms RMS) drives the ducking
     hop = int(SR * 0.05); nfr = N // hop
     rms = np.sqrt(np.mean(voice[:nfr * hop].reshape(nfr, hop) ** 2, 1) + 1e-12)
     act = (20 * np.log10(rms) > -32.0).astype(np.float32)
-    g = np.zeros_like(act); s = 0.0
+    g = np.zeros_like(act); s_ = 0.0
     for i, v in enumerate(act):
-        s = s + (v - s) * (0.8 if v > s else 0.12); g[i] = s
+        s_ = s_ + (v - s_) * (0.6 if v > s_ else 0.06); g[i] = s_
     gs = np.pad(np.repeat(g, hop), (0, N - nfr * hop), mode="edge")
     SFX_LEVEL = 10 ** (-8 / 20)
-    sfx_g = SFX_LEVEL * 10 ** (-10 * gs / 20)
-    pad_g = 10 ** (-7 * gs / 20)
-    mix = voice[:, None] * np.array([[0.7071, 0.7071]], np.float32) + sfx * sfx_g[:, None] + pad * pad_g[:, None]
-    write_wav(AUD / "sfx.wav", sfx * SFX_LEVEL + pad)
+    MUSIC_LEVEL = 10 ** (-3 / 20)
+    sfx_g = SFX_LEVEL * 10 ** (-8 * gs / 20)
+    music_g = MUSIC_LEVEL * 10 ** (-11 * gs / 20)            # about 11 dB down under the voice, up in the pauses
+    mix = voice[:, None] * np.array([[0.7071, 0.7071]], np.float32) + sfx * sfx_g[:, None] + music * music_g[:, None]
+    write_wav(AUD / "music.wav", music * MUSIC_LEVEL)
     write_wav(AUD / "final_mix_raw.wav", mix)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(AUD / "final_mix_raw.wav"), "-af",
                     "alimiter=limit=0.84:attack=2:release=50:level=disabled", str(AUD / "final_mix.wav")], check=True)
@@ -402,8 +390,10 @@ def main():
         write_wav(AUD / "final_mix.wav", x)
         I, tp = ffmpeg_measure(AUD / "final_mix.wav")
     vI, vtp = ffmpeg_measure(vp)
-    print(f"voice {vI:.1f} LUFS / {vtp:.1f} dBTP; final {I:.1f} LUFS / {tp:.1f} dBTP; pad {'on' if use_pad else 'off'}")
-    print(f"events {len(EV)}; sfx/min {len(EV) / (DUR / 60):.1f}; voice frames {act.mean():.1%}")
+    mI, _ = ffmpeg_measure(AUD / "music.wav")
+    print(f"voice {vI:.1f} LUFS / {vtp:.1f} dBTP; music bed alone {mI:.1f} LUFS; final {I:.1f} LUFS / {tp:.1f} dBTP; "
+          f"{DUR:.1f} s ({int(DUR // 60)}:{DUR % 60:04.1f})")
+    print(f"events {len(EV)}; voice frames {act.mean():.1%}")
     ok = (-15.0 <= I <= -13.0) and tp <= -1.0
     print("PASS loudness" if ok else "FAIL loudness")
 

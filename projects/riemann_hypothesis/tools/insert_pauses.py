@@ -2,8 +2,9 @@
 """Insert the payoff silences the script plans (STUDIO-PLAYBOOK.md section 10) into the recorded narration, and shift
 every measured word time to match.
 
-For each sentence boundary whose planned pause (script_source.py) is 1.4 s or more, the gap is lengthened to
-TARGET_LONG; for a planned pause of 0.9-1.4 s, to TARGET_MID. The cut is made at the middle of the measured gap,
+Each sentence gap is lengthened by its kind: a chapter start gets a music interlude (CHAPTER), a planned pause of 1.4 s
+or more TARGET_LONG, 0.9-1.4 s TARGET_MID, the rest at least BASE (BASE_HOOK in the hook). If the narration still ends
+before TARGET_END, the ordinary gaps, then the mid ones, then the interludes grow evenly up to their CAPS. The cut is made at the middle of the measured gap,
 which is silence, so no word is touched. A short lead-in lets the first frame (the cover) land before the voice.
 
 in:  audio/narration_v1.mp3, audio/timing.forced.json
@@ -24,7 +25,11 @@ spec.loader.exec_module(S)
 
 SR = 48000
 LEAD = 0.4
-TARGET_LONG, TARGET_MID = 1.8, 1.0
+TARGET_LONG, TARGET_MID = 1.8, 1.3
+CHAPTER = 3.2               # a music interlude where each chapter starts (the owner asked for pauses and a music bed)
+BASE, BASE_HOOK = 0.6, 0.45 # the least gap between sentences; the hook stays tight
+TARGET_END = 180.0          # narration ends at 3:00, so the film (with its 15 s end screen) runs at least 3:10
+CAPS = [("other", 1.0), ("mid", 1.6), ("chapter", 4.0)]   # where to add more, in order, if still short
 
 
 def main():
@@ -35,13 +40,31 @@ def main():
     x = np.frombuffer(raw, np.float32)
     sents = T["sentences"]
     edits = [{"at": 0.0, "insert": LEAD, "why": "lead-in"}]
+    firsts = {items[0][0] for _, _, items in S.ACTS[1:]}
+    hook = {sid for sid, *_ in S.ACTS[0][2]}
+    gaps = []
     for a, b in zip(sents, sents[1:]):
         p = planned[b["id"]]
-        tgt = TARGET_LONG if p >= 1.4 else TARGET_MID if p >= 0.9 else None
+        kind = ("chapter" if b["id"] in firsts else "long" if p >= 1.4 else "mid" if p >= 0.9 else
+                "hook" if b["id"] in hook else "other")
+        tgt = {"chapter": CHAPTER, "long": TARGET_LONG, "mid": TARGET_MID, "hook": BASE_HOOK, "other": BASE}[kind]
         gap = b["start"] - a["end"]
-        if tgt and gap < tgt:
-            edits.append({"at": round((a["end"] + b["start"]) / 2, 3), "insert": round(tgt - gap, 3),
-                          "why": f"{a['id']}->{b['id']} planned {p} s, measured {gap:.2f} s"})
+        gaps.append({"a": a, "b": b, "kind": kind, "gap": gap, "tgt": max(gap, tgt), "p": p})
+    end = sents[-1]["end"] + LEAD + sum(g["tgt"] - g["gap"] for g in gaps)
+    for kind, cap in CAPS:                       # stretch evenly until the narration reaches TARGET_END
+        pool = [g for g in gaps if g["kind"] == kind]
+        while end < TARGET_END - 1e-3 and pool:
+            room = [g for g in pool if g["tgt"] < cap - 1e-6]
+            if not room:
+                break
+            step = min((TARGET_END - end) / len(room), min(cap - g["tgt"] for g in room))
+            for g in room:
+                g["tgt"] += step
+            end += step * len(room)
+    for g in gaps:
+        if g["tgt"] - g["gap"] > 1e-3:
+            edits.append({"at": round((g["a"]["end"] + g["b"]["start"]) / 2, 3), "insert": round(g["tgt"] - g["gap"], 3),
+                          "why": f"{g['a']['id']}->{g['b']['id']} {g['kind']}: measured {g['gap']:.2f} s, now {g['tgt']:.2f} s"})
     # build the audio
     parts, last = [], 0
     for e in edits:

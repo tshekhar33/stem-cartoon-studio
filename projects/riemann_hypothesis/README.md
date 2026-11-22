@@ -1,7 +1,8 @@
 # The $1M Riemann Trap: Solved at Last?
 
 Film 4 on the Studio route (`STUDIO-PLAYBOOK.md` section 0), on the 20 Nov 2026 claimed proof of the Riemann Hypothesis.
-**Status (22 Nov 2026): ready to record.** The film is built after the owner's ElevenLabs recording arrives.
+**Status (22 Nov 2026): recorded** (voice Dan, 2:37), stretched to 3:00 of narration with pauses and a music
+bed (film 3:15); audio preview `renders/riemann_v1/riemann_audio_preview_v1.mp3`. The picture is built next.
 
 | File | What it is |
 |---|---|

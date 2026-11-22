@@ -6,9 +6,19 @@ import json, re, subprocess, sys
 from pathlib import Path
 from pocketsphinx import Decoder
 HERE = Path(__file__).resolve().parents[1]
-SPOKEN = {"y": ["why"], "x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"], "ph": ["p", "h"], "oughtred": ["ought", "red"], "millimetre": ["millimeter"], "e": ["e"], "r": ["r"], "engineers'": ["engineers"], "seismograph": ["seismic", "graph"]}
+SPOKEN = {"y": ["why"], "x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"], "ph": ["p", "h"], "oughtred": ["ought", "red"], "millimetre": ["millimeter"], "e": ["e"], "r": ["r"], "engineers'": ["engineers"], "seismograph": ["seismic", "graph"], "alpge": ["alpoge"]}
+
+sys.path.insert(0, str(HERE))
+import script_source as _S                                                     # noqa: E402
+# how this recording says Studio's numbers; the voice (Dan) reads "20 November" as "November twentieth"
+SAY_ALIGN = dict(getattr(_S, "SAY", {}))
+SAY_ALIGN.update({"20": "november", "November": "twentieth"})
+
 
 def tokens(word):
+    key = word.rstrip(".,?!:;\u2014")
+    if key in SAY_ALIGN:
+        return [t for t in re.split(r"[\s\-]+", SAY_ALIGN[key].lower()) if t]
     w = re.sub(r"[^a-z0-9\-']", "", word.lower().replace("\u2014", "-"))
     if w in SPOKEN: return SPOKEN[w]
     return [p for p in w.split("-") if p]

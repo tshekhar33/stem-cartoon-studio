@@ -73,3 +73,22 @@ one way: `14.13i` as "fourteen point one three i" and `0.75` as "zero point seve
 Clay's status page, the Lean community statement (any update to the comparator runs), and any human-readable exposition
 of the proof. Update the pinned comment, and the "not yet accepted" and "no human has explained" lines if they change
 before recording.
+
+## After the recording (22 Nov 2026)
+
+The owner recorded Studio's text as written with a new voice, **Dan ("Upbeat Dynamic and Friendly")**, 2:37. Every
+queried line is in the recording unchanged (checked by recognition on those windows), so the film follows Studio's
+words and the screen carries the true relations. Dan reads "20 November 2026" as "November twentieth, twenty
+twenty-six" (the aligner maps it).
+
+The owner asked for the audio to run at least 3:10, with pauses and a music bed:
+- `tools/insert_pauses.py` now stretches to a target: 3.2 s music interludes where each chapter starts, payoff and mid
+  pauses at 1.8 s and 1.3 s, ordinary gaps about 0.8 s, the hook kept tight (0.45 s); 33 edits, 23.1 s added; the
+  narration ends at 3:00 and the film, with its 15 s end screen, runs **3:15**.
+- `tools/make_audio.py` adds a synthesised music bed (96 BPM; pad, plucked arpeggio, sub bass; a soft kick and shaker
+  from chapter 1; a riser into each interlude and a soft hit on each chapter's first word; resolving over the end
+  screen), ducked about 11 dB under the voice.
+
+Measured gates: structure **PASS** (129 words a minute, 10 pauses of 0.8 s or more, question at 0:22, handoff at
+2:50); hook **FAIL** A2 (the problem is first named at 0:49) and **FAIL** B1 (the date, a false positive), WARN A1,
+A3. Loudness −13.7 LUFS, −3.9 dBTP (gate −15 to −13, at or below −1).

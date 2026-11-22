@@ -28,6 +28,6 @@ rebuilds the prime staircase from the zeros wherever they sit. So why does it ma
 
 ## Still to do
 
-- The owner decides the queried lines (`research/STUDIO-AI-REVIEW.md`), records, and sends the MP3.
+- Recorded as Studio wrote it (voice Dan); stretched to 3:15 with pauses and a music bed. Next: the picture.
 - Re-check Clay's page, the Lean statement and any exposition on upload day.
 - Before upload: run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with the measured chapters.
