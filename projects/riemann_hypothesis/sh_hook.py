@@ -88,7 +88,8 @@ def draw_HOOK(ctx, t):
         R.pop_chip(ctx, "20 November 2026", 560, 300, 86, t, T_DATE + 0.1, WHITE, YEL, ba)
         R.word(ctx, "mathematician", 560, 420, 40, DIM, t, T_ALP - 0.4, ba)
         R.pop_chip(ctx, "Levent Alpöge", 560, 520, 84, t, T_ALP, YEL, CYAN, ba)
-        R.stamp(ctx, "CLAIMED PROOF", 1320, 640, 72, t, T_CLM, YEL, ba)
+        R.stamp(ctx, "CLAIMED PROOF", 560, 680, 72, t, T_CLM, YEL, ba)
+        R.word(ctx, "of the Riemann Hypothesis", 560, 790, 50, YEL, t, T_CLM + 0.35, ba, glow=0.2)
     # ---- C: the checker over the Lean files
     ca = vis(t, T_BUILT - 0.3, T_TL + 0.1, 0.4, 0.4)
     if ca > 0.003:
