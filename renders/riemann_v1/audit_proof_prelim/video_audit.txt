@@ -1,0 +1,23 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '195.000000', 'nb_frames': '5850'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 5850; motion density mean 0.746 median 0.475 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.119): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 16 of 59
+  catch      16.84s  pre 0.37  post 0.42
+  q          21.63s  pre 0.78  post 0.48
+  primes     28.65s  pre 0.95  post 0.46
+  sum        64.76s  pre 0.93  post 0.49
+  product    67.68s  pre 0.39  post 0.38
+  plane      75.24s  pre 0.84  post 0.45
+  first      82.50s  pre 0.37  post 0.38
+  why       102.43s  pre 0.89  post 0.39
+  online    104.66s  pre 0.86  post 0.46
+  offline   109.60s  pre 0.44  post 0.45
+  x75       113.27s  pre 0.47  post 0.52
+  hardy     123.08s  pre 0.49  post 0.47
+  conrey    131.57s  pre 0.42  post 0.43
+  trillion  135.18s  pre 0.44  post 0.47
+  twothirds  144.90s  pre 0.72  post 0.40
+  prize     159.82s  pre 0.74  post 0.37
