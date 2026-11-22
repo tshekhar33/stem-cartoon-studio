@@ -20,6 +20,20 @@ Run A against B in Test & Compare under the one title. Both read at 160 px (`leg
 Best target: "riemann hypothesis explained" (about 21,000 searches a month, competition 42). "riemann hypothesis" is
 about 193,500 a month and up 2,178 % this month, but competition is 78. Put both phrases early in the description.
 
+## Chapters (measured on the film)
+
+```
+0:00 17 million lines and a hidden catch
+0:25 The wobble in the primes
+1:01 Euler's bridge to the zeros
+1:39 Why exactly one half?
+1:59 A century of progress on the line
+2:32 The Lean check and Clay's rule
+2:47 The next open problem
+```
+
+Each starts on a shot change or a chapter card; every chapter is at least 10 s, as YouTube requires.
+
 ## Pinned comment (draft; update as the status changes)
 
 "Status as of [date]: the Lean proof compiles and the Lean/Mathlib communities have full confidence in it; the Clay
@@ -28,6 +42,7 @@ rebuilds the prime staircase from the zeros wherever they sit. So why does it ma
 
 ## Still to do
 
-- Recorded as Studio wrote it (voice Dan); stretched to 3:15 with pauses and a music bed. Next: the picture.
+- Recorded as Studio wrote it (voice Dan); stretched to 3:15 with pauses and a music bed; the film is built
+  (`FINAL-QA-REPORT.md`).
 - Re-check Clay's page, the Lean statement and any exposition on upload day.
 - Before upload: run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with the measured chapters.

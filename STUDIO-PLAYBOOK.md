@@ -173,6 +173,29 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**Riemann trap (22 Nov 2026, Studio's script word for word, a news film).** Built from the owner's Dan recording
+("Upbeat Dynamic and Friendly", a new voice) of Studio's hook version 2 and outline about the 20 Nov 2026 claimed proof.
+- A news film starts with research: check the claim, the community statement and Clay's rules from primary sources
+  before Studio writes, and put "as of" dates on screen (the status board says "as of 22 Nov 2026").
+- Studio wrote 383 words and said 535; Dan read them in 2:37 (146 words a minute). The owner wanted at least 3:10:
+  `insert_pauses.py` has a target-length mode (3.2 s music interludes at chapter starts, 1.8 s after payoffs, the hook
+  kept tight) and stretched the narration to 3:00 (film 3:15) without touching a word. The interludes carry the chapter
+  cards and give YouTube chapters clean starts.
+- The music bed is synthesised in `make_audio.py` (sines and filtered noise, common chord loops, 96 BPM), ducked
+  11 dB under the voice. `audio/MUSIC-PROVENANCE.md` records that nothing is sampled, for any Content ID dispute.
+- The voice's hook never names its subject (hook lint A2: first named at 0:49). When the owner keeps the words, name
+  it on screen early: "of the Riemann Hypothesis" under the CLAIMED PROOF stamp at 0:09.
+- Heavy maths goes in a precompute (`tools/precompute.py`: 100 zeros, each zero's wave in Riemann's formula, |zeta| on
+  the strip) into `data/rh_film.json`; the renderer only reads. Guard poles in a grid: zeta(1) crashed the first run.
+- Tie the data to the actor: the progress bar's green fill follows Pip's feet (`pip.root(t)`), so the push, the
+  notches and the voice stay in sync without separate keys.
+- A heatmap on a log scale with a linear ramp washed out (most of the strip was bright). A 4-stop ramp that puts
+  typical values at mid teal makes the zeros' valleys read.
+- Leave headroom for the biggest curve: the x^0.75 wave first ran over the labels; the plot was shortened and the
+  labels moved above it.
+- Where the voice is loose, the screen carries the truth: "every logical step" for "syntax", Clay's rule in three
+  steps for "two full years of publication", the off-line dot labelled Re(s) = 0.75 (hypothetical).
+
 **Chain rule gears (20 Nov 2026, Studio's script word for word).** Built from the owner's Joseff Novak recording
 ("Calm and Professional" preset) of Studio's package 3, hook version 2 and outline.
 - The 520-word cap worked: Studio wrote 432 words. This voice preset read at 144 words a minute (the earlier Joseff
