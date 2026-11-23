@@ -165,3 +165,35 @@ Now outline the rest of the video, about 4 minutes 30 seconds, for the highest a
 5) The last 15 seconds pitch my next video as an open question, no wrap-up: my calculator said tan⁻¹(−1) is −45°, not 135°. Out of infinitely many angles, which one does it pick, and why?
 Use only these numbers. Do not claim this identity is an exam or board question. Give a small payoff every 60-90 seconds, a pattern interrupt every 20-30 seconds (say what changes on screen), a bridge sentence between chapters, and a climax that answers the opening question. For each beat give the timestamp, what the viewer sees, the voice-over, and the retention risk. At the end, print the complete voice-over again as one plain block, with no stage directions, and its word count.
 ```
+
+## 10. A second outside packaging report (24 Nov), checked
+
+The owner shared a "Gate 2: Packaging & CTR" report with nine title and thumbnail pairs for a broad "inverse trig
+visualized" film. It does not change section 8: the π/4 film goes first.
+
+**Do not use.**
+- **Its predicted CTRs (8.5–15 %) are invented.** This channel's long-video median is 3.6 %; its best ever is 6.0 %.
+- **Its primary pick copies another channel's title**: "Inverse Trig Visualized: One Diagram to Rule Them All" is
+  Mathematical Visual Proofs' title plus one word.
+- **"Don't memorize" (its A/B variant) has already failed here.** "Why Memorizing Trigonometry Identities Is a Mistake"
+  got 1.26 % CTR and 22.1 % viewed.
+- **Its evidence is mega-channels** (3Blue1Brown, 7–18M views), whose views come from audience size, not from a title
+  pattern.
+- **Claims that cannot be true or checked**: "passed the 160 px squint test" with no thumbnail made yet; "95 % of
+  students …"; "nobody has ever rendered …".
+- **Lint**:
+  - pair 5 FAILS (shouting "ARC", 39 characters, opens with "Why");
+  - pair 7 FAILS (73 characters; and "Explained" is the label it calls low-CTR);
+  - pair 9 opens with "Why" and is imprecise (it is the trig functions' domains that are restricted, not the
+    inverses').
+- **Pair 6's thumbnail says "NO FORMULAS."** while showing √(1 − x²).
+- **The AI image prompts.** The owner's last two AI thumbnails both had wrong maths. Render from code with checked
+  values.
+- **Pure #000000 backgrounds** lose their edge in YouTube's dark mode; test against navy, do not assume.
+
+**Keep for the next film (the parked broad film).**
+- **Pair 4's hero diagram**: one circle, the right half lit for arcsin, the upper half for arccos, the tangent line for
+  arctan. It is correct, and it extends cover C. Draw the arcs at offset radii, because they overlap in the first
+  quadrant. Use an original title.
+- **Pair 3's minimalist "arcsin(x) = ?"** as a no-headline variant.
+- **Pair 5's idea** (arcsin returns an arc length) as a Short titled "arcsin Is Secretly an Arc Length".
