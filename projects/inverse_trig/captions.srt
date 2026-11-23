@@ -1,0 +1,324 @@
+1
+00:00:00,420 --> 00:00:03,810
+Regular sine starts with an angle
+and gives you back a height.
+
+2
+00:00:04,010 --> 00:00:09,060
+Inverse sine runs in reverse: you hand it
+a height, and it hands back the angle.
+
+3
+00:00:09,260 --> 00:00:14,030
+This is trig in reverse, where the angle
+equals the length of this glowing arc.
+
+4
+00:00:14,230 --> 00:00:17,650
+At height zero point five,
+this arc measures pi over six,
+
+5
+00:00:17,700 --> 00:00:22,360
+or about zero point five two
+four — exactly thirty degrees.
+
+6
+00:00:22,560 --> 00:00:25,330
+This single picture reveals
+why inverse sine only
+
+7
+00:00:25,380 --> 00:00:28,530
+answers between minus ninety
+degrees and ninety degrees,
+
+8
+00:00:28,580 --> 00:00:32,640
+why we call it arc-sine, and
+how it secretly calculates pi.
+
+9
+00:00:32,840 --> 00:00:36,510
+But what breaks the geometry the
+moment that height exceeds one?
+
+10
+00:00:39,260 --> 00:00:44,060
+On a circle of radius one, the angle in
+radians is literally the arc length.
+
+11
+00:00:44,430 --> 00:00:48,910
+That is why sine inverse of zero
+point five gives the arc pi over six,
+
+12
+00:00:48,960 --> 00:00:53,090
+roughly zero point five two four,
+and why we call it arc-sine.
+
+13
+00:00:54,340 --> 00:00:56,330
+Don't fall into the notation trap:
+
+14
+00:00:56,500 --> 00:01:00,090
+sine inverse of zero point five
+is zero point five two four,
+
+15
+00:01:00,140 --> 00:01:04,810
+but one over sine of zero point
+five is two point zero eight six,
+
+16
+00:01:04,860 --> 00:01:06,600
+a completely different thing.
+
+17
+00:01:09,350 --> 00:01:12,360
+But feeding in a height
+creates an immediate dilemma.
+
+18
+00:01:12,730 --> 00:01:17,080
+That horizontal line at height zero
+point five slices the circle twice,
+
+19
+00:01:17,130 --> 00:01:19,910
+at thirty degrees and one
+hundred fifty degrees,
+
+20
+00:01:19,960 --> 00:01:22,670
+and again every three hundred
+sixty degrees at three
+
+21
+00:01:22,720 --> 00:01:25,730
+hundred ninety degrees and
+five hundred ten degrees.
+
+22
+00:01:26,100 --> 00:01:29,020
+Infinitely many angles
+share that exact height.
+
+23
+00:01:30,270 --> 00:01:33,310
+To make inverse sine a true
+function with one output,
+
+24
+00:01:33,360 --> 00:01:35,490
+we must discard half the circle.
+
+25
+00:01:35,860 --> 00:01:40,070
+Sine keeps the right half, from minus
+ninety degrees to ninety degrees,
+
+26
+00:01:40,120 --> 00:01:42,580
+where every height appears exactly once.
+
+27
+00:01:43,830 --> 00:01:48,730
+Cosine tracks horizontal widths; keeping
+the right half would double up every width,
+
+28
+00:01:48,780 --> 00:01:53,810
+so cosine keeps the upper half, from zero
+degrees to one hundred eighty degrees.
+
+29
+00:01:54,180 --> 00:01:57,360
+Tangent reads slopes and
+keeps the open right half,
+
+30
+00:01:57,410 --> 00:02:02,070
+where every slope appears once and ninety
+degrees is never reached — the inverse
+
+31
+00:02:02,120 --> 00:02:06,859
+tangent of one million is eighty-nine
+point nine nine nine nine four degrees.
+
+32
+00:02:07,229 --> 00:02:11,210
+These ranges are the usual choice,
+not the only possible choice.
+
+33
+00:02:13,960 --> 00:02:16,830
+What happens when you force a
+point beyond this boundary?
+
+34
+00:02:17,530 --> 00:02:20,130
+Walk a point continuously
+round the circle.
+
+35
+00:02:20,500 --> 00:02:23,420
+Because inverse sine only
+answers from that right half,
+
+36
+00:02:23,470 --> 00:02:28,170
+the composition sine inverse of
+sine x folds into a sharp zigzag.
+
+37
+00:02:29,420 --> 00:02:31,330
+Feed in one hundred twenty degrees,
+
+38
+00:02:31,380 --> 00:02:34,650
+and inverse sine reflects
+it back to sixty degrees.
+
+39
+00:02:35,020 --> 00:02:39,060
+Feed in ten radians, and it
+lands at three pi minus ten,
+
+40
+00:02:39,110 --> 00:02:41,870
+roughly minus zero point five seven five.
+
+41
+00:02:42,240 --> 00:02:47,580
+As a bonus: sine inverse x plus cos
+inverse x is always ninety degrees.
+
+42
+00:02:50,330 --> 00:02:54,230
+But look closer at how this arc
+stretches as that height climbs.
+
+43
+00:02:54,600 --> 00:02:57,500
+How fast does the arc grow
+as the height climbs?
+
+44
+00:02:58,200 --> 00:03:01,320
+Near height zero, the
+circle is nearly vertical,
+
+45
+00:03:01,370 --> 00:03:04,090
+trading height for arc almost one to one.
+
+46
+00:03:04,460 --> 00:03:07,750
+Near the peak, the curvature
+flattens horizontally:
+
+47
+00:03:07,920 --> 00:03:10,180
+at height zero point nine nine nine,
+
+48
+00:03:10,230 --> 00:03:15,620
+a tiny step upwards walks about twenty-two
+times as far along the arc as it climbs.
+
+49
+00:03:16,870 --> 00:03:21,729
+That rate is the derivative one over
+the square root of one minus x squared.
+
+50
+00:03:22,979 --> 00:03:28,639
+For inverse tangent, that slope simplifies
+cleanly to one over one plus x squared,
+
+51
+00:03:28,689 --> 00:03:31,119
+leaving no trig functions behind at all.
+
+52
+00:03:33,869 --> 00:03:36,969
+This derivative holds the
+key to our opening riddle.
+
+53
+00:03:37,339 --> 00:03:40,509
+Remember how this geometry
+secretly calculates pi?
+
+54
+00:03:41,209 --> 00:03:43,798
+The area under one over one plus x squared
+
+55
+00:03:43,848 --> 00:03:46,709
+from zero to one equals
+tan inverse of one,
+
+56
+00:03:46,759 --> 00:03:49,119
+which is exactly pi over four.
+
+57
+00:03:50,369 --> 00:03:54,840
+Expanding this curve yields one minus
+a third plus a fifth minus a seventh,
+
+58
+00:03:54,890 --> 00:03:57,779
+continuing forever to reach pi over four.
+
+59
+00:03:58,149 --> 00:04:02,209
+This discovery belongs to Madhava
+of Kerala around fourteen hundred,
+
+60
+00:04:02,259 --> 00:04:04,909
+more than two hundred fifty
+years before Gregory in
+
+61
+00:04:04,959 --> 00:04:08,609
+sixteen seventy-one and Leibniz
+in sixteen seventy-three.
+
+62
+00:04:08,979 --> 00:04:10,679
+It converges slowly:
+
+63
+00:04:10,849 --> 00:04:14,949
+summing one thousand terms yields
+three point one four zero six.
+
+64
+00:04:17,699 --> 00:04:22,999
+Consider this puzzle: tan inverse of one
+half is twenty-six point five six five…
+
+65
+00:04:23,049 --> 00:04:28,339
+degrees and tan inverse of one third is
+eighteen point four three four… degrees,
+
+66
+00:04:28,389 --> 00:04:31,079
+two infinite decimals that never settle,
+
+67
+00:04:31,129 --> 00:04:34,889
+yet together they combine into
+exactly forty-five degrees.
+
+68
+00:04:35,259 --> 00:04:36,309
+Why?

@@ -49,3 +49,47 @@ Circle", so the circle is the same object, now read backwards.
 - The zigzag, the slope counter and the partial sums come from `research/compute_inverse_trig.py`.
 - Holds need motion over a real area: the beam pulses, the arc's glow travels, the laps keep turning.
 - If the owner adopts the h6 fix, the 0:30 beat changes from "past 1" to the π promise.
+
+## As built (24 Nov 2026, on the recording)
+
+The recording is 3:55.6; the pause edit (`tools/insert_pauses.py`) gives it a natural rhythm: 81 edits, 40.4 s
+(chapter interludes 15.9 s, payoff silences 8.3 s, breaths at commas and dashes 8.5 s, sentence gaps 5.2 s, question
+beats 1.8 s, one held beat 0.3 s). The narration ends at 4:35.9 and the film runs 4:50.9.
+
+**YouTube chapters** (from the chapter cards):
+
+| Time | Chapter |
+|---|---|
+| 0:00 | Trig in reverse |
+| 0:37 | The arc is the angle |
+| 1:06 | Why half the circle goes |
+| 2:11 | The zigzag |
+| 2:47 | How fast the arc grows |
+| 3:31 | The arc that finds π |
+| 4:15 | One more puzzle |
+
+**Pip, upgraded** (`pip2.py`, on rig v3): a face (eyes that follow what he looks at, blinks, brows, mouth, ten
+expressions), reaction marks (!, ?, sweat, sparkles, dizzy stars, z's), hops with squash and stretch, a scarf that
+streams with his speed, a slide, and mounts so he walks round the circle, up the line x = 1 and flips between surfaces.
+His jobs by chapter:
+
+- Hook: holds the cyan bead at height 0.5 in the cover frame, lifts it to "hand it a height", presents the three
+  promise cards, and lets the bead rise past 1 (a push-in on his reaction when the beam misses).
+- Chapter 1: pulls the arc straight into a tape 0.524 long; walks into the notation trap (a trapdoor opens in front
+  of him), windmills, then hops over the hole and slams a plunger that stamps "NOT THE SAME".
+- Chapter 2: runs laps round the circle while his angle counter climbs (390°, 510°, 750°, 870°), ends dizzy
+  (a close-up), stomps and the left half breaks off; flips onto the tangent line and climbs it until the slope reaches
+  1,000,000; comes back tired and jumps down to present the usual choices.
+- Chapter 3: pushes a point past the boundary; walks the circle while his twin (sin⁻¹(sin x)) mirrors him on the right
+  half and the zigzag draws itself; stands at 120° and 10 rad with the twin at 60° and −0.575 (a close-up on both).
+- Chapter 4: climbs the quarter circle from the vertical wall to the flat top (the meters follow his height), tired
+  at 0.999, slides down the arc, lands, and waves the trig symbols away.
+- Chapter 5: holds up the key, paints the area under 1/(1 + x²) with a roller, leaps between the partial sums of
+  1 − 1/3 + 1/5 − …, runs the 271 years from Madhava to Gregory, and yawns at the slow counter.
+- Close: guides the 2 : 1 triangle onto the 3 : 1 triangle to make 45°, shrugs "Why?", hosts the end screen.
+
+**Where the voice is loose, the screen carries the truth** (the owner recorded the queried lines as written):
+h6's question is answered on screen ("above 1, the beam misses the circle; no angle has a sine above 1"); "literally"
+stays in the voice; "curvature flattens" is shown as "the circle flattens out"; "belongs to Madhava" is shown as
+"credited by later Kerala texts"; the series is shown from 1/(1 + x²) = 1 − x² + x⁴ − … and its areas; "1,000 terms
+yields 3.1406" is shown as 4 × the sum; 1/sin(0.5) is labelled "(0.5 in radians)".

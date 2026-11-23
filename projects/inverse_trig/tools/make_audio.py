@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Sound for "The $1M Riemann Trap: Solved at Last?": the ElevenLabs narration (voice only, Dan) stretched to 3:00 with
-pauses and chapter interludes (tools/insert_pauses.py), a synthesised music bed, and a few effects keyed to the
-measured word times.
+"""Sound for "The Visual Proof That Makes Inverse Trig Obvious": the owner's ElevenLabs narration with its natural
+rhythm of pauses (tools/insert_pauses.py: chapter interludes, payoff silences, breaths), a synthesised music bed, and
+effects keyed to the measured word times and to what Pip does on screen (his steps on the laps, the trapdoor, the
+stomp, the flips, the slide, the leaps along the series).
 
-The music bed (the owner asked for one): 96 BPM, a four-chord loop per act (pad, plucked arpeggio, sub bass, a soft
-kick and shaker from chapter 1 on), ducked under the voice, swelling in the pauses and the 3.2 s chapter interludes
-(a riser into each, a soft hit on each first word), and resolving over the 15 s end screen.
+The music bed: 96 BPM, a four-chord loop per chapter (pad, plucked arpeggio, sub bass, a soft kick and shaker from
+chapter 1 on), ducked about 11 dB under the voice and swelling in the pauses; a riser into each chapter card and a soft
+hit on each chapter's first word; it resolves over the 15 s end screen. Nothing is sampled (audio/MUSIC-PROVENANCE.md).
 
+Voice chain as the earlier films (70 Hz high-pass, 3:1 compressor, fixed gain, limiter); gate -15 to -13 LUFS and
+true peak at or below -1 dBTP.
 
-Voice chain as the earlier films (70 Hz high-pass, 3:1 compressor, fixed gain, limiter); SFX ducked 10 dB and the
-pad 7 dB under the voice; gate -15 to -13 LUFS and true peak at or below -1 dBTP.
-
-usage: python tools/make_audio.py [--no-pad]  ->  audio/voice_proc.wav, audio/sfx.wav, audio/final_mix.wav
+usage: .venv/bin/python projects/inverse_trig/tools/make_audio.py  ->  audio/voice_proc.wav, audio/music.wav,
+       audio/final_mix.wav
 """
 import math, re, subprocess, sys, wave
 from pathlib import Path
@@ -204,10 +205,11 @@ BPM = 96.0
 BEAT = 60.0 / BPM
 BAR = 4 * BEAT
 # (start time, chord loop, intensity 0-1)
-SECTIONS = [(0.0, ["Am", "F", "C", "G"], 0.55), (C.start("w1") - 3.0, ["Am", "F", "C", "G"], 0.75),
-            (C.start("e1") - 3.0, ["F", "G", "Am", "Em"], 0.8), (C.start("n1") - 3.0, ["Dm", "Am", "E", "Am"], 0.85),
-            (C.start("n10") - 1.0, ["F", "G", "C", "Am"], 0.8), (C.start("c1") - 3.0, ["Am", "F", "C", "G"], 0.65),
-            (C.narration_end + 0.3, ["C", "G", "Am", "F"], 0.9)]
+SECTIONS = [(0.0, ["Am", "F", "C", "G"], 0.55), (C.start("a1") - 2.5, ["Am", "F", "C", "G"], 0.72),
+            (C.start("k1") - 3.0, ["F", "G", "Am", "Em"], 0.78), (C.start("z1") - 3.0, ["Dm", "Am", "E", "Am"], 0.82),
+            (C.start("s1") - 3.0, ["F", "G", "C", "Am"], 0.8), (C.start("p1") - 3.0, ["Am", "F", "C", "G"], 0.85),
+            (C.start("x1") - 3.0, ["Dm", "Am", "F", "E"], 0.65), (C.narration_end + 0.3, ["C", "G", "Am", "F"], 0.9)]
+CHAPTERS = ("a1", "k1", "z1", "s1", "p1", "x1")
 
 
 def section_at(t):
@@ -282,7 +284,7 @@ def music_bus():
             for k in range(8):
                 put(shaker(), t0 + k * BEAT / 2 + BEAT / 4, 0.8 * inten, 0.25, bus)
     # a riser into each chapter interlude and a soft hit on each chapter's first word
-    for sid in ("w1", "e1", "n1", "c1"):
+    for sid in CHAPTERS:
         ts = C.start(sid)
         put(riser(2.6), ts - 2.8, 0.9, 0.0, bus)
         put(bell(523.25, 1.6), ts - 0.05, 0.25, 0.2, bus); put(bell(783.99, 1.4), ts, 0.15, -0.2, bus)
@@ -303,26 +305,84 @@ def chime(t, f=1046.5, g=0.7):
     ev(t, bell(f, 1.6), g, 0.15); ev(t + 0.09, bell(f * 1.5, 1.4), g * 0.6, -0.15)
 
 
+def steps(t0, t1, every, g=0.35, pan=0.0):
+    k = 0
+    while t0 + k * every < t1:
+        ev(t0 + k * every, step_sfx(1.0), g * (0.8 + 0.2 * (k % 2)), pan)
+        k += 1
+
+
 def build_events():
-    for k in range(6):                                    # "seventeen million lines": a burst of keystrokes
-        ev(C("lines") + 0.05 * k, tick(2400 + 200 * k), 0.4, -0.5 + 0.2 * k)
-    ev(C("claimed"), pop(660), 0.4)
-    ev(C("checked") + 0.2, bell(1318.5, 0.9), 0.3)
-    ev(C("catch"), thud(70, 0.45, 0.8), 0.6)
-    ev(C("clay"), clunk(), 0.6)
-    ev(C("count"), pop(784), 0.45, -0.3); ev(C("estimate") + 0.6, pop(587), 0.45, 0.3)
-    ev(C("limits"), whoosh(0.7, 1800, 500, 0.6), 0.4)
-    chime(C("pi2"), 1046.5, 0.45)
-    ev(C("z1"), pop(880), 0.5)
-    ev(C("rebuilds"), shimmer(1.6), 0.4)
-    ev(C("x75") + 0.3, glide(1.0, 300, 900, 0.6), 0.45)
-    for k, tg in enumerate(("hardy", "levinson", "conrey")):
-        ev(C(tg) + 0.2, pop(523 + 130 * k), 0.4, -0.3 + 0.3 * k)
-    ev(C("trillion"), glide(1.6, 400, 1600, 0.6), 0.35)
-    chime(C("twothirds"), 880, 0.45)
-    ev(C("all"), thud(70, 0.45, 1.0), 0.7); chime(C("all") + 0.1, 1046.5, 0.5)
-    ev(C("notyet"), bell(247, 1.8), 0.45)
-    ev(C("twin"), pop(784), 0.4, -0.2); ev(C("twin") + 0.15, pop(988), 0.4, 0.2)
+    import sh_hook as H, sh_arc as A, sh_choice as K, sh_zigzag as Z, sh_slopes as SL, sh_pi as PI, sh_next as NX
+    # the hook
+    ev(C.word_time("h1", "height"), pop(784), 0.4)
+    ev(H.T_HT2, whoosh(0.5, 600, 2400, 0.7), 0.5, 0.3)
+    ev(C("angle"), glide(0.7, 500, 1000, 0.7), 0.5)
+    ev(C("arc"), shimmer(1.4), 0.45)
+    chime(C("pi6"), 1046.5, 0.4)
+    chime(H.T_EXACT + 0.6, 1318.5, 0.35)
+    for k, tg in enumerate(("range", "name", "pi")):
+        ev(C(tg), pop(587 + 150 * k), 0.45, -0.3 + 0.3 * k)
+    ev(H.RISE0, glide(H.T_MISS - H.RISE0, 300, 900, 0.7), 0.45)
+    ev(H.T_MISS, thud(70, 0.45, 0.8), 0.6); ev(H.T_MISS + 0.15, pop(440), 0.4)
+    # chapter 1
+    ev(A.UN0, zip_snd(1.2, 1.0), 0.55)
+    chime(C("arcsine") + 0.5, 1046.5, 0.45)
+    ev(A.T_OPEN, clunk(), 0.7); ev(A.T_OPEN + 0.05, whoosh(0.5, 1200, 300, 0.6), 0.4)
+    steps(A.TRAP_A - 0.3, A.T_OPEN - 0.1, 0.33, 0.3, -0.3)
+    ev(C("recip"), pop(523), 0.4)
+    ev(A.T_HOP, whoosh(0.6, 500, 2000, 0.6), 0.4); ev(A.T_HOP + 0.62, thud(90, 0.3, 0.6), 0.4)
+    ev(A.T_STAMP, thud(60, 0.45, 1.0), 0.75); ev(A.T_STAMP + 0.02, clack(), 0.5)
+    # chapter 2
+    ev(C("dilemma"), pop(660), 0.45, -0.3); ev(C("dilemma") + 0.12, pop(660), 0.45, 0.3)
+    steps(K.T_RUN, K.ARRIVE, 0.2, 0.22, 0.2)
+    for tg in (K.T_30, K.T_150, K.T_MORE, K.T_510, K.T750, K.T750 + 0.5):
+        ev(tg, tick(2600), 0.5)
+    ev(C("infinite"), shimmer(1.6), 0.45)
+    ev(K.ARRIVE, bell(330, 1.6, 0.8), 0.35); ev(K.ARRIVE + 0.3, glide(1.2, 700, 350, 0.5), 0.3)
+    ev(K.T_DISC + 0.37, clunk(), 0.7); ev(K.T_DISC + 0.4, strike(1.2), 0.5)
+    chime(K.T_ONCE + 0.2, 1046.5, 0.45)
+    ev(C("double"), pop(523), 0.45, -0.3); ev(C("double") + 0.12, pop(523), 0.45, 0.3)
+    chime(C("upper") + 0.2, 880, 0.4)
+    ev(K.FLY0, whoosh(0.85, 400, 2400, 0.8), 0.5); ev(K.FLY1, thud(110, 0.25, 0.6), 0.4)
+    steps(K.T_UPRUN, K.T_UPRUN + 1.8, 0.17, 0.25)
+    ev(C("million") - 1.2, glide(1.6, 300, 2400, 0.7), 0.45)
+    ev(K.T_899, tick(3000), 0.5)
+    ev(K.FLY2, whoosh(0.7, 2000, 500, 0.6), 0.4); ev(K.FLY3, thud(90, 0.25, 0.6), 0.4)
+    ev(C("usual"), thud(60, 0.45, 0.9), 0.6)
+    # chapter 3
+    ev(C("beyond"), pop(880), 0.45)
+    steps(Z.T_LAPS0, Z.T_LAPS1, 0.2, 0.2, -0.2)
+    chime(C("zigzag"), 1046.5, 0.45)
+    ev(C("f60"), glass(1.1), 0.5); ev(C("three"), glass(1.1), 0.5)
+    chime(C("ninety"), 1318.5, 0.45)
+    # chapter 4
+    steps(SL.T_PEAK, SL.ARR, 0.36, 0.25, 0.3)
+    for hv in (0.5, 0.9, 0.999):
+        if hv in SL.PASS:
+            ev(SL.PASS[hv], tick(2200 + 600 * hv), 0.5)
+    ev(C("x22"), thud(70, 0.45, 0.9), 0.6); chime(C("x22") + 0.1, 1046.5, 0.4)
+    ev(SL.SL0, whoosh(1.0, 1500, 400, 0.8), 0.5); ev(SL.FL1, thud(90, 0.3, 0.6), 0.45)
+    ev(SL.T_LEAVE, whoosh(0.8, 600, 3000, 0.7), 0.45)
+    ev(C("notrig"), thud(60, 0.45, 0.9), 0.6)
+    # chapter 5
+    ev(PI.T_KEY, bell(1568, 1.2, 0.8), 0.45)
+    ev(PI.ROLL0, chalk(PI.ROLL1 - PI.ROLL0, 0.8), 0.6)
+    chime(C("quarter"), 1046.5, 0.5)
+    for th in PI.HOPS:
+        ev(th, whoosh(0.5, 500, 1800, 0.5), 0.35)
+    chime(C("reach"), 1318.5, 0.45)
+    ev(C("madhava"), pop(523), 0.45); ev(C("gregory"), pop(659), 0.45); ev(PI.T_LEIB, pop(784), 0.45)
+    steps(PI.T_MORE, PI.T_MORE + 2.4, 0.24, 0.25)
+    for k in range(20):
+        ev(PI.T_SUM + 0.075 * k, tick(2800), 0.2, -0.3 + 0.03 * k)
+    chime(C("t3"), 1046.5, 0.5)
+    # the puzzle
+    for k in range(9):
+        ev(NX.T_26 - 0.2 + k / 9.0, tick(3200), 0.25, 0.4); ev(NX.T_18 - 0.2 + k / 9.0, tick(2900), 0.25, 0.4)
+    ev(NX.SNAP0, whoosh(NX.SNAP1 - NX.SNAP0, 400, 1400, 0.6), 0.4)
+    ev(C("f45"), thud(70, 0.5, 1.0), 0.65); chime(C("f45") + 0.05, 1046.5, 0.55)
+    ev(C("why"), bell(247, 1.8), 0.45)
 
 
 def ffmpeg_measure(path):
