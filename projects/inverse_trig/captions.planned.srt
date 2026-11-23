@@ -1,0 +1,147 @@
+1
+00:00:00,300 --> 00:00:03,715
+Regular sine starts with an angle and gives you back a height.
+
+2
+00:00:03,865 --> 00:00:08,290
+Inverse sine runs in reverse: you hand it a height, and it hands back the angle.
+
+3
+00:00:08,540 --> 00:00:12,710
+This is trig in reverse, where the angle equals the length of this glowing arc.
+
+4
+00:00:12,960 --> 00:00:19,790
+At height 0.5, this arc measures π/6, or about 0.524—exactly 30 degrees.
+
+5
+00:00:20,040 --> 00:00:29,600
+This single picture reveals why inverse sine only answers between −90° and 90°, why we call it arc-sine, and how it secretly calculates π.
+
+6
+00:00:29,950 --> 00:00:33,330
+But what breaks the geometry the moment that height exceeds one?
+
+7
+00:00:34,380 --> 00:00:39,270
+On a circle of radius one, the angle in radians is literally the arc length.
+
+8
+00:00:39,520 --> 00:00:46,920
+That is why sin⁻¹(0.5) gives the arc π/6, roughly 0.524, and why we call it arc-sine.
+
+9
+00:00:47,570 --> 00:00:58,385
+Don't fall into the notation trap: sin⁻¹(0.5) is 0.524, but 1/sin(0.5) is 2.086, a completely different thing.
+
+10
+00:00:59,435 --> 00:01:02,565
+But feeding in a height creates an immediate dilemma.
+
+11
+00:01:02,815 --> 00:01:15,065
+That horizontal line at height 0.5 slices the circle twice, at 30° and 150°, and again every 360° at 390° and 510°.
+
+12
+00:01:15,315 --> 00:01:18,015
+Infinitely many angles share that exact height.
+
+13
+00:01:18,465 --> 00:01:23,030
+To make inverse sine a true function with one output, we must discard half the circle.
+
+14
+00:01:23,280 --> 00:01:29,465
+Sine keeps the right half, from −90° to 90°, where every height appears exactly once.
+
+15
+00:01:29,915 --> 00:01:38,575
+Cosine tracks horizontal widths; keeping the right half would double up every width, so cosine keeps the upper half, from 0° to 180°.
+
+16
+00:01:39,025 --> 00:01:49,835
+Tangent reads slopes and keeps the open right half, where every slope appears once and 90° is never reached—the inverse tangent of one million is 89.99994°.
+
+17
+00:01:50,285 --> 00:01:53,775
+These ranges are the usual choice, not the only possible choice.
+
+18
+00:01:54,825 --> 00:01:57,630
+What happens when you force a point beyond this boundary?
+
+19
+00:01:57,880 --> 00:02:00,400
+Walk a point continuously round the circle.
+
+20
+00:02:00,650 --> 00:02:07,190
+Because inverse sine only answers from that right half, the composition sin⁻¹(sin x) folds into a sharp zigzag.
+
+21
+00:02:07,540 --> 00:02:12,250
+Feed in 120°, and inverse sine reflects it back to 60°.
+
+22
+00:02:12,500 --> 00:02:18,180
+Feed in 10 radians, and it lands at 3π − 10, roughly −0.575.
+
+23
+00:02:18,630 --> 00:02:23,235
+As a bonus: sin⁻¹ x + cos⁻¹ x is always 90°.
+
+24
+00:02:24,285 --> 00:02:27,340
+But look closer at how this arc stretches as that height climbs.
+
+25
+00:02:27,590 --> 00:02:29,855
+How fast does the arc grow as the height climbs?
+
+26
+00:02:30,205 --> 00:02:35,240
+Near height zero, the circle is nearly vertical, trading height for arc almost one to one.
+
+27
+00:02:35,490 --> 00:02:45,735
+Near the peak, the curvature flattens horizontally: at height 0.999, a tiny step upwards walks about 22 times as far along the arc as it climbs.
+
+28
+00:02:46,185 --> 00:02:50,425
+That rate is the derivative 1/√(1 − x²).
+
+29
+00:02:50,675 --> 00:02:57,145
+For inverse tangent, that slope simplifies cleanly to 1/(1 + x²), leaving no trig functions behind at all.
+
+30
+00:02:58,195 --> 00:03:01,325
+This derivative holds the key to our opening riddle.
+
+31
+00:03:01,575 --> 00:03:04,815
+Remember how this geometry secretly calculates π?
+
+32
+00:03:05,065 --> 00:03:12,250
+The area under 1/(1 + x²) from zero to one equals tan⁻¹(1), which is exactly π/4.
+
+33
+00:03:12,700 --> 00:03:19,240
+Expanding this curve yields 1 − 1/3 + 1/5 − 1/7, continuing forever to reach π/4.
+
+34
+00:03:19,690 --> 00:03:30,005
+This discovery belongs to Madhava of Kerala around 1400, more than 250 years before Gregory in 1671 and Leibniz in 1673.
+
+35
+00:03:30,255 --> 00:03:34,680
+It converges slowly: summing 1,000 terms yields 3.1406.
+
+36
+00:03:36,130 --> 00:03:50,215
+Consider this puzzle: tan⁻¹(1/2) is 26.565…° and tan⁻¹(1/3) is 18.434…°, two infinite decimals that never settle, yet together they combine into exactly 45°.
+
+37
+00:03:50,465 --> 00:03:51,045
+Why?

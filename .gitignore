@@ -24,3 +24,4 @@ renders/*/riemann_upload_master_*.mp4
 
 # solved-walk cache (deterministic; rebuilt on first import)
 projects/*/.walk_cache.json
+renders/*/inverse_trig_upload_master_*.mp4
