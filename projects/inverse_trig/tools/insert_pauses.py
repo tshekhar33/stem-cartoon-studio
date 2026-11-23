@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Insert the payoff silences the script plans (STUDIO-PLAYBOOK.md section 10) into the recorded narration, and shift
-every measured word time to match.
+"""Give the recorded narration a natural rhythm (STUDIO-PLAYBOOK.md sections 9-10) without touching a word, and
+shift every measured word time to match.
 
-Each sentence gap is lengthened by its kind: a chapter start gets a music interlude (CHAPTER), a planned pause of 1.4 s
-or more TARGET_LONG, 0.9-1.4 s TARGET_MID, the rest at least BASE (BASE_HOOK in the hook). If the narration still ends
-before TARGET_END, the ordinary gaps, then the mid ones, then the interludes grow evenly up to their CAPS. The cut is made at the middle of the measured gap,
-which is silence, so no word is touched. A short lead-in lets the first frame (the cover) land before the voice.
+The ElevenLabs read leaves almost the same 0.3 s between every pair of sentences and 0-0.2 s at commas, which sounds
+read rather than spoken. This edit makes the silences follow the meaning:
+
+- sentence gaps by what just happened: a chapter start gets a music interlude (CHAPTER), a payoff sentence an "aha"
+  silence (PAYOFF), a question a thinking beat (QUESTION), the hook stays tight (BASE_HOOK), the rest BASE;
+- breaths inside long sentences: a comma gets COMMA, a colon, semicolon or dash gets CLAUSE;
+- a short held beat before the few numbers that are the point of their sentence (BEATS).
+
+Every cut is made at the quietest 20 ms of its gap (measured, not assumed), and only where that point is below
+QUIET dBFS, so no syllable is cut; a break with no quiet point is skipped and reported. A short lead-in lets the
+first frame (the cover) land before the voice. If TARGET_END is set and the narration ends sooner, the ordinary
+gaps, then the question beats, then the interludes grow evenly up to their CAPS.
 
 in:  audio/narration_v1.mp3, audio/timing.forced.json
 out: audio/narration_edit.wav (48 kHz mono), audio/timing.json, audio/pause_edits.json
-Run: .venv/bin/python projects/trig_shortcut/tools/insert_pauses.py
+Run: .venv/bin/python projects/inverse_trig/tools/insert_pauses.py
 """
 import importlib.util
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -25,35 +34,79 @@ spec.loader.exec_module(S)
 
 SR = 48000
 LEAD = 0.4
-TARGET_LONG, TARGET_MID = 1.8, 1.3
-CHAPTER = 3.2               # a music interlude where each chapter starts (the owner asked for pauses and a music bed)
-BASE, BASE_HOOK = 0.6, 0.45 # the least gap between sentences; the hook stays tight
-TARGET_END = 180.0          # narration ends at 3:00, so the film (with its 15 s end screen) runs at least 3:10
-CAPS = [("other", 1.0), ("mid", 1.6), ("chapter", 4.0)]   # where to add more, in order, if still short
+CHAPTER = 3.0                # a music interlude where each chapter starts (it carries the chapter card)
+PAYOFF = 1.5                 # after a payoff: the picture locks, a sound cue, silence
+QUESTION = 0.95              # after a question: a beat to think
+BASE, BASE_HOOK = 0.62, 0.45 # the least gap between sentences; the hook stays tight
+COMMA, CLAUSE = 0.28, 0.42   # breaths inside a sentence
+BEAT = 0.32                  # the held beat before a key number
+BEATS = ("quarter", "f45", "t3", "x22", "million")   # cue tags whose word gets the held beat
+QUIET = -50.0                # dBFS: a cut is made only where the quietest 20 ms is below this
+TARGET_END = None            # seconds, or None: the natural rhythm decides the length
+CAPS = [("other", 0.9), ("question", 1.2), ("chapter", 3.6)]
+FADE = int(0.003 * SR)
+
+
+def load():
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "audio" / "narration_v1.mp3"), "-ar", str(SR),
+                          "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def quietest(x, a, b):
+    """-> (time, dBFS) of the quietest 20 ms window centred in [a, b]."""
+    w, h = int(0.02 * SR), int(0.005 * SR)
+    i0, i1 = int(a * SR), int(b * SR)
+    best = (None, 0.0)
+    for k in range(max(0, i0 - w // 2), max(i0 - w // 2 + 1, i1 - w // 2), h):
+        seg = x[k:k + w]
+        if len(seg) < w:
+            break
+        db = 20 * np.log10(np.sqrt(np.mean(seg * seg)) + 1e-9)
+        if best[0] is None or db < best[1]:
+            best = ((k + w // 2) / SR, db)
+    return best
 
 
 def main():
-    planned = {sid: p for _, _, items in S.ACTS for sid, _, p, _ in items}
+    meta = {sid: (p, kind, text) for _, _, items in S.ACTS for sid, text, p, kind in items}
     T = json.loads((HERE / "audio" / "timing.forced.json").read_text())
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "audio" / "narration_v1.mp3"), "-ar", str(SR),
-                          "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    x = np.frombuffer(raw, np.float32)
+    x = load()
     sents = T["sentences"]
-    edits = [{"at": 0.0, "insert": LEAD, "why": "lead-in"}]
     firsts = {items[0][0] for _, _, items in S.ACTS[1:]}
     hook = {sid for sid, *_ in S.ACTS[0][2]}
-    gaps = []
+    gaps, skipped = [], []
+    # sentence gaps
     for a, b in zip(sents, sents[1:]):
-        p = planned[b["id"]]
-        kind = ("chapter" if b["id"] in firsts else "long" if p >= 1.4 else "mid" if p >= 0.9 else
-                "hook" if b["id"] in hook else "other")
-        tgt = {"chapter": CHAPTER, "long": TARGET_LONG, "mid": TARGET_MID, "hook": BASE_HOOK, "other": BASE}[kind]
-        gap = b["start"] - a["end"]
-        gaps.append({"a": a, "b": b, "kind": kind, "gap": gap, "tgt": max(gap, tgt), "p": p})
-    end = sents[-1]["end"] + LEAD + sum(g["tgt"] - g["gap"] for g in gaps)
+        _, akind, atext = meta[a["id"]]
+        kind = ("chapter" if b["id"] in firsts else "payoff" if akind == "payoff" else
+                "question" if atext.rstrip().endswith("?") else "hook" if b["id"] in hook else "other")
+        tgt = {"chapter": CHAPTER, "payoff": PAYOFF, "question": QUESTION, "hook": BASE_HOOK, "other": BASE}[kind]
+        at, db = quietest(x, a["end"], b["start"])
+        gaps.append({"at": at, "db": db, "kind": kind, "gap": b["start"] - a["end"], "tgt": tgt,
+                     "why": f"{a['id']}->{b['id']}"})
+    # breaths and beats inside sentences
+    for s in sents:
+        W = s["words"]
+        for i, (w, nx) in enumerate(zip(W, W[1:])):
+            beat = next((k for k, v in s["cues"].items() if k in BEATS and abs(v - nx["t0"]) < 1e-3), None)
+            if re.search(r"[,:;—]$", w["w"]):
+                kind, tgt = ("clause", CLAUSE) if re.search(r"[:;—]$", w["w"]) else ("comma", COMMA)
+            elif beat:
+                kind, tgt = "beat", BEAT
+            else:
+                continue
+            at, db = quietest(x, w["t1"] - 0.06, nx["t0"] + 0.06)
+            why = f"{s['id']} after '{w['w']}'" + (f" (before {beat})" if beat else "")
+            if db > QUIET:
+                skipped.append(f"{why}: quietest {db:.1f} dBFS")
+                continue
+            gaps.append({"at": at, "db": db, "kind": kind, "gap": max(0.0, nx["t0"] - w["t1"]), "tgt": tgt,
+                         "why": why})
+    end = sents[-1]["end"] + LEAD + sum(max(0, g["tgt"] - g["gap"]) for g in gaps)
     for kind, cap in CAPS:                       # stretch evenly until the narration reaches TARGET_END
         pool = [g for g in gaps if g["kind"] == kind]
-        while end < TARGET_END - 1e-3 and pool:
+        while TARGET_END and end < TARGET_END - 1e-3 and pool:
             room = [g for g in pool if g["tgt"] < cap - 1e-6]
             if not room:
                 break
@@ -61,16 +114,24 @@ def main():
             for g in room:
                 g["tgt"] += step
             end += step * len(room)
-    for g in gaps:
-        if g["tgt"] - g["gap"] > 1e-3:
-            edits.append({"at": round((g["a"]["end"] + g["b"]["start"]) / 2, 3), "insert": round(g["tgt"] - g["gap"], 3),
-                          "why": f"{g['a']['id']}->{g['b']['id']} {g['kind']}: measured {g['gap']:.2f} s, now {g['tgt']:.2f} s"})
-    # build the audio
+    edits = [{"at": 0.0, "insert": LEAD, "why": "lead-in"}]
+    for g in sorted(gaps, key=lambda g: g["at"]):
+        if g["tgt"] - g["gap"] > 0.02:
+            edits.append({"at": round(g["at"], 4), "insert": round(g["tgt"] - g["gap"], 3),
+                          "why": f"{g['why']} {g['kind']}: measured {g['gap']:.2f} s, now {g['tgt']:.2f} s "
+                                 f"(cut at {g['db']:.0f} dBFS)"})
+    # build the audio: silence inserted at each cut, with 3 ms fades either side
     parts, last = [], 0
+    ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, FADE)).astype(np.float32)
     for e in edits:
         k = int(round(e["at"] * SR))
-        parts += [x[last:k], np.zeros(int(round(e["insert"] * SR)), np.float32)]
+        seg = x[last:k].copy()
+        if len(seg) > FADE and e["at"] > 0:
+            seg[-FADE:] *= ramp[::-1]
+        parts += [seg, np.zeros(int(round(e["insert"] * SR)), np.float32)]
         last = k
+        if k + FADE < len(x) and e["at"] > 0:
+            x[k:k + FADE] *= ramp
     parts.append(x[last:])
     y = np.concatenate(parts)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
@@ -92,9 +153,16 @@ def main():
     T["planned"] = False
     T["edited"] = "tools/insert_pauses.py"
     (HERE / "audio" / "timing.json").write_text(json.dumps(T, indent=1))
-    (HERE / "audio" / "pause_edits.json").write_text(json.dumps(edits, indent=1))
+    (HERE / "audio" / "pause_edits.json").write_text(json.dumps({"edits": edits, "skipped": skipped}, indent=1))
     added = sum(e["insert"] for e in edits)
+    by = {}
+    for e in edits[1:]:
+        k = re.search(r" (\w+): measured", e["why"]).group(1)
+        by[k] = by.get(k, 0) + e["insert"]
     print(f"{len(edits)} edits, {added:.2f} s added; narration ends {T['narration_end']:.2f} s; film {T['duration']:.2f} s")
+    print("  by kind: " + ", ".join(f"{k} {v:.1f} s" for k, v in sorted(by.items(), key=lambda kv: -kv[1])))
+    for s in skipped:
+        print(f"  skipped (no quiet point): {s}")
 
 
 if __name__ == "__main__":

@@ -38,28 +38,28 @@ The maths is written as it reads on screen; the timing counts the spoken words. 
 - **z5** `132.50–138.03` ⟦ten⟧Feed in 10 radians, and it lands at ⟦three⟧3π − 10, roughly −0.575.
 - **z6** `138.63–143.09` ⟦bonus⟧As a bonus: sin⁻¹ x + cos⁻¹ x is always ⟦ninety⟧90°.
 
-## SLOPES — chapter 4: the slopes  (144.3–177.0 s)
+## SLOPES — chapter 4: the slopes  (144.3–176.5 s)
 
 - **s1** `144.28–147.19` ⟦closer⟧But look closer at how this arc stretches as that height climbs.
 - **s2** `147.59–149.71` ⟦fast⟧How fast does the arc grow as the height climbs?
 - **s3** `150.21–155.09` ⟦bottom⟧Near height zero, the circle is nearly vertical, trading height for arc almost one to one.
-- **s4** `155.49–165.59` ⟦peak⟧Near the peak, the curvature flattens horizontally: at height 0.999, a tiny step upwards walks about ⟦x22⟧22 times as far along the arc as it climbs.
-- **s5** `166.19–170.28` ⟦deriv⟧That rate is the derivative 1/√(1 − x²).
-- **s6** `170.68–177.00` ⟦tan⟧For inverse tangent, that slope simplifies cleanly to ⟦atan⟧1/(1 + x²), leaving no trig functions behind ⟦notrig⟧at all.
+- **s4** `155.49–165.04` ⟦peak⟧Near the peak, the curvature flattens horizontally: at height 0.999, a tiny step upwards walks about ⟦x22⟧22 times as far along the arc as it climbs.
+- **s5** `165.65–169.74` ⟦deriv⟧That rate is the derivative 1/√(1 − x²).
+- **s6** `170.13–176.46` ⟦tan⟧For inverse tangent, that slope simplifies cleanly to ⟦atan⟧1/(1 + x²), leaving no trig functions behind ⟦notrig⟧at all.
 
-## PI — chapter 5: the climax, π  (178.2–214.5 s)
+## PI — chapter 5: the climax, π  (177.7–214.0 s)
 
-- **p1** `178.19–181.18` ⟦key⟧This derivative holds the key to our opening riddle.
-- **p2** `181.57–184.66` ⟦remember⟧Remember how this geometry secretly calculates π?
-- **p3** `185.06–192.10` ⟦area⟧The area under 1/(1 + x²) from zero to one equals tan⁻¹(1), which is exactly ⟦quarter⟧π/4.
-- **p4** `192.70–199.09` ⟦expand⟧Expanding this curve yields 1 − 1/3 + 1/5 − 1/7, continuing forever to reach ⟦reach⟧π/4.
-- **p5** `199.69–209.85` ⟦madhava⟧This discovery belongs to Madhava of Kerala around 1400, more than 250 years before ⟦gregory⟧Gregory in 1671 and Leibniz in 1673.
-- **p6** `210.25–214.53` ⟦slow⟧It converges slowly: summing 1,000 terms yields ⟦t3⟧3.1406.
+- **p1** `177.66–180.63` ⟦key⟧This derivative holds the key to our opening riddle.
+- **p2** `181.03–184.12` ⟦remember⟧Remember how this geometry secretly calculates π?
+- **p3** `184.53–191.56` ⟦area⟧The area under 1/(1 + x²) from zero to one equals tan⁻¹(1), which is exactly ⟦quarter⟧π/4.
+- **p4** `192.16–198.55` ⟦expand⟧Expanding this curve yields 1 − 1/3 + 1/5 − 1/7, continuing forever to reach ⟦reach⟧π/4.
+- **p5** `199.15–209.31` ⟦madhava⟧This discovery belongs to Madhava of Kerala around 1400, more than 250 years before ⟦gregory⟧Gregory in 1671 and Leibniz in 1673.
+- **p6** `209.72–213.99` ⟦slow⟧It converges slowly: summing 1,000 terms yields ⟦t3⟧3.1406.
 
-## NEXT — the next video as an open question  (216.1–230.6 s)
+## NEXT — the next video as an open question  (215.6–230.1 s)
 
-- **x1** `216.13–230.06` ⟦puzzle⟧Consider this puzzle: tan⁻¹(1/2) is 26.565…° and tan⁻¹(1/3) is 18.434…°, two infinite decimals that never settle, yet together they combine into exactly ⟦f45⟧45°.
-- **x2** `230.47–230.65` ⟦why⟧Why?
+- **x1** `215.59–229.53` ⟦puzzle⟧Consider this puzzle: tan⁻¹(1/2) is 26.565…° and tan⁻¹(1/3) is 18.434…°, two infinite decimals that never settle, yet together they combine into exactly ⟦f45⟧45°.
+- **x2** `229.93–230.10` ⟦why⟧Why?
 
 ---
-Words: 528. Narration ends at 230.6 s; end-screen hold to 245.6 s (4:05.6). Mean pace 137 wpm including pauses.
+Words: 528. Narration ends at 230.1 s; end-screen hold to 245.1 s (4:05.1). Mean pace 138 wpm including pauses.

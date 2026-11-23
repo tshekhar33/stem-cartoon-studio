@@ -12,6 +12,8 @@ Fields: (id, text, pause_before_seconds, kind). [[tag]] marks the spoken word th
 (design/STORYBOARD.md). Tags never equal a sentence id.
 """
 
+import re
+
 TAIL_END_SCREEN = 15.0
 
 SPELL = [
@@ -64,9 +66,12 @@ TTS_SPELL = tuple(k for k, _ in SPELL)
 
 
 def spell(text):
-    for k, v in SPELL:
-        text = text.replace(k, v)
-    return text
+    """Spell the maths for the voice; cue tags ([[x22]]) are left untouched."""
+    parts = re.split(r"(\[\[[a-z0-9_]+\]\])", text)
+    for i in range(0, len(parts), 2):
+        for k, v in SPELL:
+            parts[i] = parts[i].replace(k, v)
+    return "".join(parts)
 
 
 ACTS = [
