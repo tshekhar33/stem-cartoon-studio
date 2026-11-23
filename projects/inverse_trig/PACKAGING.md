@@ -95,3 +95,55 @@ that is true of the film.
 
 Day 3 and day 7: impressions, CTR, average view duration, percentage viewed, the Test & Compare winner and its
 watch-time share. These go in the ledger, so the next package is chosen from our own results, not from a guess.
+
+## 8. Decision, 24 Nov: the π/4 film first
+
+**What changed.** vidIQ read the owner's channel (it can see what our research could not):
+- The owner's June Short "The Best Way to Understand Reverse Trig" already covers principal values. It got 6,184 views,
+  against an average of 18,978 for the channel's Shorts over 90 days. So the "calculator's choice" angle has weak
+  evidence on this channel, and a long film on it would repeat that Short.
+- Long-form, last 90 days: 1,797 views on average. The top long videos are "Why Integrals Are More Than Just Area…"
+  (8,698), "Why Derivatives Are Actually Stretch Factors" (6,973) and "You Can Rebuild All of Trig From This One Circle"
+  (3,711, the trig film). Viewers stay for one geometric picture that proves a rule.
+
+**The film:** tan⁻¹(½) + tan⁻¹(⅓) = π/4.
+- Two never-ending angles (26.565…° and 18.434…°) add to exactly 45°. One picture proves it: stand one right
+  triangle on the other, and the tip lands on the diagonal of a square.
+- The same identity then shows three more things:
+  - why the tan⁻¹ addition rule works, and multiplying (2 + i)(3 + i) = 5 + 5i;
+  - the trap: tan⁻¹2 + tan⁻¹3 is 135°, but the rule says −45°;
+  - how arctangent formulas like it computed π (Machin, 1706, 100 digits).
+- About 4:30. Every number is checked in `research/compute_inverse_trig.py` (54 checks).
+- **The "calculator's choice" film is parked**, not dropped. It becomes the handoff at the end of this film ("your
+  calculator said −45°, not 135° — which angle does it pick, and why?") and can be the next video. Its covers stay in
+  `renders/inverse_trig_v1/covers/`.
+
+**The owner's two thumbnail drafts, fixed** (`covers_pi4.py` → `renders/inverse_trig_v1/covers_pi4/`). The layouts and
+colours are kept; the maths was wrong in both.
+
+| Draft | What was wrong | Fix |
+|---|---|---|
+| Draft 2 (equation): A, the lead | θ₁ and θ₂ sat at the vertex facing the sides 2 and 3, so they were tan⁻¹2 = 63.4° and tan⁻¹3 = 71.6°: as drawn, θ₁ + θ₂ = 135°, not π/4. The sides were not to scale (the base "1" was longer than "3"). The merged shape had no 45° angle anywhere (its tip angle is 7.1°). | Triangles 3 : 1 and 2 : 1 with the angles where tan = ⅓ and ½. The merged shape is the real construction: orange O(0,0)–(6,0)–A(6,2), cyan on its hypotenuse to C(5,5), on the dashed diagonal of a square, marked 45°. The text is kept: π/4, tan⁻¹(½) + tan⁻¹(⅓), ?. |
+| Draft 1 (π/4 on top): B | "2 = 1" is false and reads as a fake proof. The triangles were not 2 : 1 or 3 : 1, and side by side they showed no angle sum. | "26.565…° + 18.434…°", red accent on the "+". The dots matter: 26.565 + 18.434 is 44.999, which is the itch the thumbnail creates. Same triangles and the same construction below. |
+
+Both pass `title_lint.py` with the title, and both read at 160 px (`legibility_160px.png`). See also
+`feed_check_dark.png` and `search_results_mock.png` (beside blackpenredpen's "How to evaluate arctan(1/2)+arctan(1/3)=?"
+and the other titles for this identity).
+
+**Title:** "Inverse Trig: Two Messy Angles That Add Up to Exactly 45°" (57 characters, PASS). It opens with the search
+words and makes a bizarre but true promise; it does not repeat either thumbnail.
+
+**Backup title** (swap at under 3.5 % CTR after 5,000 impressions): "tan⁻¹(1/2) + tan⁻¹(1/3) = π/4, Seen in One
+Picture" (50, PASS).
+
+**vidIQ's packaging, checked.**
+- Its title 4 (its pick) is 64 characters, and its title 1 is 72; both FAIL the 60-character limit. Its title 1 also
+  opens with "Why".
+- Its title 3 ("…Your Teacher Never Proved Visually") breaks the no-teacher-blame rule.
+- "Tan⁻¹ addition identities are CBSE board repeaters" is unverified: the rationalised NCERT chapter may have dropped
+  the properties section. Say "Class 12 inverse trigonometric functions" in the description; do not promise a board
+  question.
+- Drop the tag "inverse trigonometry one shot": the film is not a one-shot.
+- Keep its pinned-comment idea (a vote on the next proof).
+
+**Test & Compare:** A against B under the one title, from upload.

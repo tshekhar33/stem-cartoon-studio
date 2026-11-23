@@ -1,6 +1,6 @@
 # Inverse trigonometric functions (film 5 on the Studio route)
 
-**Status (24 Nov 2026): researched and packaged** (`PACKAGING.md`, `covers.py`). Next: the owner runs Studio prompts 3 (with the package, `PACKAGING.md` §5) and 4 (`research/RESEARCH-DOSSIER.md`
+**Status (24 Nov 2026): the π/4 film first** (`PACKAGING.md` section 8, `covers_pi4.py`); the "calculator's choice" package is parked. Next: the owner runs Studio prompts 3 (with the package, `PACKAGING.md` §5) and 4 (`research/RESEARCH-DOSSIER.md`
 section 8) and sends the answers; then the script, gates, recording script and storyboard.
 
 | File | What it is |

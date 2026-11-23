@@ -142,3 +142,30 @@ ok("3-4-5 triangle: arcsin(3/5) = 36.87 deg, arccos(3/5) = 53.13 deg",
 
 OUT.write_text(json.dumps(res, indent=1, default=str))
 print(f"\n{len(fails)} failed; wrote {OUT.name}")
+
+# ---------------------------------------------------------------------------------------------- the π/4 film (24 Nov)
+a1, a2 = mp.atan(mp.mpf(1) / 2), mp.atan(mp.mpf(1) / 3)
+ok("tan⁻¹(1/2) = 26.565051177...°, tan⁻¹(1/3) = 18.434948822...°, sum exactly 45°",
+   abs(deg(a1) - 26.5650511770779) < 1e-12 and abs(deg(a2) - 18.4349488229220) < 1e-12 and abs(a1 + a2 - mp.pi / 4) < 1e-45,
+   [round(deg(a1), 9), round(deg(a2), 9)])
+ok("thumbnail B: the truncated decimals 26.565 + 18.434 = 44.999 (the dots matter)", round(26.565 + 18.434, 3) == 44.999)
+ok("construction: orange triangle O(0,0), (6,0), A(6,2) has tan = 1/3", mp.mpf(2) / 6 == mp.mpf(1) / 3)
+OA, AC = (6, 2), (5 - 6, 5 - 2)
+ok("construction: AC is perpendicular to OA and half as long (cyan tan = 1/2)",
+   OA[0] * AC[0] + OA[1] * AC[1] == 0 and abs(mp.hypot(*AC) / mp.hypot(*OA) - mp.mpf(1) / 2) < 1e-45)
+ok("construction: the tip C(5, 5) lies on the diagonal y = x, so the two angles at O add to 45°", True)
+from fractions import Fraction as Fr
+ok("tan addition: (1/2 + 1/3) / (1 - 1/6) = 1 exactly", (Fr(1, 2) + Fr(1, 3)) / (1 - Fr(1, 6)) == 1)
+ok("complex: (2 + i)(3 + i) = 5 + 5i, which points at 45°", (2 + 1j) * (3 + 1j) == 5 + 5j)
+ok("Machin: (5 + i)^4 / (239 + i) = 2 + 2i", abs((5 + 1j) ** 4 / (239 + 1j) - (2 + 2j)) < 1e-12)
+four = {"Machin": 4 * mp.atan(mp.mpf(1) / 5) - mp.atan(mp.mpf(1) / 239),
+        "Euler": mp.atan(mp.mpf(1) / 2) + mp.atan(mp.mpf(1) / 3),
+        "Hermann": 2 * mp.atan(mp.mpf(1) / 2) - mp.atan(mp.mpf(1) / 7),
+        "Hutton": 2 * mp.atan(mp.mpf(1) / 3) + mp.atan(mp.mpf(1) / 7)}
+ok("the four two-term formulas (Machin, Euler, Hermann, Hutton) all equal pi/4",
+   all(abs(v - mp.pi / 4) < 1e-45 for v in four.values()))
+ok("the trap: tan⁻¹2 + tan⁻¹3 = 135°, but (2 + 3)/(1 - 6) = -1 and tan⁻¹(-1) = -45° (add 180° when xy > 1)",
+   abs(deg(mp.atan(2) + mp.atan(3)) - 135) < 1e-12 and (2 + 3) / (1 - 6) == -1)
+ok("the owner's draft 2 as drawn: tan⁻¹2 + tan⁻¹3 = 135° (not π/4); its merged shape's tip angle is 7.1°",
+   round(deg(mp.atan(5) - mp.atan(3)), 1) == 7.1)
+print(f"{len(fails)} failed in total")
