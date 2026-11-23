@@ -208,3 +208,25 @@ visualized" film. It does not change section 8: the π/4 film goes first.
 - **Runners-up:** pair 4's three-arc diagram (needs an original title) and pair 9's lit principal branch (needs a
   title that does not open with "Why").
 - **Fixes:** render from code with the checked arc (not an AI image); label the bead "0.5"; test navy against black.
+
+## 11. Studio prompts for the "TRIG IN REVERSE" package (the broad film)
+
+Title "The Visual Proof That Makes Inverse Trig Obvious"; thumbnails `covers_reverse.py`. If this film is made first,
+the π/4 film becomes its handoff and the next video. Every number is in `research/compute_inverse_trig.py`.
+
+**Prompt 3 (hook, with the package)**
+```
+New video. Title: "The Visual Proof That Makes Inverse Trig Obvious". Thumbnail: a unit circle; a glowing dot at height 0.5 on the vertical axis sends a dashed beam to the right, to the circle; the arc from the point (1, 0) up to where the beam lands glows magenta; big text "TRIG IN REVERSE". Write three versions of the first 30 seconds: the voice-over, plus what is on screen every 5 seconds. Facts to use exactly: sine takes an angle and gives a height; inverse sine takes a height and gives back the angle, and on a circle of radius 1 that angle (in radians) is the length of the glowing arc; the arc for height 0.5 is π/6, about 0.524, which is 30°. Rules: open on the thumbnail's exact picture within 3 seconds (the dot at 0.5, the beam, the arc lighting up); say "inverse trig" or "inverse sine" by 10 seconds; pay off "trig in reverse" by 15 seconds; by 20 seconds promise that this one picture explains why inverse sine only answers between −90° and 90°, why it is called arc-sine, and how the same function secretly computes π; no greeting and no "this video is about"; do not teach SOHCAHTOA or special angles, state them only; end on one question the video answers only at the end. At most 70 words.
+```
+
+**Prompt 4 (outline and full voice-over)**
+```
+Now outline the rest of the video, about 5 minutes, for the highest average view duration. Write the whole voice-over, hook included, between 650 and 700 words, and give the word count. Chapters, in this order:
+1) Trig in reverse: sine turns an angle into a height; inverse sine turns a height back into the arc. On a circle of radius 1, the angle in radians is the arc length, so sin⁻¹(0.5) is the arc π/6, about 0.524, which is why it is called arc-sine. The notation trap in one line: sin⁻¹(0.5) is 0.524, but 1/sin(0.5) is 2.086, a different thing.
+2) The choice: the height 0.5 meets the circle twice, at 30° and 150°, and again every 360° (390°, 510°, ...): infinitely many angles. To give one answer, keep half the circle. Sine keeps the right half, where every height appears exactly once: −90° to 90°. Cosine reads widths, and the right half gives each width twice, so it keeps the upper half: 0° to 180°. Tangent reads slopes and keeps the open right half: every slope once, and 90° is never reached (the inverse tangent of one million is 89.99994°). Call these "the usual choice", not "the only possible choice".
+3) The zigzag: walk a point all the way round the circle; inverse sine always answers from the right half, so sin⁻¹(sin x) folds into a zigzag: sin⁻¹(sin 120°) = 60°, and sin⁻¹(sin 10) = 3π − 10, about −0.575. Bonus in one line: sin⁻¹x + cos⁻¹x is always 90°.
+4) The slopes: how fast does the arc grow as the height grows? Near height 0, about one to one; near the top the circle turns almost vertical, and at height 0.999 a tiny step walks about 22 times as far along the arc as it climbs. That is the derivative 1/√(1 − x²). For inverse tangent the slope is 1/(1 + x²): no trig left at all.
+5) The climax: the area under 1/(1 + x²) from 0 to 1 is tan⁻¹1, which is π/4. Expanding it gives 1 − 1/3 + 1/5 − 1/7 + ... = π/4, a series credited to Madhava of Kerala around 1400, more than 250 years before Gregory (1671) and Leibniz (1673). It is slow: 1,000 terms give 3.1406.
+6) The last 15 seconds pitch my next video as an open question, no wrap-up: tan⁻¹(1/2) is 26.565...° and tan⁻¹(1/3) is 18.434...°, decimals that never end, yet together they make exactly 45°. Why?
+Use only these numbers. Do not claim any of this is an exam or board question. Give a small payoff every 60-90 seconds, a pattern interrupt every 20-30 seconds (say what changes on screen), a bridge sentence between chapters, and a climax that answers the opening question. For each beat give the timestamp, what the viewer sees, the voice-over, and the retention risk. At the end, print the complete voice-over again as one plain block, with no stage directions, and its word count.
+```
