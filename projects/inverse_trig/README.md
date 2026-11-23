@@ -1,7 +1,7 @@
 # Inverse trigonometric functions (film 5 on the Studio route)
 
-**Status (23 Nov 2026): researched.** Next: the owner runs Studio prompts 2–4 from `research/RESEARCH-DOSSIER.md`
-section 8 and sends the answers and the chosen cover; then the script, gates, recording script and storyboard.
+**Status (24 Nov 2026): researched and packaged** (`PACKAGING.md`, `covers.py`). Next: the owner runs Studio prompts 3 (with the package, `PACKAGING.md` §5) and 4 (`research/RESEARCH-DOSSIER.md`
+section 8) and sends the answers; then the script, gates, recording script and storyboard.
 
 | File | What it is |
 |---|---|

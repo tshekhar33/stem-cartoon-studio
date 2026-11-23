@@ -1,0 +1,97 @@
+# Packaging: inverse trigonometric functions (24 Nov 2026)
+
+The owner's call: Studio's AI writes hooks and outlines that work (the trig shortcut film, from Studio's hook and
+outline, reported about 67 % retention and about 44 % average viewed), but its titles and thumbnails do not. So
+packaging is done here, from data, before the hook is written, and the hook is then written to pay off the package.
+**Nothing is published.** The owner chooses.
+
+## 1. The other research report (Antigravity, 24 Nov), checked
+
+**Keep.**
+- Skip one-shot chapter lectures, "how to evaluate" tutorials and exam-trick videos. Our dossier says the same.
+- "One diagram" is the right core: the film's spine is already one picture, the half of the unit circle where each
+  inverse answers.
+- The Shorts cluster fits: the arcsin(sin x) trap, sin⁻¹ ≠ 1/sin, sin⁻¹x + cos⁻¹x = π/2.
+- The application ideas (atan2, robot arms) work as Shorts. Snell's law θ₂ = sin⁻¹((n₁/n₂) sin θ₁) is correct.
+
+**Correct or drop.**
+- **"Near-zero animated explainers": not quite.** At least six animated "inverse trig explained visually" videos went
+  up in Oct–Nov 2026 (Visual Math Lab's is 16 minutes long). All have under 400 views. Animation alone does not get
+  clicked; the package and the story do.
+- **Title 1 copies another channel.** "Inverse Trig Visualized: One Diagram to Rule Them All" is Mathematical Visual
+  Proofs' title with one word changed. Do not use it.
+- **The suggested 8–15 minutes is too long.** Our viewers watch about 1:10–2:10 whatever the length; the 4:12 trig
+  film held about 44 %. Aim for about 5 minutes.
+- **The pitch-black, no-text thumbnail** is worth testing (cover C below), but not as the main cover. Our best CTRs
+  came from a visible contradiction or a bizarre result.
+- **The 82/85 scores** come from a rubric with no data behind it; they are opinions.
+
+## 2. What gets this channel clicked (the evidence)
+
+| Signal | Source |
+|---|---|
+| "This Visualization Makes Calculus Click": 6.0 % CTR over 2.8M impressions; 47.8 % viewed | `CHANNEL_GROWTH_PLAYBOOK.md` |
+| A shortcut or a bizarre result: "This Integration by Parts Shortcut Feels Like Cheating" 4.90 %; "What is (-1)^Pi? It's way weirder than you think" 4.17 % | §8 |
+| Titles starting with "Why …" averaged 1.8 %; broad statements did worst | §8 |
+| 77.6 % watch on phones: one object, a few huge words, readable at 160 px | §8 |
+| In search, every top result for "inverse trigonometric functions" has a plain label title ("Evaluating Inverse Trigonometric Functions", "Inverse Trigonometric Functions", "Inverse trig functions: arcsin"). A title with a promise stands out (`search_results_mock.png`) | vidIQ, 23 Nov |
+| The searchable phrase: "inverse trigonometric functions" (about 48,000 a month), "inverse trig" (8,700), "inverse sine" / "sin inverse" (3,750) | `research/RESEARCH-DOSSIER.md` |
+
+**Our method.** Search pulls in viewers who type the topic, and browse and suggested pull in viewers who did not. So
+a title opens with the search words, then makes the promise. The thumbnail shows the object and the contradiction,
+and does not repeat the title. One title; three thumbnails in Test & Compare: the contradiction, the same object
+with a bigger claim, and no headline.
+
+## 3. Titles (all `title_lint.py`; the first is recommended)
+
+| Title | Characters, lint | Why, or why not |
+|---|---|---|
+| **Inverse Trig: Your Calculator Hides Infinitely Many Angles** | 58, PASS | Search words first; then a bizarre, checkable claim (sin x = ½ has infinitely many solutions, the calculator shows one); "your calculator" is an object every student owns. The film's first 15 s pays it off. |
+| This One Picture Makes Inverse Trig Click | 41, PASS | The channel's 6.0 % pattern; a clarity promise. **Backup**: swap to it if CTR stays under 3.5 % after 5,000 impressions. |
+| Your Calculator Hides Infinitely Many Angles | 44, PASS | The strongest browse title, but it drops the search words; use it for a Short. |
+| Inverse Sine of ½: Is It 30° or 150°? | 37, WARN (short) | An equation dispute (Median's best form); good for a Short or a community post. |
+| Inverse Trig Functions: The Picture Textbooks Skip | 50, PASS | Search-first, but "textbooks skip" is a weaker promise. |
+| arcsin Is Secretly an Arc Length | 32, WARN (short) | A secret-identity title; better as a Short about the name. |
+| ~~Inverse Trig Visualized: One Diagram to Rule Them All~~ | 53, PASS | Rejected: copies Mathematical Visual Proofs' title. |
+| ~~Every Inverse Trig Function Explained in One Circle~~ | 51, PASS | Rejected: "explained" is the label every competitor uses. |
+
+## 4. Thumbnails (`covers.py` → `renders/inverse_trig_v1/covers/`)
+
+All three: navy, one yellow accent, hero object on the right, text bottom left, the N&N mark top right; every value
+checked (sin 30° = sin 150° = ½; 390°, 510°, 750°, 870° too: `research/compute_inverse_trig.py`).
+
+| Cover | What it shows | Text (lint) | Its job in the test |
+|---|---|---|---|
+| **A** (lead) | A calculator: sin⁻¹(0.5) = 30. The unit circle: the line at height ½ hits 30° (white) and 150° (yellow, glowing) | WHY NOT 150°? (PASS) | the contradiction a student has felt |
+| **B** | The same object; the angles 30°, 390°, 750° and 150°, 510°, 870° stacked at the two points | SAME SINE: ∞ ANSWERS (PASS) | the bigger claim, the title's word "infinitely" made visible |
+| **C** | The right half of the circle lit yellow (−90° to 90°, where sin⁻¹ answers), 30° on it, 150° in the dark half | no headline; "sin⁻¹" on the arc | the answer, teased; the "one diagram" idea |
+
+Checks: `legibility_160px.png` (all three read at feed size on dark), `feed_check_dark.png` and
+`feed_check_light.png` (with the title wrapped as the app shows it), `search_results_mock.png` (cover A and the title
+among the top four results' titles; their thumbnails are grey boxes).
+
+**Test & Compare:** run A, B and C under the one title from upload. YouTube picks by watch-time share. After it
+settles (or 14 days), keep the winner. If CTR is still under 3.5 % at 5,000 impressions, swap the title to the backup
+and note it in the ledger (`CHANNEL_GROWTH_PLAYBOOK.md` §10).
+
+## 5. The hook must pay off the package (Studio prompt 3, with the package filled in)
+
+```
+Package chosen. Title: "Inverse Trig: Your Calculator Hides Infinitely Many Angles". Thumbnail: a calculator showing sin⁻¹(0.5) = 30 beside the unit circle, where the dashed line at height ½ also hits 150° (glowing yellow), with the words "WHY NOT 150°?". Write three versions of the first 30 seconds: the voice-over, plus what is on screen every 5 seconds. Rules: open on the thumbnail's exact picture (the calculator answer, then the 150° point lighting up) within the first 3 seconds; say "inverse sine" or "inverse trig" by 10 seconds; by 15 seconds show that 390°, 510° and every 360° more also have sine ½, so the title's "infinitely many angles" is paid off; by 20 seconds promise that one picture decides which angle the calculator picks, and that the same function secretly computes π; no greeting and no "this video is about"; do not teach SOHCAHTOA or special angles, state them only; end on one question the video answers only at the end. At most 70 words.
+```
+
+Prompt 4 stays as in `research/RESEARCH-DOSSIER.md` section 8.
+
+## 6. Description opening (search; under 150 characters)
+
+```
+Inverse trigonometric functions in one picture: why sin⁻¹(½) is 30°, not 150°, and how half a circle decides every
+answer.
+```
+Then the chapters (from the recording), and "Class 12 · NCERT Chapter 2 · JEE · AP Precalculus" once, in a sentence
+that is true of the film.
+
+## 7. What the owner sends back after upload (the packaging ledger)
+
+Day 3 and day 7: impressions, CTR, average view duration, percentage viewed, the Test & Compare winner and its
+watch-time share. These go in the ledger, so the next package is chosen from our own results, not from a guess.

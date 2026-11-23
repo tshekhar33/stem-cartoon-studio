@@ -176,3 +176,35 @@ lines of the description carry search and suggestion; chapters (from 0:00, at le
 Key Moments in Google and YouTube search; the first three description hashtags show above the title, and more than
 60 hashtags makes YouTube ignore all of them; YouTube says tags play a minimal role, mostly for common misspellings,
 and allows 500 characters. So spend the effort on prompts 2 and 5's title, description and chapters, not on tags.
+
+## 10. Packaging without Studio's AI (from 24 Nov 2026)
+
+The owner's finding: Studio's AI writes hooks and outlines that work (the trig shortcut film, built from its hook and
+outline, reported about 67 % retention and about 44 % average viewed), but its titles and thumbnails do not. From now
+on Claude drafts and renders the package **before** the hook, and Studio's prompt 3 is given the chosen package, so the
+first 20 seconds pay it off.
+
+**The method.**
+1. **Evidence first.** Measure the search phrase (vidIQ or Studio's Research tab), list the top results' titles, and
+   check this file's CTR data.
+2. **One title.** Open with the search words, then make the promise: a bizarre but true result, a secret, a shortcut
+   or a clarity claim ("This Visualization Makes Calculus Click", 6.0 %). Never start with "Why"; never copy
+   another channel's title. Run `title_lint.py`; 40–60 characters.
+3. **Three thumbnails for Test & Compare.** All three show the same object and do not repeat the title:
+   - the contradiction the viewer has felt;
+   - the same object with the bigger claim;
+   - no headline.
+4. **Build them in `covers.py`**, with every value from the film's maths check. Check them in
+   `legibility_160px.png`, the dark and light feed mock-ups, and a search-results mock-up beside the top titles.
+5. **Write the hook to the package.** Give Studio prompt 3 the chosen title and thumbnail. The thumbnail's picture
+   opens the film within 3 seconds, and the title's claim is paid off by 15–20 seconds.
+6. **Log the result** in the ledger below on day 3 and day 7. Swap the title if CTR is under 3.5 % at 5,000
+   impressions after the thumbnail test has settled.
+
+**Packaging ledger** (fill in from Studio; the next package is chosen from these rows):
+
+| Video | Title form | Thumbnail that won | Impressions (day 7) | CTR | Avg viewed |
+|---|---|---|---|---|---|
+| The Trig Shortcut That Feels Like Cheating | shortcut | ? | ? | ? | about 44 % (owner, 24 Nov) |
+| The Chain Rule Is Way Weirder Than You Think | bizarre result | ? | ? | ? | ? |
+| The $1M Riemann Trap: Solved at Last? | news question | ? | ? | ? | ? |
