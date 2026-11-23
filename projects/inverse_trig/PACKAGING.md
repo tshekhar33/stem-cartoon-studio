@@ -197,3 +197,14 @@ visualized" film. It does not change section 8: the π/4 film goes first.
   quadrant. Use an original title.
 - **Pair 3's minimalist "arcsin(x) = ?"** as a no-headline variant.
 - **Pair 5's idea** (arcsin returns an arc length) as a Short titled "arcsin Is Secretly an Arc Length".
+
+**The best of the nine (the owner asked for one pick): pair 1's thumbnail with pair 6's title.**
+- **Thumbnail (pair 1, "TRIG IN REVERSE"):** a bead at height 0.5 on the y-axis shoots a beam to the circle, and the
+  arc from (1, 0) to that point glows. That arc is π/6 = arcsin(0.5), so the picture is the definition of inverse trig,
+  and it is true. It is the most original of the nine, uses three words, and keeps the bottom right clear.
+- **Title (pair 6): "The Visual Proof That Makes Inverse Trig Obvious"** (48 characters, PASS). It has the shape of
+  the channel's best CTR ever ("This Visualization Makes Calculus Click", 6.0 % over 2.8M impressions). Pair 1's own
+  "hidden geometry" shape got 2.96 % on the hyperbolic film.
+- **Runners-up:** pair 4's three-arc diagram (needs an original title) and pair 9's lit principal branch (needs a
+  title that does not open with "Why").
+- **Fixes:** render from code with the checked arc (not an AI image); label the bead "0.5"; test navy against black.
