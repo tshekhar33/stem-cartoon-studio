@@ -154,13 +154,13 @@ def draw_NEXT(ctx, t):
             if t > t0 - 0.4:
                 la = appear(t, t0 - 0.4) * a
                 kit.text(ctx, lab, 1080, y - 62, 36, col, la, "l", "disp_sb")
-                d = digits(s, t, t0, 9.0, T_INFD - 0.3)[:26]
+                d = digits(s, t, t0, 9.0, T_INFD - 0.3)[:24]
                 kit.text(ctx, d + ("…°" if len(d) >= 9 else ""), x0, y, 48, WHITE, la, "r", "mono")
         if t > T_TOG - 0.2:
             sa = appear(t, T_TOG - 0.2) * a
             c.drawLine(1080, 490, 1850, 490, R.paint(WHITE, 0.7 * sa, 3))
             kit.text(ctx, "+", 1040, 455, 48, WHITE, sa, "l", "mono")
-            n = len(digits(A_DIG, t, T_26 - 0.2, 9.0, T_INFD - 0.3)[:26])
+            n = len(digits(A_DIG, t, T_26 - 0.2, 9.0, T_INFD - 0.3)[:24])
             total = "45." + "0" * max(0, n - 3)
             k = clamp((t - T_COMB) / 1.0)
             shown = total[:max(2, int(len(total) * k))] if t > T_COMB else ""

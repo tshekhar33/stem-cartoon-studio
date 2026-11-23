@@ -173,6 +173,27 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**Inverse trig, "The Reverse Circle" (24 Nov 2026, Studio's script word for word).** Built from the owner's ElevenLabs
+recording (3:55.6) of Studio's hook version 1 and outline; the owner asked for richer stick-figure animation and
+natural pauses.
+- Pip is upgraded in `projects/inverse_trig/pip2.py`, on rig v3 without changing it: a face (eyes that follow his look
+  target, blinks, brows, mouth, ten expressions), reaction marks, hops with squash and stretch, a scarf for secondary
+  motion, a slide, and mounts (round a circle, along any line, flips between surfaces; a mirrored twin draw). On the
+  proof: on screen 88 %, moving 91 % of that, large 34 s (Riemann: 83 %, 84 %, 22 s).
+- The strongest beats are the ones where Pip's body is the maths: the arc he walks is the angle, his feet on x = 1 are
+  the slope, his twin on the right half is sin⁻¹(sin x), his leaps shrink along the partial sums.
+- A natural rhythm needs silences by meaning, not one length: the recording had 0.33 s between every pair of
+  sentences and almost nothing at commas. `insert_pauses.py` now sets chapter interludes, payoff silences, question
+  beats and comma or dash breaths, and cuts only at the quietest measured 20 ms below −50 dBFS (5 breaks were skipped
+  for lack of one): 81 edits, 40.4 s.
+- `spell()` must not touch cue tags: the digits in `[[x22]]` were spelled out and the cue vanished.
+- `C.word_time` returns the first match: "five" in "zero point five" came before "five hundred ten"; pass `nth`.
+- A look-at target must never depend on the actor's own joints (Pip looking at his own hand recursed forever).
+- On a circle mount, a pose change moves the feet through the pivot lock: a meter read 22.98 instead of 22.37 after
+  Pip arrived. Hold displayed values from the arrival, and keep blends into a new pose short.
+- When the owner keeps a question the film never answers (h6), the screen can answer it in one chip at the moment it
+  breaks ("above 1, the beam misses the circle").
+
 **Riemann trap (22 Nov 2026, Studio's script word for word, a news film).** Built from the owner's Dan recording
 ("Upbeat Dynamic and Friendly", a new voice) of Studio's hook version 2 and outline about the 20 Nov 2026 claimed proof.
 - A news film starts with research: check the claim, the community statement and Clay's rules from primary sources

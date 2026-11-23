@@ -230,3 +230,35 @@ Now outline the rest of the video, about 5 minutes, for the highest average view
 6) The last 15 seconds pitch my next video as an open question, no wrap-up: tan⁻¹(1/2) is 26.565...° and tan⁻¹(1/3) is 18.434...°, decimals that never end, yet together they make exactly 45°. Why?
 Use only these numbers. Do not claim any of this is an exam or board question. Give a small payoff every 60-90 seconds, a pattern interrupt every 20-30 seconds (say what changes on screen), a bridge sentence between chapters, and a climax that answers the opening question. For each beat give the timestamp, what the viewer sees, the voice-over, and the retention risk. At the end, print the complete voice-over again as one plain block, with no stage directions, and its word count.
 ```
+
+## 12. The film as built (24 Nov 2026)
+
+Built on the owner's recording of Studio's hook version 1 and outline (`FINAL-QA-REPORT.md`). **Nothing is
+published.** The owner decides.
+
+**Title:** "The Visual Proof That Makes Inverse Trig Obvious" (48 characters). **Cover:** A (navy) against B (black) in
+Test & Compare; C (no headline) as a reserve. The film's first frame is cover A's picture, with Pip holding the bead.
+
+**Chapters** (each starts on a chapter card; all at least 10 s):
+
+```
+0:00 Trig in reverse
+0:37 The arc is the angle
+1:06 Why half the circle goes
+2:11 The zigzag
+2:47 How fast the arc grows
+3:31 The arc that finds π
+4:15 One more puzzle
+```
+
+**Description opening** (search words first, under 150 characters): "Inverse trig functions explained with one
+picture: inverse sine turns a height back into an arc, why arcsin only answers from −90° to 90°, and how it finds π."
+
+**Pinned comment (draft):** "tan⁻¹(1/2) + tan⁻¹(1/3) = 45° exactly, though both are endless decimals. Can you see
+why before the next video? Hint: multiply (2 + i)(3 + i)."
+
+**End screen:** the right slot is for the next video (the π/4 film, `PACKAGING.md` sections 8–9); until it exists,
+use "Best for viewer" or "You Can Rebuild All of Trig From This One Circle".
+
+**Before upload:** run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with these chapters; check the answer
+against the film (no claim the film does not show).
