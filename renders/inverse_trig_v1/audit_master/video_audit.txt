@@ -1,0 +1,28 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '290.900000', 'nb_frames': '8727'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 8727; motion density mean 0.560 median 0.425 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.106): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 21 of 62
+  sine        0.42s  pre 0.42  post 0.33
+  half       14.23s  pre 0.43  post 0.38
+  promise    22.56s  pre 0.57  post 0.42
+  radius     39.26s  pre 1.11  post 0.33
+  length     43.14s  pre 0.37  post 0.41
+  dilemma    69.35s  pre 1.09  post 0.46
+  twice      72.73s  pre 0.41  post 0.47
+  right      95.86s  pre 0.39  post 0.40
+  cosine    103.83s  pre 0.56  post 0.47
+  million   122.69s  pre 0.50  post 0.43
+  beyond    133.96s  pre 0.96  post 0.39
+  f120      149.42s  pre 0.36  post 0.37
+  closer    170.33s  pre 1.07  post 0.35
+  bottom    178.20s  pre 0.36  post 0.38
+  key       213.87s  pre 0.98  post 0.37
+  remember  217.34s  pre 0.44  post 0.42
+  area      221.21s  pre 0.66  post 0.45
+  expand    230.37s  pre 0.44  post 0.28
+  madhava   238.15s  pre 0.40  post 0.42
+  slow      248.98s  pre 0.42  post 0.43
+  puzzle    257.70s  pre 1.00  post 0.30
