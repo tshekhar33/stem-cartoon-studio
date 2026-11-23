@@ -147,3 +147,21 @@ Picture" (50, PASS).
 - Keep its pinned-comment idea (a vote on the next proof).
 
 **Test & Compare:** A against B under the one title, from upload.
+
+## 9. Studio prompts for the π/4 film (final; run 3, pick a version, then 4)
+
+**Prompt 3 (hook, with the package)**
+```
+New video. Title: "Inverse Trig: Two Messy Angles That Add Up to Exactly 45°". Thumbnail: a big yellow π/4, the white text tan⁻¹(½) + tan⁻¹(⅓), a big yellow question mark, and two right triangles (legs 3 and 1, legs 2 and 1) stacked so the tip lands on the diagonal of a square. Write three versions of the first 30 seconds: the voice-over, plus what is on screen every 5 seconds. Facts to use exactly: tan⁻¹(1/2) = 26.565…° and tan⁻¹(1/3) = 18.434…°, decimals that never end; together they make exactly 45°, which is π/4. Rules: open on the thumbnail's picture within 3 seconds; say "inverse tangent" or "inverse trig" by 10 seconds; pay off the title by 15 seconds (two messy angles, exactly 45°); by 20 seconds promise that one picture proves it, and that the same trick was used to compute π to 100 digits; no greeting and no "this video is about"; do not teach SOHCAHTOA, state it only; end on one question the video answers only at the end. At most 70 words.
+```
+
+**Prompt 4 (outline and full voice-over)**
+```
+Now outline the rest of the video, about 4 minutes 30 seconds, for the highest average view duration. Write the whole voice-over, hook included, between 580 and 620 words, and give the word count. Chapters, in this order:
+1) The picture: a right triangle with legs 3 and 1 has the angle tan⁻¹(1/3) = 18.43°; a right triangle with legs 2 and 1 has tan⁻¹(1/2) = 26.57°. Stand the second triangle on the long side of the first: its tip lands exactly on the diagonal of a square, so the two angles add to 45°. With the corner at (0, 0), the triangles' corners are (6, 2) and (5, 5): equal x and y, which is the diagonal.
+2) Why it lands there: the rule tan(A + B) = (tan A + tan B) / (1 − tan A · tan B), stated, not taught: (1/2 + 1/3) / (1 − 1/6) = 1, and tan⁻¹1 = 45°. Then the same fact with complex numbers: multiplying complex numbers adds their angles, and (2 + i)(3 + i) = 5 + 5i, which points at exactly 45°.
+3) The trap: try tan⁻¹2 + tan⁻¹3. The rule gives (2 + 3) / (1 − 6) = −1, which says −45°, but the real sum is 135°: when the product of the two numbers is more than 1, the sum passes 90°, and inverse tangent only answers between −90° and 90°, so add 180°. Bonus: tan⁻¹1 + tan⁻¹2 + tan⁻¹3 = 180°, which is π.
+4) Why π hunters cared: tan⁻¹x = x − x³/3 + x⁵/5 − … crawls at x = 1 but races for small x. Splitting π/4 into tan⁻¹(1/2) + tan⁻¹(1/3) (a formula credited to Euler) makes it faster. In 1706 John Machin used π/4 = 4·tan⁻¹(1/5) − tan⁻¹(1/239) to compute 100 digits of π by hand. Only four formulas of this two-term kind exist (Machin's, Euler's, Hermann's and Hutton's), as Størmer proved in 1895.
+5) The last 15 seconds pitch my next video as an open question, no wrap-up: my calculator said tan⁻¹(−1) is −45°, not 135°. Out of infinitely many angles, which one does it pick, and why?
+Use only these numbers. Do not claim this identity is an exam or board question. Give a small payoff every 60-90 seconds, a pattern interrupt every 20-30 seconds (say what changes on screen), a bridge sentence between chapters, and a climax that answers the opening question. For each beat give the timestamp, what the viewer sees, the voice-over, and the retention risk. At the end, print the complete voice-over again as one plain block, with no stage directions, and its word count.
+```
