@@ -1,0 +1,45 @@
+In two thousand eight, Texas finished widening the Katy Freeway in Houston. Two point eight billion dollars. More than twenty lanes across in places. One of the widest highways on Earth.
+
+Right after it opened, rush hour got faster. It didn't last. Between two thousand eleven and two thousand fourteen, the morning commute grew by thirty percent. The evening commute grew by fifty-five percent.
+
+Two things went wrong. The first is simple. The second is a piece of mathematics which says a new road can slow down every single driver, even if not one extra car shows up.
+
+Start with the simple one. Before the widening, a lot of trips never happened at rush hour. People left early, took the bus, or lived closer to work. The new lanes made the peak fast, so those trips came back. Within a few years the road was as full as before, just with more cars on it.
+
+Engineers call this induced demand, and it is real. But it only explains why the road filled up again. It can't explain the stranger claim: that more road can make the same drivers slower.
+
+So take the people out. Fix the number of drivers, make each one perfectly rational, and build the smallest road map that can break.
+
+Four thousand drivers want to get from A to B. There are two routes.
+
+The top route starts on a narrow street, then crosses a long bridge. The bottom route starts on a long bridge, then a narrow street. Each bridge always takes forty-five minutes, no matter how many cars use it. Each narrow street gets slower as it fills: one minute for every hundred cars.
+
+The routes are mirror images, so drivers split evenly. Two thousand go each way. Two thousand cars on a narrow street means twenty minutes. Add the bridge. Everyone gets home in sixty-five minutes.
+
+Now the city helps. It builds a short link between the two narrow streets, so fast it takes no time at all. It only adds a choice.
+
+Guess what happens to that sixty-five.
+
+Sit in one car. You're at A. The narrow street takes forty minutes at worst, even if all four thousand cars are on it. The bridge always takes forty-five. So the narrow street wins, every time, whatever anyone else does.
+
+At the link, the same logic sends you down the second street.
+
+So every driver takes street, link, street. Four thousand cars on each narrow street. Forty minutes, zero, forty minutes. Eighty.
+
+Fifteen minutes worse, for every single driver. And no one can fix it alone. Anyone who switches back to a bridge gets home in eighty-five.
+
+Mathematicians call this a Nash equilibrium: a state where nobody gains by changing only their own choice. And here, it's worse than the old one. This is Braess's paradox, found by the German mathematician Dietrich Braess in nineteen sixty-eight.
+
+The fix is almost insulting. Close the link. Everyone is back to sixty-five.
+
+But that raises a scarier question. If selfish choices cost fifteen minutes here, how bad can it get? Twice as slow? Ten times?
+
+In two thousand two, Tim Roughgarden and Eva Tardos answered it, for every network where delay grows in a straight line with traffic, like ours. However big the map, however many drivers, the selfish result is never worse than four thirds of the best possible plan.
+
+Check our map. The best plan averages just under sixty-five minutes. Selfish drivers got eighty. That's about one point two four.
+
+That ratio has a name: the price of anarchy. And it is the answer to the Katy Freeway. A new road changes the game drivers are playing. Every driver still picks the fastest route for themselves, and the traffic settles where nobody can improve alone, not where everyone does best. Add induced demand on top, and new lanes can leave a city in the same jam, with more cars in it.
+
+Seoul tried the reverse. In two thousand three, it began tearing down the Cheonggyecheon elevated highway, a road carrying about one hundred sixty-eight thousand vehicles a day. Critics predicted gridlock. It never came. With a new bus network launched at the same time, many drivers switched to transit, and bus ridership rose about fifteen percent.
+
+So here's the problem nobody has cracked. Give a computer a real city's road map and ask one question: which roads should we close to make everyone faster? Roughgarden proved that finding the answer is NP-hard. Nobody knows a fast method that works for every city. And if someone finds one, they will have solved the biggest open problem in computer science.
