@@ -24,14 +24,23 @@ def decode(path, sr):
 
 
 def align(x16, words):
+    """One (word, start, end) per text word. A word missing from the dictionary (e.g. 'dv') is aligned letter by letter."""
     from pocketsphinx import Decoder
     d = Decoder(samprate=16000)
-    d.set_align_text(' '.join(re.sub(r"[^a-z']", '', w.lower()) for w in words))
+    toks, n = [], []
+    for w in words:
+        c = re.sub(r"[^a-z']", '', w.lower())
+        parts = [c] if d.lookup_word(c) else list(c.replace("'", ''))
+        toks += parts; n.append(len(parts))
+    d.set_align_text(' '.join(toks))
     pcm = (np.clip(x16, -1, 1) * 32767).astype('<i2').tobytes()
     d.start_utt(); d.process_raw(pcm, full_utt=True); d.end_utt()
     segs = [(s.word, s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word not in ('<s>', '</s>', '<sil>')]
-    if len(segs) != len(words): raise SystemExit(f'alignment found {len(segs)} of {len(words)} words: check lines.json against the take')
-    return segs
+    if len(segs) != len(toks): raise SystemExit(f'alignment found {len(segs)} of {len(toks)} tokens: check lines.json against the take')
+    out, i = [], 0
+    for w, k in zip(words, n):
+        out.append((w, segs[i][1], segs[i + k - 1][2])); i += k
+    return out
 
 
 def main():

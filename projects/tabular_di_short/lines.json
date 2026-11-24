@@ -1,0 +1,12 @@
+[
+ {"id": "h1", "text": "Integration by parts, over and over, without writing a single u or dv.", "pause": 0.35},
+ {"id": "s1", "text": "Two columns. Left: x squared. Differentiate until it dies.", "pause": 0.25},
+ {"id": "s2", "text": "Right: integrate sine, again and again.", "pause": 0.3},
+ {"id": "s3", "text": "Down the side, the signs alternate: plus, minus, plus. Remember that; it's the secret.", "pause": 0.45},
+ {"id": "d1", "text": "Now draw the diagonals.", "pause": 2.4},
+ {"id": "d2", "text": "Three diagonals, three terms. That's the entire integral.", "pause": 0.4},
+ {"id": "v1", "text": "Don't trust it? Differentiate it back.", "pause": 0.35},
+ {"id": "v2", "text": "Everything cancels, except x squared sine x.", "pause": 0.5},
+ {"id": "w1", "text": "Why? Each diagonal is one round of integration by parts. And every round brings a minus sign. That's your plus, minus, plus.", "pause": 0.45},
+ {"id": "lp", "text": "That's how one little table does", "pause": 0.0}
+]

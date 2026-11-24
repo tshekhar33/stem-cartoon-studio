@@ -1,0 +1,75 @@
+{
+ "duration": 42.698,
+ "lines": [
+  {
+   "id": "h1",
+   "text": "Integration by parts, over and over, without writing a single u or dv.",
+   "start": 0.0,
+   "end": 5.48
+  },
+  {
+   "id": "s1",
+   "text": "Two columns. Left: x squared. Differentiate until it dies.",
+   "start": 5.83,
+   "end": 9.83
+  },
+  {
+   "id": "s2",
+   "text": "Right: integrate sine, again and again.",
+   "start": 10.08,
+   "end": 13.06
+  },
+  {
+   "id": "s3",
+   "text": "Down the side, the signs alternate: plus, minus, plus. Remember that; it's the secret.",
+   "start": 13.36,
+   "end": 18.89
+  },
+  {
+   "id": "d1",
+   "text": "Now draw the diagonals.",
+   "start": 19.34,
+   "end": 20.81
+  },
+  {
+   "id": "d2",
+   "text": "Three diagonals, three terms. That's the entire integral.",
+   "start": 23.21,
+   "end": 26.68
+  },
+  {
+   "id": "v1",
+   "text": "Don't trust it? Differentiate it back.",
+   "start": 27.08,
+   "end": 29.15
+  },
+  {
+   "id": "v2",
+   "text": "Everything cancels, except x squared sine x.",
+   "start": 29.5,
+   "end": 32.46
+  },
+  {
+   "id": "w1",
+   "text": "Why? Each diagonal is one round of integration by parts. And every round brings a minus sign. That's your plus, minus, plus.",
+   "start": 32.96,
+   "end": 40.65
+  },
+  {
+   "id": "lp",
+   "text": "That's how one little table does",
+   "start": 41.1,
+   "end": 42.698
+  }
+ ],
+ "voice": "owner-supplied",
+ "source": "owner_vo_x1.08.wav",
+ "tightened": {
+  "cap": 0.3,
+  "long": 0.5,
+  "long_before": [
+   "except"
+  ],
+  "tail": 0.14
+ }
+}
