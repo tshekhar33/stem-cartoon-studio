@@ -23,7 +23,7 @@ from gridkit import *  # noqa: E402,F403
 import fbkit  # noqa: E402
 
 config.frame_height = 16; config.frame_width = 9
-BGC, GRIDC = '#0B0A1F', '#2A2160'
+BGC, GRIDC = '#0B0A1F', '#3B2F94'
 CYANE, GOLDE, VIOLET, PINK, WHITE, CORE = '#22E4FF', '#FFD23F', '#B44CFF', '#FF3D7F', '#F5F3FF', '#E9D5FF'
 CXs = -.405                                                        # centre of the text-safe band
 XS, XD, XI = -3.15, -1.5, 1.5                                      # sign, D and I columns
@@ -46,7 +46,7 @@ def T_(s, col, size=64, w=1.):
 def neon_caption(s):
     s = s.replace('...', '…')
     t = Text(s, font='Inter', weight=BOLD, font_size=44, color=WHITE)
-    if t.width > 6.4: t.scale_to_fit_width(6.4)
+    if t.width > 5.4: t.scale_to_fit_width(5.4)                  # the pop-in scales 1.12x: stays in the safe band
     box = RoundedRectangle(corner_radius=.22, width=t.width + .5, height=t.height + .34, color=VIOLET, stroke_width=3).set_fill('#14102E', .9)
     box.set_stroke(opacity=.7)
     return VGroup(box, t).move_to(CAP_C)
@@ -126,7 +126,7 @@ class TabularDI(GridScene):
             return None
 
         # ------------------------------------------------ impacts: shake and punch-in
-        IMPACTS = [tBuild + .05, tDies, *BOLT_T, tSineX + .45, tYP2]
+        IMPACTS = [tU + .15, tDv + .15, tBuild + .05, tDies, *BOLT_T, tSineX + .45, tYP2]
         def shake(t):
             v = np.zeros(3); s = 0.
             for ti in IMPACTS:
@@ -139,11 +139,11 @@ class TabularDI(GridScene):
         def backdrop():
             t = T(); g = VGroup()
             off = (t * .25) % .75
-            for x in np.arange(-4.5, 4.6, .75): g.add(Line([x, -8.2, 0], [x, 8.2, 0], color=GRIDC, stroke_width=1.6).set_opacity(.45))
-            for y in np.arange(-8.25, 8.3, .75): g.add(Line([-4.6, y + off, 0], [4.6, y + off, 0], color=GRIDC, stroke_width=1.6).set_opacity(.45))
+            for x in np.arange(-4.5, 4.6, .75): g.add(Line([x, -8.2, 0], [x, 8.2, 0], color=GRIDC, stroke_width=3.2).set_opacity(.6))
+            for y in np.arange(-8.25, 8.3, .75): g.add(Line([-4.6, y + off, 0], [4.6, y + off, 0], color=GRIDC, stroke_width=3.2).set_opacity(.6))
             for (x, y), s in zip(STARS, SP):
                 yy = (y + t * s * .6 + 8.2) % 16.4 - 8.2; tw = .5 + .5 * np.sin(t * 3 * s + x)
-                g.add(Dot([x, yy, 0], radius=.025 + .02 * s, color=CYANE if s > .45 else VIOLET).set_opacity(.25 + .35 * tw))
+                g.add(Dot([x, yy, 0], radius=.035 + .04 * s, color=CYANE if s > .45 else VIOLET).set_opacity(.35 + .45 * tw))
             return bleed(g)
         self.add(redraw(backdrop))
 
@@ -261,10 +261,12 @@ class TabularDI(GridScene):
         self.add(redraw(answer))
 
         # ------------------------------------------------ the headline: the integral, and the hook chips
-        HEAD = VGroup(T_(r'\int', WHITE, 96, 1.5), T_(r'x^2\sin x', WHITE, 84, 1.5), T_(r'\,dx', WHITE, 84, 1.5)).arrange(RIGHT, buff=.12)
-        HEAD.move_to([CXs, 5.45, 0]); HEAD_N = neon(HEAD, CYANE, 4)
-        chipU = chip('NO u', PINK, size=40); chipV = chip('NO dv', PINK, size=40)
-        VGroup(chipU, chipV).arrange(DOWN, buff=.18).move_to([2.3, 5.45, 0])
+        HEAD = VGroup(T_(r'\int', WHITE, 84, 1.5), T_(r'x^2\sin x', WHITE, 80, 1.5), T_(r'\,dx', WHITE, 80, 1.5)).arrange(RIGHT, buff=.12)
+        HEAD.move_to([CXs, 5.2, 0]); HEAD_N = neon(HEAD, CYANE, 4)
+        def stamp(s_, ang, pos):
+            c = chip(s_, PINK, size=66, pad=(.42, .22)); c[0].set_stroke(WHITE, 5)
+            return c.rotate(ang).move_to(pos)
+        chipU = stamp('NO u', .16, [-1.45, 1.95, 0]); chipV = stamp('NO dv', -.13, [.85, .35, 0])
         def headline():
             t = T(); tau = hook_tau(t); g = VGroup(faded(HEAD_N, 1 - env(t, tEach - .2, tLoop - .45, .3, .35)))
             if tSineX + .4 <= t < tSineX + 1.1:                                       # x^2 sin x lands back home
@@ -276,7 +278,8 @@ class TabularDI(GridScene):
                 for c, a in ((chipU, tU), (chipV, tDv)):
                     if tau >= a:
                         o = 1 - clamp((tau - tRew + .05) / .3)
-                        g.add(faded(c, o).scale(popk(tau, a, .25))); g.add(burst(c.get_center(), (tau - a) / .35, PINK, .4, 1.1))
+                        k = clamp((tau - a) / .22); g.add(faded(c, o).scale(1.8 - .8 * ease(k)))          # slams down like a stamp
+                        g.add(burst(c.get_center(), (tau - a - .15) / .4, PINK, .9, 1.9, 14))
             return g
         self.add(redraw(headline))
 
@@ -326,7 +329,7 @@ class TabularDI(GridScene):
 
         # ------------------------------------------------ why: uv - int v du; each round brings a minus
         F = VGroup(T_(r'\int u\,dv', WHITE, 64, 1.1), T_(r'=', WHITE, 64, 1.1), T_(r'uv', WHITE, 64, 1.1), T_(r'-', PINK, 72, 2.),
-                   T_(r'\int v\,du', WHITE, 64, 1.1)).arrange(RIGHT, buff=.2).move_to([CXs, 5.4, 0])
+                   T_(r'\int v\,du', WHITE, 64, 1.1)).arrange(RIGHT, buff=.2).move_to([CXs, 5.2, 0])
         F_N = neon(F, VIOLET, 4)
         rnd = [VGroup(Circle(radius=.27, color=VIOLET, stroke_width=4).set_fill(BGC, 1), Text(str(k + 1), font='Inter', weight=BOLD, font_size=30, color=CORE))
                for k in range(3)]
