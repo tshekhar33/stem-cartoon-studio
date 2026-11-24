@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:05,730
+Integration by parts, over and over, without writing a single u or dv.
+
+2
+00:00:05,830 --> 00:00:10,080
+2 columns. Left: x². Differentiate until it dies.
+
+3
+00:00:10,080 --> 00:00:13,310
+Right: integrate sine, again and again.
+
+4
+00:00:13,360 --> 00:00:19,140
+Down the side, the signs alternate: plus, minus, plus. Remember that; it's the secret.
+
+5
+00:00:19,340 --> 00:00:21,060
+Now draw the diagonals.
+
+6
+00:00:23,210 --> 00:00:26,930
+3 diagonals, 3 terms. That's the entire integral.
+
+7
+00:00:27,080 --> 00:00:29,400
+Don't trust it? Differentiate it back.
+
+8
+00:00:29,500 --> 00:00:32,710
+Everything cancels, except x² sin x.
+
+9
+00:00:32,960 --> 00:00:40,900
+Why? Each diagonal is 1 round of integration by parts. And every round brings a minus sign. That's your plus, minus, plus.
+
+10
+00:00:41,100 --> 00:00:43,298
+That's how one little table does
