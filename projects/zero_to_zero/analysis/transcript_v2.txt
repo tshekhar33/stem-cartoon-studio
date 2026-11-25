@@ -1,0 +1,51 @@
+Zero to the power zero.
+
+Python says it is one. Many school calculators say error. And calculus says it can be zero, or one, or a number you would never guess.
+
+All of these are right, about different things. And one picture shows exactly where each answer comes from.
+
+Start with the case for one.
+
+Powers follow one pattern. Each time the exponent drops by one, you divide by the base. Two cubed is eight, two squared is four, two to the one is two, and one more division gives two to the zero equals one.
+
+That works for a half, for a thousandth, for a millionth. Slide the base toward zero with the exponent fixed at zero, and the answer sits at one the whole way.
+
+But look at the last step for base zero. Zero to the one is zero, and to get zero to the zero you would divide by zero. The pattern that proves "power zero gives one" breaks at exactly the one base we care about.
+
+Now the case for zero.
+
+Fix the base at zero and move the exponent instead. Zero squared is zero. Zero to the power one half, the square root of zero, is zero. Zero to the power zero point zero zero zero one is still zero. Every positive exponent gives zero.
+
+Slide the exponent toward zero along this edge, and the answer sits at zero the whole way.
+
+Now put both on one picture. The base runs along the floor, the exponent runs up, and the height of this surface is the base raised to the exponent. Both slides you just did end at the same corner, where the base and the exponent are both zero.
+
+Along one edge the height is one. Along the other it is zero. The surface tears at that corner.
+
+So walk in along the diagonal, where the base and the exponent are equal. Zero point one to the zero point one is zero point seven nine. Zero point zero one to the zero point zero one is zero point nine five. Zero point zero zero one to the zero point zero zero one is zero point nine nine three. The diagonal climbs to one.
+
+But you can bend the path. Choose the exponent to be one over the natural log of the base. Then the base to that power is e to the log of the base over the log of the base. That is e, every single time.
+
+As the base shrinks to zero, its log runs off to minus infinity, so the exponent shrinks to zero too. Both numbers head to zero, and the answer never moves from two point seven one eight. That is the number you would never guess.
+
+Put the log of five on top instead of one, and the same path gives five. Take a base with ninety-nine zeros after the decimal point and an exponent of minus zero point zero zero seven. Both are almost zero. The answer is five. Any positive number you name has its own path into that corner.
+
+That is what indeterminate means. It does not mean nobody knows. It means that knowing the base and the exponent both go to zero tells you nothing about the limit. You have to know the path.
+
+But zero to the power zero is also a plain number you can write down, with nothing moving. And there is a completely different way to read a power.
+
+Three colours, two boxes, and each box gets one colour. Three choices for the first box, three for the second, nine ways. Three squared. Colours to the power boxes counts the ways to fill the boxes.
+
+Zero colours, two boxes. You cannot fill a box with nothing, so there are zero ways. Zero squared is zero. It matches.
+
+Three colours, zero boxes. There is nothing to fill, and there is exactly one way to do that: leave it empty. Three to the zero is one. It matches.
+
+Now zero colours and zero boxes. Nothing to fill, nothing to fill it with. Nothing is blocked, so there is still exactly one way: the empty filling. Zero to the power zero is one.
+
+And mathematics quietly depends on this. Write e to the x as its series: x to the zero over zero factorial, plus x, plus x squared over two, and so on. Put in x equals zero. Every term vanishes except the first, which is zero to the zero over one. For e to the zero to equal one, that zero to the zero must be one.
+
+The binomial theorem does the same. Expand zero plus y, all to the power n. One term is zero to the zero times y to the n, and the expansion is only right if that zero to the zero is one. Donald Knuth argued exactly this, and it is why Python returns one.
+
+So the number zero to the power zero is one. The limit, where the base and the exponent are both still moving, can land on zero, on one, on e, on any positive number you like, because the surface tears at that corner. Some textbooks leave the bare expression undefined, just to keep those two ideas apart.
+
+And the pattern for powers was honest the whole time. To reach zero to the zero, it had to divide by zero.
