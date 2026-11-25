@@ -30,11 +30,15 @@ def main(media, voice, out, use_sfx=True):
         tmp = pathlib.Path(tmp)
         lst = tmp / "l.txt"
         lst.write_text("".join(f"file '{c}'\n" for c in clips))
-        look = ("format=gbrp,split[a][b];[b]gblur=sigma=6[g];[a][g]blend=all_mode=screen:all_opacity=0.5,"
+        h = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=height",
+                                "-of", "csv=p=0", str(clips[0])], capture_output=True, text=True).stdout.strip())
+        sigma = 6 * h / 480        # same bloom radius relative to the frame at any resolution
+        look = (f"format=gbrp,split[a][b];[b]gblur=sigma={sigma:.1f}[g];[a][g]blend=all_mode=screen:all_opacity=0.5,"
                 "vignette=angle=PI/4.6,noise=alls=3:allf=t,format=yuv420p")
+        crf = "18" if h <= 480 else "16"
         video = tmp / "v.mp4"
         run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", look,
-             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30", "-an",
+             "-c:v", "libx264", "-crf", crf, "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30", "-an",
              str(video)])
         fx = tmp / "fx.wav"
         if use_sfx:
@@ -45,7 +49,7 @@ def main(media, voice, out, use_sfx=True):
                  "-t", f"{FILM_END:.3f}", str(fx)])
         mix = (f"[0:a]aresample=48000,aformat=channel_layouts=mono,pan=stereo|c0=c0|c1=c0,"
                f"apad=whole_dur={FILM_END:.4f}[v];[1:a]atrim=0:{FILM_END:.4f}[s];"
-               f"[v][s]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.6:LRA=9,aresample=48000")
+               f"[v][s]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.6:LRA=9,aresample=48000,alimiter=limit=0.85:level=false")
         audio = tmp / "a.m4a"
         run(["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-i", str(fx), "-filter_complex", mix,
              "-c:a", "aac", "-b:a", "192k", str(audio)])

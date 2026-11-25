@@ -1,0 +1,459 @@
+1
+00:00:00,280 --> 00:00:02,560
+Zero to the power zero.
+
+2
+00:00:02,840 --> 00:00:04,510
+Python says it is one.
+
+3
+00:00:04,840 --> 00:00:07,500
+Many school calculators say error.
+
+4
+00:00:07,720 --> 00:00:12,280
+And calculus says it can be zero, or
+one, or a number you would never guess.
+
+5
+00:00:12,960 --> 00:00:16,460
+All of these are right,
+about different things.
+
+6
+00:00:16,720 --> 00:00:20,540
+And one picture shows exactly
+where each answer comes from.
+
+7
+00:00:21,140 --> 00:00:22,610
+Start with the case for one.
+
+8
+00:00:23,080 --> 00:00:25,350
+Powers follow one pattern.
+
+9
+00:00:25,560 --> 00:00:28,950
+Each time the exponent drops
+by one, you divide by the base.
+
+10
+00:00:29,220 --> 00:00:33,900
+Two cubed is eight, two squared
+is four, two to the one is two,
+
+11
+00:00:34,150 --> 00:00:37,700
+and one more division gives
+two to the zero equals one.
+
+12
+00:00:38,080 --> 00:00:41,630
+That works for a half, for a
+thousandth, for a millionth.
+
+13
+00:00:42,070 --> 00:00:45,080
+Slide the base toward zero
+with the exponent fixed at
+
+14
+00:00:45,080 --> 00:00:48,460
+zero, and the answer sits
+at one the whole way.
+
+15
+00:00:48,920 --> 00:00:51,660
+But look at the last step for base zero.
+
+16
+00:00:52,070 --> 00:00:57,560
+Zero to the one is zero, and to get zero
+to the zero you would divide by zero.
+
+17
+00:00:58,050 --> 00:01:00,710
+The pattern that proves
+"power zero gives one"
+
+18
+00:01:00,710 --> 00:01:03,390
+breaks at exactly the
+one base we care about.
+
+19
+00:01:04,200 --> 00:01:05,740
+Now the case for zero.
+
+20
+00:01:06,130 --> 00:01:09,180
+Fix the base at zero and
+move the exponent instead.
+
+21
+00:01:09,490 --> 00:01:11,100
+Zero squared is zero.
+
+22
+00:01:11,280 --> 00:01:14,980
+Zero to the power one half, the
+square root of zero, is zero.
+
+23
+00:01:15,520 --> 00:01:20,190
+Zero to the power zero point
+zero zero zero one is still zero.
+
+24
+00:01:20,640 --> 00:01:22,820
+Every positive exponent gives zero.
+
+25
+00:01:23,130 --> 00:01:25,970
+Slide the exponent toward
+zero along this edge, and
+
+26
+00:01:25,970 --> 00:01:28,200
+the answer sits at zero the whole way.
+
+27
+00:01:28,870 --> 00:01:31,000
+Now put both on one picture.
+
+28
+00:01:31,370 --> 00:01:35,020
+The base runs along the floor,
+the exponent runs up, and the
+
+29
+00:01:35,020 --> 00:01:38,290
+height of this surface is the
+base raised to the exponent.
+
+30
+00:01:38,830 --> 00:01:41,680
+Both slides you just did
+end at the same corner,
+
+31
+00:01:41,680 --> 00:01:44,080
+where the base and the
+exponent are both zero.
+
+32
+00:01:44,800 --> 00:01:46,770
+Along one edge the height is one.
+
+33
+00:01:47,020 --> 00:01:48,750
+Along the other it is zero.
+
+34
+00:01:49,200 --> 00:01:51,220
+The surface tears at that corner.
+
+35
+00:01:51,760 --> 00:01:56,040
+So walk in along the diagonal, where
+the base and the exponent are equal.
+
+36
+00:01:56,510 --> 00:02:00,330
+Zero point one to the zero point
+one is zero point seven nine.
+
+37
+00:02:00,800 --> 00:02:05,150
+Zero point zero one to the zero point
+zero one is zero point nine five.
+
+38
+00:02:05,610 --> 00:02:08,360
+Zero point zero zero one
+to the zero point zero
+
+39
+00:02:08,360 --> 00:02:11,350
+zero one is zero point nine nine three.
+
+40
+00:02:11,860 --> 00:02:13,790
+The diagonal climbs to one.
+
+41
+00:02:14,230 --> 00:02:15,940
+But you can bend the path.
+
+42
+00:02:16,410 --> 00:02:19,170
+Choose the exponent to be one
+over the natural log of the base.
+
+43
+00:02:19,170 --> 00:02:23,370
+Then the base to that
+power is e to the log of
+
+44
+00:02:23,370 --> 00:02:25,520
+the base over the log of the base.
+
+45
+00:02:25,520 --> 00:02:28,500
+That is e, every single time.
+
+46
+00:02:29,470 --> 00:02:33,050
+As the base shrinks to zero,
+its log runs off to minus
+
+47
+00:02:33,050 --> 00:02:36,380
+infinity, so the exponent
+shrinks to zero too.
+
+48
+00:02:36,750 --> 00:02:39,590
+Both numbers head to
+zero, and the answer never
+
+49
+00:02:39,590 --> 00:02:42,220
+moves from two point seven one eight.
+
+50
+00:02:42,590 --> 00:02:45,050
+That is the number you would never guess.
+
+51
+00:02:46,040 --> 00:02:50,330
+Put the log of five on top instead
+of one, and the same path gives five.
+
+52
+00:02:50,640 --> 00:02:54,090
+Take a base with ninety-nine
+zeros after the decimal point
+
+53
+00:02:54,150 --> 00:02:57,590
+and an exponent of minus
+zero point zero zero seven.
+
+54
+00:02:57,800 --> 00:02:59,360
+Both are almost zero.
+
+55
+00:02:59,430 --> 00:03:00,900
+The answer is five.
+
+56
+00:03:01,290 --> 00:03:04,970
+Any positive number you name has
+its own path into that corner.
+
+57
+00:03:05,910 --> 00:03:08,150
+That is what indeterminate means.
+
+58
+00:03:08,290 --> 00:03:10,140
+It does not mean nobody knows.
+
+59
+00:03:10,260 --> 00:03:13,090
+It means that knowing the
+base and the exponent both go
+
+60
+00:03:13,090 --> 00:03:15,560
+to zero tells you nothing about the limit.
+
+61
+00:03:15,670 --> 00:03:17,200
+You have to know the path.
+
+62
+00:03:18,260 --> 00:03:20,760
+But zero to the power zero
+is also a plain number
+
+63
+00:03:20,760 --> 00:03:22,610
+you can write down, with nothing moving.
+
+64
+00:03:22,610 --> 00:03:25,800
+And there is a completely
+different way to read a power.
+
+65
+00:03:26,750 --> 00:03:30,560
+Three colours, two boxes,
+and each box gets one colour.
+
+66
+00:03:30,720 --> 00:03:34,690
+Three choices for the first box,
+three for the second, nine ways.
+
+67
+00:03:34,760 --> 00:03:35,880
+Three squared.
+
+68
+00:03:36,350 --> 00:03:40,100
+Colours to the power boxes counts
+the ways to fill the boxes.
+
+69
+00:03:41,070 --> 00:03:43,000
+Zero colours, two boxes.
+
+70
+00:03:43,110 --> 00:03:46,300
+You cannot fill a box with
+nothing, so there are zero ways.
+
+71
+00:03:46,360 --> 00:03:47,820
+Zero squared is zero.
+
+72
+00:03:47,820 --> 00:03:48,820
+It matches.
+
+73
+00:03:49,400 --> 00:03:51,290
+Three colours, zero boxes.
+
+74
+00:03:51,480 --> 00:03:55,340
+There is nothing to fill, and there
+is exactly one way to do that:
+
+75
+00:03:55,390 --> 00:03:56,460
+leave it empty.
+
+76
+00:03:56,760 --> 00:03:58,300
+Three to the zero is one.
+
+77
+00:03:58,420 --> 00:03:59,420
+It matches.
+
+78
+00:04:00,040 --> 00:04:02,520
+Now zero colours and zero boxes.
+
+79
+00:04:02,770 --> 00:04:04,880
+Nothing to fill, nothing to fill it with.
+
+80
+00:04:05,280 --> 00:04:08,210
+Nothing is blocked, so there
+is still exactly one way:
+
+81
+00:04:08,210 --> 00:04:09,700
+the empty filling.
+
+82
+00:04:09,900 --> 00:04:11,970
+Zero to the power zero is one.
+
+83
+00:04:12,850 --> 00:04:15,280
+And mathematics quietly depends on this.
+
+84
+00:04:15,610 --> 00:04:17,940
+Write e to the x as its series:
+
+85
+00:04:18,150 --> 00:04:22,930
+x to the zero over zero factorial, plus
+x, plus x squared over two, and so on.
+
+86
+00:04:23,340 --> 00:04:25,120
+Put in x equals zero.
+
+87
+00:04:25,510 --> 00:04:29,180
+Every term vanishes except the first,
+which is zero to the zero over one.
+
+88
+00:04:29,520 --> 00:04:33,920
+For e to the zero to equal one,
+that zero to the zero must be one.
+
+89
+00:04:34,450 --> 00:04:36,090
+The binomial theorem does the same.
+
+90
+00:04:36,430 --> 00:04:39,670
+Expand zero plus y, all to the power n.
+
+91
+00:04:39,970 --> 00:04:43,960
+One term is zero to the zero
+times y to the n, and the
+
+92
+00:04:43,960 --> 00:04:47,600
+expansion is only right if
+that zero to the zero is one.
+
+93
+00:04:48,070 --> 00:04:53,010
+Donald Knuth argued exactly this,
+and it is why Python returns one.
+
+94
+00:04:53,630 --> 00:04:56,890
+So the number zero to
+the power zero is one.
+
+95
+00:04:57,070 --> 00:04:59,950
+The limit, where the base and
+the exponent are both still
+
+96
+00:04:59,950 --> 00:05:05,820
+moving, can land on zero, on
+one, on e, on any positive number
+
+97
+00:05:05,820 --> 00:05:09,490
+you like, because the
+surface tears at that corner.
+
+98
+00:05:10,010 --> 00:05:12,260
+Some textbooks leave the bare expression
+
+99
+00:05:12,260 --> 00:05:15,410
+undefined, just to keep
+those two ideas apart.
+
+100
+00:05:16,130 --> 00:05:19,670
+And the pattern for powers
+was honest the whole time.
+
+101
+00:05:19,920 --> 00:05:23,820
+To reach zero to the zero,
+it had to divide by zero.
+
