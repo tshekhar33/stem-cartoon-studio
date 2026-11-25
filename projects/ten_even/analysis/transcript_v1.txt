@@ -1,0 +1,93 @@
+Is ten an even number?
+
+Of course it is. You don't even need to think about it. In fact, you were probably taught that every whole number ending in zero is even.
+
+But what if I told you that I could write ten, divide it into two groups, and still have one left over?
+
+And I wouldn't be breaking a single rule of mathematics.
+
+The problem lies in something we've been taking for granted since we learned how to count.
+
+Why do we believe ten is even?
+
+Imagine you have ten balls. You arrange them into pairs.
+
+Nothing is left over. That's why ten is even.
+
+But look carefully at the symbol we use to represent this quantity: a one followed by a zero.
+
+Why do we write a one followed by a zero?
+
+Why don't we have a separate digit for ten?
+
+We have only ten digits in our everyday number system. Zero, one, two, three, four, five, six, seven, eight, nine.
+
+We run out of single digits and create another place.
+
+When we reach nine, we run out of single digits. So we reset the first position to zero and put a one in the next position.
+
+That's how we get one zero.
+
+But nobody in mathematics says that we must have exactly ten digits.
+
+What if we had only three?
+
+Imagine a civilization that uses only these three digits: zero, one, and two.
+
+Watch what happens when they start counting.
+
+When they reach two, they have already run out of single digits.
+
+So they do exactly what we do after nine. They reset the first position to zero and put a one in the next position.
+
+And suddenly, three objects are represented by the symbol one zero.
+
+This number system is called ternary, or base three.
+
+Now let's take the number written as one zero in both number systems and arrange the objects into pairs.
+
+In our number system, we get five complete pairs.
+
+But in the other number system, we get one pair and one leftover object.
+
+The same written symbol. Two different quantities. Two different answers.
+
+One zero in base ten is even. One zero in base three is odd.
+
+Another mystery. Does ending in zero always mean even?
+
+Let's examine the symbol one zero in several number systems.
+
+In base two, one zero means two. Even.
+
+In base three, it means three. Odd.
+
+In base four, four. Even.
+
+In base five, five. Odd.
+
+In base six, six. Even.
+
+In base seven, seven. Odd.
+
+In base ten, ten. Even.
+
+In base eleven, eleven. Odd.
+
+Notice something?
+
+The symbol one zero always represents the base itself.
+
+So whenever the base is odd, the symbol one zero represents an odd number.
+
+Even the divisibility rules we memorized in school depend on the number system in which we're working.
+
+Now, does this mean that the actual number ten can become odd?
+
+No. Ten objects will always form five complete pairs.
+
+What changed was the meaning of the symbol we used to represent a quantity.
+
+And that reveals something much deeper about mathematics.
+
+Numbers and the symbols we use to write them are two different things. The quantities remain the same. But the patterns we see in their digits can completely change depending on how we count.
