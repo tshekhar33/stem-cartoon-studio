@@ -10,3 +10,32 @@
   - Needs `pip install opencv-python-headless` and `~/.fonts/CabinSketch.ttf`.
 
 Delivered files live in `/mnt/project-files/koch_snowflake/` (plan/ thumbnails, script/).
+
+## Film (dark reference style, Nu does every step)
+
+The owner's recording (`Generated Audio November 27 2026 - 2_24AM.wav`, 340.31 s, 24 kHz mono) is kept as delivered at
+`/mnt/project-files/koch_snowflake/audio/voiceover_owner_v1.wav`; copy it to `public/audio/voiceover_owner_v1.wav`
+(git-ignored) before building. It follows `script/koch_script_v1.txt` word for word.
+
+- `analysis/word_timings_v1.json`: pocketsphinx forced alignment (`tools/align_voiceover.py`, extra pronunciations for
+  Koch, Helge, Mandelbrot, crinkled ...). `src/timeline.py` reads it; every cue in `src/scenes.py` is a spoken word.
+- `src/scenes.py`: seven chapters cut at sentence gaps (`src/chapter.py`): S01Hook, S02Build, S03Border, S04Inside,
+  S05Count, S06Why, S07Wall. Colour = meaning: gold border, teal inside, green finite/exact, pink the wrong guess.
+- `src/koch.py`: exact Koch geometry (each edge a -> b becomes a, p, tip, q; flat-tip morph for growing spikes) and
+  drawn glyphs the hand font lacks (infinity, times, divide, triangle, arrow).
+- `src/actors.py`: Nu (`Actor.to/walk/jump/hop/hand`; `walk` and `jump` take `extra=` animations).
+- Numbers on screen: 1 cm triangle -> about 53 cm after 10 rounds, > 1 km after 37, > 40,075 km after 74; edge at
+  round 20 = 0.000000003 mm vs an atom about 0.0000001 mm; area 1 + 1/3 + 4/27 + 16/243 ... = 1.6; 80 % of the
+  hexagon; 96.7 % after 3 rounds; dimension log 4 / log 3 = 1.2619; coastline drawn by midpoint displacement
+  (seed 11), measured with dividers: 5 x 120 km = 600 km vs 50 x 20 km = 1,000 km.
+
+Build the 480p proof (about 2 min with 4 jobs):
+
+    RES=854,480 JOBS=4 tools/render_chapters.sh /tmp/k480
+    grep -hE "CUE-OVERRUN|CHAPTER" /tmp/k480/*.log | sort -u          # must show only CHAPTER-FRAMES lines
+    ~/.venv-manim/bin/python tools/assemble_preview.py /tmp/k480 public/audio/voiceover_owner_v1.wav OUT.mp4
+    ~/.venv-manim/bin/python tools/qa_preview.py OUT.mp4 SHEET.jpg
+    ~/.venv-manim/bin/python tools/stills.py /tmp/k480 STILLS.png 100.6 214.2 ...   # stills at film times
+
+Proof v1 (2026-11-26): `/mnt/project-files/koch_snowflake/renders/koch_preview_v1_480p.mp4` (5:48, 375 soft SFX,
+-14.6 LUFS, peak -1.3 dBFS, no freezes, no still stretches >= 2.5 s, all 6 chapter cuts ok).

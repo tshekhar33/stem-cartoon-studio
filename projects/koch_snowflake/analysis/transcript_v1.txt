@@ -1,0 +1,69 @@
+Imagine I give you this shape and I keep adding tiny spikes to every side.
+
+Here's my question: What grows faster — the border, or the inside?
+
+Most people would say both keep growing forever. And that sounds reasonable. Because every time I add more edges, the perimeter gets longer… and since I'm adding more pieces, the area should also keep growing forever too.
+
+But here's the weird part. For this shape, one of those things really does go to infinity. The other one doesn't.
+
+So pause for a second: Which one becomes infinite? The perimeter? The area? Or both?...
+
+The perimeter becomes infinite. But the area stays finite. And today I want to show you exactly how that can happen.
+
+Here is the rule. Start with a triangle with three equal sides. Cut every side into three equal parts. On the middle part, build a smaller triangle pointing outward, and rub out its base. Now every side has a spike.
+
+Then do the same to every new edge. And again. And again, forever.
+
+This is the Koch snowflake. Its edge is a curve the Swedish mathematician Helge von Koch published in nineteen oh four. Zoom in anywhere on it, and you never find a straight piece.
+
+Start with the border.
+
+Watch one edge. One straight piece becomes four pieces, each a third as long. Four thirds. So every round, the whole border gets multiplied by four thirds.
+
+Make it real. Draw the first triangle with sides of one centimetre, so the finished snowflake fits between two fingers. The border starts at three centimetres. After ten rounds, it's about fifty-three centimetres. After thirty-seven rounds, more than a kilometre. After seventy-four, that border would wrap all the way around the Earth.
+
+Multiply by four thirds again and again, and there is no ceiling. Pick any length you like, and some round goes past it. In the limit, the perimeter is infinite.
+
+One honest note. You could never actually build this. By round twenty, each little edge would be smaller than an atom. This snowflake lives in mathematics, not on paper.
+
+Now the inside. The border explodes, so surely the area explodes too.
+
+One picture settles it. Join the three corners of the triangle to the three tips of the first spikes. You get a hexagon. Every spike you will ever add, and every spike on a spike, stays inside this hexagon.
+
+And this hexagon is exactly twice the area of the triangle. Its three caps are each a third of the triangle, so together they add one more whole triangle.
+
+So the area can never pass two triangles. It's trapped.
+
+Now the exact answer. Let's count.
+
+Round one adds three small triangles. Each is a third as wide as the big one and a third as tall, so it has one ninth of the area. Three ninths. One third of a triangle.
+
+Round two. There are now twelve edges, so twelve new triangles, each with one ninth the area of the ones before. Four times as many, each one ninth the size. So this round adds four ninths of what the last round added.
+
+And that's true every round. The count goes up four times. The size goes down nine times. One third, then four twenty-sevenths, then sixteen two hundred forty-thirds.
+
+Add all of them, forever, and you get exactly three fifths of a triangle.
+
+So the full snowflake is one plus three fifths. One point six times the triangle you started with. Inside the hexagon, just as the picture promised. It fills exactly eighty percent of it.
+
+After only three rounds, it already has over ninety-six percent of its final area, while the border keeps climbing forever.
+
+The area never actually stops growing. Each round adds a little less, so the total closes in on one point six and never goes past it.
+
+So why do the same spikes push the border to infinity but not the area?
+
+Here's the key. Shrink a shape to a third of its width, and its length shrinks to a third. But its area shrinks to a ninth, because area shrinks in two directions at once.
+
+Every round makes four copies. For length, four copies of one third is four thirds. More than one, so the border keeps growing, forever. For area, four copies of one ninth is four ninths. Less than one, so each round adds less than the last, and the total stays finite.
+
+That's the whole secret. Infinity in count does not automatically mean infinity in size.
+
+You already know this from walking to a wall. Walk half the way. Then half of what's left. Then half again. Infinitely many steps, but you never pass the wall. They add up to exactly one trip.
+
+Shapes like this are called fractals, a word Benoit Mandelbrot coined in nineteen seventy-five. The snowflake's border is so crinkled that it sits between a line and a surface. Its dimension is about one point two six.
+
+It's also why a coastline gets longer when you measure it with a shorter ruler. The short ruler follows more of the wiggles. A real coastline can't keep that up forever. The snowflake can.
+
+A border can be infinitely long and still wrap around a perfectly finite space.
+
+Infinite detail does not require infinite space.
