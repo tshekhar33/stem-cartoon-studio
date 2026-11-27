@@ -1,0 +1,25 @@
+# YouTube Studio's voice-over for "Determinants Are Way Weirder Than You Think" (package 2), as pasted by the owner on
+# 27 Nov 2026: hook version 1 ("The Physical Law Broken"), then the outline's voice-over beat by beat. The outline's
+# hook repeats version 1 without its "But"; version 1 is the one the owner chose. Lines starting with # are notes.
+
+# Hook version 1
+Drag this vector across the axis, and the area flattens to zero. Keep pushing, and space flips inside out. Linear algebra says this shape has an area of negative four. But negative area shouldn't exist in our physical universe. What does it actually mean when a matrix turns space into its own mirror reflection?
+
+# Chapter 1: The Area Machine
+Forget the brackets for a second. Start with a unit square of area one. Apply any transformation, and that square stretches into a parallelogram. That's all a determinant is: a single scaling factor telling you how much the original area grew or shrunk.
+When you subtract the excess corner boxes from the outer rectangle, you aren't doing messy algebra. You're cutting away scrap paper. What’s left behind is the exact footprint of your new grid.
+Cutting scrap paper makes sense for positive numbers. But what happens to that paper when your vectors swap sides?
+
+# Chapter 2: The Handedness Trap
+Look at the order. Sweeping from blue to orange turns counter-clockwise. In physics, that's standard positive rotation. Your thumb points right at you.
+Cross them over, and the clock reverses. To follow the same sweep, your right hand has to flip upside down. A negative determinant isn't negative square footage. It’s an alarm bell warning you that space has been flipped into a left-handed world.
+So flipping space inverts the sign. But what happens if you stop halfway, right on the boundary?
+
+# Chapter 3: The Black Hole of Space
+When the determinant hits zero, the area vanishes. But the scary part isn't zero area. It's the collapse of information. Millions of independent coordinates on the plane are smashed onto a single line. There is no coming back.
+Here is the payoff: a negative determinant in 2D isn't an imaginary realm. It’s what happens when you view a 2D sheet after someone flipped it over in the third dimension. The mirror reflection was an extra physical dimension all along.
+Determinants don't calculate formulas. They measure how many dimensions your transformation preserved, and which way your universe is facing.
+
+# Open-loop outro
+In 3D, three vectors create a volume called a parallelepiped. But there is a bizarre vector shortcut that calculates this entire 3D volume using only a flat cross-product.
+If the cross-product makes a perpendicular vector, how does multiplying it back give you pure volume? We solve that geometric paradox right here.
