@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:03,190
+Would tracing this curve take infinite ink?
+
+2
+00:00:03,290 --> 00:00:08,460
+It's x·sin(1/x), trapped completely inside the 2×2 box.
+
+3
+00:00:08,510 --> 00:00:10,210
+Let's zoom in on the center.
+
+4
+00:00:10,210 --> 00:00:14,090
+Closer, and closer, 1,000,000× times closer.
+
+5
+00:00:14,140 --> 00:00:17,400
+Even this deep, it keeps bouncing wall to wall.
+
+6
+00:00:17,450 --> 00:00:24,630
+Each bounce shrinks like 1/n, and just like the harmonic series, the total length explodes to infinity.
+
+7
+00:00:24,880 --> 00:00:29,930
+So what if we pinch those walls tighter with x² times sin(1/x)?
+
+8
+00:00:29,980 --> 00:00:34,520
+Zoom in again. 10,000× times. 1,000,000× times closer.
+
+9
+00:00:34,570 --> 00:00:36,410
+It looks totally flat.
+
+10
+00:00:36,560 --> 00:00:40,730
+Wait, could hidden microscopic wiggles still make it infinite?
+
+11
+00:00:40,880 --> 00:00:45,870
+Actually, no. These bounces shrink so fast, the whole curve is finite.
+
+12
+00:00:46,120 --> 00:00:49,960
+Sin(1/x) shatters at zero and runs forever.
+
+13
+00:00:50,010 --> 00:00:55,280
+x·sin(1/x) connects cleanly at zero, yet still takes infinite ink.
+
+14
+00:00:55,330 --> 00:00:58,970
+Raise it to x², and the length locks down to finite.
+
+15
+00:00:59,220 --> 00:01:00,750
+That leaves two puzzles.
+
+16
+00:01:00,800 --> 00:01:09,780
+First, in |x|ᵖ times sin(1/x), what exact exponent p flips infinite into finite?
+
+17
+00:01:09,830 --> 00:01:15,307
+And second, does finite length inside this box guarantee a tangent at zero?

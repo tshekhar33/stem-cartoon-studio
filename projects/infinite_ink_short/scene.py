@@ -28,7 +28,7 @@ CYANE, PINK, GOLDE, TEALE, WHITE, MUTE = '#2EE6FF', '#FF4D8D', '#FFC83D', '#3DFF
 CXs = -.405
 BC = np.array([CXs, .75, 0]); S = 3.2                     # the box: [-1, 1]^2 maps to a 6.4 x 6.4 square
 INK_Y, INK_X0, INK_X1, INK_MAX = 4.45, -3.05, 1.55, 30.   # the ink bar (length 30 fills it)
-CAP_C = np.array([CXs, -3.5, 0])
+CAP_C = np.array([CXs, -3.32, 0])
 
 
 def neon(m, col, w=6., inner=.35, outer=.15):
@@ -258,7 +258,10 @@ class InfiniteInk(GridScene):
         val_cache = {}
         def vtext(s, col):
             key = (s, col)
-            if key not in val_cache: val_cache[key] = Text(s, font='Inter', weight=BOLD, font_size=46, color=col)
+            if key not in val_cache:
+                m_ = Text(s, font='Inter', weight=BOLD, font_size=46, color=col)
+                if m_.width > 1.15: m_.scale_to_fit_width(1.15)
+                val_cache[key] = m_
             return val_cache[key].copy()
         ink_lab = Text('INK', font='Inter', weight=BOLD, font_size=34, color=MUTE).move_to([INK_X0 - .55, INK_Y, 0])
         frame_bar = RoundedRectangle(corner_radius=.17, width=INK_X1 - INK_X0 + .12, height=.46, color=MUTE, stroke_width=4).move_to([(INK_X0 + INK_X1) / 2, INK_Y, 0])
@@ -296,9 +299,9 @@ class InfiniteInk(GridScene):
                 bar.move_to([(INK_X0 + xe) / 2, INK_Y, 0]); g.add(bar.copy().set_fill(opacity=.25).scale([1, 1.8, 1]), bar)
                 if fr > 1: g.add(burst([INK_X1, INK_Y, 0], ((t * 3) % 1), PINK, .2, .7, 10))
             s_ = txt if txt else (f'{v:.1f}' if t < tSo else f'{v:.2f}')
-            m = vtext(s_, PINK if s_ == '∞' else col).move_to([2.45, INK_Y, 0])
-            if s_ == '∞' and t < tInf + .5: m.scale(1 + 1.2 * (1 - ease((t - tInf) / .5)))
-            if s_ == '2.94' and t < tFinite + .4: m.scale(1 + .6 * (1 - ease((t - tFinite) / .4)))
+            m = vtext(s_, PINK if s_ == '∞' else col); m.move_to([INK_X1 + .22 + m.width / 2, INK_Y, 0])
+            if s_ == '∞' and t < tInf + .5: m.scale(1 + .5 * (1 - ease((t - tInf) / .5)), about_edge=LEFT)
+            if s_ == '2.94' and t < tFinite + .4: m.scale(1 + .15 * (1 - ease((t - tFinite) / .4)), about_edge=LEFT)
             g.add(m)
             if t >= tPinch + 1.5:                                       # the lock line
                 g.add(DashedLine([lockx, INK_Y - .38, 0], [lockx, INK_Y + .38, 0], color=TEALE, stroke_width=4, dash_length=.07).set_opacity(.85))
@@ -306,7 +309,7 @@ class InfiniteInk(GridScene):
                 lk = VGroup(RoundedRectangle(corner_radius=.05, width=.34, height=.26, stroke_width=0).set_fill(TEALE, 1),
                             Arc(radius=.11, start_angle=0, angle=PI, color=TEALE, stroke_width=5).shift(UP * .13)).move_to([lockx, INK_Y + .55, 0])
                 g.add(lk.scale(popk(t, tFinite, .3)))
-            if tInf - .1 <= t < tInf + .5: g.add(burst([INK_X1, INK_Y, 0], (t - tInf + .1) / .6, PINK, .3, 1.8, 16))
+            if tInf - .1 <= t < tInf + .5: g.add(burst([INK_X1, INK_Y, 0], (t - tInf + .1) / .6, PINK, .3, 1.3, 16))
             o2 = env(t, tHarm, tSo - .2, .25, .3)
             if o2 > 0: g.add(faded(harm, o2))
             o3 = env(t, tThese, tL1 - .4, .25, .3)
@@ -348,7 +351,7 @@ class InfiniteInk(GridScene):
             o = env(t, tZoom, tEach + .3, .2, .3) + env(t, tZ2, tFinite + .2, .2, .3)
             if o > 0 and W_ < .98:
                 z = 10 ** (-lw); zz = float(f'{z:.2g}')
-                g.add(faded(zoom_text(zz), min(1, o)).move_to([1.45, 3.5, 0]))
+                zt = zoom_text(zz); zt.move_to([1.1, 3.5, 0]).shift(RIGHT * min(0, 2.85 - zt.get_right()[0])); g.add(faded(zt, min(1, o)))
             if tZoom - .1 <= t < tC1 + .4:                                   # target reticle on the centre
                 k = smooth(clamp((t - tZoom + .1) / .5)); r = 1.6 - 1.1 * k; oo = env(t, tZoom - .1, tC1 + .1, .15, .3)
                 ret = VGroup(Circle(radius=r, color=GOLDE, stroke_width=5), *[Line(BC + d * (r - .25), BC + d * (r + .25), color=GOLDE, stroke_width=5) for d in (UP, DOWN, LEFT, RIGHT)])
@@ -364,7 +367,7 @@ class InfiniteInk(GridScene):
                 g.add(faded(VGroup(lv, bub), o))
             o = env(t, tWait - .1, tNo + .25, .25, .3)                        # the magnifier: hidden wiggles?
             if o > 0:
-                k = smooth(clamp((t - tHidden) / (tInf2 - tHidden + .3))); cx = -2.0 + 3.6 * k
+                k = smooth(clamp((t - tHidden) / (tInf2 - tHidden + .3))); cx = -2.0 + 3.2 * k
                 if t >= tActually: cx += .25 * np.sin((t - tActually) * 28) * (1 - clamp((t - tActually) / .6))
                 c = np.array([cx, BC[1], 0]); R = .95
                 inner = VGroup(Circle(radius=R, stroke_width=0).set_fill('#0B1430', .95).move_to(c))
@@ -389,7 +392,7 @@ class InfiniteInk(GridScene):
             o = 1 - clamp((t - tQ0 + .1) / .3)
             for i, (kind, y, a, col, _) in enumerate(PANELS):
                 if t < a - .3: continue
-                k = smooth(clamp((t - a + .3) / .4)); c = np.array([CXs + 6 * (1 - k), y, 0])
+                k = smooth(clamp((t - a + .3) / .4)); c = np.array([CXs, y, 0])
                 pg = VGroup(pframe.copy().move_to(c), walls(kind, 1., c=c + DOWN * .12, sx=PSX, sy=PSY, p={'x1': 1., 'x2': 2.}.get(kind, 0.), op=.7),
                             curve(kind, 1., c=c + DOWN * .12, sx=PSX, sy=PSY, col=CYANE, sw=4.))
                 tg = tags[kind].copy().move_to(c + np.array([0, .78, 0]))
@@ -403,8 +406,7 @@ class InfiniteInk(GridScene):
                     pg.add(Dot(c + DOWN * .12, radius=.12, color=TEALE).scale(popk(t, tConnects, .3)), burst(c + DOWN * .12, (t - tConnects) / .4, TEALE, .15, .6, 8))
                 if kind == 'x2' and t >= tLocks:                              # the length locks: a teal burst on the tag
                     pg.add(burst(tg.get_center(), (t - tLocks) / .5, TEALE, .6, 2.0, 14))
-                    if t < tLocks + .4: pg[-2].scale(1 + .25 * bump((t - tLocks) / .4))
-                g.add(faded(pg, k * o))
+                g.add(faded(pg, k * o).scale(.85 + .15 * ease_back(k), about_point=c))
             return g.shift(sv)
         self.add(redraw(ladder))
 
@@ -419,21 +421,24 @@ class InfiniteInk(GridScene):
         pcache = {}
         def ptext(p):
             s_ = f'p = {p:.2f}'
-            if s_ not in pcache: pcache[s_] = Text(s_, font='Inter', weight=BOLD, font_size=40, color=GOLDE)
+            if s_ not in pcache:
+                m_ = Text(s_, font='Inter', weight=BOLD, font_size=40, color=GOLDE)
+                if m_.width > 1.35: m_.scale_to_fit_width(1.35)
+                pcache[s_] = m_
             return pcache[s_].copy()
         def puzzles():
             t = T(); g = VGroup(); sv, _ = shake(t)
             if t < tQ0 - .2: return g
             k1 = smooth(clamp((t - tQ0 - .05) / .35)); k2 = smooth(clamp((t - tQ0 - .3) / .35))
-            g.add(faded(VGroup(card1.copy(), q1t.copy()), k1).shift(LEFT * 6 * (1 - k1)))
-            g.add(faded(card2.copy(), k2).shift(RIGHT * 6 * (1 - k2)))
+            g.add(faded(VGroup(card1.copy(), q1t.copy()), k1).scale(.85 + .15 * ease_back(k1), about_point=card1.get_center()))
+            g.add(faded(card2.copy(), k2).scale(.85 + .15 * ease_back(k2), about_point=card2.get_center()))
             if t >= tQ1 - .1:
                 p = 1.5 + .9 * np.sin((t - tQ1) * 1.6)                         # the slider wanders: no answer given
                 c = np.array([CXs - .4, 1.45, 0])
                 g.add(walls('xp', 1., c=c, sx=2.6, sy=.75, p=p, op=.6), curve('xp', 1., c=c, sx=2.6, sy=.75, p=p, sw=4.))
-                pt = ptext(round(p, 2)).move_to([2.35, 1.45, 0])
-                if tExp <= t < tExp + .6: pt.scale(1 + .4 * bump((t - tExp) / .6))
-                g.add(pt, T_('?', PINK, 60, 1.5).move_to([2.35, 2.05, 0]))
+                pt = ptext(round(p, 2)).move_to([1.95, 1.45, 0])
+                if tExp <= t < tExp + .6: pt.scale(1 + .15 * bump((t - tExp) / .6))
+                g.add(pt, T_('?', PINK, 60, 1.5).move_to([1.95, 2.05, 0]))
             if t >= tQ2 - .1:
                 ko = clamp((t - tQ2 + .1) / .3); c = np.array([CXs, -1.85, 0])
                 grp = VGroup(q2t.copy(), walls('x2', 1., c=c, sx=2.8, sy=.95, p=2., op=.6), curve('xp', 1., c=c, sx=2.8, sy=.95, p=1.5, sw=4.))
