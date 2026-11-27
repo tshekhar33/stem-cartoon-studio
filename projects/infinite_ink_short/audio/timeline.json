@@ -1,0 +1,109 @@
+{
+ "duration": 74.707,
+ "lines": [
+  {
+   "id": "h1",
+   "text": "Would tracing this curve take infinite ink?",
+   "start": 0.0,
+   "end": 2.94
+  },
+  {
+   "id": "s1",
+   "text": "It's x sine of one over x, trapped completely inside the two by two box.",
+   "start": 3.29,
+   "end": 8.21
+  },
+  {
+   "id": "z1",
+   "text": "Let's zoom in on the center.",
+   "start": 8.51,
+   "end": 10.01
+  },
+  {
+   "id": "z2",
+   "text": "Closer, and closer, a million times closer.",
+   "start": 10.21,
+   "end": 13.84
+  },
+  {
+   "id": "z3",
+   "text": "Even this deep, it keeps bouncing wall to wall.",
+   "start": 14.14,
+   "end": 17.15
+  },
+  {
+   "id": "z4",
+   "text": "Each bounce shrinks like one over n, and just like the harmonic series, the total length explodes to infinity.",
+   "start": 17.45,
+   "end": 24.38
+  },
+  {
+   "id": "p1",
+   "text": "So what if we pinch those walls tighter with x squared times sine of one over x?",
+   "start": 24.88,
+   "end": 29.68
+  },
+  {
+   "id": "p2",
+   "text": "Zoom in again. Ten thousand times. A million times closer.",
+   "start": 29.98,
+   "end": 34.27
+  },
+  {
+   "id": "p3",
+   "text": "It looks totally flat.",
+   "start": 34.57,
+   "end": 36.16
+  },
+  {
+   "id": "p4",
+   "text": "Wait, could hidden microscopic wiggles still make it infinite?",
+   "start": 36.56,
+   "end": 40.48
+  },
+  {
+   "id": "p5",
+   "text": "Actually, no. These bounces shrink so fast, the whole curve is finite.",
+   "start": 40.88,
+   "end": 45.62
+  },
+  {
+   "id": "l1",
+   "text": "Sine of one over x shatters at zero and runs forever.",
+   "start": 46.12,
+   "end": 49.71
+  },
+  {
+   "id": "l2",
+   "text": "x sine of one over x connects cleanly at zero, yet still takes infinite ink.",
+   "start": 50.01,
+   "end": 55.03
+  },
+  {
+   "id": "l3",
+   "text": "Raise it to x squared, and the length locks down to finite.",
+   "start": 55.33,
+   "end": 58.72
+  },
+  {
+   "id": "q0",
+   "text": "That leaves two puzzles.",
+   "start": 59.22,
+   "end": 60.5
+  },
+  {
+   "id": "q1",
+   "text": "First, in absolute value of x to the p times sine of one over x, what exact exponent p flips infinite into finite?",
+   "start": 60.8,
+   "end": 69.53
+  },
+  {
+   "id": "q2",
+   "text": "And second, does finite length inside this box guarantee a tangent at zero?",
+   "start": 69.83,
+   "end": 74.707
+  }
+ ],
+ "voice": "owner-supplied",
+ "source": "antigravity_vo.wav"
+}

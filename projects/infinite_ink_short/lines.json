@@ -1,0 +1,19 @@
+[
+ {"id": "h1", "text": "Would tracing this curve take infinite ink?", "pause": 0.35},
+ {"id": "s1", "text": "It's x sine of one over x, trapped completely inside the two by two box.", "pause": 0.3},
+ {"id": "z1", "text": "Let's zoom in on the center.", "pause": 0.2},
+ {"id": "z2", "text": "Closer, and closer, a million times closer.", "pause": 0.3},
+ {"id": "z3", "text": "Even this deep, it keeps bouncing wall to wall.", "pause": 0.3},
+ {"id": "z4", "text": "Each bounce shrinks like one over n, and just like the harmonic series, the total length explodes to infinity.", "pause": 0.5},
+ {"id": "p1", "text": "So what if we pinch those walls tighter with x squared times sine of one over x?", "pause": 0.3},
+ {"id": "p2", "text": "Zoom in again. Ten thousand times. A million times closer.", "pause": 0.3},
+ {"id": "p3", "text": "It looks totally flat.", "pause": 0.4},
+ {"id": "p4", "text": "Wait, could hidden microscopic wiggles still make it infinite?", "pause": 0.4},
+ {"id": "p5", "text": "Actually, no. These bounces shrink so fast, the whole curve is finite.", "pause": 0.5},
+ {"id": "l1", "text": "Sine of one over x shatters at zero and runs forever.", "pause": 0.3},
+ {"id": "l2", "text": "x sine of one over x connects cleanly at zero, yet still takes infinite ink.", "pause": 0.3},
+ {"id": "l3", "text": "Raise it to x squared, and the length locks down to finite.", "pause": 0.5},
+ {"id": "q0", "text": "That leaves two puzzles.", "pause": 0.3},
+ {"id": "q1", "text": "First, in absolute value of x to the p times sine of one over x, what exact exponent p flips infinite into finite?", "pause": 0.3},
+ {"id": "q2", "text": "And second, does finite length inside this box guarantee a tangent at zero?", "pause": 0.0}
+]
