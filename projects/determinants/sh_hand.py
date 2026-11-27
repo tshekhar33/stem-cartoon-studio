@@ -150,19 +150,19 @@ def draw_HAND(ctx, t):
     # ---- the panel
     if t > T_CCW - 0.2:
         col = GREEN if d > 0.05 else (RED if d < -0.05 else YEL)
-        kit.text(ctx, "det", 1350, 170, 48, DIM, a, "c", "disp_sb")
-        kit.text(ctx, (f"{d:+.1f}".replace("-", "−") if abs(d) > 0.05 else "0.0"), 1350, 300, 140, col, a, "c", "black",
+        kit.text(ctx, "det", 1420, 170, 48, DIM, a, "c", "disp_sb")
+        kit.text(ctx, (f"{d:+.1f}".replace("-", "−") if abs(d) > 0.05 else "0.0"), 1420, 300, 140, col, a, "c", "black",
                  glow=0.3)
-    R.pop_chip(ctx, "counter-clockwise: positive", 1350, 420, 44, t, T_POSROT, GREEN, GREEN,
+    R.pop_chip(ctx, "counter-clockwise: positive", 1420, 420, 44, t, T_POSROT, GREEN, GREEN,
                a * vis(t, T_POSROT, T_CROSS, 0.3, 0.3))
-    R.pop_chip(ctx, "clockwise: negative", 1350, 420, 44, t, T_REV + 0.2, RED, RED, a * vis(t, T_REV + 0.2, T_INV, 0.3, 0.3))
-    R.pop_chip(ctx, "size 3.5 both times", 1350, 520, 44, t, T_FOOT, WHITE, YEL, a * vis(t, T_FOOT, T_HALF, 0.3, 0.3))
+    R.pop_chip(ctx, "clockwise: negative", 1420, 420, 44, t, T_REV + 0.2, RED, RED, a * vis(t, T_REV + 0.2, T_INV, 0.3, 0.3))
+    R.pop_chip(ctx, "size 3.5 both times", 1420, 520, 44, t, T_FOOT, WHITE, YEL, a * vis(t, T_FOOT, T_HALF, 0.3, 0.3))
     if t > T_ALARM - 0.1:
         R.bell(ctx, 1660, 160, 100, t, T_ALARM, a * vis(t, T_ALARM - 0.1, T_INV, 0.3, 0.3))
-    R.pop_chip(ctx, "left-handed: det < 0", 1350, 620, 48, t, T_LEFTY, WHITE, RED, a * vis(t, T_LEFTY, T_HALF, 0.3, 0.3))
-    R.pop_chip(ctx, "the sign flips, the size stays", 1350, 720, 44, t, T_INV, WHITE, CYAN,
+    R.pop_chip(ctx, "left-handed: det < 0", 1420, 620, 48, t, T_LEFTY, WHITE, RED, a * vis(t, T_LEFTY, T_HALF, 0.3, 0.3))
+    R.pop_chip(ctx, "the sign flips, the size stays", 1420, 720, 44, t, T_INV, WHITE, CYAN,
                a * vis(t, T_INV, T_END, 0.3, 0.3))
     if t > T_BOUND:
-        R.pop_chip(ctx, "on the line: det = 0", 1350, 820, 48, t, T_BOUND + 0.2, YEL, YEL, a)
+        R.pop_chip(ctx, "on the line: det = 0", 1420, 820, 48, t, T_BOUND + 0.2, YEL, YEL, a)
     pip.draw(c, t, alpha=a)
     R.chapter_band(ctx, t, T0, C("o1") - 0.05, "2", "The handedness trap")

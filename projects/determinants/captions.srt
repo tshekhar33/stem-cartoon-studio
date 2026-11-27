@@ -1,0 +1,204 @@
+1
+00:00:00,420 --> 00:00:04,590
+Drag this vector across the axis,
+and the area flattens to zero.
+
+2
+00:00:04,850 --> 00:00:07,930
+Keep pushing, and space flips inside out.
+
+3
+00:00:08,360 --> 00:00:11,920
+Linear algebra says this shape
+has an area of negative four.
+
+4
+00:00:12,160 --> 00:00:15,290
+But negative area shouldn't
+exist in our physical universe.
+
+5
+00:00:15,740 --> 00:00:20,390
+What does it actually mean when a matrix
+turns space into its own mirror reflection?
+
+6
+00:00:22,540 --> 00:00:24,170
+Forget the brackets for a second.
+
+7
+00:00:24,520 --> 00:00:27,100
+Start with a unit square of area one.
+
+8
+00:00:27,450 --> 00:00:31,670
+Apply any transformation, and that
+square stretches into a parallelogram.
+
+9
+00:00:32,822 --> 00:00:34,602
+That's all a determinant is:
+
+10
+00:00:35,253 --> 00:00:39,653
+a single scaling factor telling you how
+much the original area grew or shrunk.
+
+11
+00:00:42,508 --> 00:00:45,968
+When you subtract the excess corner
+boxes from the outer rectangle,
+
+12
+00:00:46,418 --> 00:00:48,088
+you aren't doing messy algebra.
+
+13
+00:00:49,240 --> 00:00:51,010
+You're cutting away scrap paper.
+
+14
+00:00:52,300 --> 00:00:55,460
+What's left behind is the exact
+footprint of your new grid.
+
+15
+00:00:58,315 --> 00:01:01,105
+Cutting scrap paper makes
+sense for positive numbers.
+
+16
+00:01:02,287 --> 00:01:05,547
+But what happens to that paper
+when your vectors swap sides?
+
+17
+00:01:10,104 --> 00:01:11,124
+Look at the order.
+
+18
+00:01:12,316 --> 00:01:15,516
+Sweeping from blue to orange
+turns counter-clockwise.
+
+19
+00:01:16,668 --> 00:01:19,919
+In physics, that's standard
+positive rotation.
+
+20
+00:01:21,071 --> 00:01:22,721
+Your thumb points right at you.
+
+21
+00:01:25,576 --> 00:01:27,786
+Cross them over, and the clock reverses.
+
+22
+00:01:28,958 --> 00:01:33,428
+To follow the same sweep, your
+right hand has to flip upside down.
+
+23
+00:01:34,860 --> 00:01:37,760
+A negative determinant isn't
+negative square footage.
+
+24
+00:01:38,912 --> 00:01:43,292
+It's an alarm bell warning you that space
+has been flipped into a left-handed world.
+
+25
+00:01:46,147 --> 00:01:48,347
+So flipping space inverts the sign.
+
+26
+00:01:49,499 --> 00:01:52,980
+But what happens if you stop
+halfway, right on the boundary?
+
+27
+00:01:57,537 --> 00:02:01,158
+When the determinant hits
+zero, the area vanishes.
+
+28
+00:02:02,310 --> 00:02:04,660
+But the scary part isn't zero area.
+
+29
+00:02:05,822 --> 00:02:07,802
+It's the collapse of information.
+
+30
+00:02:09,064 --> 00:02:13,454
+Millions of independent coordinates on
+the plane are smashed onto a single line.
+
+31
+00:02:14,606 --> 00:02:15,976
+There is no coming back.
+
+32
+00:02:20,533 --> 00:02:26,183
+Here is the payoff: a negative determinant
+in 2D isn't an imaginary realm.
+
+33
+00:02:27,335 --> 00:02:29,595
+It's what happens when
+you view a 2D sheet after
+
+34
+00:02:29,645 --> 00:02:31,935
+someone flipped it over
+in the third dimension.
+
+35
+00:02:33,217 --> 00:02:36,817
+The mirror reflection was an extra
+physical dimension all along.
+
+36
+00:02:39,672 --> 00:02:42,022
+Determinants don't calculate formulas.
+
+37
+00:02:43,174 --> 00:02:46,324
+They measure how many dimensions
+your transformation preserved,
+
+38
+00:02:46,774 --> 00:02:48,874
+and which way your universe is facing.
+
+39
+00:02:53,431 --> 00:02:58,022
+In 3D, three vectors create a
+volume called a parallelepiped.
+
+40
+00:02:59,184 --> 00:03:02,014
+But there is a bizarre vector
+shortcut that calculates this
+
+41
+00:03:02,064 --> 00:03:06,204
+entire 3D volume using
+only a flat cross-product.
+
+42
+00:03:07,606 --> 00:03:10,266
+If the cross-product makes
+a perpendicular vector,
+
+43
+00:03:10,716 --> 00:03:13,606
+how does multiplying it
+back give you pure volume?
+
+44
+00:03:15,560 --> 00:03:18,390
+We solve that geometric
+paradox right here.

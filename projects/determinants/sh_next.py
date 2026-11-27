@@ -36,6 +36,8 @@ def scale(v_, k):
 
 pip = R.host(300.0, 1640.0, 1040.0, -1.0, seed=12.6)
 pip.key(T0, POSES["stand"])
+pip.key(T0 + 0.9, POSES["present"], hold=1.2)
+pip.key(C("x1") - 0.2, POSES["point_up"], hold=1.0)
 pip.key(T_THREE, POSES["point"], hold=1.2)
 pip.key(T_PPD + 0.1, POSES["present"], hold=1.0)
 pip.key(T_CROSSP, POSES["point_up"], hold=1.6)
@@ -48,6 +50,9 @@ pip.key(T_ES + 5.9, POSES["point"], hold=5.0)
 pip.look_w(T0, T_ES - 0.5, lambda t: view(t).p3(1.5, 1.0, 1.0))
 pip.look_w(T_ES + 1.0, C.duration, (1410.0, 460.0))
 pip.expr(T0, "neutral")
+pip.expr(T0 + 0.9, "happy")
+pip.expr(C("x1") - 0.2, "surprised")
+pip.mark(C("x1"), "!", 0.9)
 pip.expr(T_PPD, "happy")
 pip.expr(T_CROSSP, "surprised")
 pip.expr(T_PURE, "think")
@@ -75,7 +80,7 @@ def box(ctx, V, a, fill_a):
 
 
 def arrow3(ctx, V, tip, rgb, a, w=9.0, label=None):
-    if a <= 0.003:
+    if a <= 0.003 or math.sqrt(sum(c_ * c_ for c_ in tip)) < 0.3:
         return
     p0, p1 = V.p3(0, 0, 0), V.p3(*tip)
     ctx.g.drawLine(*p0, *p1, R.paint(rgb, 0.6 * a, w * 2.4))
@@ -94,10 +99,21 @@ def draw_NEXT(ctx, t):
         for k in range(-1, 6):
             c.drawLine(*V.p3(k, -1, 0), *V.p3(k, 4, 0), R.paint(CYAN, 0.25 * a, 1.5))
             c.drawLine(*V.p3(-1, k - 1, 0), *V.p3(5, k - 1, 0), R.paint(CYAN, 0.25 * a, 1.5))
+        # the interlude: last chapter's flat world, a parallelogram on the floor; then u lifts it into 3D
+        gb = smooth(clamp((t - (T0 + 0.3)) / 1.0))
         g = smooth(clamp((t - (C("x1") - 0.1)) / 1.6))
+        if gb > 0.003:
+            pth = skia.Path()
+            for i, q in enumerate(((0, 0, 0), Vv, add(Vv, Wv), Wv)):
+                x_, y_ = V.p3(*q)
+                pth.moveTo(x_, y_) if i == 0 else pth.lineTo(x_, y_)
+            pth.close()
+            c.drawPath(pth, R.paint(YEL, 0.20 * gb * a * (1 - appear(t, T_PPD - 0.2, 0.6))))
+            c.drawPath(pth, R.paint(YEL, 0.8 * gb * a, 3))
+            R.word(ctx, "a flat area", *V.p3(2.0, 1.2, 0.0), 42, WHITE, t, T0 + 0.9, a * vis(t, T0 + 0.9, C("x1") + 0.4))
         box(ctx, V, a * appear(t, T_PPD - 0.2, 0.6), 0.10)
-        arrow3(ctx, V, scale(Vv, g), BLUE, a, label="v" if g > 0.9 else None)
-        arrow3(ctx, V, scale(Wv, g), ORANGE, a, label="w" if g > 0.9 else None)
+        arrow3(ctx, V, scale(Vv, gb), BLUE, a, label="v" if gb > 0.9 else None)
+        arrow3(ctx, V, scale(Wv, gb), ORANGE, a, label="w" if gb > 0.9 else None)
         arrow3(ctx, V, scale(Uv, g), GREEN, a, label="u" if g > 0.9 else None)
         R.word(ctx, "parallelepiped", *V.p3(2.4, -1.4, 0.0), 50, YEL, t, T_PPD, a)
         # v × w, perpendicular to the base

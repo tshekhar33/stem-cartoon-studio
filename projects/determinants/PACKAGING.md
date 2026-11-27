@@ -36,8 +36,34 @@ Both read at 160 px (`legibility_160px.png`); in B the duration badge covers not
 The film opens on cover A's picture moving: the orange vector is dragged down across the axis, the area falls to 0,
 and the shape flips into its mirror image with det = −4 within 7 seconds.
 
-## Still to do
+## The film as built (27 Nov 2026)
 
-- The owner decides the queried lines (`research/STUDIO-AI-REVIEW.md`) and the length (record as written, about 3:05;
-  or ask Studio for about 130 more words).
-- After the recording: chapters, the description and the pinned comment, from the measured times.
+Built on the owner's recording (Dan, Friendly Relaxed) of Studio's hook version 1 and outline, stretched to the owner's
+3:30 with pauses spread evenly after the hook (`FINAL-QA-REPORT.md`). The four queried lines were recorded as written;
+the screen carries the precise statements. **Nothing is published.** The owner decides.
+
+**Title:** "Determinants Are Way Weirder Than You Think" (43 characters). **Cover:** A against B in Test & Compare.
+The film's first second is cover A's picture; then Pip pulls the rope and the shape flips.
+
+**Chapters** (each starts on a chapter card; all at least 10 s):
+
+```
+0:00 Space flips inside out
+0:20 The area machine
+1:05 The handedness trap
+1:52 The black hole of space
+2:15 Flipped through 3D
+2:48 One more paradox
+```
+
+**Description opening** (search words first, under 150 characters): "The determinant explained visually: why
+ad − bc is an area, why it goes negative when space flips, and why det = 0 means no inverse."
+
+**Pinned comment (draft):** "The cross product v × w points straight out of the base, and its length is the base's
+area. So why does a dot product with u give the whole volume? Guess before the next video."
+
+**End screen (12 s, from 3:18):** the left slot for the channel or a playlist, the right slot for the next video (the
+triple-product film the outro promises); until it exists, use "Best for viewer" or the chain rule film (64 % retention).
+
+**Before upload:** run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with these chapters; check the answer
+against the film (no claim the film does not show).
