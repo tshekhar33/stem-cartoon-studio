@@ -11,7 +11,8 @@ Fields: (id, text, pause_before_seconds, kind). [[tag]] marks the spoken word th
 """
 import re
 
-TAIL_END_SCREEN = 15.0
+TAIL_END_SCREEN = 12.0       # a short end screen: the owner asked not to stretch the music there
+FILM_TARGET = 210.0          # the owner asked for a 3:30 film (27 Nov 2026)
 
 SPELL = [
     ("2D", "two D"),

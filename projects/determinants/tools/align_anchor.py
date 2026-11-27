@@ -26,7 +26,9 @@ CUSTOM = {"cosine": "K OW S AY N", "radian": "R EY D IY AH N", "reciprocals": "R
           "hexagon's": "HH EH K S AH G AA N Z", "leibniz's": "L AY B N IH T S IH Z",
           "multipliers": "M AH L T AH P L AY ER Z", "alpoge": "AE L P AH G EY", "claude's": "K L AO D Z",
           "furman": "F ER M AH N", "conrey": "K AA N R IY", "levent": "L EH V AH N T", "wobbles": "W AA B AH L Z",
-          "madhava": "M AA D AH V AH", "radians": "R EY D IY AH N Z", "converges": "K AH N V ER JH AH Z"}
+          "madhava": "M AA D AH V AH", "radians": "R EY D IY AH N Z", "converges": "K AH N V ER JH AH Z",
+          "parallelepiped": "P EH R AH L EH L AH P AY P EH D", "parallelogram": "P EH R AH L EH L AH G R AE M",
+          "inverts": "IH N V ER T S"}
 # words missing from the bundled en-us dictionary
 
 def mkdec(**kw):

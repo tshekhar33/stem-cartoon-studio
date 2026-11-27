@@ -12,8 +12,12 @@ read rather than spoken. This edit makes the silences follow the meaning:
 
 Every cut is made at the quietest 20 ms of its gap (measured, not assumed), and only where that point is below
 QUIET dBFS, so no syllable is cut; a break with no quiet point is skipped and reported. A short lead-in lets the
-first frame (the cover) land before the voice. If TARGET_END is set and the narration ends sooner, the ordinary
-gaps, then the question beats, then the interludes grow evenly up to their CAPS.
+first frame (the cover) land before the voice.
+
+Target mode (the determinants film: the owner asked for 3:30 from a 2:26 recording): the hook stays tight, and nothing
+before FREEZE seconds of the recording grows. After it, the missing time is spread evenly by weight (a chapter break
+gets the most, then a payoff, a question, a sentence gap, a dash, a comma), each gap up to its CAP, and the report
+shows how many seconds were added in each 30 s of the film, so the added time is even rather than piled up.
 
 in:  audio/narration_v1.mp3, audio/timing.forced.json
 out: audio/narration_edit.wav (48 kHz mono), audio/timing.json, audio/pause_edits.json
@@ -34,16 +38,18 @@ spec.loader.exec_module(S)
 
 SR = 48000
 LEAD = 0.4
-CHAPTER = 3.0                # a music interlude where each chapter starts (it carries the chapter card)
+CHAPTER = 2.4                # a music interlude where each chapter starts (it carries the chapter card)
 PAYOFF = 1.5                 # after a payoff: the picture locks, a sound cue, silence
-QUESTION = 0.95              # after a question: a beat to think
-BASE, BASE_HOOK = 0.62, 0.45 # the least gap between sentences; the hook stays tight
+QUESTION = 1.0               # after a question: a beat to think
+BASE, BASE_HOOK = 0.6, 0.45  # the least gap between sentences; the hook stays tight
 COMMA, CLAUSE = 0.28, 0.42   # breaths inside a sentence
 BEAT = 0.32                  # the held beat before a key number
-BEATS = ("quarter", "f45", "t3", "x22", "million")   # cue tags whose word gets the held beat
+BEATS = ("neg4",)            # cue tags whose word gets the held beat
 QUIET = -50.0                # dBFS: a cut is made only where the quietest 20 ms is below this
-TARGET_END = None            # seconds, or None: the natural rhythm decides the length
-CAPS = [("other", 0.9), ("question", 1.2), ("chapter", 3.6)]
+TARGET_END = S.FILM_TARGET - S.TAIL_END_SCREEN       # the narration ends here (the film is 3:30)
+FREEZE = 28.0                # recording seconds: the hook and the first beat of chapter 1 never grow
+WEIGHT = {"chapter": 3.0, "payoff": 2.0, "question": 1.5, "other": 1.0, "clause": 0.6, "comma": 0.4, "beat": 0.5}
+CAP = {"chapter": 5.0, "payoff": 3.6, "question": 2.6, "other": 2.2, "clause": 1.0, "comma": 0.7, "beat": 0.8}
 FADE = int(0.003 * SR)
 
 
@@ -104,16 +110,20 @@ def main():
             gaps.append({"at": at, "db": db, "kind": kind, "gap": max(0.0, nx["t0"] - w["t1"]), "tgt": tgt,
                          "why": why})
     end = sents[-1]["end"] + LEAD + sum(max(0, g["tgt"] - g["gap"]) for g in gaps)
-    for kind, cap in CAPS:                       # stretch evenly until the narration reaches TARGET_END
-        pool = [g for g in gaps if g["kind"] == kind]
-        while TARGET_END and end < TARGET_END - 1e-3 and pool:
-            room = [g for g in pool if g["tgt"] < cap - 1e-6]
-            if not room:
-                break
-            step = min((TARGET_END - end) / len(room), min(cap - g["tgt"] for g in room))
-            for g in room:
-                g["tgt"] += step
-            end += step * len(room)
+    for g in gaps:                               # a gap already longer than its target keeps its length
+        g["tgt"] = max(g["tgt"], g["gap"])
+    end = sents[-1]["end"] + LEAD + sum(g["tgt"] - g["gap"] for g in gaps)
+    pool = [g for g in gaps if g["at"] >= FREEZE and g["kind"] in WEIGHT]
+    for _ in range(60):                          # spread the missing time evenly by weight, up to each cap
+        short = TARGET_END - end if TARGET_END else 0.0
+        room = [g for g in pool if g["tgt"] < CAP[g["kind"]] - 1e-6]
+        if short <= 1e-3 or not room:
+            break
+        wsum = sum(WEIGHT[g["kind"]] for g in room)
+        for g in room:
+            add = min(short * WEIGHT[g["kind"]] / wsum, CAP[g["kind"]] - g["tgt"])
+            g["tgt"] += add
+            end += add
     edits = [{"at": 0.0, "insert": LEAD, "why": "lead-in"}]
     for g in sorted(gaps, key=lambda g: g["at"]):
         if g["tgt"] - g["gap"] > 0.02:
@@ -163,6 +173,12 @@ def main():
     print("  by kind: " + ", ".join(f"{k} {v:.1f} s" for k, v in sorted(by.items(), key=lambda kv: -kv[1])))
     for s in skipped:
         print(f"  skipped (no quiet point): {s}")
+    # how even is the added time? seconds added in each 30 s of the edited film
+    win = {}
+    for e in edits:
+        t_out = shift(e["at"])
+        win[int(t_out // 30)] = win.get(int(t_out // 30), 0.0) + e["insert"]
+    print("  added per 30 s of the film: " + ", ".join(f"{30 * k}-{30 * k + 30} s: {v:.1f}" for k, v in sorted(win.items())))
 
 
 if __name__ == "__main__":
