@@ -1,0 +1,23 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '210.000000', 'nb_frames': '6300'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 6300; motion density mean 0.597 median 0.406 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.102): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 16 of 48
+  noneg      12.16s  pre 0.32  post 0.33
+  matrix     16.98s  pre 0.35  post 0.37
+  corners    43.73s  pre 0.62  post 0.26
+  order      70.10s  pre 1.00  post 0.43
+  blue       72.94s  pre 0.35  post 0.34
+  orange     73.34s  pre 0.34  post 0.34
+  ccw        74.16s  pre 0.51  post 0.43
+  footage    96.67s  pre 0.36  post 0.40
+  lefty     102.02s  pre 0.38  post 0.43
+  scary     122.53s  pre 0.37  post 0.39
+  smashed   131.43s  pre 0.35  post 0.35
+  payoff    140.53s  pre 0.93  post 0.39
+  facing    168.14s  pre 0.35  post 0.35
+  three     174.84s  pre 0.42  post 0.34
+  perp      188.82s  pre 0.36  post 0.40
+  here      197.31s  pre 0.40  post 0.37

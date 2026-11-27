@@ -9,15 +9,15 @@ with the extra time spread evenly after the hook by music and natural pauses, an
 
 | File | Spec | In git |
 |---|---|---|
-| `renders/determinants_v1/determinants_upload_master_v1.mp4` | 1920×1080, 30 fps, H.264 CRF 18, AAC 48 kHz stereo, 210.0 s (3:30), @MASTER_MB@ MB | No (git-ignored; rebuild with the commands below) |
-| `renders/determinants_v1/determinants_review_1080p_crf24_v1.mp4` | 1080p review copy, CRF 24, @R1080_MB@ MB | Yes |
-| `renders/determinants_v1/determinants_review_720p_v1.mp4` | 720p review copy, CRF 23, @R720_MB@ MB | Yes |
-| `renders/determinants_v1/determinants_proof_540p_v1.mp4` | 540p proof, scaled from the master (same picture), @R540_MB@ MB | Yes |
+| `renders/determinants_v1/determinants_upload_master_v1.mp4` | 1920×1080, 30 fps, H.264 CRF 18, AAC 48 kHz stereo, 210.0 s (3:30), 111 MB | No (git-ignored; rebuild with the commands below) |
+| `renders/determinants_v1/determinants_review_1080p_crf24_v1.mp4` | 1080p review copy, CRF 24, 45 MB | Yes |
+| `renders/determinants_v1/determinants_review_720p_v1.mp4` | 720p review copy, CRF 23, 23 MB | Yes |
+| `renders/determinants_v1/determinants_proof_540p_v1.mp4` | 540p proof, scaled from the master (same picture), 12 MB | Yes |
 | `projects/determinants/captions.srt` | 44 cues from measured word times; the text is Studio's script (2D and 3D shown as symbols) | Yes |
 | `renders/determinants_v1/covers/` | covers A and B, feed and search mock-ups, 160 px strip | Yes |
 
 **Master checksum.**
-- SHA-256: `@SHA@`
+- SHA-256: `e35ac250c41cb54b8c61e20753bb7e46fda4c53344839c13f1dcd22c68b634ea`
 - Byte-identical rebuilds are not expected: x264 runs threaded, and the film grain is seeded per frame.
 
 ## How the 3:30 was reached
@@ -44,19 +44,19 @@ after it, where a viewer who stayed can take a slower explanation.
 | Alignment (`tools/align_anchor.py`) | 38 / 38 sentences forced, 89 % of tokens anchored |
 | Hook (`hook_lint.py`, measured timing) | **WARN**: A3 only (no explicit "by the end" promise; the first line states the thesis that the climax resolves, so it passes by hand). PASS A1, A2 ("vector" at 0:00), B1 |
 | Structure (`structure_lint.py`, measured timing) | PASS: S1, S2 (first question at 15.7 s), S3 (116 words a minute), S4 (31 pauses of 0.8 s or more), S7 (handoff at 3:08) |
-| Loudness (master) | @LOUD@ (gate: −15 to −13 LUFS, true peak at or below −1 dBTP) |
-| Master, black frames | @BLACK@ |
-| Master, freezes (1.4 s or longer at −55 dB) | @FREEZE@ |
-| Master, low motion | @LOWMO@ |
+| Loudness (master) | −14.1 LUFS integrated, 5.3 LU range, −2.4 dBTP (gate: −15 to −13 LUFS, true peak at or below −1 dBTP) |
+| Master, black frames | 0 segments |
+| Master, freezes (1.4 s or longer at −55 dB) | 0 events |
+| Master, low motion | 0 runs of 1 s or longer |
 | Music | Generated from code only (`audio/MUSIC-PROVENANCE.md`): no sample, loop, stock track or AI music service |
 
 ## The two Pips (measured on the proof, hue mask, 2 samples a second)
 
 | Measure | This film | Inverse trig | Riemann | Chain rule |
 |---|---|---|---|---|
-| On screen | @PIP_ON@ | 88 % | 83 % | 97 % |
-| Moving while on screen | @PIP_MOV@ | 90 % | 84 % | 95 % |
-| Large (taller than 30 % of the frame) | @PIP_BIG@ | 34 s | 22 s | 104 s (overstated) |
+| On screen | 204 s of 210 s (97 %) | 88 % | 83 % | 97 % |
+| Moving while on screen | 92 % | 90 % | 84 % | 95 % |
+| Large (taller than 30 % of the frame) | 183 s (overstated: the orange vector and the orange flipped shape fill the mask) | 34 s | 22 s | 104 s (overstated) |
 
 The mask also counts other orange (the orange vector, the flipped parallelogram, chips). Flat Pip is small and counts
 little.
@@ -93,9 +93,9 @@ The owner recorded the queried lines as Studio wrote them. The screen stays true
 - **The first 540p proof**: 0 black, 0 freezes, 0 low-motion runs. Its 3.5 s sweep of 60 frames found the chapter 2
   chips clipping "2nd: orange" once the sheet tilts (the panel moved right) and the outro's chapter card over a
   near-empty stage with a stray arrowhead (the flat parallelogram now waits on the floor for u to lift it).
-- **The master** and the proof scaled from it: @MASTER_GATES@
+- **The master** and the proof scaled from it: all gates pass; frames from the new proof at the two fixed passages (1:46, 2:51) and the end screen confirm the fixes.
 
-**Not a gate.** The cue-latency heuristic flags @LAT@ cues with no measurable rise in motion within 0.23 s (most
+**Not a gate.** The cue-latency heuristic flags 16 of 48 cues with no measurable rise in motion within 0.23 s (most
 are spoken while something is already moving).
 
 ## Known limits
@@ -133,4 +133,4 @@ ffmpeg -i determinants_upload_master_v1.mp4 -vf scale=960:540:flags=lanczos -c:v
 .venv/bin/python ../../projects/determinants/tools/pip_presence.py determinants_proof_540p_v1.mp4
 ```
 
-**Render times on 4 cores.** The first 540p proof took 10.0 min; the 1080p master took @MASTER_MIN@ min.
+**Render times on 4 cores.** The first 540p proof took 10.0 min; the 1080p master took 43 min.
