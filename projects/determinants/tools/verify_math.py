@@ -81,13 +81,16 @@ ok("o8", "a mirror reflection has det -1; det < 0 exactly when orientation is re
 ok("o9", "flipping (a reflection) changes the sign but not the size: det(R M) = -det(M)",
    all(abs(det(np.diag([1, -1]) @ M) + det(M)) < 1e-9 for M in Ms))
 # chapter 3: det = 0
-MS = np.array([[2, 1], [4, 2]])
-ok("c1", "det [2 1; 4 2] = 0", abs(det(MS)) < 1e-12)
+MS = np.array([[1, 0.5], [2, 1]])
+ok("c1", "det [1 0.5; 2 1] = 0", abs(det(MS)) < 1e-12)
+us = np.linspace(0, 1, 101)
+ok("c1", "on the way there (I -> [1 0.5; 2 1] in a straight line) the area shrinks to 0 without changing sign",
+   all(det(np.eye(2) * (1 - u) + MS * u) > -1e-12 for u in us) and abs(det(MS)) < 1e-12)
 pts = rng.uniform(-5, 5, (500, 2))
 img = pts @ MS.T
 ok("c4", "it sends the whole plane onto one line, y = 2x (500 random points)", np.allclose(img[:, 1], 2 * img[:, 0]))
-ok("c5", "no way back: two different points land on the same point ((1, 0) and (0, 2) both → (2, 4))",
-   np.allclose(MS @ [1, 0], MS @ [0, 2]))
+ok("c5", "no way back: two different points land on the same point ((1, 0) and (0, 2) both → (1, 2))",
+   np.allclose(MS @ [1, 0], MS @ [0, 2]) and np.allclose(MS @ [1, 0], [1, 2]))
 ok("c5", "a matrix with det 0 has no inverse (its rank is 1)", np.linalg.matrix_rank(MS) == 1)
 # the climax: a reflection of the plane is a half-turn of space
 Rx = np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]])     # 180° about the x-axis

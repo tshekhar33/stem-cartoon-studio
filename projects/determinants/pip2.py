@@ -175,6 +175,7 @@ class Pip(Actor3):
         self.marks = []
         self.squashes = []
         self.xoff = []                 # (t, dx): persistent offsets from hops that travel
+        self.spins = []                # (t0, dur, turns): somersaults about the body's middle
         self.blinks = []               # extra forced blinks
 
     # -- authoring -----------------------------------------------------------------------------------------------
@@ -212,6 +213,8 @@ class Pip(Actor3):
         self.squash(t - 0.16, 0.12, 0.16)
         self.squash(t, -0.14, 0.22)                 # negative: stretch
         self.squash(t + dur, 0.20, 0.42)
+        if spin:
+            self.spins.append((t, dur, spin))
 
         def fn(tt, t=t, dur=dur, h=h, dx=dx):
             u = clamp((tt - t) / dur)
@@ -351,6 +354,12 @@ class Pip(Actor3):
         if abs(k) > 1e-4:
             c.translate(x, self.ground); c.scale(1.0 + 0.6 * k, 1.0 - k); c.translate(-x, -self.ground)
         J = self.joints(t)
+        for t0, dur, turns in self.spins:
+            u = (t - t0) / dur
+            if 0 <= u <= 1:
+                px = (J["pelvis"][0] + J["neck"][0]) / 2; py = (J["pelvis"][1] + J["neck"][1]) / 2
+                c.translate(px, py); c.rotate(360.0 * turns * smoother(u) * (1 if J["face"] >= 0 else -1))
+                c.translate(-px, -py)
         if self.scarf:
             self._draw_scarf(c, t, J, alpha, desat)
         super().draw(c, t, alpha=alpha, shadow=shadow, desat=desat)
