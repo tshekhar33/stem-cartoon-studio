@@ -39,3 +39,10 @@ Build the 480p proof (about 2 min with 4 jobs):
 
 Proof v1 (2026-11-26): `/mnt/project-files/koch_snowflake/renders/koch_preview_v1_480p.mp4` (5:48, 375 soft SFX,
 -14.6 LUFS, peak -1.3 dBFS, no freezes, no still stretches >= 2.5 s, all 6 chapter cuts ok).
+
+1080p master v1 (2026-11-27, owner approved the proof): `RES=1920,1080 JOBS=4 tools/render_chapters.sh /tmp/k1080`
+(about 90 s per chapter), the same `assemble_preview.py` (crf 16, 688 MB because of the grain), then
+`ffmpeg -i IN -map 0:v -map 0:a -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -r 30 -c:a copy -movflags +faststart OUT`
+-> `/mnt/project-files/koch_snowflake/renders/koch_master_v1_1080p.mp4` (86 MB, 10,449 frames, -14.6 LUFS, peak
+-1.3 dBFS, QA clean). Captions: `python3 tools/make_captions.py analysis/word_timings_v1.json OUT.srt`, then put the
+script's em dash back in cue 3 ("What grows faster — the") -> `publish/koch_captions_en.srt` (116 cues).

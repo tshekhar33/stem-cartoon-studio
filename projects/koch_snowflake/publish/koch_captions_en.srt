@@ -1,0 +1,522 @@
+1
+00:00:00,000 --> 00:00:04,650
+Imagine I give you this shape and I
+keep adding tiny spikes to every side.
+
+2
+00:00:05,000 --> 00:00:06,080
+Here's my question:
+
+3
+00:00:06,170 --> 00:00:09,780
+What grows faster — the
+border, or the inside?
+
+4
+00:00:10,280 --> 00:00:13,200
+Most people would say
+both keep growing forever.
+
+5
+00:00:13,300 --> 00:00:14,900
+And that sounds reasonable.
+
+6
+00:00:14,910 --> 00:00:18,780
+Because every time I add more edges,
+the perimeter gets longer… and since I'm
+
+7
+00:00:18,780 --> 00:00:22,620
+adding more pieces, the area should
+also keep growing forever too.
+
+8
+00:00:23,340 --> 00:00:25,230
+But here's the weird part.
+
+9
+00:00:25,650 --> 00:00:29,380
+For this shape, one of those
+things really does go to infinity.
+
+10
+00:00:29,800 --> 00:00:30,910
+The other one doesn't.
+
+11
+00:00:31,570 --> 00:00:32,830
+So pause for a second:
+
+12
+00:00:32,830 --> 00:00:34,780
+Which one becomes infinite?
+
+13
+00:00:34,860 --> 00:00:35,860
+The perimeter?
+
+14
+00:00:35,930 --> 00:00:36,930
+The area?
+
+15
+00:00:37,250 --> 00:00:38,250
+Or both?...
+
+16
+00:00:39,120 --> 00:00:41,090
+The perimeter becomes infinite.
+
+17
+00:00:41,350 --> 00:00:43,240
+But the area stays finite.
+
+18
+00:00:43,550 --> 00:00:46,420
+And today I want to show you
+exactly how that can happen.
+
+19
+00:00:47,110 --> 00:00:48,160
+Here is the rule.
+
+20
+00:00:48,410 --> 00:00:50,970
+Start with a triangle
+with three equal sides.
+
+21
+00:00:51,160 --> 00:00:53,670
+Cut every side into three equal parts.
+
+22
+00:00:54,140 --> 00:00:56,090
+On the middle part,
+build a smaller triangle
+
+23
+00:00:56,090 --> 00:00:58,570
+pointing outward, and rub out its base.
+
+24
+00:00:59,190 --> 00:01:00,890
+Now every side has a spike.
+
+25
+00:01:01,410 --> 00:01:03,630
+Then do the same to every new edge.
+
+26
+00:01:04,010 --> 00:01:05,010
+And again.
+
+27
+00:01:05,130 --> 00:01:06,130
+And again,
+
+28
+00:01:06,330 --> 00:01:07,330
+forever.
+
+29
+00:01:07,860 --> 00:01:09,470
+This is the Koch snowflake.
+
+30
+00:01:09,820 --> 00:01:12,350
+Its edge is a curve the
+Swedish mathematician Helge
+
+31
+00:01:12,350 --> 00:01:14,510
+von Koch published in nineteen oh four.
+
+32
+00:01:15,230 --> 00:01:18,790
+Zoom in anywhere on it, and you
+never find a straight piece.
+
+33
+00:01:19,830 --> 00:01:20,850
+Start with the border.
+
+34
+00:01:21,280 --> 00:01:22,490
+Watch one edge.
+
+35
+00:01:22,960 --> 00:01:26,480
+One straight piece becomes four
+pieces, each a third as long.
+
+36
+00:01:26,660 --> 00:01:27,820
+Four thirds.
+
+37
+00:01:28,320 --> 00:01:31,820
+So every round, the whole border
+gets multiplied by four thirds.
+
+38
+00:01:32,880 --> 00:01:33,880
+Make it real.
+
+39
+00:01:34,020 --> 00:01:37,120
+Draw the first triangle with
+sides of one centimetre, so
+
+40
+00:01:37,120 --> 00:01:39,540
+the finished snowflake
+fits between two fingers.
+
+41
+00:01:40,080 --> 00:01:42,160
+The border starts at three centimetres.
+
+42
+00:01:42,690 --> 00:01:45,590
+After ten rounds, it's about
+fifty-three centimetres.
+
+43
+00:01:46,200 --> 00:01:48,810
+After thirty-seven rounds,
+more than a kilometre.
+
+44
+00:01:49,290 --> 00:01:52,820
+After seventy-four, that border would
+wrap all the way around the Earth.
+
+45
+00:01:53,380 --> 00:01:57,140
+Multiply by four thirds again and
+again, and there is no ceiling.
+
+46
+00:01:57,410 --> 00:02:00,420
+Pick any length you like,
+and some round goes past it.
+
+47
+00:02:00,470 --> 00:02:03,050
+In the limit, the perimeter is infinite.
+
+48
+00:02:04,230 --> 00:02:05,320
+One honest note.
+
+49
+00:02:05,320 --> 00:02:07,300
+You could never actually build this.
+
+50
+00:02:07,520 --> 00:02:10,770
+By round twenty, each little edge
+would be smaller than an atom.
+
+51
+00:02:11,360 --> 00:02:15,250
+This snowflake lives in
+mathematics, not on paper.
+
+52
+00:02:15,920 --> 00:02:17,080
+Now the inside.
+
+53
+00:02:17,530 --> 00:02:21,260
+The border explodes, so
+surely the area explodes too.
+
+54
+00:02:22,060 --> 00:02:23,580
+One picture settles it.
+
+55
+00:02:24,080 --> 00:02:27,820
+Join the three corners of the triangle
+to the three tips of the first spikes.
+
+56
+00:02:28,270 --> 00:02:29,370
+You get a hexagon.
+
+57
+00:02:29,720 --> 00:02:32,000
+Every spike you will
+ever add, and every spike
+
+58
+00:02:32,000 --> 00:02:35,150
+on a spike, stays inside this hexagon.
+
+59
+00:02:35,550 --> 00:02:39,320
+And this hexagon is exactly
+twice the area of the triangle.
+
+60
+00:02:39,750 --> 00:02:42,460
+Its three caps are each a
+third of the triangle, so
+
+61
+00:02:42,460 --> 00:02:45,020
+together they add one more whole triangle.
+
+62
+00:02:45,690 --> 00:02:48,370
+So the area can never pass two triangles.
+
+63
+00:02:48,590 --> 00:02:49,590
+It's trapped.
+
+64
+00:02:50,290 --> 00:02:52,010
+Now the exact answer.
+
+65
+00:02:52,450 --> 00:02:53,450
+Let's count.
+
+66
+00:02:53,850 --> 00:02:56,900
+Round one adds three small triangles.
+
+67
+00:02:57,160 --> 00:02:59,700
+Each is a third as wide
+as the big one and a third
+
+68
+00:02:59,700 --> 00:03:02,610
+as tall, so it has one ninth of the area.
+
+69
+00:03:03,000 --> 00:03:04,000
+Three ninths.
+
+70
+00:03:04,300 --> 00:03:05,850
+One third of a triangle.
+
+71
+00:03:06,480 --> 00:03:07,480
+Round two.
+
+72
+00:03:07,810 --> 00:03:11,040
+There are now twelve edges,
+so twelve new triangles,
+
+73
+00:03:11,040 --> 00:03:14,070
+each with one ninth the
+area of the ones before.
+
+74
+00:03:14,610 --> 00:03:17,520
+Four times as many,
+each one ninth the size.
+
+75
+00:03:17,640 --> 00:03:21,060
+So this round adds four ninths
+of what the last round added.
+
+76
+00:03:21,380 --> 00:03:23,140
+And that's true every round.
+
+77
+00:03:23,320 --> 00:03:24,970
+The count goes up four times.
+
+78
+00:03:24,970 --> 00:03:27,190
+The size goes down nine times.
+
+79
+00:03:27,430 --> 00:03:32,390
+One third, then four twenty-sevenths,
+then sixteen two hundred forty-thirds.
+
+80
+00:03:32,740 --> 00:03:37,460
+Add all of them, forever, and you get
+exactly three fifths of a triangle.
+
+81
+00:03:38,410 --> 00:03:41,510
+So the full snowflake is
+one plus three fifths.
+
+82
+00:03:41,770 --> 00:03:44,420
+One point six times the
+triangle you started with.
+
+83
+00:03:45,080 --> 00:03:47,780
+Inside the hexagon, just
+as the picture promised.
+
+84
+00:03:48,140 --> 00:03:50,330
+It fills exactly eighty percent of it.
+
+85
+00:03:51,180 --> 00:03:55,180
+After only three rounds, it already
+has over ninety-six percent of
+
+86
+00:03:55,180 --> 00:03:58,540
+its final area, while the
+border keeps climbing forever.
+
+87
+00:03:59,130 --> 00:04:01,450
+The area never actually stops growing.
+
+88
+00:04:01,450 --> 00:04:04,860
+Each round adds a little
+less, so the total closes in
+
+89
+00:04:04,860 --> 00:04:07,270
+on one point six and never goes past it.
+
+90
+00:04:08,170 --> 00:04:12,420
+So why do the same spikes push the
+border to infinity but not the area?
+
+91
+00:04:13,190 --> 00:04:14,190
+Here's the key.
+
+92
+00:04:14,560 --> 00:04:18,780
+Shrink a shape to a third of its width,
+and its length shrinks to a third.
+
+93
+00:04:18,980 --> 00:04:23,940
+But its area shrinks to a ninth, because
+area shrinks in two directions at once.
+
+94
+00:04:24,540 --> 00:04:26,430
+Every round makes four copies.
+
+95
+00:04:26,430 --> 00:04:29,920
+For length, four copies of
+one third is four thirds.
+
+96
+00:04:30,140 --> 00:04:33,810
+More than one, so the border
+keeps growing, forever.
+
+97
+00:04:34,150 --> 00:04:37,780
+For area, four copies of
+one ninth is four ninths.
+
+98
+00:04:37,930 --> 00:04:43,660
+Less than one, so each round adds less
+than the last, and the total stays finite.
+
+99
+00:04:44,100 --> 00:04:45,420
+That's the whole secret.
+
+100
+00:04:45,490 --> 00:04:50,150
+Infinity in count does not
+automatically mean infinity in size.
+
+101
+00:04:50,700 --> 00:04:53,080
+You already know this
+from walking to a wall.
+
+102
+00:04:53,200 --> 00:04:54,270
+Walk half the way.
+
+103
+00:04:54,270 --> 00:04:56,100
+Then half of what's left.
+
+104
+00:04:56,100 --> 00:04:57,430
+Then half again.
+
+105
+00:04:57,960 --> 00:05:01,080
+Infinitely many steps, but
+you never pass the wall.
+
+106
+00:05:01,080 --> 00:05:03,870
+They add up to exactly one trip.
+
+107
+00:05:04,630 --> 00:05:07,630
+Shapes like this are called
+fractals, a word Benoit
+
+108
+00:05:07,630 --> 00:05:10,010
+Mandelbrot coined in
+nineteen seventy-five.
+
+109
+00:05:10,360 --> 00:05:15,150
+The snowflake's border is so crinkled
+that it sits between a line and a surface.
+
+110
+00:05:15,290 --> 00:05:18,140
+Its dimension is about one point two six.
+
+111
+00:05:18,670 --> 00:05:22,740
+It's also why a coastline gets longer
+when you measure it with a shorter ruler.
+
+112
+00:05:23,040 --> 00:05:25,530
+The short ruler follows
+more of the wiggles.
+
+113
+00:05:26,110 --> 00:05:28,460
+A real coastline can't
+keep that up forever.
+
+114
+00:05:28,780 --> 00:05:30,020
+The snowflake can.
+
+115
+00:05:30,610 --> 00:05:36,150
+A border can be infinitely long and still
+wrap around a perfectly finite space.
+
+116
+00:05:36,810 --> 00:05:40,330
+Infinite detail does not
+require infinite space.
+
