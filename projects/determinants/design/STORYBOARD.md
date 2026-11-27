@@ -57,3 +57,25 @@ cover. Red marks only "this flipped" (the arrow, −A); green marks what is kept
 - Holds need motion over a real area: the grid's dash flow, the sweep arrow's travel, the dials' needles, Pip's idle.
 - Keep the film near 3:05: the natural pauses go after the payoffs, and the chapter breaks are 2 s (the inverse trig
   film's 3 s breaks added 16 s).
+
+## As built (27 Nov 2026)
+
+The owner recorded the script as written (narration 2:26 raw) and asked for 3:30, with the extra time spread evenly
+after the hook rather than parked at the end. `tools/insert_pauses.py` (target mode) froze the first 28 s and added
+51.8 s by meaning (chapter interludes, payoff silences, question beats, breaths), capped per kind: per 30 s of the film
+3.1, 7.5, 11.6, 9.8, 8.3, 9.1 and 2.5 s. The narration ends at 3:18; the end screen is 12 s. Chapter cards at 0:20,
+1:05, 1:52, 2:15 and 2:48.
+
+Changes from the plan above:
+- The collapse matrix is [1 0.5; 2 1] (det 0): every point lands on y = 2x, and (1, 0) and (0, 2) both land on (1, 2).
+- The host pulls the hook's orange tip with a rope, hand over hand (not by hand), so the drag reads at a distance.
+- Chapter 1: the host cuts the six scrap pieces with scissors, one snip each; the pieces fly off.
+- Chapter 2: a cartoon fist in the host's raised hand gives the thumb; it turns over at "upside down" and he
+  somersaults; the alarm bell rings at "left-handed".
+- Chapter 3: the host hauls on a rope tied to Flat Pip in the line and cannot pull him out.
+- Chapter 4: the host turns a crank on the sheet's x-axis (geared two turns per half-turn) instead of lifting a corner.
+  The dials say "how much space scales ×4" and "which way it faces: flipped"; the screen adds "det = 0: a dimension is
+  lost" for the voice's loose c10.
+- Outro: during the chapter card the flat (v, w) parallelogram waits on the floor ("a flat area"); u lifts it into the
+  parallelepiped. The screen says "a cross product, then a dot product" for the voice's "flat cross-product". The host
+  stands beside the box, not on it.

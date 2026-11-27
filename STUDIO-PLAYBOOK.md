@@ -173,6 +173,32 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**Determinants, "The Flipping Sheet" (27 Nov 2026, Studio's script word for word).** Built from the owner's
+ElevenLabs recording (Dan, Friendly Relaxed, 2:26 raw) of Studio's package 2, hook version 1 and outline. The owner
+asked for 3:30, with the extra time spread evenly after the hook and not parked on the end screen.
+- The retention data set the plan: average view duration sits near 80 to 110 s whatever the length (chain rule 3:14,
+  Riemann 3:15, inverse trig 4:51), so 3:00 to 3:30 keeps the percentage up. Keep the hook tight and slow down after
+  the first 30 s, when the viewer has chosen to stay.
+- `insert_pauses.py` target mode now freezes the hook (no added time before 0:28) and spreads the rest by weight and
+  cap per kind (chapter 3.0 / 5.0 s, payoff 2.0 / 3.6 s, question, other, clause, comma, beat). 51.8 s went in: 3.1,
+  7.5, 11.6, 9.8, 8.3, 9.1 and 2.5 s per 30 s. A gap already longer than its target must count as its own target
+  (`tgt = max(tgt, gap)`), or the stretch falls short.
+- Long pauses must sound like music, not dead air: `make_audio.py` puts a short plucked motif from the current chord in
+  every pause of 1.3 s or more after the hook (26, spread 5, 6, 4, 5, 4, 2 per 30 s), on top of the bed that swells as
+  the ducking releases. The end screen gets two outro bars and one resolving chord that fades: no stretched tail.
+- Many pauses pull the integrated loudness down (raw mix −15.6 LUFS with the usual voice gain). The mix now measures
+  itself and adds make-up gain to −14 LUFS before the limiter.
+- Two Pips: Flat Pip is printed on the sheet and drawn through the matrix as a homography, so shear, flip and collapse
+  are the true images; the host does the physical jobs (a rope pull, scissors, a fist for the right-hand rule, a
+  somersault, a haul, a crank). Guard the homography near det 0.
+- The owner's AI thumbnail had maths errors (a curved grid, a shape off the grid, no visible flip); it was rebuilt from
+  code with the same layout. Check any AI cover's maths before it ships.
+- The voice spells symbols ("two D"); the captions map them back to 2D and 3D.
+- The proof sweep found what stills missed: a chip column clipping a vector label once the sheet tilts, and a chapter
+  card over a near-empty stage (now the flat parallelogram waits there for u to lift it). Fill every interlude with the
+  bridge object.
+- Point the scratch smoke test at the current film before running it: one run tested the previous film.
+
 **Inverse trig, "The Reverse Circle" (24 Nov 2026, Studio's script word for word).** Built from the owner's ElevenLabs
 recording (3:55.6) of Studio's hook version 1 and outline; the owner asked for richer stick-figure animation and
 natural pauses.
