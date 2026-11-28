@@ -1,0 +1,35 @@
+# YouTube Studio's voice-over for "1/2 = 3 (And It's Not A Trick)", as pasted by the owner on 28 Nov 2026.
+# Package 4 ("The Verified Paradox"); the outline Studio wrote "starting from the hook Version 2: The Transmission
+# Inversion (Mechanics First)". The outline restates that hook in its first two beats (0:00-0:30); those beats are used
+# here, as they lead into the outline's chapter 1. Studio's original Version 2 hook text is kept below as a note.
+# Lines starting with # are notes and are not compared.
+#
+# Version 2 as first written (not used): "You take one object, cut it in half, and end up with three whole pieces. It
+# sounds completely broken, like an illegal parlor trick. But this isn't a sleight of hand—it is a mathematically
+# verified result. If division isn't what school told you it is, what fundamental rule must change before half
+# becomes three?"
+#
+# Hook 0:00-0:15
+You take one object, cut it in half, and get zero-point-five. But on this scale, half balances exactly with three whole units. No camera tricks, and no illegal algebra cheats.
+# Hook 0:15-0:30
+Every single step here is mathematically verified. If dividing by two doesn't make things smaller, standard arithmetic has been hiding something from you. What fundamental rule has to break before half becomes three?
+# Chapter 1, 0:30-1:00
+Think about how regular clocks work. Add five hours to ten on a standard wall clock, and you don't get fifteen—you get three. We do this everyday without batting an eye. Now, look at a system with only five numbers: zero through four. If you walk three steps, and then another three steps, you've taken six steps total. But on this dial, six is just one.
+# 1:00-1:25
+Because the dial wraps around every five units, two groups of three land squarely on one. In this closed world, two times three isn't six. Two times three equals one. That means three is the exact number you multiply two by to return back to your starting point.
+# 1:25-1:40, bridge
+If multiplying two by three gives you one, what happens the moment you try to run that exact operation backwards?
+# Chapter 2, 1:40-2:10
+In primary school, you learned that dividing is just asking: what number, multiplied by the bottom, recreates the top? If you want half of something, you find what times two equals one. Normally, that’s zero-point-five. But on our five-point dial, zero-point-five doesn't exist. There are no decimal points. There are only whole positions: zero, one, two, three, and four.
+# 2:10-2:45
+So we ask the exact same fundamental question: what whole number, multiplied by two, equals one? We just proved it two steps ago. Three times two wraps around five to land on one. That means, by the strict, rigorous definition of division, dividing one by two doesn't give you a broken piece. It gives you three. Half is literally three.
+# 2:45-3:00, bridge
+This works flawlessly when your dial has five hours—but watch what happens the second we add just one more number to the wheel.
+# Chapter 3, 3:00-3:35
+On a six-hour clock, try to find half. You need a number times two that lands on one. Test them: two, four, zero, two, four, zero. You can test forever, and you will never hit one. The dial skips it entirely. On a six-point wheel, division completely breaks. Half does not equal three. Half does not equal anything. Division is physically impossible here.
+# 3:35-4:00, climax
+Here is the answer to the paradox: our intuition breaks because we assume division is about cutting things into smaller pieces. In reality, division is about finding an inverse partner. And in finite systems, that partner only exists when the clock size is a prime number.
+# 4:00-4:15, bridge
+Once you accept that primes turn fractions into integers, an even weirder door opens: what happens when you try to take the square root of negative one on this dial?
+# 4:15-4:30, the next video
+In normal math, the square root of negative one requires inventing imaginary numbers. But on a five-hour clock, you don't need imaginary numbers at all. In fact, negative one has two perfectly real square roots sitting right in plain sight.
