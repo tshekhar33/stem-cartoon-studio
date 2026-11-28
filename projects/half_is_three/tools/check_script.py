@@ -20,7 +20,7 @@ def tokens(t):
 pasted = "\n".join(l for l in (HERE / "research" / "studio_voiceover.txt").read_text().splitlines()
                    if not l.startswith("#"))
 studio = tokens(pasted)
-ours = tokens(" ".join(text for _, _, lines in src.ACTS for _, text, _, _ in lines))
+ours = tokens(" ".join(text for _, _, lines in getattr(src, "ALL_ACTS", src.ACTS) for _, text, _, _ in lines))
 if studio == ours:
     print(f"PASS: script_source.py = Studio's voice-over, {len([w for w in ours if w != chr(0x2014)])} words, token for token")
 else:

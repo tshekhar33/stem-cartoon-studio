@@ -62,7 +62,7 @@ FIXES = {"p3": ("that partner only exists when the clock size is a prime number.
 
 def main():
     out = [HEADER]
-    for i, (act, desc, items) in enumerate(src.ACTS, 1):
+    for i, (act, desc, items) in enumerate(getattr(src, "ALL_ACTS", src.ACTS), 1):
         out.append(f"## Act {i}: {act.title()} ({desc})\n")
         lines = []
         for j, (sid, text, pause, kind) in enumerate(items):

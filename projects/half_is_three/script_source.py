@@ -15,6 +15,7 @@ Fields: (id, text, pause_before_seconds, kind). [[tag]] marks the spoken word th
 import re
 
 TAIL_END_SCREEN = 12.0       # the end screen; the owner asked not to stretch music there (27 Nov 2026)
+QUESTION_HOLD = 4.0          # the film ends on p4's open question: a short hold on the √−1 tease before the end screen
 FILM_TARGET = None           # no length asked for: natural pauses only (see research/STUDIO-AI-REVIEW.md, length)
 
 SPELL = []
@@ -98,6 +99,12 @@ ACTS = [
         ("p4", "Once you accept that primes turn fractions into [[integers]]integers, an even weirder door opens: what "
                "happens when you try to take the [[sqrt]]square root of negative one on this dial?", 0.8, "check"),
     ]),
+]
+
+# Studio's last beat (the next video's pitch) was not in the owner's recording of 28 Nov 2026: the narration ends on
+# p4's question. It is kept here so the word-for-word check still covers Studio's whole text; the film, the timing and
+# the captions use ACTS only.
+NOT_RECORDED = [
     ("NEXT", "the next video as an open problem", [
         ("x1", "In normal math, the square root of negative one requires inventing [[imaginary]]imaginary numbers.",
          1.2, "close"),
@@ -106,3 +113,5 @@ ACTS = [
                "[[plain]]plain sight.", 0.4, "close"),
     ]),
 ]
+
+ALL_ACTS = ACTS + NOT_RECORDED

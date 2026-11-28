@@ -61,11 +61,5 @@ The maths is written as it reads on screen; the timing counts the spoken words. 
 - **p3** `155.32–160.03` And in finite systems, that partner only exists when the clock size is a ⟦prime⟧prime number.
 - **p4** `160.83–169.76` Once you accept that primes turn fractions into ⟦integers⟧integers, an even weirder door opens: what happens when you try to take the ⟦sqrt⟧square root of negative one on this dial?
 
-## NEXT — the next video as an open problem  (171.0–184.9 s)
-
-- **x1** `170.96–176.12` In normal math, the square root of negative one requires inventing ⟦imaginary⟧imaginary numbers.
-- **x2** `176.41–180.24` But on a five-hour clock, you don't need imaginary numbers ⟦noneed⟧at all.
-- **x3** `180.64–184.94` In fact, negative one has ⟦tworoots⟧two perfectly real square roots sitting right in ⟦plain⟧plain sight.
-
 ---
-Words: 518. Narration ends at 184.9 s; end-screen hold to 196.9 s (3:16.9). Mean pace 168 wpm including pauses.
+Words: 478. Narration ends at 169.8 s; end-screen hold to 181.8 s (3:01.8). Mean pace 169 wpm including pauses.

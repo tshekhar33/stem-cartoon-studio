@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("script_source", HERE / "script_source.py")
 src = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(src)
+ALL = getattr(src, "ALL_ACTS", src.ACTS)
 
 
 def words(text):
@@ -22,8 +23,8 @@ def words(text):
 md = (HERE / "audio" / "ELEVENLABS-SCRIPT.md").read_text()
 blocks = re.findall(r"```\n(.*?)```", md, flags=re.S)
 ok = True
-if len(blocks) != len(src.ACTS):
-    print(f"FAIL: {len(blocks)} blocks, {len(src.ACTS)} acts")
+if len(blocks) != len(ALL):
+    print(f"FAIL: {len(blocks)} blocks, {len(ALL)} acts")
     ok = False
 def spelled(t):
     for k in getattr(src, "TTS_SPELL", ()):
@@ -31,7 +32,7 @@ def spelled(t):
     return t
 
 
-for (name, _, items), block in zip(src.ACTS, blocks):
+for (name, _, items), block in zip(ALL, blocks):
     want = words(spelled(" ".join(t for _, t, _, _ in items)))
     got = words(block)
     n = len(block)

@@ -1,0 +1,379 @@
+{
+ "edits": [
+  {
+   "at": 0.0,
+   "insert": 0.4,
+   "why": "lead-in"
+  },
+  {
+   "at": 2.57,
+   "insert": 0.09,
+   "why": "h1 after 'half,' comma: measured 0.19 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 6.13,
+   "insert": 0.03,
+   "why": "h2 after 'scale,' comma: measured 0.25 s, now 0.28 s (cut at -91 dBFS)"
+  },
+  {
+   "at": 11.15,
+   "insert": 0.28,
+   "why": "h3 after 'tricks,' comma: measured 0.00 s, now 0.28 s (cut at -83 dBFS)"
+  },
+  {
+   "at": 18.932,
+   "insert": 0.13,
+   "why": "h5 after 'smaller,' comma: measured 0.15 s, now 0.28 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 26.127,
+   "insert": 1.88,
+   "why": "h6->k1 chapter: measured 0.52 s, now 2.40 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 28.207,
+   "insert": 0.2,
+   "why": "k1->k2 other: measured 0.40 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 32.607,
+   "insert": 0.26,
+   "why": "k2 after 'fifteen\u2014' clause: measured 0.16 s, now 0.42 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 34.162,
+   "insert": 0.13,
+   "why": "k2->k3 other: measured 0.47 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 36.682,
+   "insert": 0.028,
+   "why": "k3->k4 other: measured 0.57 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 39.454,
+   "insert": 0.11,
+   "why": "k4 after 'numbers:' clause: measured 0.31 s, now 0.42 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 41.444,
+   "insert": 0.06,
+   "why": "k4->k5 other: measured 0.54 s, now 0.60 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 42.924,
+   "insert": 0.28,
+   "why": "k5 after 'steps,' comma: measured 0.00 s, now 0.28 s (cut at -87 dBFS)"
+  },
+  {
+   "at": 44.454,
+   "insert": 0.09,
+   "why": "k5 after 'steps,' comma: measured 0.19 s, now 0.28 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 46.684,
+   "insert": 0.06,
+   "why": "k5->k6 other: measured 0.54 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 47.684,
+   "insert": 0.19,
+   "why": "k6 after 'dial,' comma: measured 0.09 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 49.644,
+   "insert": 1.01,
+   "why": "k6->k7 payoff: measured 0.49 s, now 1.50 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 52.444,
+   "insert": 0.07,
+   "why": "k7 after 'units,' comma: measured 0.21 s, now 0.28 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 57.054,
+   "insert": 0.16,
+   "why": "k8 after 'world,' comma: measured 0.12 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 59.169,
+   "insert": 0.25,
+   "why": "k8->k9 other: measured 0.35 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 60.469,
+   "insert": 0.32,
+   "why": "k9 after 'equals' (before equals1) beat: measured 0.00 s, now 0.32 s (cut at -66 dBFS)"
+  },
+  {
+   "at": 61.324,
+   "insert": 0.92,
+   "why": "k9->k10 payoff: measured 0.58 s, now 1.50 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 73.964,
+   "insert": 1.84,
+   "why": "k11->d1 chapter: measured 0.56 s, now 2.40 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 75.069,
+   "insert": 0.22,
+   "why": "d1 after 'school,' comma: measured 0.06 s, now 0.28 s (cut at -73 dBFS)"
+  },
+  {
+   "at": 77.574,
+   "insert": 0.04,
+   "why": "d1 after 'asking:' clause: measured 0.38 s, now 0.42 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 78.349,
+   "insert": 0.21,
+   "why": "d1 after 'number,' comma: measured 0.07 s, now 0.28 s (cut at -84 dBFS)"
+  },
+  {
+   "at": 79.744,
+   "insert": 0.12,
+   "why": "d1 after 'bottom,' comma: measured 0.16 s, now 0.28 s (cut at -85 dBFS)"
+  },
+  {
+   "at": 81.524,
+   "insert": 0.389,
+   "why": "d1->d2 question: measured 0.61 s, now 1.00 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 83.055,
+   "insert": 0.21,
+   "why": "d2 after 'something,' comma: measured 0.07 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 85.89,
+   "insert": 0.03,
+   "why": "d2->d3 other: measured 0.57 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 86.51,
+   "insert": 0.28,
+   "why": "d3 after 'Normally,' comma: measured 0.00 s, now 0.28 s (cut at -81 dBFS)"
+  },
+  {
+   "at": 88.45,
+   "insert": 0.22,
+   "why": "d3->d4 other: measured 0.38 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 90.0,
+   "insert": 0.15,
+   "why": "d4 after 'dial,' comma: measured 0.13 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 92.605,
+   "insert": 0.2,
+   "why": "d4->d5 other: measured 0.40 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 94.365,
+   "insert": 0.168,
+   "why": "d5->d6 other: measured 0.43 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 96.197,
+   "insert": 0.2,
+   "why": "d6 after 'positions:' clause: measured 0.22 s, now 0.42 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 96.892,
+   "insert": 0.17,
+   "why": "d6 after 'zero,' comma: measured 0.11 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 97.532,
+   "insert": 0.13,
+   "why": "d6 after 'one,' comma: measured 0.15 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 98.117,
+   "insert": 0.18,
+   "why": "d6 after 'two,' comma: measured 0.10 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 98.812,
+   "insert": 0.28,
+   "why": "d6 after 'three,' comma: measured 0.00 s, now 0.28 s (cut at -86 dBFS)"
+  },
+  {
+   "at": 100.007,
+   "insert": 0.04,
+   "why": "d6->d7 other: measured 0.56 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 105.462,
+   "insert": 0.28,
+   "why": "d7 after 'two,' comma: measured 0.00 s, now 0.28 s (cut at -86 dBFS)"
+  },
+  {
+   "at": 106.842,
+   "insert": 0.44,
+   "why": "d7->d8 question: measured 0.56 s, now 1.00 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 108.842,
+   "insert": 0.19,
+   "why": "d8->d9 other: measured 0.41 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 111.932,
+   "insert": 0.12,
+   "why": "d9->d10 other: measured 0.48 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 112.832,
+   "insert": 0.28,
+   "why": "d10 after 'means,' comma: measured 0.00 s, now 0.28 s (cut at -76 dBFS)"
+  },
+  {
+   "at": 113.607,
+   "insert": 0.28,
+   "why": "d10 after 'strict,' comma: measured 0.00 s, now 0.28 s (cut at -72 dBFS)"
+  },
+  {
+   "at": 118.802,
+   "insert": 0.21,
+   "why": "d10->d11 other: measured 0.39 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 120.172,
+   "insert": 1.101,
+   "why": "d11->d12 payoff: measured 0.40 s, now 1.50 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 122.526,
+   "insert": 0.85,
+   "why": "d12->d13 payoff: measured 0.65 s, now 1.50 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 125.691,
+   "insert": 0.06,
+   "why": "d13 after 'hours\u2014' clause: measured 0.36 s, now 0.42 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 129.681,
+   "insert": 1.87,
+   "why": "d13->s1 chapter: measured 0.53 s, now 2.40 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 130.961,
+   "insert": 0.17,
+   "why": "s1 after 'clock,' comma: measured 0.11 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 132.171,
+   "insert": 0.08,
+   "why": "s1->s2 other: measured 0.52 s, now 0.60 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 136.401,
+   "insert": 0.15,
+   "why": "s3 after 'them:' clause: measured 0.27 s, now 0.42 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 136.926,
+   "insert": 0.28,
+   "why": "s3 after 'two,' comma: measured 0.00 s, now 0.28 s (cut at -87 dBFS)"
+  },
+  {
+   "at": 137.556,
+   "insert": 0.19,
+   "why": "s3 after 'four,' comma: measured 0.09 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 138.211,
+   "insert": 0.14,
+   "why": "s3 after 'zero,' comma: measured 0.14 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 138.796,
+   "insert": 0.25,
+   "why": "s3 after 'two,' comma: measured 0.03 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 139.441,
+   "insert": 0.14,
+   "why": "s3 after 'four,' comma: measured 0.14 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 141.714,
+   "insert": 0.28,
+   "why": "s4 after 'forever,' comma: measured 0.00 s, now 0.28 s (cut at -58 dBFS)"
+  },
+  {
+   "at": 143.453,
+   "insert": 0.16,
+   "why": "s4->s5 other: measured 0.44 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 145.694,
+   "insert": 0.071,
+   "why": "s5->s6 other: measured 0.53 s, now 0.60 s (cut at -92 dBFS)"
+  },
+  {
+   "at": 146.848,
+   "insert": 0.28,
+   "why": "s6 after 'wheel,' comma: measured 0.00 s, now 0.28 s (cut at -73 dBFS)"
+  },
+  {
+   "at": 148.783,
+   "insert": 0.24,
+   "why": "s6->s7 other: measured 0.36 s, now 0.60 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 150.724,
+   "insert": 0.101,
+   "why": "s7->s8 other: measured 0.50 s, now 0.60 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 151.793,
+   "insert": 0.32,
+   "why": "s8 after 'equal' (before anything) beat: measured 0.00 s, now 0.32 s (cut at -67 dBFS)"
+  },
+  {
+   "at": 152.843,
+   "insert": 1.009,
+   "why": "s8->s9 payoff: measured 0.49 s, now 1.50 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 155.608,
+   "insert": 1.859,
+   "why": "s9->p1 chapter: measured 0.54 s, now 2.40 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 163.238,
+   "insert": 0.032,
+   "why": "p1->p2 other: measured 0.57 s, now 0.60 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 164.166,
+   "insert": 0.12,
+   "why": "p2 after 'reality,' comma: measured 0.16 s, now 0.28 s (cut at -88 dBFS)"
+  },
+  {
+   "at": 166.761,
+   "insert": 0.88,
+   "why": "p2->p3 payoff: measured 0.62 s, now 1.50 s (cut at -90 dBFS)"
+  },
+  {
+   "at": 168.731,
+   "insert": 0.15,
+   "why": "p3 after 'systems,' comma: measured 0.13 s, now 0.28 s (cut at -89 dBFS)"
+  },
+  {
+   "at": 172.436,
+   "insert": 0.92,
+   "why": "p3->p4 payoff: measured 0.58 s, now 1.50 s (cut at -90 dBFS)"
+  }
+ ],
+ "skipped": [
+  "k4 after 'Now,': quietest -49.4 dBFS",
+  "d7 after 'number,': quietest -43.8 dBFS",
+  "d11 after 'you' (before gives3): quietest -45.0 dBFS"
+ ]
+}

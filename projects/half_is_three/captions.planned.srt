@@ -167,17 +167,5 @@ In reality, division is about finding an inverse partner.
 And in finite systems, that partner only exists when the clock size is a prime number.
 
 43
-00:02:40,830 --> 00:02:49,910
+00:02:40,830 --> 00:02:50,160
 Once you accept that primes turn fractions into integers, an even weirder door opens: what happens when you try to take the square root of negative one on this dial?
-
-44
-00:02:50,960 --> 00:02:56,265
-In normal math, the square root of negative one requires inventing imaginary numbers.
-
-45
-00:02:56,415 --> 00:03:00,390
-But on a five-hour clock, you don't need imaginary numbers at all.
-
-46
-00:03:00,640 --> 00:03:05,340
-In fact, negative one has two perfectly real square roots sitting right in plain sight.
