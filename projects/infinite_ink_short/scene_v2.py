@@ -179,7 +179,8 @@ class InfiniteInkV2(GridScene):
             if x_min < W:
                 tt = np.arange(1 / W, 1 / x_min, TAU / 22.); xs = 1 / tt
                 if x_lo is not None: xs = xs[xs >= x_lo]
-                xs = xs[xs <= 1.0 + 1e-9]
+                xe = min(1., W); xs = xs[xs < xe - 1e-12]                                # run right to the box edge (or the frame edge when zoomed)
+                xs = np.concatenate([np.linspace(xe, xs[0], 8, endpoint=False) if len(xs) else [xe], xs])
                 if len(xs) > 1:
                     y = xs ** p * np.sin(1 / (side * xs)) * (sgn if side < 0 else 1.)       # left half: sgn -1 gives the even x sin(1/x)
                     out.append([S(side * a, b, O, U, z) for a, b in zip(xs, y)])
