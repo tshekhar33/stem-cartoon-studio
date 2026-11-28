@@ -8,15 +8,15 @@ improving the stick-figure involvement. **Not published.** It is waiting for the
 
 | File | Spec | In git |
 |---|---|---|
-| `renders/half_is_three_v1/half_is_three_upload_master_v1.mp4` | 1920×1080, 30 fps, H.264 CRF 18, AAC 48 kHz stereo, 224.0 s (3:44), @MASTER_MB@ MB | No (git-ignored; rebuild with the commands below) |
-| `renders/half_is_three_v1/half_is_three_review_1080p_crf24_v1.mp4` | 1080p review copy, CRF 24, @R1080_MB@ MB | Yes |
-| `renders/half_is_three_v1/half_is_three_review_720p_v1.mp4` | 720p review copy, CRF 23, @R720_MB@ MB | Yes |
-| `renders/half_is_three_v1/half_is_three_proof_540p_v1.mp4` | 540p proof, scaled from the master (same picture), @R540_MB@ MB | Yes |
+| `renders/half_is_three_v1/half_is_three_upload_master_v1.mp4` | 1920×1080, 30 fps, H.264 CRF 18, AAC 48 kHz stereo, 224.0 s (3:44), 115 MB | No (git-ignored; rebuild with the commands below) |
+| `renders/half_is_three_v1/half_is_three_review_1080p_crf24_v1.mp4` | 1080p review copy, CRF 24, 46 MB | Yes |
+| `renders/half_is_three_v1/half_is_three_review_720p_v1.mp4` | 720p review copy, CRF 23, 22 MB | Yes |
+| `renders/half_is_three_v1/half_is_three_proof_540p_v1.mp4` | 540p proof, scaled from the master (same picture), 11 MB | Yes |
 | `projects/half_is_three/captions.srt` | 57 cues from measured word times; Studio's text (0.5 and "every day" spelled for reading) | Yes |
 | `renders/half_is_three_v1/covers/` | covers A, B, C, feed mock-ups, 160 px strip | Yes |
 
 **Master checksum.**
-- SHA-256: `@SHA@`
+- SHA-256: `d8e6c9e39caab3eedda5975989df3505955c3f14d2e7601c68fe60a4cec50779`
 - Byte-identical rebuilds are not expected: x264 runs threaded, and the film grain is seeded per frame.
 
 ## What was recorded
@@ -43,19 +43,19 @@ improving the stick-figure involvement. **Not published.** It is waiting for the
 | Pauses (`tools/insert_pauses.py`, natural rhythm) | 74 edits at measured quiet points, 25.5 s added, held beats before "one", "three" and "anything"; no word touched; 3 breaks skipped for lack of a quiet point |
 | Hook (`hook_lint.py`, measured timing) | **FAIL** A2 and B1 on the lint's word lists (it reads 1/2 = 3 as arithmetic); WARN A1, A3. The manual 30-second test passes (`analysis/RETENTION-PLAN.md`): the held belief (half is 0.5) breaks at 0:05 with the cover's equation on screen from 0:00 |
 | Structure (`structure_lint.py`, measured timing) | PASS: S1, S2 (question at 23 s), S3 (139 words a minute), S4 (13 pauses of 0.8 s or more), S7 |
-| Loudness (master) | @LOUD@ (gate: −15 to −13 LUFS, true peak at or below −1 dBTP) |
-| Master, black frames | @BLACK@ |
-| Master, freezes (1.4 s or longer at −55 dB) | @FREEZE@ |
-| Master, low motion | @LOWMO@ |
+| Loudness (master) | −14.0 LUFS integrated, 4.3 LU range, −2.5 dBTP (gate: −15 to −13 LUFS, true peak at or below −1 dBTP) |
+| Master, black frames | 0 segments |
+| Master, freezes (1.4 s or longer at −55 dB) | 0 events |
+| Master, low motion | 0 runs of 1 s or longer |
 | Music | Generated from code only (`audio/MUSIC-PROVENANCE.md`): no sample, loop, stock track or AI music service |
 
 ## Pip (measured on the proof, hue mask, 2 samples a second)
 
 | Measure | This film | Determinants | Inverse trig |
 |---|---|---|---|
-| On screen | @PIP_ON@ | 97 % | 88 % |
-| Moving while on screen | @PIP_MOV@ | 92 % | 90 % |
-| Large (taller than 30 % of the frame) | @PIP_BIG@ | 183 s (overstated) | 34 s |
+| On screen | 219 s of 224 s (98 %) | 97 % | 88 % |
+| Moving while on screen | 92 % | 92 % | 90 % |
+| Large (taller than 30 % of the frame) | 62 s (the mask also counts other orange: the underline, the scale, the door's light) | 183 s (overstated) | 34 s |
 
 **Pip's body is the arithmetic.** One hop is one step on the ring of lily pads. He hops three pads and three more
 and lands on 1 (3 + 3 = 6 = 1); he hops by twos, 0 → 2 → 4 → 1, and three hops of 2 give 1, so 1/2 = 3; on six pads
@@ -80,9 +80,9 @@ pushes a door open on the pond; ponders "√−1 = ?"; leaps down to host the en
   line (Pip now draws his own on the pad under him).
 - **Smoke test**: every 0.25 s and every frame within 1.5 s of each shot change: 1,296 frames, no errors.
 - **The first 540p proof**: 0 black, 0 freezes, 0 low-motion runs; its 3.5 s sweep of 64 frames found nothing to fix.
-- **The master** and the proof scaled from it: @MASTER_GATES@
+- **The master** and the proof scaled from it: all gates pass.
 
-**Not a gate.** The cue-latency heuristic flags @LAT@ cues with no measurable rise in motion within 0.23 s (most
+**Not a gate.** The cue-latency heuristic flags 26 of 64 cues with no measurable rise in motion within 0.23 s (most
 are spoken while something is already moving).
 
 ## Known limits
@@ -123,4 +123,4 @@ ffmpeg -i half_is_three_upload_master_v1.mp4 -vf scale=960:540:flags=lanczos -c:
 .venv/bin/python ../../projects/half_is_three/tools/pip_presence.py half_is_three_proof_540p_v1.mp4
 ```
 
-**Render times on 4 cores.** The first 540p proof took 10.5 min; the 1080p master took @MASTER_MIN@ min.
+**Render times on 4 cores.** The first 540p proof took 10.5 min; the 1080p master took 44 min.

@@ -176,6 +176,8 @@ after both pass.
 **1/2 = 3, "The Lily-Pad Clock" (28 Nov 2026, Studio's script word for word).** Built from the owner's ElevenLabs
 recording (Dan, Friendly Relaxed, 3:02) of Studio's package 4 outline (from hook version 2); the owner asked to keep
 improving the stick-figure involvement that worked in the determinants film.
+- On the proof: Pip on screen 98 %, moving 92 % of that, the most of any film so far; one actor per scene beat
+  (five Pips in the climax shot), each with one job, kept the frames busy without clutter.
 - Check what was recorded before aligning: free recognition of the last minute showed Studio's last beat (the next
   video's pitch) was not in the file, and that the one wrong line (p3) was recorded as written. Unrecorded lines move
   to `NOT_RECORDED` in `script_source.py`, so `check_script.py` still proves Studio's whole text while the timing and

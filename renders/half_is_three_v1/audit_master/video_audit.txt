@@ -1,0 +1,33 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '223.966667', 'nb_frames': '6719'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 6719; motion density mean 0.532 median 0.402 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.100): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 26 of 64
+  zp5         3.51s  pre 0.49  post 0.33
+  tricks     11.19s  pre 0.43  post 0.43
+  cheats     12.88s  pre 0.35  post 0.40
+  hiding     21.32s  pre 0.36  post 0.34
+  wall       29.95s  pre 0.35  post 0.32
+  fifteen    34.86s  pre 0.74  post 0.35
+  get3       36.38s  pre 0.39  post 0.40
+  five_nums   41.52s  pre 0.60  post 0.42
+  four       43.95s  pre 0.33  post 0.37
+  six        48.97s  pre 0.50  post 0.42
+  lands1     59.95s  pre 0.44  post 0.36
+  isnt6      63.48s  pre 0.49  post 0.43
+  equals1    66.15s  pre 0.43  post 0.42
+  bottom     88.42s  pre 0.40  post 0.35
+  top        89.94s  pre 0.38  post 0.39
+  normal     97.20s  pre 0.38  post 0.43
+  noexist   102.34s  pre 0.54  post 0.39
+  positions  106.34s  pre 0.38  post 0.36
+  whole     115.49s  pre 0.41  post 0.33
+  proved    119.94s  pre 0.38  post 0.38
+  broken    131.25s  pre 0.58  post 0.37
+  gives3    133.13s  pre 0.57  post 0.42
+  need1     152.50s  pre 0.36  post 0.37
+  not3      169.99s  pre 0.35  post 0.37
+  anything  172.01s  pre 0.43  post 0.40
+  sqrt      205.66s  pre 0.40  post 0.38
