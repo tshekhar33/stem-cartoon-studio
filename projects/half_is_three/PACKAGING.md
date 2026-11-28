@@ -53,9 +53,33 @@ determinants test; use whichever wins there).
 camera tricks" with ÷ 0 crossed out; 0:11 the badge stamps on at "verified"; 0:20 the dial becomes five lily pads and
 the question "1 ÷ 2 = ?" is on screen.
 
-## Still to do
+## The film as built (28 Nov 2026)
 
-- The owner decides the queried lines (`research/STUDIO-AI-REVIEW.md`: one wrong line, p3), and records
-  `audio/ELEVENLABS-SCRIPT.md`.
-- Send the chosen cover image again if cover A does not match it.
-- After the recording: chapters, the description and the pinned comment, from the measured times.
+Built on the owner's recording (Dan, Friendly Relaxed, 3:02) with natural pauses: the film runs 3:44 (narration to
+3:28, a 4 s hold on the open question, a 12 s end screen). Studio's last beat (the "two square roots" pitch) was not in
+the recording, so the film ends on p4's question, "what happens when you try to take the square root of negative one
+on this dial?", which is the open problem for the next video. p3 was recorded as written; the screen states the true
+rule ("every number has a partner only on prime clocks", with 9 pads beside it: half is 5 there).
+**Nothing is published.** The owner decides.
+
+**Chapters** (each starts on a chapter card; all at least 10 s):
+
+```
+0:00 Half equals three?
+0:26 The hidden clockwork
+1:20 The inversion trap
+2:25 The six-pad wheel
+2:56 The real rule
+```
+
+**Description opening** (search words first, under 150 characters): "1/2 = 3 on a 5-hour clock: 2 × 3 = 6 = 1, so half is
+3. Modular arithmetic and modular inverses, shown with a ring of lily pads."
+
+**Pinned comment (draft):** "On the 5-pad clock, −1 is pad 4. Which pads, multiplied by themselves, land on 4? Guess
+before the next video."
+
+**End screen (12 s, from 3:32):** the left slot for the channel or a playlist, the right slot for the next video (the
+square root of −1 on a clock); until it exists, use "Best for viewer" or the determinants film.
+
+**Before upload:** run prompt 5 of `CHANNEL_GROWTH_PLAYBOOK.md` section 9 with these chapters; check the answer
+against the film (no claim the film does not show).

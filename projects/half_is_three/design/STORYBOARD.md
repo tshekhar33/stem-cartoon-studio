@@ -58,3 +58,23 @@ Text rules: no text under 30 px at 1080p; nothing key below y = 940; maths in La
   with an offset, so the ring can be tilted.
 - Sound: a soft water plop on each landing, rising pitch per pad; the six-pad loop gets a ratchet feel that slows as
   Pip tires.
+
+## As built (28 Nov 2026)
+
+The recording is 3:02 and ends on p4 (Studio's last beat was not recorded); natural pauses brought the narration to
+3:28, and the film to 3:44 with a 4 s hold on the open question and the 12 s end screen. Chapter cards at 0:26, 1:20,
+2:25 and 2:56.
+
+Changes from the plan above:
+- The hook keeps the cover's exact picture for its first second (1/2 = 3, the orange double underline, the badge),
+  then the badge returns, stamped, at "verified". The scale's needle runs a full lap before it stops on 3: a first
+  hint that this dial wraps.
+- Chapter 1: Pip hops in place once per hour while the wall clock's hand moves from 10 to 3; then he jumps from the
+  jetty onto pad 0. The two groups of three hops leave teal and coral trails that pulse at "two groups of three".
+- Chapter 2: Pip jumps for the gap where 0.5 would be and lands in the water (he is clipped at the waterline), then
+  climbs back; the replay card "2 x 3 = 1 (chapter 1)" appears at "we just proved it".
+- Chapter 3: the six landings fall on the six spoken numbers; pad 1 turns red when it is clear he never reaches it.
+- The climax: four dials (5, 6, 7, 9) instead of 3, 5, 7 against 4, 6, 8, so the picture does not support the
+  recorded p3 as worded; the screen states the true rule.
+- The ending: the film ends on the question, with "on this dial, −1 = 4", pad 4 lit, and "? × ? = 4"; the answers
+  (2 and 3) are not shown.

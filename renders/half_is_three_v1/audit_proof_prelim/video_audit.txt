@@ -1,0 +1,25 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '223.966667', 'nb_frames': '6719'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 6719; motion density mean 0.290 median 0.151 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.038): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 18 of 64
+  zp5         3.51s  pre 0.27  post 0.11
+  tricks     11.19s  pre 0.16  post 0.16
+  hiding     21.32s  pre 0.07  post 0.07
+  wall       29.95s  pre 0.09  post 0.06
+  fifteen    34.86s  pre 0.47  post 0.09
+  get3       36.38s  pre 0.14  post 0.15
+  six        48.97s  pre 0.24  post 0.17
+  lands1     59.95s  pre 0.19  post 0.11
+  equals1    66.15s  pre 0.20  post 0.15
+  bottom     88.42s  pre 0.14  post 0.09
+  noexist   102.34s  pre 0.27  post 0.13
+  positions  106.34s  pre 0.13  post 0.08
+  whole     115.49s  pre 0.16  post 0.08
+  proved    119.94s  pre 0.12  post 0.11
+  broken    131.25s  pre 0.38  post 0.09
+  not3      169.99s  pre 0.12  post 0.12
+  anything  172.01s  pre 0.19  post 0.13
+  sqrt      205.66s  pre 0.15  post 0.12

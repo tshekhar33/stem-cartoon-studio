@@ -37,7 +37,7 @@ def f(t):
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 SHOW = {"\u2014 ": " \u2014 ",                           # an em dash written between words reads as a pause
-        "two D": "2D", "three D": "3D"}                   # the symbols the voice spells (script_source.SPELL)
+        "everyday": "every day", "zero-point-five": "0.5"}                           # spoken the same; the captions spell it correctly
 for c_ in cues:
     for k_, v_ in SHOW.items():
         c_[2] = c_[2].replace(k_, v_)

@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Sound for "Determinants Are Way Weirder Than You Think": the owner's ElevenLabs narration (Dan, Friendly Relaxed)
-with its natural rhythm of pauses (tools/insert_pauses.py: the hook kept tight, 51.8 s spread evenly over the rest by
-meaning), a synthesised music bed, and effects keyed to the measured word times and to what Pip does on screen (the
-rope pulls, the scissors, the somersault, the alarm, the haul, the crank, his footsteps).
+"""Sound for "1/2 = 3 (And It's Not A Trick)": the owner's ElevenLabs narration (Dan, Friendly Relaxed) with natural
+pauses (tools/insert_pauses.py: 25.5 s by meaning, held beats before "one", "three" and "anything"), a synthesised
+music bed, and effects keyed to the measured word times and to what Pip does on screen: a water plop on every pad
+he lands on (pitched by the pad's number), the splash when he jumps for 0.5, the cake cut, the scale's needle
+ratchet, the wall clock's ticks, the door's creak, the knife thrown into the pond.
 
 The music bed: 96 BPM, a four-chord loop per chapter (pad, plucked arpeggio, sub bass; a soft kick and shaker from
-chapter 1 on), ducked about 11 dB under the voice and swelling in the pauses. The pauses after the hook also carry a
-short plucked motif from the current chord, so the extra time sounds like music, not dead air, and it is spread evenly
-(the script prints the motifs per 30 s). A riser leads into each chapter card and a soft hit lands on each chapter's
-first word. The end screen (12 s) gets two outro bars and one resolving chord that fades out: the music is not
-stretched there. Nothing is sampled (audio/MUSIC-PROVENANCE.md).
+chapter 1 on), ducked about 11 dB under the voice and swelling in the pauses; every pause of 1.3 s or more after the
+hook carries a short plucked motif from the current chord. A riser leads into each chapter card. The film ends on an
+open question (4 s), then the 12 s end screen gets two outro bars and one resolving chord that fades: the music is
+not stretched there. Nothing is sampled (audio/MUSIC-PROVENANCE.md).
 
-Voice chain as the earlier films (70 Hz high-pass, 3:1 compressor, fixed gain, limiter); gate -15 to -13 LUFS and
-true peak at or below -1 dBTP.
+Voice chain as the earlier films; make-up gain to -14 LUFS; gate -15 to -13 LUFS and true peak at or below -1 dBTP.
 
 usage: .venv/bin/python projects/half_is_three/tools/make_audio.py  ->  audio/voice_proc.wav, audio/music.wav,
        audio/final_mix.wav
@@ -143,6 +142,34 @@ def flip_snd(d=0.6, g=1.0):
     return n * np.sin(np.pi * np.clip(x / d, 0, 1)) ** 2 * 0.25 * g
 
 
+# ---- the Lily-Pad set ---------------------------------------------------------------------------------------------
+def plop(g=1.0, pitch=1.0):
+    """a landing on a lily pad: a quick downward drop with a small bubble tail"""
+    d = 0.45; x = tt(d)
+    f = (1300 * np.exp(-x * 14) + 380) * pitch
+    drop = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(d, 0.002, 0.06) * 0.45
+    tail = sum(np.sin(2 * np.pi * (700 + 260 * k) * pitch * x) * np.exp(-np.maximum(0, x - 0.08 * k) * 30) * (x > 0.08 * k)
+               for k in range(1, 4)) * 0.08
+    splash = bp(noise(d), 2000, 7000) * env(d, 0.001, 0.025) * 0.18
+    return (drop + tail + splash) * g
+def splash(g=1.0):
+    """a body into the pond: a noisy burst, a low gulp and bubbles"""
+    d = 1.2; x = tt(d)
+    burst = bp(noise(d), 400, 6000) * env(d, 0.004, 0.18) * 0.5
+    gulp = np.sin(2 * np.pi * np.cumsum(220 * np.exp(-x * 3) + 90) / SR) * env(d, 0.01, 0.2) * 0.35
+    bub = sum(np.sin(2 * np.pi * (500 + 170 * k) * x) * np.exp(-np.maximum(0, x - 0.12 * k) * 18) * (x > 0.12 * k)
+              for k in range(1, 7)) * 0.06
+    return (burst + gulp + bub) * g
+def click(g=1.0):
+    d = 0.06; return bp(noise(d), 2000, 6000) * env(d, 0.0005, 0.006) * 0.9 * g
+def lerp(a, b, u):
+    return a + (b - a) * u
+def creak2(g=1.0, d=0.9):
+    x = tt(d)
+    f = 420 + 160 * np.sin(2 * np.pi * 1.6 * x)
+    return bp(np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.6 * noise(d), 300, 1400) * np.sin(np.pi * x / d) * 0.06 * g
+
+
 # ---- the Flipping Sheet set -------------------------------------------------------------------------------------------
 def snip(g=1.0):
     """scissors: two quick metal clicks and a tiny ring"""
@@ -196,16 +223,16 @@ CH = {"Am": ("A2", ["A3", "C4", "E4", "A4"]), "F": ("F2", ["F3", "A3", "C4", "F4
 BPM = 96.0
 BEAT = 60.0 / BPM
 BAR = 4 * BEAT
-T_ES = C.narration_end + 0.3
+T_ES = C.narration_end + 4.0                             # the open question holds 4 s, then the end screen
 # (start time, chord loop, intensity 0-1); each chapter's loop starts on its card
-SECTIONS = [(0.0, ["Am", "F", "C", "G"], 0.55), (C.start("a1") - 3.0, ["C", "G", "Am", "F"], 0.72),
-            (C.start("o1") - 3.0, ["Am", "F", "C", "G"], 0.78), (C.start("c1") - 3.0, ["Dm", "Am", "E", "Am"], 0.80),
-            (C.start("c6") - 3.0, ["F", "G", "Am", "C"], 0.88), (C.start("x1") - 3.0, ["Dm", "Am", "F", "E"], 0.66),
+SECTIONS = [(0.0, ["Am", "F", "C", "G"], 0.55), (C.start("k1") - 3.0, ["C", "G", "Am", "F"], 0.72),
+            (C.start("d1") - 3.0, ["Am", "F", "C", "G"], 0.78), (C.start("s1") - 3.0, ["Dm", "Am", "E", "Am"], 0.80),
+            (C.start("p1") - 3.0, ["F", "G", "Am", "C"], 0.86), (C.start("p4") - 0.6, ["Dm", "Am", "F", "E"], 0.66),
             (T_ES, ["F", "G"], 0.55)]
-CHAPTERS = ("a1", "o1", "c1", "c6", "x1")
+CHAPTERS = ("k1", "d1", "s1", "p1")
 END_CHORD = math.ceil((T_ES + 1.5) / BAR) * BAR + BAR      # two outro bars, then the resolving chord
-FREEZE = 28.0                                            # the hook keeps its pace: no motifs before this
-MOTIF_MIN = 1.3                                          # a pause this long (s) gets a short motif
+FREEZE = 27.5                                            # the hook keeps its pace: no motifs before this
+MOTIF_MIN = 1.1                                          # a pause this long (s) gets a short motif
 
 
 def section_at(t):
@@ -366,84 +393,110 @@ def footsteps(pip, g=0.3):
             ev(ts, step_sfx(1.0), g * (0.85 + 0.15 * (i % 2)), pan_x(pip.root(ts)[0]))
 
 
+def landings(hopper, g=0.5, take_off=True):
+    """a plop for every pad Pip lands on (pitched by height on screen: the back pads a little higher), a soft air
+    swish at each take-off"""
+    for t0, dur, p0, p1, h in hopper.ev:
+        if dur < 0.05:
+            continue
+        pitch = 1.0 + 0.25 * (1.0 - clamp((p1[1] - 360.0) / 700.0))
+        if h > 0:
+            ev(t0 + dur, plop(1.0, pitch), g, pan_x(p1[0]))
+            if take_off:
+                ev(t0, swish(0.22), 0.25, pan_x(p0[0]))
+
+
+def clamp(x, lo=0.0, hi=1.0):
+    return max(lo, min(hi, x))
+
+
 def build_events():
-    import sh_hook as H, sh_area as A, sh_hand as K, sh_zero as Z, sh_flip as F, sh_next as NX
-    # the hook: hand-over-hand pulls drag orange's tip down; flat at zero; inside out at -4; the mirror fold
-    ev(H.HEAD_OUT0, whoosh(0.6, 1400, 500, 0.5), 0.3)
-    k, tp = 0, H.PULL0
-    while tp < H.PULL1:
-        if k % 2 == 1:
-            ev(tp, tug(1.0), 0.6, pan_x(905.0))
-        tp += 0.42; k += 1
-    ev(H.T_DRAG + 0.15, glide(H.T_ZERO - H.T_DRAG, 700, 330, 0.6), 0.4)
-    ev(H.T_ZERO + 0.05, thud(70, 0.35, 0.6), 0.45); ev(H.T_ZERO + 0.05, tick(2400), 0.5)
-    ev(H.T_FLIPS, flip_snd(0.6, 1.0), 0.6); ev(H.T_OUT + 0.1, glass(1.1), 0.5)
-    ev(H.T_NEG4, thud(60, 0.45, 1.0), 0.7); ev(H.T_NEG4 + 0.02, clack(), 0.5); chime(H.T_NEG4 + 0.1, 1046.5, 0.35)
-    ev(H.T_NONEG + 0.6, pop(440), 0.4)
-    ev(H.T_MATRIX + 0.1, pop(659), 0.4)
-    ev(H.T_MIRROR - 0.1, whoosh(1.0, 1500, 400, 0.6), 0.45); ev(H.T_MIRROR + 0.9, glass(1.1), 0.45)
-    # chapter 1: the unit square grows by 5; scissors cut the outer box down to ad - bc
-    ev(A.T_BR + 0.2, whoosh(0.5, 600, 2000, 0.5), 0.35)
-    ev(A.T_UNIT, pop(784), 0.45); ev(A.T_UNIT + 0.1, shimmer(1.2), 0.35)
-    ev(A.TR0, stretch(A.TR1 - A.TR0 + 0.3, 1.0), 0.8)
-    ev(A.T_DET, pop(523), 0.4)
-    chime(A.T_FACTOR + 0.3, 1046.5, 0.45)
-    footsteps(A.pip)
-    ev(A.T_OUTER, clack(), 0.5)
-    for ts in A.SNIPS:
-        ev(ts, snip(1.0), 0.6, pan_x(1215.0)); ev(ts + 0.05, whoosh(0.5, 900, 2600, 0.4), 0.3)
-    chime(A.T_FOOT, 1318.5, 0.45)
-    ev(A.T_POS, pop(880), 0.4)
-    ev(A.T_SWAP - 0.3, glide(1.2, 520, 360, 0.6), 0.35)
-    # chapter 2: order, the sweep, the thumb, the drag across, the somersault, the alarm, the line
-    ev(K.T_BLUE, pop(587), 0.4, -0.3); ev(K.T_ORANGE, pop(784), 0.4, 0.1)
-    ev(K.T_CCW - 0.3, glide(0.8, 400, 900, 0.7), 0.4)
-    ev(K.TILT0, whoosh(1.0, 400, 1400, 0.6), 0.4); ev(K.T_THUMB, pop(988), 0.4, 0.2)
-    ev(K.T_CROSS - 0.1, whoosh(K.T_REV + 0.4 - K.T_CROSS, 500, 1600, 0.6), 0.4)
-    ev(K.T_REV, thud(70, 0.4, 0.8), 0.55); ev(K.T_REV + 0.05, glass(1.1), 0.45)
-    ev(K.T_UPSIDE - 0.25, whoosh(0.85, 600, 2600, 0.7), 0.45, pan_x(1760.0))
-    ev(K.T_UPSIDE - 0.2, flip_snd(0.6, 0.8), 0.4, pan_x(1760.0))
-    ev(K.T_UPSIDE + 0.6, thud(95, 0.3, 0.7), 0.5, pan_x(1760.0))
-    ev(K.T_FOOT, pop(659), 0.35)
-    ev(K.T_ALARM, alarm(1.2), 0.55, 0.5)
-    ev(K.UNTILT0, whoosh(1.0, 1400, 400, 0.5), 0.35)
-    ev(K.T_HALF - 0.2, glide(K.T_BOUND - K.T_HALF + 0.4, 700, 420, 0.5), 0.35)
-    ev(K.T_BOUND + 0.2, tick(2200), 0.5); ev(K.T_BOUND + 0.2, thud(80, 0.3, 0.5), 0.35)
-    # chapter 3: the collapse onto a line, two points land together, no way back, the haul
-    ev(Z.CO0, implode(Z.CO1 - Z.CO0 + 0.15, 1.0), 0.8)
-    ev(Z.T_VAN, thud(55, 0.5, 1.0), 0.6)
-    ev(Z.T_SMASH, pop(660), 0.4, -0.2); ev(Z.T_SMASH + 0.2, pop(660), 0.4, 0.1)
-    ev(Z.T_SMASH + 0.9, clack(), 0.45); ev(Z.T_SMASH + 1.1, clack(), 0.45)
-    k, tp = 0, Z.HAUL0
-    while tp < Z.HAUL1:
-        if k % 2 == 1:
-            ev(tp, tug(1.0), 0.55, pan_x(1700.0))
-        tp += 0.45; k += 1
-    ev(Z.T_NOBACK - 0.2, rewind(0.9), 0.5)
-    ev(Z.T_NOBACK + 0.2, pop(440), 0.4, -0.2); ev(Z.T_NOBACK + 0.32, pop(415), 0.4, 0.2)
-    ev(Z.T_NOBACK + 0.3, thud(60, 0.45, 0.8), 0.5)
-    # chapter 4: the crank turns the sheet over through 3D
-    chime(F.T_PAY, 880, 0.4)
-    footsteps(F.pip)
-    ev(F.FL0, ratchet(F.FL1 - F.FL0, 1.0, 0.07), 0.55, pan_x(1470.0))
-    ev(F.FL0 - 0.1, whirr(F.FL1 - F.FL0 + 0.5, 1.0, 70.0), 0.9)
-    ev(0.5 * (F.FL0 + F.FL1) - 0.3, flip_snd(0.7, 1.0), 0.6)
-    ev(F.FL1, glass(1.1), 0.55); ev(F.FL1, thud(90, 0.3, 0.5), 0.4)
-    ev(F.T_EXTRA, shimmer(1.6), 0.45)
-    ev(F.SH0, whoosh(1.2, 900, 400, 0.5), 0.35)
-    ev(F.T_NOF + 1.0, strike(1.2), 0.55)
-    for j in range(3):
-        ev(F.T_MEAS + 0.2 + 0.35 * j, tick(2600), 0.35, -0.2); ev(F.T_WHICH + 0.3 * j, tick(2200), 0.35, 0.4)
-    ev(F.T_FACING + 0.1, pop(523), 0.35)
-    # the outro: u, v, w span a box; v x w rises; the open question; the end screen
-    ev(C("x1") - 0.1, glide(1.6, 300, 700, 0.6), 0.35); ev(C("x1") + 1.2, pop(784), 0.35)
-    ev(NX.T_PPD - 0.2, shimmer(1.6), 0.45)
-    ev(NX.T_SHORT, pop(880), 0.4, 0.4)
-    ev(NX.T_CROSSP - 0.4, glide(0.8, 400, 1200, 0.6), 0.4); ev(NX.T_CROSSP, pop(988), 0.35, 0.4)
-    ev(NX.T_PERP, tick(2400), 0.45)
-    ev(NX.T_PURE, bell(247, 1.8), 0.45)
-    footsteps(NX.pip)
-    ev(NX.T_ES, whoosh(0.6, 400, 1600, 0.6), 0.4); ev(NX.T_ES + 0.3, pop(659), 0.35)
+    import sh_hook as H, sh_clock as K, sh_half as D, sh_six as X, sh_answer as A
+    # the hook: the cover, the cake, the scale, no tricks, the badge, the dial lifts and lands as the pond
+    ev(0.15, shimmer(1.4), 0.35)
+    ev(H.T_OBJ, pop(784), 0.4, -0.4)
+    ev(H.T_CUT - 0.45, whoosh(0.4, 900, 2600, 0.6), 0.4, -0.2)
+    ev(H.T_CUT, thud(80, 0.3, 0.8), 0.55, -0.3); ev(H.T_CUT + 0.02, clack(), 0.45, -0.3)
+    ev(H.T_ZP5, pop(587), 0.4, -0.5)
+    ev(H.T_SCALE - 0.6, whoosh(0.7, 400, 1400, 0.6), 0.4, 0.6)
+    footsteps(H.pip, 0.28)
+    ev(H.DROP1, thud(120, 0.25, 0.6), 0.45, 0.5); ev(H.DROP1 + 0.02, clack(), 0.35, 0.5)
+    ev(H.DROP1 + 0.05, ratchet(H.T_THREE - 0.35 - H.DROP1, 0.8, 0.06), 0.5, 0.5)
+    chime(H.T_THREE, 1046.5, 0.45)
+    ev(H.T_TRICKS + 0.1, click(1.0), 0.5, -0.2); ev(H.T_TRICKS + 0.12, strike(1.0), 0.5, -0.2)
+    ev(H.T_CHEATS + 0.1, strike(1.0), 0.5, 0.2)
+    ev(H.T_VER, thud(60, 0.45, 1.0), 0.6); chime(H.T_VER + 0.05, 1318.5, 0.4); ev(H.T_VER + 0.1, shimmer(1.2), 0.3)
+    ev(H.T_SMALL, pop(523), 0.35, -0.5); ev(H.T_SMALL + 0.4, pop(659), 0.35, 0.5)
+    for k in range(5):
+        ev(H.T_HIDE + 0.22 * k, bell(1046.5 * (1.0 + 0.12 * k), 0.6, 0.6), 0.3, 0.5)
+    ev(H.LIFT0, glide(H.LIFT1 - H.LIFT0, 400, 1100, 0.7), 0.45)
+    ev(H.LIFT1 - 0.05, plop(1.2, 0.8), 0.55); chime(H.LIFT1, 880, 0.35)
+    # chapter 1: the wall clock, six hops, 2 x 3 = 1
+    for i, h in enumerate(K.HOURS):
+        ev(h + 0.4, clack(), 0.35, 0.3); ev(h + 0.4, tick(2600), 0.35, -0.3)
+    ev(K.T_15 + 0.1, strike(1.0), 0.5, 0.2); chime(K.T_GET3, 1046.5, 0.4)
+    landings(K.hop, 0.5)
+    for k in range(5):
+        ev(lerp(K.T_FIVE, K.T_FOUR, k / 4.0), pop(523 * (1.0 + 0.125 * k)), 0.3, -0.4 + 0.2 * k)
+    for th, _, _ in K.GROUP_A + K.GROUP_B:
+        ev(th + 0.42, tick(3000), 0.3)
+    chime(K.T_S1, 1318.5, 0.4)
+    ev(K.T_WRAP - 0.1, glide(1.1, 600, 1200, 0.6), 0.4, -0.3)
+    ev(K.T_L1 - 1.1, pop(587), 0.3, -0.2); ev(K.T_L1 - 0.5, pop(784), 0.3, 0.2)
+    ev(K.T_NOT6 + 0.1, strike(1.0), 0.5)
+    ev(K.T_EQ1, thud(70, 0.4, 0.8), 0.5); chime(K.T_EQ1 + 0.02, 1046.5, 0.55); ev(K.T_EQ1 + 0.1, shimmer(1.4), 0.35)
+    ev(K.T_START, pop(659), 0.35)
+    ev(K.T_BACK - 0.2, rewind(0.9), 0.5)
+    # chapter 2: division as a question, the splash, hops by twos, 1/2 = 3, a sixth pad
+    ev(D.T_TOP - 0.2, pop(784), 0.35, -0.5); ev(D.T_BOT - 0.2, pop(587), 0.35, -0.5)
+    ev(D.T_X2 - 0.1, pop(659), 0.3); chime(D.T_NORM, 880, 0.3)
+    landings(D.hop, 0.5)
+    ev(D.SPLASH - 0.02, splash(1.0), 0.75, pan_x(D.GAP[0]))
+    ev(D.T_NOEX + 0.1, strike(1.0), 0.5, 0.3)
+    ev(D.CLIMB, splash(0.6), 0.45, pan_x(D.GAP[0]))
+    for _, k0, k1, td in D.DECIMALS:
+        ev(td, plop(0.9, 1.3), 0.45, -0.3 + 0.2 * k0)
+    for k, tw in enumerate(D.POS_WORDS):
+        ev(tw, pop(523 * (1.0 + 0.125 * k)), 0.3, -0.4 + 0.2 * k)
+    ev(D.T_PROVED - 0.2, whoosh(0.5, 600, 2000, 0.5), 0.35, 0.5)
+    for i, (th, k0, k1) in enumerate(D.HOPS2):
+        ev(th + 0.6, tick(2400 + 400 * i), 0.4)
+    chime(D.T_LAND1 + 0.05, 1318.5, 0.45)
+    ev(D.T_BROKEN, clack(), 0.45, 0.6); ev(D.T_BROKEN + 0.35, strike(1.0), 0.45, 0.6)
+    ev(D.T_G3, thud(65, 0.45, 1.0), 0.6); chime(D.T_G3 + 0.05, 1046.5, 0.55)
+    ev(D.T_H3, thud(60, 0.45, 0.9), 0.55, 0.4); ev(D.T_H3 + 0.05, shimmer(1.3), 0.35)
+    ev(D.MORPH0 - 0.4, whoosh(1.4, 300, 1200, 0.6), 0.4, -0.6)
+    for k in range(3):
+        ev(D.T_MORE + 0.2 + 0.5 * k, bell(1760, 0.3, 0.6), 0.25)
+    # chapter 3: two, four, zero, for ever; dividing by 2 breaks
+    landings(X.hop, 0.55)
+    ev(X.T_NEED, pop(880), 0.35, 0.5)
+    for tl in X.LANDS:
+        ev(tl, tick(2800), 0.35)
+    ev(X.T_FOREVER + 0.3, glide(2.0, 900, 500, 0.5), 0.35)
+    ev(X.T_SKIPS, thud(70, 0.4, 0.6), 0.4, 0.5)
+    ev(X.T_BREAKS, thud(55, 0.5, 1.0), 0.6, -0.4); ev(X.T_BREAKS + 0.03, strike(1.2), 0.5, -0.4)
+    ev(X.T_NOT3, pop(440), 0.35, 0.5)
+    ev(X.T_ANY + 0.1, thud(90, 0.3, 0.5), 0.4); ev(X.T_ANY + 0.2, bell(247, 1.4), 0.3)
+    ev(X.T_IMP, pop(392), 0.3, 0.5)
+    # the climax: no knife; partners; four dials; the door; the open question; the end screen
+    ev(A.T_PARA, pop(659), 0.35)
+    ev(A.T_CUTW - 0.45, whoosh(0.4, 900, 2600, 0.6), 0.4)
+    ev(A.T_CUTW, thud(80, 0.3, 0.8), 0.55); ev(A.T_CUTW + 0.02, clack(), 0.45)
+    ev(A.T_CUTW + 0.55, strike(1.2), 0.5, -0.3)
+    ev(A.T_CUTW + 1.0, whoosh(0.9, 2400, 500, 0.6), 0.45, 0.7); ev(A.T_CUTW + 2.1, plop(0.8, 1.4), 0.35, 0.9)
+    landings(A.hb, 0.5)
+    ev(A.SC_B0 + 0.9, shimmer(1.0), 0.3, -0.3)
+    ev(A.T_PART - 0.5, glide(0.8, 500, 1000, 0.6), 0.4); chime(A.T_PART + 0.2, 1046.5, 0.45)
+    for i in range(4):
+        ev(A.SC_C0 + 0.25 * i, pop(523 * (1.0 + 0.2 * i)), 0.3, -0.6 + 0.4 * i)
+        ev(A.SC_C0 + 0.8 + 0.3 * i, glide(0.8, 600, 900, 0.4), 0.25, -0.6 + 0.4 * i)
+    footsteps(A.pc, 0.25)
+    chime(A.T_PRIME, 1318.5, 0.45)
+    landings(A.hd, 0.5)
+    ev(A.T_DOOR - 0.2, creak2(1.0, 1.1), 0.6, 0.3); ev(A.T_OPENS, shimmer(1.8), 0.45, 0.3)
+    ev(A.T_SQRT, bell(247, 1.8), 0.45); ev(A.T_SQRT + 0.8, pop(440), 0.35, 0.6)
+    ev(A.T_ES + 0.3, pop(659), 0.3)
 
 
 def ffmpeg_measure(path):

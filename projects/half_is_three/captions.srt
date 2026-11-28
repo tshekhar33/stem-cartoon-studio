@@ -1,0 +1,265 @@
+1
+00:00:00,420 --> 00:00:05,260
+You take one object, cut
+it in half, and get 0.5.
+
+2
+00:00:05,480 --> 00:00:10,450
+But on this scale, half balances
+exactly with three whole units.
+
+3
+00:00:10,700 --> 00:00:13,970
+No camera tricks, and no
+illegal algebra cheats.
+
+4
+00:00:14,210 --> 00:00:17,060
+Every single step here is
+mathematically verified.
+
+5
+00:00:17,332 --> 00:00:19,862
+If dividing by two doesn't
+make things smaller,
+
+6
+00:00:19,912 --> 00:00:22,852
+standard arithmetic has been
+hiding something from you.
+
+7
+00:00:23,282 --> 00:00:26,842
+What fundamental rule has to
+break before half becomes three?
+
+8
+00:00:28,992 --> 00:00:30,932
+Think about how regular clocks work.
+
+9
+00:00:31,282 --> 00:00:34,222
+Add five hours to ten on
+a standard wall clock,
+
+10
+00:00:34,272 --> 00:00:37,272
+and you don't get fifteen — you get three.
+
+11
+00:00:37,622 --> 00:00:39,772
+We do this every day
+without batting an eye.
+
+12
+00:00:40,122 --> 00:00:44,752
+Now, look at a system with only
+five numbers: zero through four.
+
+13
+00:00:45,102 --> 00:00:50,432
+If you walk three steps, and then another
+three steps, you've taken six steps total.
+
+14
+00:00:50,782 --> 00:00:53,672
+But on this dial, six is just one.
+
+15
+00:00:54,922 --> 00:00:57,742
+Because the dial wraps
+around every five units,
+
+16
+00:00:57,792 --> 00:01:00,672
+two groups of three land squarely on one.
+
+17
+00:01:01,042 --> 00:01:04,562
+In this closed world, two
+times three isn't six.
+
+18
+00:01:04,912 --> 00:01:07,092
+Two times three equals one.
+
+19
+00:01:08,342 --> 00:01:10,822
+That means three is the
+exact number you multiply
+
+20
+00:01:10,872 --> 00:01:13,692
+two by to return back
+to your starting point.
+
+21
+00:01:14,042 --> 00:01:16,582
+If multiplying two by three gives you one,
+
+22
+00:01:16,772 --> 00:01:20,672
+what happens the moment you try to
+run that exact operation backwards?
+
+23
+00:01:22,822 --> 00:01:26,472
+In primary school, you learned
+that dividing is just asking:
+
+24
+00:01:26,642 --> 00:01:30,602
+what number, multiplied by the
+bottom, recreates the top?
+
+25
+00:01:31,352 --> 00:01:35,562
+If you want half of something, you
+find what times two equals one.
+
+26
+00:01:35,912 --> 00:01:38,662
+Normally, that's 0.5.
+
+27
+00:01:39,012 --> 00:01:43,152
+But on our five-point
+dial, 0.5 doesn't exist.
+
+28
+00:01:43,502 --> 00:01:45,072
+There are no decimal points.
+
+29
+00:01:45,422 --> 00:01:51,732
+There are only whole positions:
+zero, one, two, three, and four.
+
+30
+00:01:52,082 --> 00:01:55,092
+So we ask the exact same
+fundamental question:
+
+31
+00:01:55,332 --> 00:01:58,842
+what whole number, multiplied
+by two, equals one?
+
+32
+00:01:59,592 --> 00:02:01,482
+We just proved it two steps ago.
+
+33
+00:02:01,832 --> 00:02:04,952
+Three times two wraps
+around five to land on one.
+
+34
+00:02:05,302 --> 00:02:09,152
+That means, by the strict,
+rigorous definition of division,
+
+35
+00:02:09,212 --> 00:02:12,342
+dividing one by two doesn't
+give you a broken piece.
+
+36
+00:02:12,692 --> 00:02:13,882
+It gives you three.
+
+37
+00:02:15,132 --> 00:02:17,112
+Half is literally three.
+
+38
+00:02:18,362 --> 00:02:21,882
+This works flawlessly when your
+dial has five hours — but watch
+
+39
+00:02:21,932 --> 00:02:25,242
+what happens the second we add
+just one more number to the wheel.
+
+40
+00:02:27,392 --> 00:02:30,152
+On a six-hour clock, try to find half.
+
+41
+00:02:30,502 --> 00:02:33,182
+You need a number times
+two that lands on one.
+
+42
+00:02:33,522 --> 00:02:39,402
+Test them: two, four,
+zero, two, four, zero.
+
+43
+00:02:39,739 --> 00:02:42,679
+You can test forever, and
+you will never hit one.
+
+44
+00:02:43,029 --> 00:02:44,980
+The dial skips it entirely.
+
+45
+00:02:45,330 --> 00:02:48,610
+On a six-point wheel,
+division completely breaks.
+
+46
+00:02:48,960 --> 00:02:50,671
+Half does not equal three.
+
+47
+00:02:51,021 --> 00:02:53,191
+Half does not equal anything.
+
+48
+00:02:54,441 --> 00:02:56,900
+Division is physically impossible here.
+
+49
+00:02:59,050 --> 00:03:01,029
+Here is the answer to the paradox:
+
+50
+00:03:01,180 --> 00:03:03,570
+our intuition breaks
+because we assume division
+
+51
+00:03:03,620 --> 00:03:06,349
+is about cutting things
+into smaller pieces.
+
+52
+00:03:06,699 --> 00:03:10,479
+In reality, division is about
+finding an inverse partner.
+
+53
+00:03:11,729 --> 00:03:13,329
+And in finite systems,
+
+54
+00:03:13,379 --> 00:03:17,219
+that partner only exists when the
+clock size is a prime number.
+
+55
+00:03:18,469 --> 00:03:21,669
+Once you accept that primes
+turn fractions into integers,
+
+56
+00:03:21,729 --> 00:03:23,929
+an even weirder door opens:
+
+57
+00:03:24,289 --> 00:03:28,359
+what happens when you try to take the
+square root of negative one on this dial?

@@ -173,6 +173,29 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**1/2 = 3, "The Lily-Pad Clock" (28 Nov 2026, Studio's script word for word).** Built from the owner's ElevenLabs
+recording (Dan, Friendly Relaxed, 3:02) of Studio's package 4 outline (from hook version 2); the owner asked to keep
+improving the stick-figure involvement that worked in the determinants film.
+- Check what was recorded before aligning: free recognition of the last minute showed Studio's last beat (the next
+  video's pitch) was not in the file, and that the one wrong line (p3) was recorded as written. Unrecorded lines move
+  to `NOT_RECORDED` in `script_source.py`, so `check_script.py` still proves Studio's whole text while the timing and
+  captions use what was spoken. The film then ends on the recorded question, which serves as the open problem.
+- Pip's body is the arithmetic: one hop is one step on a ring of pads, by ones to add, by twos to multiply by two, and
+  round and round when no hop lands on 1. `pond.Hopper` drives him between any two points through one offset channel,
+  with anticipation, stretch and landing squash, and the six landings in chapter 3 fall on the six spoken numbers.
+- The rig draws its contact shadow on the ground line it was built with. An actor who moves up and down the screen
+  (pads at the back and front of a ring) needs his own shadow on the surface under him (`pond.draw_pip`).
+- A canvas clip at the waterline sinks Pip cleanly (no painted water patch over him).
+- When the actor stands at the back of a set, he rises into the title zone: keep formulas on a side board then.
+- The recursion trap came back: a look-at target used Pip's own hand (the thrown knife). Never build a look target
+  from `hand_w` of the same actor; use a fixed point.
+- Natural pauses (no length asked) gave 25.5 s, about one long pause every 25 s; seven got a plucked motif, the chapter
+  breaks a riser. The mix again needed make-up gain (+1.8 dB) to reach −14 LUFS.
+- The hook lint FAILs a hook built on a school-level object with a deep why (1/2 = 3): it counts the numbers as
+  arithmetic. The manual 30-second test is the gate there (`analysis/RETENTION-PLAN.md`).
+- The owner's chosen cover image did not reach the session; cover A was built from Studio's description of it, and
+  the owner was asked to send the image again.
+
 **Determinants, "The Flipping Sheet" (27 Nov 2026, Studio's script word for word).** Built from the owner's
 ElevenLabs recording (Dan, Friendly Relaxed, 2:26 raw) of Studio's package 2, hook version 1 and outline. The owner
 asked for 3:30, with the extra time spread evenly after the hook and not parked on the end screen.
