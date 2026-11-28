@@ -211,7 +211,7 @@ class InfiniteInkV2(GridScene):
                 for side in (1, -1):
                     u = .62 * .78 ** (n % 4) - .1 * smooth(clamp(k / .5)) * .78 ** (n % 4)
                     a, b = S(side * u * Wv, -u * Wv, O, U, z), S(side * u * Wv, u * Wv, O, U, z)
-                    g.add(DoubleArrow(a, b, buff=0, color=PINKS, stroke_width=5, tip_length=.2, max_tip_length_to_length_ratio=.15).set_opacity(o))
+                    g.add(DoubleArrow(a, b, buff=0, color=PINKS, stroke_width=8, tip_length=.3, max_tip_length_to_length_ratio=.2).set_opacity(o))
                 g.add(faded(step_tag, o).move_to(S(0, 0, O, U, z) + np.array([.95, -.05, 0])))
             o = env(t, tCould - .2, tNo, .3, .35)                        # the red "?" circle at the origin
             if o > 0:
