@@ -1,6 +1,7 @@
 # Post kit: Infinite ink (YouTube Short, remake of the Antigravity version)
 
-Not posted. Owner review first. Upload `renders/infinite_ink_short_v1_1080x1920_60fps.mp4`.
+Not posted. Owner review first. Upload `renders/infinite_ink_short_v2_1080x1920_60fps.mp4` (the owner's original style,
+with smoother animation). v1 (`..._v1_...`, a restyle with a neon look and sound effects) was rejected by the owner: do not post it.
 
 ## Title (pick one)
 - This curve needs infinite ink
@@ -19,4 +20,4 @@ Puzzle 1: p > 1 (p = 1 is still infinite). Puzzle 2: no, |x| has finite length b
 
 ## Notes
 - Captions are burned in; upload `captions.srt` if offered.
-- The voice is the owner's original narration, re-spaced only.
+- The voice is the owner's original narration. In v2 it is untouched: same timing, no music bed, no effects.
