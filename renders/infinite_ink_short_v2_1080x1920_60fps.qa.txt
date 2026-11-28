@@ -1,0 +1,27 @@
+file: ../../renders/infinite_ink_short_v2_1080x1920_60fps.mp4
+stream|width=1080|height=1920|r_frame_rate=60/1|nb_frames=4617
+format|duration=76.997007
+decode errors: 0
+still holds >= 2.5 s: 0
+loudness (output):
+    I:         -16.3 LUFS
+    LRA:         3.4 LU
+    Peak:       -1.4 dBFS
+loudness (source narration):
+    I:         -16.3 LUFS
+    LRA:         3.4 LU
+    Peak:       -1.4 dBFS
+border check:
+top    flat in   5.2% of 154 frames (median std   5.4)
+bottom flat in   5.2% of 154 frames (median std   5.4)
+left   flat in  33.1% of 154 frames (median std   6.0)
+right  flat in  33.1% of 154 frames (median std   6.0)
+PASS ../../renders/infinite_ink_short_v2_1080x1920_60fps.mp4
+safe zone (whole frame, informational: the original's layout puts tick labels and the curve in the margins):
+top 10%: content in 154 of 154 sampled frames (first at 0.0 s)
+bottom 25%: content in 154 of 154 sampled frames (first at 0.0 s)
+left 5%: content in 154 of 154 sampled frames (first at 0.0 s)
+right 14%: content in 154 of 154 sampled frames (first at 0.0 s)
+frame edge touched in 154 sampled frames (first at 0.0 s)
+FAIL ../../renders/infinite_ink_short_v2_1080x1920_60fps.mp4
+sha256: c96ddcd7ccaaaedd067f08f90fbc3830a0c27fbb24812b466bd8d51f422bcb3d
