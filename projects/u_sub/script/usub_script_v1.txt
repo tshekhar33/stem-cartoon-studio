@@ -1,0 +1,55 @@
+This slice is d x wide. On the u axis, where u is x squared, it's three times wider.
+
+So where is d u in the x picture?
+
+Add the slices at their old widths, and this triangle of area eight comes out as eight thirds.
+
+Every u substitution quietly fixes this. Here, the fix is two x. So why is it exactly what the chain rule leaves behind?
+
+Start with the ruler alone. Walk from zero to two in four equal steps.
+
+On the u ruler, the same footsteps land at zero, a quarter, one, two and a quarter, and four.
+
+The gaps keep growing. Equal steps in x, unequal steps in u.
+
+Measure each gap against its step, using x at the middle of the step. Every gap is exactly the step, times two x.
+
+So two x isn't a symbol you copy. It's how much the ruler stretches, and you can measure it.
+
+That's why the triangle shrank. Near the far end, the real slices are up to four times wider than the ones you added, right where the triangle is tallest.
+
+Here the stretch is two x. But u could be sine x, or e to the x. What sets the stretch at each point?
+
+Graph the substitution itself. x along the bottom, u up the side.
+
+Zoom in, and the curve turns straight, with slope g prime of x. Every tiny step in x gets stretched by exactly that much.
+
+That's what d u equals g prime of x d x says. The derivative is the stretch.
+
+Back to the triangle. Keep each slice d x wide, but multiply its height by the stretch, two x.
+
+Tall and thin in x. Short and wide in u. Same area.
+
+Add them up, and you get exactly eight. That's where d u was hiding.
+
+Can a substitution break this? Fold the ruler. Let x run from minus one to two, so u walks back from one to zero, then out to four.
+
+Walking back, two x is negative, so those slices count as negative. They cancel the part u walks over twice. The total is seven and a half, exactly the area from one to four.
+
+So the stretch even tracks direction. And it's the same g prime of x that the chain rule leaves behind. Why the same?
+
+Slide u to the right. The triangle's area grows as fast as the line is tall: u, for every unit of u.
+
+But u is pushed by x, and u moves two x for every unit of x.
+
+So for every unit of x, the area grows by height times stretch. x squared, times two x.
+
+That's the chain rule. Outer rate, times inner rate. And the inner rate is the same two x that widened every slice.
+
+Rates multiply because stretches multiply. The chain rule is the stretch of the ruler, written as a derivative.
+
+Run it backwards, and the stretch has to come with it. That's why d u always arrives as g prime of x, d x.
+
+This area is pi over two. Let u be one over x, follow every rule, and the algebra says the area equals minus itself. So it's zero.
+
+Every step looks legal. Which one broke?
