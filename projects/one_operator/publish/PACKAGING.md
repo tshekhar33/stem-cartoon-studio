@@ -38,3 +38,16 @@ Paper: A. Odrzywołek, "All elementary functions from a single operator", arXiv:
 ## Pinned comment
 What formula do you think sits inside a one-button calculator, with no constant key at all? Best guess gets
 pinned.
+
+## Notes on the recording (fixed on screen, your voice untouched)
+- Cut: the line "Pause for five seconds." (read aloud at 0:13). Can be restored as a real 5 s pause.
+- Kept: "Take three seconds." with 3 s of room and a 3-2-1 ring.
+- "seventeen operators": the paper counts 17 symbols; the screen says "17 symbols, shortest form found".
+- "standard floats trap log of zero": true for Python; C and NumPy return −infinity. The screen says so.
+- "divide out minus i": the screen shows iπ ÷ i = π.
+- "hidden physics equations": the screen says the paper's tests recover exact formulas with trees up to depth 4.
+- The three-input cousin is labelled "a candidate, not yet proven".
+
+## Sound
+130 soft cues: Kenney "Interface Sounds" (CC0, recorded samples from GitHub) mixed with our synthesised set.
+Openverse could not be reached from the render machine (blocked by the project's network settings).
