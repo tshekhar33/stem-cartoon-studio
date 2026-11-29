@@ -1,0 +1,25 @@
+This looks like a broken calculator. Thirty-four keys deleted. No plus, no times, no square root. Not even zero. Just one. And this strange button. e to the x minus natural log y.
+
+Using only one and e to the x minus log y, how would you compute e to the x? Or even just the number two? With no plus or minus key, it looks impossible.
+
+Yet in twenty twenty-six, physicist Andrzej Odrzywołek proved these two keys can rebuild every button you just deleted, even sine and pi. Think of it like the NAND gate inside your phone, one tiny rule hiding all of math.
+
+Let's unlock every button from scratch, starting with the easiest click.
+
+Level one. Forget two for a moment. How do you erase the minus log y half of this button? Simple. Feed one into the right slot. Since natural log of one is zero, that second term vanishes completely, leaving e to the x. Tap one and one and Euler's number e pops out for free.
+
+Level two. How do you rescue natural log x when it's trapped behind a minus sign? Plug one and x into the button, giving e minus log x. Push that through our new e to the x key, turning it into e to the e divided by x. Finally, feed one and that fraction back into the main button. Log flips the division upside down, e cancels minus e, and double negatives reveal natural log x. Now we own both e to the x and natural log x.
+
+So, level three. Using those two unlocked keys, how do you build ordinary subtraction? x minus y in one single click. Take three seconds.
+
+Put natural log x on the left and e to the y on the right. On the left, e and log cancel straight to x. On the right, log and e collapse to y. Subtraction is unlocked.
+
+Wait, if we have subtraction, surely one plus one equals two is easy. Just build zero and subtract minus one. Careful. Feed zero into natural log and your calculator crashes at minus infinity. Instead, borrow e as a temporary shield. Compute e minus x using one and e to the x. Subtract y to get e minus x minus y. Then subtract that whole piece from e one more time. The e's cancel, signs flip, and out comes x plus y. Plug in one and one and two finally lights up.
+
+With plus and minus unlocked, level five brings back the rest of algebra. Remember the slide rule trick? Adding logarithms multiplies numbers, and subtracting logarithms divides them. Apply subtraction to log x and log y, then wrap the result in e to the x. Division locks in with seventeen operators. Swap subtraction for addition, and multiplication unlocks in seventeen operators too, bringing powers and square roots right behind it. Wait a second.
+
+Every button so far stays trapped inside combinations of e. So level six, the final boss. Where could pi and sine x possibly come from? Subtract two from one to build minus one and feed it into our logarithm. On the real line, natural log of minus one doesn't exist. Cross into the complex plane and Euler's identity gives i times pi. Take the square root of minus one to isolate i. Divide out minus i and pi drops straight onto your screen. Once i is unlocked, Euler's formula builds sine and cosine automatically.
+
+Zoom out and look at what happened. Every scientific formula, from multiplication to sine x, has collapsed into a uniform binary tree made of one repeating node, just like silicon chips built from NAND gates. And because every EML node is smooth and differentiable, an AI optimizer can tune weights along a single fixed tree and snap onto hidden physics equations straight from data.
+
+Still, there is an honest catch. Standard floats trap log of zero, Lean four assigns log of zero to zero, and negative inputs jump across complex branch cuts unless standardized. Even wilder, in the same twenty twenty-six paper, Odrzywołek spotted a three-input cousin that might need no constant button at all. What formula do you think sits inside a one-button calculator? Share your guess below.
