@@ -12,7 +12,9 @@ from film import *
 from actors import Actor
 from kit import tracked, lower_third, serif, stage_floor, light_cone, dust
 from eml import (BLUE, RED, KEY_FILL, TABLE1, KEYS, T, key, eml_label, Calculator, lit_key, dim_key, eml_key, Gate,
-                 token, level_tag, nand_gate, node_box, binary_tree, strike)
+                 token, level_tag, nand_gate, node_box, binary_tree, strike, HookCalc, cap_key, CAP_RIM, LCD_INK)
+
+YELLOW_T = "#FFE14A"     # the thumbnail's yellow
 
 FY = FLOOR_Y                     # -2.2
 DOCK_C = np.array([-5.55, 1.05, 0])
@@ -124,83 +126,229 @@ def arrow_down(a, b, color=DIM):
     return Arrow(a, b, buff=0.05, stroke_width=3, color=color, tip_length=0.14, max_tip_length_to_length_ratio=0.4)
 
 
+# ------------------------------------------------------------------ the hook's key burst
+class key_burst:
+    """34 keys blown off the calculator: each launches outward from `origin` (inner keys first), eases out,
+    spins and tumbles, and drags three speed lines behind it while it is fast. Leaves the frame."""
+
+    def __init__(self, keys, origin, seed=11, dist=13.0, flight=0.8, spread=0.32):
+        rng = np.random.default_rng(seed)
+        self.keys = keys
+        self.orig = [k.copy() for k in keys]
+        self.p0 = [k.get_center().copy() for k in keys]
+        d = [p - origin for p in self.p0]
+        r = np.array([np.linalg.norm(x) for x in d])
+        self.delay = 0.28 * (r - r.min()) / max(r.max() - r.min(), 1e-6) + rng.uniform(0, 0.05, len(keys))
+        self.dir = []
+        for x in d:
+            a = np.arctan2(x[1], x[0]) + rng.uniform(-spread, spread)
+            v = np.array([np.cos(a), np.sin(a), 0]) + UP * 0.25
+            self.dir.append(v / np.linalg.norm(v))
+        self.dist = dist * rng.uniform(0.85, 1.15, len(keys))
+        self.flight = flight * rng.uniform(0.85, 1.15, len(keys))
+        self.spin = rng.uniform(-3.2, 3.2, len(keys))
+        self.tum = rng.uniform(2.5, 5.5, len(keys))
+        self.ph = rng.uniform(0, PI, len(keys))
+        self.trails = [VGroup(*[Line(LEFT * 0.01, RIGHT * 0.01, stroke_color=CHALK, stroke_width=2.4,
+                                     stroke_opacity=0) for _ in range(3)]) for _ in keys]
+        for k in keys:
+            k.set_z_index(5)
+        for tr in self.trails:
+            tr.set_z_index(4)
+
+    def state(self, i, T):
+        u = float(np.clip((T - self.delay[i]) / self.flight[i], 0, 1))
+        return u, 1 - (1 - u) ** 2.6, 2.6 * (1 - u) ** 1.6
+
+    def anims(self, rt):
+        out = []
+        for i, k in enumerate(self.keys):
+            def upd_key(m, a, i=i):
+                u, s, v = self.state(i, a * rt)
+                m.become(self.orig[i])
+                if u <= 0:
+                    return
+                m.rotate(self.spin[i] * s)
+                m.stretch(0.62 + 0.38 * abs(np.cos(self.ph[i] + self.tum[i] * s)), 0)
+                m.move_to(self.p0[i] + self.dir[i] * self.dist[i] * s)
+
+            def upd_trail(m, a, i=i):
+                u, s, v = self.state(i, a * rt)
+                c = self.p0[i] + self.dir[i] * self.dist[i] * s
+                dvec = self.dir[i]
+                perp = np.array([-dvec[1], dvec[0], 0])
+                L = 0.38 * v
+                op = 0.0 if (u <= 0 or u >= 1) else 0.55 * min(1.0, v / 1.4)
+                for j, ln in enumerate(m):
+                    off = perp * (j - 1) * 0.13
+                    back = 0.3 + 0.08 * abs(j - 1)
+                    ln.put_start_and_end_on(c + off - dvec * back - dvec * max(L * (1 - 0.25 * abs(j - 1)), 0.02),
+                                            c + off - dvec * back)
+                    ln.set_stroke(opacity=op)
+            out.append(UpdateFromAlphaFunc(k, upd_key, rate_func=linear))
+            out.append(UpdateFromAlphaFunc(self.trails[i], upd_trail, rate_func=linear))
+        return out
+
+
+def shake(g, rt, amp=0.07, dur=0.45):
+    c0 = g.get_center().copy()
+
+    def upd(m, a):
+        T = a * rt
+        e = np.exp(-7 * T) if T < dur else 0.0
+        m.move_to(c0 + np.array([amp * e * np.sin(70 * T), 0.6 * amp * e * np.sin(53 * T + 1), 0]))
+    return UpdateFromAlphaFunc(g, upd, rate_func=linear)
+
+
+def debris(hc, n=34, seed=5, rt=1.2, g=9.0):
+    """Chips and dust from the sockets: flung out and up, falling, spinning, fading."""
+    rng = np.random.default_rng(seed)
+    names = list(hc.slots)
+    chips, data = VGroup(), []
+    origin = hc.keypad_center() + DOWN * 0.9
+    for i in range(n):
+        p0 = hc.p(names[rng.integers(len(names))]) + np.array([rng.uniform(-0.25, 0.25), rng.uniform(-0.12, 0.12), 0])
+        sz = rng.uniform(0.04, 0.1)
+        pts = [np.array([np.cos(a), np.sin(a), 0]) * sz * rng.uniform(0.6, 1.2)
+               for a in np.sort(rng.uniform(0, TAU, 4))]
+        c = Polygon(*pts, stroke_color="#7D8893", stroke_width=1, fill_color="#2B323A", fill_opacity=1)
+        d = p0 - origin
+        d = d / np.linalg.norm(d)
+        v = d * rng.uniform(2.5, 6.5) + UP * rng.uniform(1.0, 3.0)
+        data.append((c.copy(), p0, v, rng.uniform(-9, 9), rng.uniform(0.0, 0.18)))
+        chips.add(c.move_to(p0).set_opacity(0))
+    puffs = VGroup()
+    pdata = []
+    for i in range(12):
+        p0 = hc.p(names[rng.integers(len(names))])
+        pc = Circle(radius=0.1, stroke_width=0, fill_color="#B8B2A6", fill_opacity=0).move_to(p0)
+        puffs.add(pc)
+        pdata.append((p0, rng.uniform(0.0, 0.2)))
+    grp = VGroup(chips, puffs).set_z_index(4)
+
+    def upd(m, a):
+        T = a * rt
+        for c, (base, p0, v, w, dl) in zip(chips, data):
+            t = T - dl
+            c.become(base)
+            if t <= 0:
+                c.set_opacity(0)
+                continue
+            c.rotate(w * t)
+            c.move_to(p0 + v * t + 0.5 * g * t * t * DOWN)
+            c.set_opacity(max(0.0, 1 - max(0.0, t - 0.55) / 0.45))
+        for pc, (p0, dl) in zip(puffs, pdata):
+            t = max(0.0, T - dl)
+            pc.become(Circle(radius=0.06 + 0.3 * min(t / 0.5, 1), stroke_width=0, fill_color="#B8B2A6",
+                             fill_opacity=0.09 * max(0.0, 1 - t / 0.5) if T > dl else 0).move_to(p0))
+    return UpdateFromAlphaFunc(grp, upd, rate_func=linear)
+
+
+def counter(cnt, burst, rt, start=36):
+    right = cnt.get_right().copy()
+
+    def upd(m, a):
+        n = start - sum(1 for i in range(len(burst.keys)) if a * rt >= burst.delay[i] + 0.04)
+        m.become(Text(str(n), font="Montserrat", weight=BOLD, font_size=40, color=LCD_INK).move_to(right, aligned_edge=RIGHT))
+    return UpdateFromAlphaFunc(cnt, upd, rate_func=linear)
+
+
 # =====================================================================================
 class S01Hook(Op):
     def construct(self):
-        floor, cone, motes = stage(cone_x=-1.0, spread=5.5)
+        floor, cone, motes = stage(cone_x=-2.4, spread=5.5)
         self.add(floor, cone, motes)
 
-        # frame 0 = the thumbnail: the white 1 key and the blue e^x - ln y key
-        big1 = key("1", 2.0, 2.7, color=CHALK, size=130, width=8, r=0.3).move_to([-3.33, -0.25, 0])
-        bigE = key(eml_label(110), 6.2, 2.7, color=BLUE, width=8, r=0.3).move_to([1.23, -0.25, 0])
-        big1.set_z_index(3)
-        bigE.set_z_index(3)
-        head0 = Text("Replaces ×, √, π.", font="C059", weight=BOLD, slant=ITALIC, font_size=72, color=RED)
-        head0.move_to([0, 2.45, 0])
-        self.add(big1, bigE, head0)
+        # frame 0 = the thumbnail: "2-BUTTON CALCULATOR", the calculator whose two big keys are question marks
+        hc = HookCalc([-2.45, 0.42, 0], kw=0.72, kh=0.37, gap=0.085, screen_h=0.64, big_h=0.92)
+        cal = hc
+        one, small_e = hc.big1, hc.bigE
+        others = [hc.keys[n] for n in KEYS if n not in ("one", "exp")]
+        title = VGroup(Text("2-BUTTON", font="Montserrat", weight=HEAVY, font_size=96, color=YELLOW_T),
+                       Text("CALCULATOR", font="Montserrat", weight=HEAVY, font_size=96, color=YELLOW_T))
+        title.arrange(DOWN, buff=0.12, aligned_edge=LEFT).scale_to_fit_width(6.1).move_to([3.85, 2.2, 0])
+        title_sh = title.copy().set_color(BLACK).set_opacity(0.55).shift(DOWN * 0.06 + RIGHT * 0.05)
+        self.add(hc, title_sh, title)
+        sc = hc.screen.get_center()
 
-        # This looks like a broken calculator. Thirty-four keys deleted.
-        cal = Calculator([-1.0, 0.5, 0], kw=0.74, kh=0.42, gap=0.09, screen_h=0.78, label_size=26)
-        one = key("1", cal.kw, cal.kh, color=CHALK, size=26, width=3.0, r=0.07).move_to(cal.p("one"))
-        small_e = key(eml_label(26), cal.kw, cal.kh, color=BLUE, width=3.0, r=0.07).move_to(cal.p("exp"))
-        one.set_z_index(3)
-        small_e.set_z_index(3)
-        others = [cal.keys[n] for n in KEYS if n not in ("one", "exp")]
-        cal.remove(cal.keys["one"], cal.keys["exp"])
-        cal.keygroup.remove(cal.keys["one"], cal.keys["exp"])
-        nu = Actor(self, "stand", [4.7, FY, 0], facing=-1, add=False)
-        t = self.w("broken calculator")
-        self.go(t - 0.15, FadeIn(VGroup(cal.body, cal.screen, cal.slotgroup, cal.eml_slot)),
-                LaggedStart(*[FadeIn(k, scale=0.8) for k in others], lag_ratio=0.02),
-                ReplacementTransform(big1, one), ReplacementTransform(bigE, small_e), FadeOut(head0, shift=UP * 0.3),
-                rt=0.9, sfx="max6", gain=0)
-        nu.appear(self.now, rt=0.35)
-        rng = np.random.default_rng(5)
+        # This looks like a broken calculator.
+        nu = Actor(self, "stand", [4.3, FY, 0], facing=-1, add=False)
+        self.go(self.w("broken calculator"), FadeIn(nu.fig, shift=DOWN * 0.25), rt=0.35)
+        self.go(self.now + 0.1, *[k.body.animate.set_stroke(PINK, 2.2) for k in others], rt=0.3)
+        self.go(self.now, *[k.body.animate.set_stroke(CAP_RIM, 2.0) for k in others], rt=0.3)
+
+        # Thirty-four keys deleted.  (the keys burst off the calculator, the LCD counts down 36 -> 2)
         t = self.w("Thirty-four keys")
-        self.go(t, *[k.body.animate.set_stroke(PINK, 2.4) for k in others], rt=0.25, sfx="glitch1", gain=0)
-        cnt = VGroup(Text("-34", font="Montserrat", weight=BOLD, font_size=44, color=PINK),
-                     tracked("KEYS", 13, PINK)).arrange(RIGHT, buff=0.15, aligned_edge=DOWN).move_to([3.4, 2.75, 0])
-        falls = [k.animate.shift(DOWN * rng.uniform(1.2, 2.2) + RIGHT * rng.uniform(-0.4, 0.4))
-                 .rotate(rng.uniform(-0.8, 0.8)).set_opacity(0) for k in others]
-        nu.to(self.w("deleted"), "shock", LaggedStart(*falls, lag_ratio=0.02), FadeIn(cnt, scale=1.3), rt=0.8,
-              sfx="glitch4", gain=0)
-        for k in others:
-            self.remove(k)
+        self.sfx(t - 0.05, "whoosh", -2)
+        self.sfx(t + 0.02, "glitch4", 0)
+        cnt = Text("36", font="Montserrat", weight=BOLD, font_size=40, color=LCD_INK).move_to(sc + LEFT * 0.35)
+        cntl = tracked("KEYS", 13, LCD_INK).next_to(cnt, RIGHT, buff=0.2).align_to(cnt, DOWN)
+        cnt.set_z_index(3)
+        cntl.set_z_index(3)
+        self.add(cnt, cntl)
+        burst = key_burst(others, hc.keypad_center() + DOWN * 0.9, seed=11)
+        rt_b = 1.25
+        anims = burst.anims(rt_b)
+        shake_g = VGroup(hc.frame, hc.slotgroup, hc.big_sockets, one, small_e)
+        anims.append(shake(shake_g, rt_b))
+        dbr = debris(hc, n=34, seed=5, rt=rt_b)
+        anims.append(dbr)
+        anims.append(counter(cnt, burst, rt_b))
+        flash = RoundedRectangle(width=hc.gw + 0.2, height=hc.slotgroup.height + 0.2, corner_radius=0.1, stroke_width=0,
+                                 fill_color=CHALK, fill_opacity=0).move_to(hc.slotgroup).set_z_index(3)
+        self.add(flash)
+        anims.append(UpdateFromAlphaFunc(flash, lambda m, a: m.set_fill(opacity=0.22 * max(0, 1 - a * rt_b / 0.22)),
+                                         rate_func=linear))
+        nu.to(t, "shock", *anims, rt=rt_b)
+        self.remove(flash, *others, *burst.trails, dbr.mobject)
 
         # No plus, no times, no square root. Not even zero.
         gone = []
-        sc = cal.screen.get_center()
+        self.go(self.w("No plus"), FadeOut(VGroup(cnt, cntl)), FadeOut(VGroup(title, title_sh), shift=UP * 0.2), rt=0.25)
         for i, (ph, tx) in enumerate((("No plus", "+"), ("no times", r"\times"), ("no square root", r"\sqrt{\ }"),
                                       ("Not even zero", "0"))):
             m = T(tx, 40, PINK).move_to(sc + RIGHT * (i - 1.5) * 1.05)
-            s = strike(m, PINK, 4)
+            s_ = strike(m, PINK, 4)
             if i < 3:
-                self.go(self.w(ph), FadeIn(m, scale=0.8), Create(s), rt=0.35, sfx=f"err{4 + i % 2}", gain=-3)
+                self.go(max(self.w(ph), self.now), FadeIn(m, scale=0.8), Create(s_), rt=0.35, sfx=f"err{4 + i % 2}", gain=-3)
             else:
-                nu.to(self.w(ph), "slump", FadeIn(m, scale=0.8), Create(s), rt=0.4, sfx="err4", gain=-3)
-            gone += [m, s]
+                nu.to(self.w(ph), "slump", FadeIn(m, scale=0.8), Create(s_), rt=0.4, sfx="err4", gain=-3)
+            gone += [m, s_]
 
         # Just one. And this strange button. e to the x minus natural log y.
-        self.go(self.w("Just one"), FadeOut(VGroup(*gone)), FadeOut(cnt), pulse(one, 1.25), StrokePulse(one.body, factor=2.2),
-                rt=0.6, sfx="key3", gain=0)
-        wide = eml_key(cal, size=30, split=False)
-        nu.to(self.w("this strange button"), "point", Transform(small_e, wide), rt=0.6, facing=-1, sfx="key5", gain=0)
-        bigE2 = key(eml_label(64), 4.3, 1.45, color=BLUE, width=5, r=0.22).move_to([4.45, 1.15, 0])
-        self.go(self.w("e to the x minus natural"), TransformFromCopy(small_e, bigE2), rt=0.5, sfx="max8", gain=0)
-        lab = bigE2.lab
-        self.go(self.w("x minus natural") + 0.15, lab[0].animate.set_color(GOLD), rt=0.3)
-        self.go(self.w("natural log y"), lab[2].animate.set_color(TEAL), rt=0.35)
+        lab1 = T("1", 66, CHALK).move_to(one.lab)
+        self.go(self.w("Just one"), FadeOut(VGroup(*gone)), one.lab.animate.stretch(0.02, 1), rt=0.16, sfx="key3", gain=0)
+        self.remove(one.lab)
+        lab1.stretch(0.02, 1)
+        self.add(lab1)
+        self.go(self.now, lab1.animate.stretch(50, 1), StrokePulse(one.body, factor=2.2), pulse(one, 1.08), rt=0.4)
+        one.remove(one.lab)
+        one.add(lab1)
+        one.lab = lab1
+        labE = eml_label(60, split=False).move_to(small_e.lab)
+        nu.to(self.w("this strange button"), "point", small_e.lab.animate.stretch(0.02, 1), rt=0.16, facing=-1,
+              sfx="key5", gain=0)
+        self.remove(small_e.lab)
+        labE.stretch(0.02, 1)
+        self.add(labE)
+        self.go(self.now, labE.animate.stretch(50, 1), StrokePulse(small_e.body, color=BLUE, factor=2.2), rt=0.4,
+                sfx="max8", gain=0)
+        small_e.remove(small_e.lab)
+        small_e.add(labE)
+        small_e.lab = labE
+        self.go(self.w("x minus natural") + 0.15, labE[0].animate.set_color(GOLD), rt=0.3)
+        self.go(self.w("natural log y"), labE[2].animate.set_color(TEAL), rt=0.35)
 
         # Using only one and e to the x minus log y, how would you compute e to the x? Or even just the number two?
         self.go(self.w("Using only one"), StrokePulse(one.body, factor=2.0), rt=0.45)
         self.go(self.w("e to the x minus log y"), StrokePulse(small_e.body, color=BLUE, factor=2.0),
-                pulse(bigE2, 1.05), rt=0.5)
+                pulse(small_e, 1.04), rt=0.5)
         q1 = T(r"e^{x} = \,?", 34, GOLD).move_to(sc + LEFT * 1.1)
         nu.to(self.w("how would you compute"), "think", rt=0.45)
         self.go(self.w("compute e to the x"), FadeIn(q1, shift=UP * 0.1), rt=0.35, sfx="key2", gain=0)
         q2 = T(r"2 = \,?", 34, CHALK).move_to(sc + RIGHT * 1.1)
         self.go(self.w("the number two"), FadeIn(q2, shift=UP * 0.1), rt=0.35, sfx="key4", gain=0)
-        pm = VGroup(T("+", 46, PINK), T("-", 46, PINK)).arrange(RIGHT, buff=0.6).move_to([2.8, -0.35, 0])
+        pm = VGroup(T("+", 46, PINK), T("-", 46, PINK)).arrange(RIGHT, buff=0.6).move_to([2.0, 0.4, 0])
         pms = VGroup(*[strike(m, PINK, 4) for m in pm])
         self.go(self.w("With no plus"), FadeIn(pm), rt=0.3)
         self.go(self.w("minus key"), Create(pms), rt=0.35, sfx="err5", gain=-3)
@@ -214,27 +362,25 @@ class S01Hook(Op):
         self.go(self.w("physicist"), FadeIn(lt, shift=UP * 0.12), rt=0.5, sfx="sel5", gain=0)
         self.go(self.w("these two keys"), StrokePulse(one.body, factor=2.2), StrokePulse(small_e.body, color=BLUE, factor=2.2),
                 rt=0.6, sfx="key3", gain=0)
-        back = [lit_key(cal, n, GREEN, size=26) for n in KEYS if n not in ("one", "exp")]
-        back.insert(8, lit_key(cal, "exp", GREEN, size=26))
+        names34 = [n for n in KEYS if n not in ("one", "exp")]
+        back = [cap_key(dict(TABLE1)[n], hc.kw, hc.kh, rim=GREEN, size=22).move_to(hc.p(n)) for n in names34]
         self.go(self.w("can rebuild"), FadeOut(lt), FadeOut(VGroup(q1, q2)),
                 LaggedStart(*[FadeIn(k, scale=0.6) for k in back], lag_ratio=0.03), rt=1.6, sfx="max5", gain=-2)
         nu.to(self.now, "cheer", rt=0.35)
-        bk = {n: b for n, b in zip([n for n in KEYS if n not in ("one", "exp")][:8] + ["exp"] +
-                                   [n for n in KEYS if n not in ("one", "exp")][8:], back)}
-        head = Text("Replaces ×, √, π.", font="C059", weight=BOLD, slant=ITALIC, font_size=44, color=RED)
-        head.move_to([4.15, 3.42, 0])
-        self.go(self.w("even sine"), pulse(bk["sin"], 1.4), FadeIn(head, shift=DOWN * 0.1), rt=0.45, sfx="sel4", gain=0)
-        self.go(self.w("and pi"), pulse(bk["pi"], 1.4), rt=0.45, sfx="sel6", gain=0)
+        bk = dict(zip(names34, back))
+        self.go(self.w("even sine"), pulse(bk["sin"], 1.4), StrokePulse(bk["sin"].body, color=GREEN, factor=2.4), rt=0.45,
+                sfx="sel4", gain=0)
+        self.go(self.w("and pi"), pulse(bk["pi"], 1.4), StrokePulse(bk["pi"].body, color=GREEN, factor=2.4), rt=0.45,
+                sfx="sel6", gain=0)
 
         # Think of it like the NAND gate inside your phone, one tiny rule hiding all of math.
-        nd = nand_gate([2.45, 1.45, 0], s=0.9, color=CHALK)
+        nd = nand_gate([1.55, 1.75, 0], s=0.9, color=CHALK)
         r1 = VGroup(T(r"\to", 30, DIM), tracked("EVERY LOGIC CIRCUIT", 11, CHALK)).arrange(RIGHT, buff=0.18)
         r1.next_to(nd, RIGHT, buff=0.25)
         ndl = tracked("NAND", 12, DIM).next_to(nd, DOWN, buff=0.1)
-        self.go(self.w("Think of it like"), FadeOut(bigE2, shift=UP * 0.2), rt=0.4)
         nu.to(self.w("NAND gate"), "present", Create(nd), FadeIn(ndl), rt=0.6, sfx="sel2", gain=0)
         self.go(self.w("inside your phone"), FadeIn(r1, shift=RIGHT * 0.1), rt=0.4)
-        mini = key(eml_label(30), 1.6, 0.6, color=BLUE, width=3.2, r=0.1).move_to([2.55, 0.15, 0])
+        mini = key(eml_label(30), 1.6, 0.6, color=BLUE, width=3.2, r=0.1).move_to([1.65, 0.45, 0])
         r2 = VGroup(T(r"\to", 30, DIM), tracked("EVERY CALCULATOR KEY", 11, CHALK)).arrange(RIGHT, buff=0.18)
         r2.next_to(mini, RIGHT, buff=0.25).align_to(r1, LEFT)
         self.go(self.w("one tiny rule"), TransformFromCopy(small_e, mini), rt=0.5, sfx="max9", gain=0)
@@ -243,12 +389,13 @@ class S01Hook(Op):
 
         # Let's unlock every button from scratch, starting with the easiest click.
         t = self.w("Let's unlock")
-        nu.to(t, "stand", FadeOut(VGroup(nd, ndl, r1, mini, r2, head)), *[FadeOut(k) for k in back], rt=0.45)
+        nu.to(t, "stand", FadeOut(VGroup(nd, ndl, r1, mini, r2)), *[FadeOut(k) for k in back], rt=0.45)
         dock = make_dock(lit_upto(0))
-        cal_now = VGroup(cal.body, cal.screen, cal.slotgroup, cal.eml_slot, one, small_e)
-        self.go(self.now + 0.04, cal_now.animate.stretch_to_fit_width(dock.body.width)
-                .stretch_to_fit_height(dock.body.height).move_to(dock.body.get_center()), rt=0.9, sfx="min6", gain=0)
-        self.snap(self.now, dock, remove=[cal_now])
+        cal_now = VGroup(hc.frame, hc.slotgroup, hc.big_sockets, one, small_e)
+        k_ = dock.body.height / hc.body.height
+        self.go(self.now + 0.04, cal_now.animate.scale(k_).move_to(dock.body.get_center()).set_opacity(0),
+                FadeIn(dock, scale=1 / k_ * 0.9), rt=0.9, sfx="min6", gain=0)
+        self.remove(cal_now)
         self.cal = dock
         nu.walk(self.now + 0.15, [-2.6, FY, 0], rt=1.0, sfx=False)
         nu.to(self.w("easiest click"), "stand", StrokePulse(dock.ek.body, color=BLUE, factor=2.4), facing=1, rt=0.4,

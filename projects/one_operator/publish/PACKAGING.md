@@ -1,20 +1,19 @@
 # One-operator film: packaging v1
 
-## Title (recommended)
-**Your Calculator Only Needs Two Buttons**
+## Title (recommended, v2 for the yellow thumbnail)
+**One Formula Replaces Every Button on Your Calculator**
 
 Backups:
-- One Formula Builds Every Calculator Button
+- Your Calculator Only Needs Two Buttons
 - e^x − ln y: The One Button Behind Every Function
 
-Why: thumbnail A already says what the button replaces ("Replaces ×, √, π.") and shows the two keys, so the
-title names the claim the keys prove instead of repeating the thumbnail text. It is concept-first, not a
-paradox hook.
+Why: the yellow thumbnail already says "2-BUTTON CALCULATOR" and hides the keys behind question marks, so the
+title adds the missing half (a single formula is behind it) instead of repeating "two buttons".
 
 ## Thumbnails
-- **A (recommended): your own design**, `eml_thumb_A_owner_v1.png` (the film opens on this exact frame).
-- B (for Test & Compare): `eml_thumb_B_v1.png`, "All 36 keys. Just these two." with the crossed-out
-  36-key calculator, screen "36 → 2".
+- **A (to test, owner's final): `eml_thumb_owner_yellow_v1.png`**, "2-BUTTON CALCULATOR" with two ? keys and
+  flying keys. The film now opens on this picture (same title, same two ? keys) and plays the explosion.
+- Earlier options kept: `eml_thumb_A_owner_v1.png` ("Replaces ×, √, π.") and `eml_thumb_B_v1.png`.
 
 ## Description
 Can a calculator work with only the number 1 and one strange button, e^x − ln y? In 2026, physicist

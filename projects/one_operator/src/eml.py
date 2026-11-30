@@ -75,11 +75,11 @@ class Calculator(VGroup):
         gh = self.ROWS * kh + (self.ROWS - 1) * gap
         pad = 0.22
         W, Hh = gw + 2 * pad, gh + screen_h + 4 * pad + kh
-        self.body = RoundedRectangle(width=W, height=Hh, corner_radius=0.22, stroke_color="#5B6670", stroke_width=3,
-                                     fill_color="#0B0E13", fill_opacity=1)
+        self.body = RoundedRectangle(width=W, height=Hh, corner_radius=0.22, stroke_color="#4B5661", stroke_width=3,
+                                     fill_color="#13171C", fill_opacity=1)
         top = self.body.get_top()[1]
-        self.screen = RoundedRectangle(width=gw, height=screen_h, corner_radius=0.08, stroke_color="#3A434C",
-                                       stroke_width=2, fill_color="#121A20", fill_opacity=1)
+        self.screen = RoundedRectangle(width=gw, height=screen_h, corner_radius=0.08, stroke_color="#3D5640",
+                                       stroke_width=2, fill_color="#17221A", fill_opacity=1)
         self.screen.move_to([0, top - pad - screen_h / 2, 0])
         self.keys, self.slots, self.pos = {}, {}, {}
         y0 = self.screen.get_bottom()[1] - pad - kh / 2
@@ -244,3 +244,110 @@ def strike(m, color=PINK, width=4):
 def countdown_ring(at, r=0.5, color=GOLD):
     base = Circle(radius=r, stroke_color="#2C343C", stroke_width=5).move_to(at)
     return base
+
+
+# ------------------------------------------------------------------ the hook's calculator (thumbnail look)
+LCD_FILL, LCD_RIM, LCD_INK = "#17221A", "#3D5640", "#A7D9A0"
+CAP_FILL, CAP_RIM, SKIRT = "#1D232A", "#56616C", "#090B0E"
+
+
+def cap_key(label, w, h, rim=CAP_RIM, size=22, width=2.0, r=0.07, depth=0.045, fill=CAP_FILL):
+    """A key cap with depth: dark skirt under it, a faint shine along the top, LaTeX (or mobject) label.
+    .body is the cap outline (for pulses), .lab the label."""
+    skirt = RoundedRectangle(width=w, height=h, corner_radius=r, stroke_width=0, fill_color=SKIRT,
+                             fill_opacity=1).shift(DOWN * depth)
+    body = RoundedRectangle(width=w, height=h, corner_radius=r, stroke_color=rim, stroke_width=width,
+                            fill_color=fill, fill_opacity=1)
+    shine = Line(LEFT * (w / 2 - r - 0.02), RIGHT * (w / 2 - r - 0.02), stroke_color="#A5B0BA", stroke_width=1.4,
+                 stroke_opacity=0.35).shift(UP * (h / 2 - 0.035))
+    lab = T(label, size, CHALK) if isinstance(label, str) else label
+    if lab.width > w * 0.82:
+        lab.scale_to_fit_width(w * 0.82)
+    if lab.height > h * 0.68:
+        lab.scale_to_fit_height(h * 0.68)
+    lab.move_to(body)
+    g = VGroup(skirt, body, shine, lab)
+    g.body, g.lab, g.skirt = body, lab, skirt
+    return g
+
+
+def socket(w, h, r=0.07):
+    """The empty hole a key leaves: recessed well with a little plus-shaped stem."""
+    well = RoundedRectangle(width=w, height=h, corner_radius=r, stroke_color="#222930", stroke_width=1.5,
+                            fill_color="#06080A", fill_opacity=1)
+    s = min(w, h) * 0.18
+    stem = VGroup(Line(LEFT * s, RIGHT * s), Line(DOWN * s, UP * s)).set_stroke("#353D46", 3)
+    ring = Circle(radius=s * 0.55, stroke_color="#2A3139", stroke_width=1.5)
+    return VGroup(well, ring, stem)
+
+
+class HookCalc(VGroup):
+    """The hook's calculator, drawn like the thumbnail: soft shadow, bevelled body, green LCD, 34 function keys
+    (the paper's Table 1 without 1 and e^x) with depth, and two big keys at the bottom: the 1 key and the EML key.
+    keys[name], slots[name] (sockets), p(name); big1 / bigE are the two survivors (labelled "?" at first)."""
+
+    COLS = 6
+
+    def __init__(self, center=ORIGIN, kw=0.74, kh=0.40, gap=0.09, screen_h=0.72, big_h=1.0, label_size=22):
+        super().__init__()
+        names = [n for n in KEYS if n not in ("one", "exp")]
+        rows = (len(names) + self.COLS - 1) // self.COLS
+        gw = self.COLS * kw + (self.COLS - 1) * gap
+        gh = rows * kh + (rows - 1) * gap
+        pad = 0.22
+        W, Hh = gw + 2 * pad, screen_h + gh + big_h + 4 * pad + 0.06
+        self.kw, self.kh, self.gw = kw, kh, gw
+        shadow = VGroup(*[RoundedRectangle(width=W + 0.16 * i, height=Hh + 0.1 * i, corner_radius=0.32 + 0.06 * i,
+                                           stroke_width=0, fill_color=BLACK, fill_opacity=0.16)
+                          .shift(DOWN * 0.14 + RIGHT * 0.06) for i in range(4)])
+        self.body = RoundedRectangle(width=W, height=Hh, corner_radius=0.3, stroke_color="#4B5661", stroke_width=3,
+                                     fill_color="#13171C", fill_opacity=1)
+        bevel = RoundedRectangle(width=W - 0.14, height=Hh - 0.14, corner_radius=0.24, stroke_color="#232A31",
+                                 stroke_width=2)
+        rim_hi = Line(LEFT * (W / 2 - 0.4), RIGHT * (W / 2 - 0.4), stroke_color="#7B8792", stroke_width=2,
+                      stroke_opacity=0.45).shift(UP * (Hh / 2 - 0.05))
+        top = Hh / 2
+        self.screen = RoundedRectangle(width=gw, height=screen_h, corner_radius=0.08, stroke_color=LCD_RIM,
+                                       stroke_width=2.5, fill_color=LCD_FILL, fill_opacity=1)
+        self.screen.move_to([0, top - pad - screen_h / 2, 0])
+        glow = VGroup(*[RoundedRectangle(width=gw - 0.06 * i, height=screen_h - 0.06 * i, corner_radius=0.07,
+                                         stroke_color="#6FA56C", stroke_width=5, stroke_opacity=0.05 + 0.02 * i)
+                        .move_to(self.screen) for i in range(1, 4)])
+        glare = Polygon([-gw / 2 + 0.3, screen_h / 2 - 0.06, 0], [-gw / 2 + 0.75, screen_h / 2 - 0.06, 0],
+                        [-gw / 2 + 0.45, -screen_h / 2 + 0.06, 0], [-gw / 2 + 0.0 + 0.05, -screen_h / 2 + 0.06, 0],
+                        stroke_width=0, fill_color=WHITE, fill_opacity=0.04).move_to(self.screen.get_center() + LEFT * (gw / 2 - 0.6))
+        self.keys, self.slots, self.pos = {}, {}, {}
+        y0 = self.screen.get_bottom()[1] - pad - kh / 2
+        keys, slots = VGroup(), VGroup()
+        for i, name in enumerate(names):
+            r, c = divmod(i, self.COLS)
+            n_in_row = min(self.COLS, len(names) - r * self.COLS)
+            x = (c - (n_in_row - 1) / 2) * (kw + gap)
+            p = np.array([x, y0 - r * (kh + gap), 0])
+            self.pos[name] = p
+            s = socket(kw, kh).move_to(p)
+            self.slots[name] = s[0]
+            slots.add(s)
+            k = cap_key(dict(TABLE1)[name], kw, kh, size=label_size).move_to(p)
+            self.keys[name] = k
+            keys.add(k)
+        yb = y0 - (rows - 1) * (kh + gap) - kh / 2 - pad - big_h / 2
+        w1 = gw * 0.3
+        wE = gw - w1 - 0.16
+        self.big1 = cap_key(Text("?", font="Montserrat Black", font_size=64, color=CHALK), w1, big_h, rim=CHALK,
+                            width=5, r=0.16, depth=0.07)
+        self.big1.move_to([-gw / 2 + w1 / 2, yb, 0])
+        self.bigE = cap_key(Text("?", font="Montserrat Black", font_size=64, color=CHALK), wE, big_h, rim=BLUE,
+                            width=5, r=0.16, depth=0.07)
+        self.bigE.move_to([gw / 2 - wE / 2, yb, 0])
+        self.big_sockets = VGroup(socket(w1, big_h, 0.16).move_to(self.big1), socket(wE, big_h, 0.16).move_to(self.bigE))
+        self.keygroup, self.slotgroup = keys, slots
+        self.frame = VGroup(shadow, self.body, bevel, rim_hi, self.screen, glow, glare)
+        self.add(self.frame, slots, self.big_sockets, keys, self.big1, self.bigE)
+        self.move_to(center)
+
+    def p(self, name):
+        return self.slots[name].get_center()
+
+    def keypad_center(self):
+        return self.slotgroup.get_center()
