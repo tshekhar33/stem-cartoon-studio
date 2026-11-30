@@ -1,0 +1,364 @@
+1
+00:00:00,220 --> 00:00:02,160
+This looks like a broken calculator.
+
+2
+00:00:02,350 --> 00:00:04,110
+34 keys deleted.
+
+3
+00:00:04,110 --> 00:00:06,470
+No plus, no times, no square root.
+
+4
+00:00:06,590 --> 00:00:07,700
+Not even zero.
+
+5
+00:00:08,010 --> 00:00:09,010
+Just one.
+
+6
+00:00:09,140 --> 00:00:10,520
+And this strange button.
+
+7
+00:00:10,690 --> 00:00:13,210
+e to the x minus natural log y.
+
+8
+00:00:13,720 --> 00:00:19,720
+Using only one and e to the x minus log
+y, how would you compute e to the x?
+
+9
+00:00:20,040 --> 00:00:21,540
+Or even just the number two?
+
+10
+00:00:22,110 --> 00:00:24,980
+With no plus or minus
+key, it looks impossible.
+
+11
+00:00:25,390 --> 00:00:29,600
+Yet in 2026, physicist
+Andrzej Odrzywołek proved these two
+
+12
+00:00:29,600 --> 00:00:34,300
+keys can rebuild every button you
+just deleted, even sine and pi.
+
+13
+00:00:34,890 --> 00:00:40,340
+Think of it like the NAND gate inside your
+phone, one tiny rule hiding all of math.
+
+14
+00:00:40,760 --> 00:00:44,450
+Let's unlock every button from scratch,
+starting with the easiest click.
+
+15
+00:00:44,940 --> 00:00:45,940
+Level one.
+
+16
+00:00:45,960 --> 00:00:47,310
+Forget two for a moment.
+
+17
+00:00:47,570 --> 00:00:50,820
+How do you erase the minus
+log y half of this button?
+
+18
+00:00:51,270 --> 00:00:51,900
+Simple.
+
+19
+00:00:51,900 --> 00:00:53,840
+Feed one into the right slot.
+
+20
+00:00:54,330 --> 00:00:57,610
+Since natural log of one
+is zero, that second term
+
+21
+00:00:57,610 --> 00:01:00,280
+vanishes completely, leaving e to the x.
+
+22
+00:01:00,710 --> 00:01:04,390
+Tap one and one and Euler's
+number e pops out for free.
+
+23
+00:01:05,070 --> 00:01:06,070
+Level two.
+
+24
+00:01:06,180 --> 00:01:10,120
+How do you rescue natural log x when
+it's trapped behind a minus sign?
+
+25
+00:01:10,690 --> 00:01:14,930
+Plug one and x into the
+button, giving e minus log x.
+
+26
+00:01:15,310 --> 00:01:20,520
+Push that through our new e to the x key,
+turning it into e to the e divided by x.
+
+27
+00:01:20,940 --> 00:01:24,220
+Finally, feed one and that
+fraction back into the main button.
+
+28
+00:01:24,630 --> 00:01:28,600
+Log flips the division upside
+down, e cancels minus e,
+
+29
+00:01:28,810 --> 00:01:31,400
+and double negatives reveal natural log x.
+
+30
+00:01:32,010 --> 00:01:35,060
+Now we own both e to
+the x and natural log x.
+
+31
+00:01:35,220 --> 00:01:36,310
+So, level three.
+
+32
+00:01:36,760 --> 00:01:40,760
+Using those two unlocked keys, how
+do you build ordinary subtraction?
+
+33
+00:01:40,940 --> 00:01:43,700
+x minus y in one single click.
+
+34
+00:01:44,150 --> 00:01:45,150
+Take three seconds.
+
+35
+00:01:48,530 --> 00:01:52,210
+Put natural log x on the left
+and e to the y on the right.
+
+36
+00:01:52,700 --> 00:01:55,470
+On the left, e and log
+cancel straight to x.
+
+37
+00:01:55,710 --> 00:01:58,260
+On the right, log and e collapse to y.
+
+38
+00:01:58,800 --> 00:02:00,370
+Subtraction is unlocked.
+
+39
+00:02:01,020 --> 00:02:06,060
+Wait, if we have subtraction, surely
+one plus one equals two is easy.
+
+40
+00:02:06,490 --> 00:02:09,150
+Just build zero and subtract minus one.
+
+41
+00:02:09,740 --> 00:02:10,530
+Careful.
+
+42
+00:02:10,530 --> 00:02:14,710
+Feed zero into natural log and your
+calculator crashes at minus infinity.
+
+43
+00:02:15,220 --> 00:02:17,820
+Instead, borrow e as a temporary shield.
+
+44
+00:02:18,270 --> 00:02:21,590
+Compute e minus x using
+one and e to the x.
+
+45
+00:02:22,040 --> 00:02:25,070
+Subtract y to get e minus x minus y.
+
+46
+00:02:25,690 --> 00:02:29,140
+Then subtract that whole
+piece from e one more time.
+
+47
+00:02:29,360 --> 00:02:33,700
+The e's cancel, signs flip,
+and out comes x plus y.
+
+48
+00:02:34,000 --> 00:02:38,100
+Plug in one and one and
+two finally lights up.
+
+49
+00:02:38,650 --> 00:02:42,980
+With plus and minus unlocked, level
+five brings back the rest of algebra.
+
+50
+00:02:43,260 --> 00:02:45,060
+Remember the slide rule trick?
+
+51
+00:02:45,100 --> 00:02:49,730
+Adding logarithms multiplies numbers,
+and subtracting logarithms divides them.
+
+52
+00:02:49,920 --> 00:02:54,750
+Apply subtraction to log x and log y,
+then wrap the result in e to the x.
+
+53
+00:02:54,940 --> 00:02:57,990
+Division locks in with
+17 operators.
+
+54
+00:02:58,230 --> 00:03:01,890
+Swap subtraction for addition, and
+multiplication unlocks in 17
+
+55
+00:03:01,890 --> 00:03:05,720
+operators too, bringing powers
+and square roots right behind it.
+
+56
+00:03:06,060 --> 00:03:07,060
+Wait a second.
+
+57
+00:03:07,180 --> 00:03:11,400
+Every button so far stays
+trapped inside combinations of e.
+
+58
+00:03:11,660 --> 00:03:14,360
+So level six, the final boss.
+
+59
+00:03:14,450 --> 00:03:17,800
+Where could pi and sine
+x possibly come from?
+
+60
+00:03:18,180 --> 00:03:23,190
+Subtract two from one to build minus
+one and feed it into our logarithm.
+
+61
+00:03:23,360 --> 00:03:27,070
+On the real line, natural log
+of minus one doesn't exist.
+
+62
+00:03:27,320 --> 00:03:32,130
+Cross into the complex plane and
+Euler's identity gives i times pi.
+
+63
+00:03:32,480 --> 00:03:35,280
+Take the square root of
+minus one to isolate i.
+
+64
+00:03:35,430 --> 00:03:39,510
+Divide out minus i and pi drops
+straight onto your screen.
+
+65
+00:03:39,840 --> 00:03:44,810
+Once i is unlocked, Euler's formula
+builds sine and cosine automatically.
+
+66
+00:03:45,270 --> 00:03:46,960
+Zoom out and look at what happened.
+
+67
+00:03:47,230 --> 00:03:51,150
+Every scientific formula, from
+multiplication to sine x, has
+
+68
+00:03:51,150 --> 00:03:54,890
+collapsed into a uniform binary
+tree made of one repeating
+
+69
+00:03:54,890 --> 00:03:58,130
+node, just like silicon
+chips built from NAND gates.
+
+70
+00:03:58,380 --> 00:04:02,530
+And because every EML node is
+smooth and differentiable, an AI
+
+71
+00:04:02,530 --> 00:04:06,270
+optimizer can tune weights along
+a single fixed tree and snap
+
+72
+00:04:06,270 --> 00:04:08,940
+onto hidden physics
+equations straight from data.
+
+73
+00:04:09,430 --> 00:04:11,530
+Still, there is an honest catch.
+
+74
+00:04:11,720 --> 00:04:16,930
+Standard floats trap log of zero, Lean
+4 assigns log of zero to zero, and
+
+75
+00:04:16,930 --> 00:04:20,920
+negative inputs jump across complex
+branch cuts unless standardized.
+
+76
+00:04:21,240 --> 00:04:25,200
+Even wilder, in the same 2026
+paper, Odrzywołek spotted a
+
+77
+00:04:25,200 --> 00:04:28,940
+three-input cousin that might
+need no constant button at all.
+
+78
+00:04:29,170 --> 00:04:32,790
+What formula do you think sits
+inside a one-button calculator?
+
+79
+00:04:32,930 --> 00:04:34,230
+Share your guess below.

@@ -13,6 +13,17 @@ Source paper: A. Odrzywołek, "All elementary functions from a single operator",
 - Transcript: `analysis/transcript_v1.txt` (local Whisper small.en via sherpa-onnx, hand-checked);
   word timings `analysis/word_timings_v1.json` (pocketsphinx forced alignment, tools/align_voiceover.py).
 
+## Renders
+- 480p proof v1 (2026-11-29): `eml_preview_v1_480p.mp4`, opened on the owner's first thumbnail.
+- 1080p master v1 (2026-11-30): `eml_master_v1_1080p.mp4`. The hook now opens on the owner's yellow
+  "2-BUTTON CALCULATOR" thumbnail (two ? keys); at "Thirty-four keys deleted" the 34 keys launch in a staggered
+  burst (speed lines, debris, shake) while the LCD counts 36 → 2, then the ? keys flip to 1 and e^x − ln y.
+  QA: 8471 frames exact, 0 freezes, 0 still stretches, all 8 cuts clean, -13.7 LUFS, true peak -1.4 dBFS.
+  Assembled at crf 16 (563 MB) and re-encoded at crf 21 slow for delivery.
+  Three cue landings are 0.07 to 0.13 s late (18.08 s, 70.99 s, 138.47 s): under 4 frames, left as they are.
+- Captions: `publish/eml_captions_en.srt` (79 cues, on the edited voice).
+- The hook title uses Montserrat Black (OFL), installed to ~/.local/share/fonts; Manim name "Montserrat", weight HEAVY.
+
 ## Sound
 130 soft cues. Recorded CC0 samples from Kenney "Interface Sounds" in `public/sfx/kenney/` (see SOURCE.md,
 LICENSE.txt) mixed with the synthesised kinds; levels in `tools/sfx.py` LEVEL.
