@@ -1,0 +1,21 @@
+Four identical 4D hyper-pyramids lock together to build a single tesseract. That exact 4D geometry is why the integral of x to the n always divides by n plus one.
+
+Textbooks treat that denominator like a memorized rule, hiding the fact that you're actually slicing higher-dimensional cubes into equal pieces. If every power fits this pattern, what happens when the shape collapses at one over x?
+
+Start in two dimensions with the integral of x. Stacking thin vertical strips from zero to t builds a right triangle of base t and height t. Mirror an identical copy across the diagonal, and the two pieces snap into a t-by-t square. Two identical pieces means each triangle holds one-half the square: t squared over two.
+
+Now step up to x squared. Each slice is a square of area x squared, and stacking them from zero to t builds a slanted pyramid with a square base and height t. Bring in two exact copies, tilt them onto the cube's other two faces, and all three lock together seamlessly. Three identical pieces means one pyramid equals one-third of the cube: t cubed over three.
+
+Two faces gave two triangles, and three faces gave three pyramids—so how do four hyper-pyramids pack inside a four-dimensional cube?
+
+To integrate x cubed, every slice is a three-dimensional cube of volume x cubed. Extruding that growing cube along a fourth perpendicular axis creates a four-dimensional hyper-pyramid inside a tesseract of hyper-volume t to the fourth. Just like a 3D cube has three faces meeting at its far corner, a 4D tesseract has four bounding cubes meeting at its opposite corner.
+
+Connect the starting corner to each of those four bounding cubes, and you carve the entire tesseract into four congruent 4D hyper-pyramids. Every point inside the hypercube belongs to whichever coordinate is largest—splitting the four-dimensional volume into four equal shares. That is why the integral of x cubed divides by four: each hyper-pyramid is one-quarter of the tesseract.
+
+That single coordinate rule works in any dimension—so what happens when we push it to n dimensions and then push it past zero?
+
+In general, integrating x to the n stacks n-dimensional cubes inside an n-plus-one-dimensional hypercube. Because that hypercube has n plus one outer facets meeting at its far corner, symmetry splits it into n plus one identical hyper-pyramids. That single geometric count is the entire reason the integral of x to the n divides by n plus one.
+
+Now answer the opening question: what happens at one over x, where n equals negative one? Plug negative one into n plus one, and your hypercube drops to zero dimensions. The box collapses to a single point, and you would have to split it into zero pieces, which is why the hyper-pyramid rule breaks completely—forcing the area under one over x to invent logarithms instead.
+
+We just sliced a 4D tesseract from the inside out to integrate x cubed. What happens when you peel that exact same tesseract from the outside in—and why do three whole layers vanish when you differentiate?
