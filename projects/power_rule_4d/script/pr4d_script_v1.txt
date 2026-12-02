@@ -1,0 +1,25 @@
+Four identical pieces fit together into one cube. Not an ordinary cube: a cube in four dimensions, called a tesseract. And that is exactly why the integral of x cubed, from zero to t, is t to the fourth over four.
+
+Every power rule integral divides by n plus one. Textbooks call that a rule to memorize. It is really a count: the number of identical pieces that fill a cube one dimension up.
+
+But nobody can see four dimensions. So how can anyone be sure these four pieces are identical?
+
+Start flat, with the integral of x. The area under the line y equals x, from zero to t, is a triangle. Flip a copy across the diagonal, and the two triangles fill a t by t square. Two identical pieces, so each one is half: t squared over two.
+
+Now go up one dimension. For x squared, every slice is a square, x by x. Stack those squares from zero to t, and they build a pyramid with its tip in one corner of a cube. Turn two copies to face the cube's other sides, and all three lock together with no gaps. Three identical pieces, so each one is a third: t cubed over three.
+
+A square took two pieces. A cube took three. So how many pieces does a cube in four dimensions take? Make a guess.
+
+Four. For x cubed, every slice is a whole cube, x by x by x. Stack those cubes along a fourth direction, at right angles to the other three, and they build a four-dimensional pyramid. Its tip is one corner of the tesseract, and its base is an entire cube.
+
+Now look at the opposite corner. In a square, two edges meet there. In a cube, three faces. In a tesseract, four whole cubes. Join the tip to each of those four cubes, and four pyramids fill the tesseract. It holds t to the fourth, so each pyramid holds a quarter: t to the fourth over four.
+
+But that was a picture of something nobody can see. Are the four pieces really identical? Do they really fill everything?
+
+Here is how to know without seeing anything. Give every point four numbers: how far it sits along each direction. Each number names one pyramid, and the point belongs to the pyramid of its biggest number. Every point has a biggest number, so nothing is left out. Two numbers tie only on the thin walls between pieces, and walls have no volume, so nothing is counted twice. And swapping two of the numbers is a mirror: it turns one pyramid exactly into another. Four identical pieces.
+
+Even the slices match. Fix the biggest number at x, and the other three can be anything from zero up to x. That is an x by x by x cube: the exact slice we integrated.
+
+None of this needs a picture, so it works in every dimension. Integrating x to the n, for any whole number n, fills a cube in n plus one dimensions. Every point has n plus one numbers, so there are n plus one pyramids. That is the n plus one in the formula.
+
+Integration cut the tesseract from the inside. Now grow it from the outside, by a thin skin: four slabs, six thin plates, four rods and one tiny corner. Take the derivative, and only the four slabs survive. So why does everything else vanish?
