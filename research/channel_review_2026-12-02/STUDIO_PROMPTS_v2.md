@@ -9,11 +9,27 @@ New order: **0 → 1 → 1b → 2 → 3 → 4 → 5**, then **6** on day 7. Prom
 Look at my channel's last 28 days. List: (a) my 10 Shorts and my 5 long videos that gained the most subscribers, with views, subscribers and subscribers per 1,000 views; (b) the search terms that brought the most views to my long videos; (c) the videos that sent the most traffic to my other videos (suggested); (d) the topics and channels my audience also watched this month. Then group my videos into topic clusters and tell me which cluster gives the most subscribers per 1,000 views and which gives the least. Be specific: titles and numbers, no general advice.
 ```
 
-## 1. Idea: find the topic (updated)
+## 1. Idea: find the topic (v3, 2 Dec 2026, replaces the v2 prompt 1)
+Why v3: v2 asked for 10 ideas, so Studio padded the list with topics already covered, Shorts that never cleared the bar, and textbook proofs that 1b then dropped. v3 builds the 1b tests into the search and only returns ideas that pass them. Fewer ideas, each a clear opportunity.
 ```
-Act as a YouTube strategist for my math channel. My data so far: my biggest long video is "This Visualization Makes Calculus Click" (fundamental theorem of calculus as one picture, 6% CTR over 2.8M impressions). My Shorts that grow the channel explain why a rule students already use is true, with one picture: "But Why The Integration of t^2 Is t^3/3?" (62k views and 372 subscribers in 2 days), the Thales right-angle Short (133k, 554 subscribers), "This Triangle Has Three Right Angles" (53k). My best recent long video rode live news with a named actor and a specific catch: "Claude 'Solved' Riemann Hypothesis?—Here's the Catch" (3.95% CTR, 52.6% viewed at 3:09). What failed: opinion titles ("Why Memorizing Trigonometry Identities Is a Mistake", 1.1% CTR), vague paradox titles ("The Triangle That Shouldn't Exist", 1.2%), and films over 5 minutes (20-30% viewed). Since October my long videos gain about 1.4 subscribers per 1,000 views; my Shorts gain 3.3.
+Act as a YouTube strategist for my math channel. Do this in three steps and show your work for steps 1 and 2.
 
-Give me 10 ideas for a 3-4 minute visual math video, from two sources only: (A) the long version of one of my own Shorts from the last 60 days that beat 25k views or 100 subscribers, on a calculus, trigonometry or Class 9-12 geometry rule; (B) a math story that is trending on YouTube right now, with a named person, company or result. For each idea give: the one-sentence promise; source A or B with the evidence (my Short's views and subscribers, or the trending videos' titles, views and upload dates in the last 14 days); the search term people type for it; the one picture that makes it click; how crowded the topic is; and which of my past videos it should perform like. Reject any idea that is an opinion, a vague paradox, or needs more than 4 minutes. Rank by expected subscribers per 1,000 impressions (CTR x % viewed x subscribe rate of the matching past video), and tell me which one to make first.
+STEP 1 - Inventory. List every Short and long video I published in the last 120 days that got more than 25,000 views or more than 100 subscribers, with views, subscribers, subscribers per 1,000 views and publish date. For each, say whether I already have a long video on the same object (check all my videos, not only recent ones).
+
+STEP 2 - Candidates. Build 15 candidates, only from these sources:
+(A) a Short from step 1 that has NO long video yet. The long video must not re-explain the Short: it must answer the next question the Short leaves open (for example, the t^2 -> t^3/3 Short leads to "why every power divides by n+1, and why 1/x breaks it").
+(B) a question my viewers asked in comments on my top 20 videos in the last 60 days that I have not answered in any video.
+(C) a math story with a named person, company or result that has YouTube uploads in the last 14 days with more than 100,000 views; give titles, views and dates.
+(D) a topic from my Research tab's content gaps or "searches across YouTube" that matches my audience.
+
+STEP 3 - Kill test. Test every candidate and drop it if ANY answer is no:
+1. Proven demand: does the source have numbers (my Short over 25k views or 100 subscribers, a comment question with likes, a trending upload over 100k in 14 days, or a search term with volume)?
+2. Gap: is it absent from my channel? Already covered, so drop anything that is mainly: fundamental theorem of calculus, integrals as area, derivatives as stretch factors, slope and area connected, radians, logarithms, 0/0, 1^infinity, 0^0, i^i, (-1)^pi, e^i, integration by parts, product rule vs chain rule, chain rule, absolute value in calculus, integral of 1/x, speedometer/instant speed, hyperbolic functions, rebuilding trig from one circle, trig identities, trig table, inverse trig, sine rule, circle theorems, cone = 1/3 cylinder, Taylor series n!, limits, matrices as transformations, vectors, divergence theorem, Navier-Stokes, Riemann hypothesis, Koch snowflake, base-3 even numbers.
+3. Not obvious: would a Class 11-12 or first-year student see something in the first 15 seconds that is NOT in their textbook? State that exact thing.
+4. Fits 3-4 minutes without padding: name 3 payoffs, one per minute.
+5. Not seasonal or exam-only, and not an opinion or a vague paradox.
+
+OUTPUT: only the candidates that pass all 5, at most 5, ranked by expected subscribers per 1,000 impressions. For each: one-sentence promise; source and its numbers; the non-textbook fact for the first 15 seconds; the 3 payoffs; the search phrase; the one picture; the closest past video of mine and its numbers. If fewer than 3 pass, say so and list the best rejected ones with the test they failed. Do not pad the list.
 ```
 
 ## 1b. Kill test before we commit (new)
