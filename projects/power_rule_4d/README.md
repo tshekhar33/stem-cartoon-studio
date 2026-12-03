@@ -40,3 +40,23 @@ RES=854,480 JOBS=4 tools/render_chapters.sh /tmp/p480
 ```
 QA v1: 6145 frames = film clock, 0 freezes, 0 holds >= 2.5 s, all 8 cuts clean, -14.8 LUFS, -1.1 dBTP, 100 SFX cues.
 Delivered: /mnt/project-files/power_rule_4d/renders/pr4d_preview_v1_480p.mp4 (+ contact sheet).
+
+## Master v1 (1080p, 2026-12-03), after the owner's proof v1 notes
+Owner on proof v1: "the hook visuals are very static, first 30 second must be fully engaging ... use solid colors
+in tesseract", then "fix this and render HQ". Changes:
+- Solid bodies everywhere (src/geo.py `solid`): convex hull in camera space, back faces culled, flat shading from
+  one light, edges of visible faces in a lighter tint. Separate bodies are ordered by a separating face plane
+  (`_before`, `stack`), not by centroid depth (centroids drew the inner cube over the top frustum).
+- Tesseract: base cells are drawn solid (they never overlap in the Schlegel view), rays to the tip, cyan wire on
+  top (`T4.assembled`). New 4D camera YAW4, PITCH4 = 0.25, 0.45 so all four colours show at once.
+- Hook (S01) moves the whole time: four pieces drop and spin in a parade, "=" signs, "4 PIECES" slam, pieces morph
+  into their slots (`T4.piece_pts(k, morph)` swaps coordinate k with w so the parade pieces look identical), "= 1/4",
+  rotating ring on the shared tip; rule written with a link arrow, textbook drops and is stamped MEMORIZE IT, a
+  blade knocks it away, pieces fly out and back, x → 2, x² → 3, x³ → 4, then n+1 collapses and 1/x ? slams in.
+- 3D cube pieces are solid too (`solid_pyr3`), with a far-corner view that shows all three colours.
+
+```
+RES=1920,1080 JOBS=4 tools/render_chapters.sh /tmp/p1080
+~/.venv-manim/bin/python tools/assemble_preview.py /tmp/p1080 public/audio/voiceover_owner_v1_edit_v1.wav RAW.mp4
+python3 tools/make_captions.py analysis/word_timings_v1_edit.json pr4d_captions_en.srt
+```

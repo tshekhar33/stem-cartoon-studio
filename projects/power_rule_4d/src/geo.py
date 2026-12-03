@@ -10,6 +10,7 @@ from itertools import product
 
 import numpy as np
 from manim import *
+from scipy.spatial import ConvexHull
 
 CYAN = "#5FE3FF"
 AMBER = "#FFB21E"
@@ -85,6 +86,90 @@ def poly(pts, color, op):
     return Polygon(*pts, stroke_width=0, fill_color=color, fill_opacity=op)
 
 
+# ------------------------------------------------------------------------------------------ solid bodies
+INK = "#0B0E13"
+LIGHT = np.array([-0.45, 0.72, -0.53]) / np.linalg.norm([-0.45, 0.72, -0.53])   # camera coords, toward the light
+
+
+def solid(view, pts, color, op=0.95, w=2.2, off=ORIGIN, amb=0.34, edge_op=1.0, edge_color=None):
+    """Opaque shaded convex body: hull of the 3D points, back faces culled, faces lit, visible edges drawn.
+    Returns a VGroup with .depth (mean camera depth) so several bodies can be painter-sorted with stack()."""
+    P = np.asarray(pts, float)
+    C = np.array([view._rot(q) for q in P])
+    g = VGroup()
+    g.depth = float(C[:, 2].mean())
+    g.C, g.planes = C, []
+    g.eye = np.array([0.0, 0.0, -1.0 / view.persp]) if view.persp else np.array([0.0, 0.0, -1e6])
+    try:
+        hull = ConvexHull(C)
+    except Exception:
+        return g
+    g.planes = [(np.array(e[:3]), float(e[3])) for e in hull.equations]
+    groups = {}
+    for simp, eq in zip(hull.simplices, hull.equations):
+        groups.setdefault(tuple(np.round(eq, 3)), set()).update(int(i) for i in simp)
+    eye = np.array([0.0, 0.0, -1.0 / view.persp]) if view.persp else None
+    ec = edge_color or interpolate_color(ManimColor(color), WHITE, 0.3)
+    seen = set()
+    lines = []
+    for key, idx in groups.items():
+        n = np.array(key[:3])
+        idx = list(idx)
+        cen = C[idx].mean(axis=0)
+        look = (cen - eye) if eye is not None else np.array([0, 0, 1.0])
+        if np.dot(n, look) >= -1e-9:
+            continue
+        u = C[idx[0]] - cen
+        if np.linalg.norm(u) < 1e-9:
+            continue
+        u /= np.linalg.norm(u)
+        v = np.cross(n, u)
+        order = [i for _, i in sorted((np.arctan2(np.dot(C[i] - cen, v), np.dot(C[i] - cen, u)), i) for i in idx)]
+        lit = max(0.0, float(np.dot(n, LIGHT)))
+        shade = amb + (1 - amb) * lit
+        fc = interpolate_color(ManimColor(INK), ManimColor(color), min(1.0, 0.25 + 0.85 * shade))
+        if lit > 0.85:
+            fc = interpolate_color(fc, WHITE, (lit - 0.85) * 0.9)
+        pts2 = [view(P[i]) + off for i in order]
+        g.add(Polygon(*pts2, stroke_width=0.8, stroke_color=fc, stroke_opacity=op, fill_color=fc, fill_opacity=op))
+        for a, b in zip(order, order[1:] + order[:1]):
+            e = (min(a, b), max(a, b))
+            if e not in seen:
+                seen.add(e)
+                lines.append(e)
+    for a, b in lines:
+        ln = Line(view(P[a]) + off, view(P[b]) + off, stroke_color=ec, stroke_width=w, stroke_opacity=edge_op)
+        ln.set_cap_style(CapStyleType.ROUND)
+        g.add(ln)
+    return g
+
+
+def _before(a, b, eps=1e-6):
+    """-1 if body a must be drawn before b (b is nearer), +1 if after. Uses a separating face plane when the two
+    convex bodies are disjoint or only touch (the tesseract's cells), else falls back to mean depth."""
+    for x, y, sgn in ((a, b, 1), (b, a, -1)):
+        for n, o in x.planes:
+            if np.all(y.C @ n + o >= -eps):
+                eye_out = float(n @ x.eye + o) > 0          # the eye is on y's side of x's face
+                return (-1 if eye_out else 1) * sgn
+    return -1 if a.depth > b.depth else 1
+
+
+def stack(*bodies):
+    """Painter's order for separate convex bodies: farthest first."""
+    from functools import cmp_to_key
+    bs = [b for b in bodies if len(b)]
+    bs.sort(key=cmp_to_key(_before))
+    return VGroup(*bs)
+
+
+def swap_w(v, k):
+    """Piece k moved onto the w-piece by swapping coordinates k and w (a mirror of the tesseract)."""
+    u = np.array(v, float)
+    u[k], u[3] = u[3], u[k]
+    return u
+
+
 # ------------------------------------------------------------------------------------------ cube combinatorics
 def verts(d):
     return [np.array(b, float) for b in product((0, 1), repeat=d)]
@@ -140,6 +225,20 @@ def pyramid3(view, k, color, fill=0.22, w=3.0, op=1.0, s=1.0, xf=None, glow=True
     return g
 
 
+def solid_pyr3(view, k, color, s=1.0, xf=None, op=0.95, w=2.2, off=ORIGIN):
+    """Solid pyramid {x_k biggest} of [0,s]^3: hull of the tip and the base square."""
+    xf = xf or (lambda p: p)
+    base = facet_squares(3, k)[0]
+    pts = [xf(np.zeros(3))] + [xf(np.asarray(b, float) * s) for b in base]
+    return solid(view, pts, color, op=op, w=w, off=off)
+
+
+def solid_box3(view, lo, hi, color, op=0.95, w=2.2, off=ORIGIN):
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    pts = [lo + (hi - lo) * np.array(b) for b in product((0, 1), repeat=3)]
+    return solid(view, pts, color, op=op, w=w, off=off)
+
+
 def slice3(view, z, color, fill=0.35, w=2.0, k=2):
     """Square slice {x_k = z, others in [0, z]} of the k-pyramid."""
     quad = []
@@ -187,12 +286,62 @@ class T4:
                     for b in base])
         return g
 
+    # ---- solid versions
+    def piece_pts(self, k, morph=1.0):
+        """3D points of piece k: tip + its 8 base vertices. morph < 1 slides it toward the w-piece's shape."""
+        vs = [np.zeros(4)] + [v for v in verts(4) if v[k] == 1]
+        return [self.p3(swap_w(v, k) * (1 - morph) + v * morph) for v in vs]
+
+    def solid_piece(self, k, color, op=0.95, w=2.2, off=ORIGIN, morph=1.0):
+        return solid(self.view, self.piece_pts(k, morph), color, op=op, w=w, off=off)
+
+    def solid_cell(self, k, color, op=0.95, w=2.2, off=ORIGIN):
+        return solid(self.view, [self.p3(v) for v in verts(4) if v[k] == 1], color, op=op, w=w, off=off)
+
+    def rays(self, k, color, w=1.6, op=0.7, off=ORIGIN):
+        tip = self.pt(np.zeros(4)) + off
+        return VGroup(*[Line(tip, self.pt(b) + off, stroke_color=color, stroke_width=w, stroke_opacity=op)
+                        for b in verts(4) if b[k] == 1])
+
+    def assembled(self, ks=(0, 1, 2, 3), colors=None, op=0.95, w=2.2, wire_op=0.8, ray_op=0.6, cell_ops=None,
+                  offs=None):
+        """The tesseract carved into its pieces, drawn clean: each piece's rays to the shared tip, its base cell as a
+        solid block (the bases are boundary cells, so they never overlap), the cyan outline on top. offs[k] pulls a
+        piece apart (then its own tip and wire edges go with it)."""
+        colors = colors or PIECE
+        o_ = lambda k: (offs[k] if offs is not None else ORIGIN)
+        a_ = lambda k: (cell_ops[k] if cell_ops else 1.0)
+        g = VGroup()
+        for k in ks:
+            if a_(k) > 0.01:
+                g.add(self.rays(k, colors[k], op=ray_op * a_(k), off=o_(k)))
+        g.add(stack(*[self.solid_cell(k, colors[k], op=op * a_(k), w=0, off=o_(k)) for k in ks if a_(k) > 0.01]))
+        if offs is None or all(np.linalg.norm(o_(k)) < 1e-4 for k in ks):
+            g.add(self.wire(CYAN, w * 0.85, op=wire_op, glow=False))      # the tesseract outline stays on top
+        else:
+            for k in ks:
+                g.add(VGroup(*[Line(self.pt(a) + o_(k), self.pt(b) + o_(k), stroke_color=CYAN, stroke_width=w * 0.85,
+                                    stroke_opacity=wire_op * a_(k)) for a, b in facet_edges(4, k)]))
+        return g
+
     def cell(self, k, color, fill=0.16, w=3.5, op=1.0):
         sq = facet_squares(4, k)
         sq.sort(key=lambda f: np.mean([self.dep(v) for v in f]), reverse=True)
         g = VGroup(*[poly([self.pt(v) for v in f], color, fill) for f in sq])
         g.add(*[glow_line(self.pt(a), self.pt(b), color, w, op=op) for a, b in facet_edges(4, k)])
         return g
+
+    def solid_slab(self, s, color, op=0.95, w=2.2, k=3):
+        """The slice {x_k = s, others in [0, s]} as a solid cube of side s."""
+        others = [i for i in range(4) if i != k]
+        pts = []
+        for v3 in verts(3):
+            v = np.zeros(4)
+            v[k] = s
+            for i, c in zip(others, v3):
+                v[i] = c * s
+            pts.append(self.p3(v))
+        return solid(self.view, pts, color, op=op, w=w)
 
     def slab(self, s, color, fill=0.25, w=2.4, k=3):
         """The slice {x_k = s, others in [0, s]}: a cube of side s (12 edges + faces)."""

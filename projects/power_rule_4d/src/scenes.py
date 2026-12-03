@@ -12,9 +12,10 @@ from film import *
 from actors import Actor
 from kit import tracked, stage_floor, light_cone, dust
 from geo import (View, T4, CYAN, AMBER, GREEN, VIOLET, ROSE, YEL, PIECE, PIECE3, glow_line, verts, edges, cube3,
-                 pyramid3, slice3, rot_axis, facet_squares)
+                 pyramid3, slice3, rot_axis, facet_squares, solid, stack, solid_pyr3, solid_box3)
 
 FY = FLOOR_Y                      # -2.2
+YAW4, PITCH4 = 0.25, 0.45         # 4D camera: all four base cells (green, violet, rose, amber) in sight
 NUX = -5.45                       # Nu's spot on the floor
 MX = 1.3                          # centre of the main stage
 CHIP_Y = 3.47
@@ -73,12 +74,15 @@ class Rig:
         self.k = ValueTracker(1.0)
         self.size, self.yaw0, self.pitch0, self.sway, self.period = size, yaw, pitch, sway, period
         self.pt_ = ValueTracker(pitch)
+        self.yw = ValueTracker(0.0)
         self.ex = ValueTracker(0.0)
-        scene.add(self.cx, self.cy, self.k, self.pt_, self.ex)
+        scene.add(self.cx, self.cy, self.k, self.pt_, self.yw, self.ex)
+
+    def yaw(self):
+        return self.yaw0 + self.yw.get_value() + self.sway * np.sin(TAU * self.s.clk.get_value() / self.period)
 
     def view(self):
-        y = self.yaw0 + self.sway * np.sin(TAU * self.s.clk.get_value() / self.period)
-        return View([self.cx.get_value(), self.cy.get_value(), 0], self.size * self.k.get_value(), y,
+        return View([self.cx.get_value(), self.cy.get_value(), 0], self.size * self.k.get_value(), self.yaw(),
                     self.pt_.get_value())
 
     def t4(self):
@@ -86,6 +90,7 @@ class Rig:
 
     # ---- 4D
     def explode_dir(self, t, k, amt=0.55):
+        amt = amt * min(1.0, self.size * self.k.get_value())          # small icons burst apart less
         base = np.mean([t.pt(v) for v in verts(4) if v[k] == 1], axis=0)
         c = t.pt(np.full(4, 0.5))
         d = base - c
@@ -95,20 +100,51 @@ class Rig:
     def wire4(self, color=CYAN, w=2.6, op=1.0):
         return always_redraw(lambda: self.t4().wire(color, w, op))
 
-    def piece4(self, k, color, fill=0.13, w=3.0, op=1.0, extra=None):
+    def piece4(self, k, color, op=0.95, w=2.4, extra=None, opt=None):
+        """Solid hyper-pyramid k (hull of the tip and its base cell)."""
         def b():
             t = self.t4()
             off = self.explode_dir(t, k) * self.ex.get_value()
             if extra is not None:
                 off = off + extra()
-            return t.piece(k, color, fill, w, op, off=off)
+            o = op * (opt.get_value() if opt is not None else 1.0)
+            return t.solid_piece(k, color, op=o, w=w, off=off)
         return always_redraw(b)
 
-    def cell4(self, k, color, fill=0.16, w=3.4):
-        return always_redraw(lambda: self.t4().cell(k, color, fill, w))
+    def cell4(self, k, color, op=0.95, w=2.4):
+        return always_redraw(lambda: self.t4().solid_cell(k, color, op=op, w=w))
+
+    def asm4(self, ks=(0, 1, 2, 3), ops=None, wire_op=0.8, w=2.4):
+        """The carved tesseract, clean: rays to the shared tip, the solid base cells, the cyan outline on top.
+        R.ex pulls the pieces apart."""
+        def b():
+            t = self.t4()
+            e = self.ex.get_value()
+            offs = [self.explode_dir(t, k) * e for k in range(4)] if e > 1e-4 else None
+            return t.assembled(ks, op=0.95, w=w, wire_op=wire_op, offs=offs,
+                               cell_ops=[o.get_value() for o in ops] if ops else None)
+        return always_redraw(b)
 
     def at4(self, v):
         return self.t4().pt(np.asarray(v, float))
+
+    def travel(self, k, a, pos, ps, spin, lift=None, pop=None):
+        """Piece k flying between a parade spot (a = 0: its own small view at `pos`, reshaped into the w-piece
+        so all four look identical) and its slot in the tesseract (a = 1)."""
+        def b():
+            av = a.get_value()
+            yw0 = self.yaw0 + spin.get_value()
+            pz = ps * (pop.get_value() if pop is not None else 1.0)
+            v0 = View(ORIGIN, pz, yw0, 0.45)
+            t0 = T4(v0)
+            cen = np.mean([v0(q) for q in t0.piece_pts(k, 0.0)], axis=0)
+            c0 = np.array(pos, float) - cen + (UP * lift.get_value() if lift is not None else ORIGIN)
+            v1 = self.view()
+            e = smooth(av)
+            v = View(c0 * (1 - e) + v1.c * e, pz * (1 - e) + v1.size * e, yw0 * (1 - e) + v1.yaw * e,
+                     0.45 * (1 - e) + v1.pitch * e)
+            return T4(v).solid_piece(k, PIECE[k], op=0.96, w=2.4, morph=e)
+        return always_redraw(b)
 
     # ---- 3D (unit cube [0,1]^3, centred on the rig centre)
     def view3(self):
@@ -153,76 +189,144 @@ class Pw(Film):
 # =====================================================================================
 class S01Hook(Pw):
     def construct(self):
-        floor, cone, motes = stage(cone_x=3.2, strength=0.05)
+        floor, cone, motes = stage(cone_x=MX, strength=0.05)
         self.add(floor, cone, motes)
-        R = Rig(self, [3.55, -0.05], 1.05, yaw=-0.62, pitch=0.40, sway=0.05)
-        pull = ValueTracker(1.0)
-        PULLV = np.array([1.35, 0.95, 0])
-        wire = R.wire4(CYAN, 2.8)
-        amber = R.piece4(3, AMBER, fill=0.2, w=3.4, extra=lambda: PULLV * pull.get_value())
+        R = Rig(self, [3.45, -0.1], 1.02, yaw=YAW4, pitch=PITCH4, sway=0.06)
+        W = self.w
 
-        def ring_b():
-            p = R.at4(np.zeros(4))
-            r = DashedVMobject(Circle(radius=0.36, stroke_color=YEL, stroke_width=5), num_dashes=14).move_to(p)
-            return VGroup(r.copy().set_stroke(width=14, opacity=0.18), r, Dot(p, radius=0.06, color=YEL))
-        ring = always_redraw(ring_b)
+        # Four identical 4D hyper-pyramids lock together to build a single tesseract.
+        PX = [-4.5, -1.5, 1.5, 4.5]
+        PY = -0.7
+        A = [ValueTracker(0.0) for _ in range(4)]          # 0 parade spot, 1 slot in the tesseract
+        LIFT = [ValueTracker(6.5) for _ in range(4)]       # drop in from above
+        POP = [ValueTracker(1.0) for _ in range(4)]
+        spin = ValueTracker(-0.5)
+        self.add(*A, *LIFT, *POP, spin)
+        spin.add_updater(lambda m, dt: m.increment_value(0.55 * dt))
+        trav = [R.travel(k, A[k], [PX[i], PY, 0], 0.62, spin, lift=LIFT[k], pop=POP[k])
+                for i, k in enumerate((3, 0, 1, 2))]
+        order = (3, 0, 1, 2)
+        self.add(*trav)
+        for i in range(4):
+            self.sfx(0.12 + 0.105 * i, "drop%d" % (i + 1), -5)
+        self.go(0.0, LaggedStart(*[LIFT[k].animate(rate_func=rate_functions.ease_out_bounce).set_value(0.0)
+                                   for k in order], lag_ratio=0.3), rt=0.56)
+        eqs = VGroup(*[Text("=", font=ANTON, font_size=96, color=YEL).move_to([(PX[i] + PX[i + 1]) / 2, PY, 0])
+                       for i in range(3)])
+        self.go(W("identical"), LaggedStart(*[FadeIn(e, scale=1.8) for e in eqs], lag_ratio=0.25), rt=0.5,
+                sfx="sel3", gain=-2)
         l1 = Text("4 PIECES", font=ANTON, font_size=120, color=WHITE)
         l2 = VGroup(Text("=", font=ANTON, font_size=150, color=YEL), Text("1/4", font=ANTON, font_size=165, color=YEL))
         l2.arrange(RIGHT, buff=0.35)
-        head = VGroup(l1, l2).arrange(DOWN, aligned_edge=LEFT, buff=0.25).scale_to_fit_width(5.2)
-        head.to_corner(UL, buff=0.6).shift(DOWN * 0.4)
-        shadow = head.copy().set_color(BLACK).shift(DR * 0.05)
-        self.add(wire, amber, ring, shadow, head)
-        bob = ValueTracker(0)
+        head = VGroup(l1, l2).arrange(DOWN, aligned_edge=LEFT, buff=0.25).scale_to_fit_width(5.0)
+        head.to_corner(UL, buff=0.6).shift(DOWN * 0.35)
+        l1c = l1.copy().move_to([0, 2.45, 0])
+        self.go(W("4D"), FadeIn(l1c, scale=2.2), rt=0.3, sfx="thud1", gain=-3)
+        self.go(W("hyper-pyramids"), *[POP[k].animate(rate_func=there_and_back).set_value(1.18) for k in order], rt=0.45,
+                sfx="tick1", gain=-2)
 
-        # Four identical 4D hyper-pyramids lock together to build a single tesseract.
-        self.go(self.w("lock together"), pull.animate.set_value(0), rt=0.55, rate_func=rate_functions.ease_in_cubic,
-                sfx="drop2", gain=0)
-        self.sfx(self.now, "ok2", -2)
-        others = [R.piece4(k, PIECE[k], fill=0.13, w=2.8) for k in range(3)]
-        self.go(self.now + 0.03, LaggedStart(*[FadeIn(o) for o in others], lag_ratio=0.3), rt=0.55)
-        cap = tracked("TESSERACT · A CUBE IN 4D", 12, CYAN).move_to([3.4, -3.45, 0])
-        self.go(self.w("single tesseract"), FadeIn(cap, shift=UP * 0.1), rt=0.4)
+        # lock together
+        self.go(W("lock"), FadeOut(eqs), Transform(l1c, l1),
+                LaggedStart(*[A[k].animate(rate_func=rate_functions.ease_in_cubic).set_value(1.0) for k in order],
+                            lag_ratio=0.12), rt=0.6, sfx="whoosh1", gain=-4)
+        asm = R.asm4()
+        flash = Circle(radius=0.2, stroke_width=0, fill_color=WHITE, fill_opacity=0.9).move_to(R.at4(np.full(4, 0.5)))
+        self.remove(*trav)
+        self.add(asm)
+        self.sfx(self.now + 0.1, "ok2", -2)
+        self.go(self.now, FadeOut(flash, scale=9), R.k.animate(rate_func=there_and_back).set_value(1.09),
+                FadeIn(l2, shift=RIGHT * 0.3), rt=0.4, sfx="drop2", gain=0)
+
+        def ring_b():
+            q = R.at4(np.zeros(4))
+            r = DashedVMobject(Circle(radius=0.34, stroke_color=YEL, stroke_width=5), num_dashes=14).move_to(q)
+            r.rotate(self.clk.get_value() * 0.8)
+            return VGroup(r.copy().set_stroke(width=14, opacity=0.18), r, Dot(q, radius=0.06, color=YEL))
+        ring = always_redraw(ring_b)
+        cap = tracked("TESSERACT · A CUBE IN 4D", 12, CYAN).move_to([3.45, -3.3, 0])
+        self.go(W("single tesseract"), FadeIn(ring), FadeIn(cap, shift=UP * 0.1), R.yw.animate.set_value(-0.6), rt=1.4,
+                rate_func=rate_functions.ease_in_out_sine, sfx="rise1", gain=-4)
 
         # That exact 4D geometry is why the integral of x to the n always divides by n plus one.
         nu = Actor(self, "walk_a", [-7.6, FY, 0], facing=1, add=False)
-        self.go(self.w("That exact"), FadeOut(head), FadeOut(shadow), FadeOut(cap), FadeOut(ring),
-                R.cx.animate.set_value(3.15), R.cy.animate.set_value(0.25), rt=0.6)
+        self.go(W("That exact"), FadeOut(head[0]), FadeOut(l1c), FadeOut(l2), FadeOut(cap), FadeOut(ring),
+                R.cx.animate.set_value(3.3), R.cy.animate.set_value(0.2), R.yw.animate.set_value(0.0), rt=0.6)
         self.add(nu.fig)
-        nu.walk(self.now, [NUX, FY, 0], rt=0.9)
-        rule = rule_tex("n+1", "n+1", 58, n="n").move_to([-2.85, 1.95, 0])
-        self.go(self.w("the integral of x"), Write(rule[0][:7]), rt=0.6, sfx="sel5", gain=0)
-        self.go(self.w("always divides"), Write(rule[0][7:]), rt=0.6)
+        nu.jump(self.now, [NUX, FY, 0], h=1.1, rt=0.55, pose="stand", sfx="thud1", gain=-6)
+        rule = rule_tex("n+1", "n+1", 60, n="n").move_to([-2.75, 1.95, 0])
+        link = always_redraw(lambda: CurvedArrow(R.at4(np.full(4, 0.5)) + LEFT * 1.3 + UP * 0.9,
+                                                 rule.get_right() + RIGHT * 0.25 + DOWN * 0.1, angle=0.6,
+                                                 color=AMBER, stroke_width=3, tip_length=0.16))
+        nu.to(W("is why"), "point", Write(rule[0][:7]), Create(link), rt=0.75, sfx="sel5", gain=0)
+        self.go(W("always divides"), Write(rule[0][7:]), FadeOut(link), rt=0.6)
         den = rule[0][-3:]
         uline = Line(den.get_corner(DL) + DOWN * 0.1, den.get_corner(DR) + DOWN * 0.1, stroke_color=AMBER, stroke_width=5)
-        nu.to(self.w("by n plus one"), "point", Create(uline), Indicate(den, color=AMBER, scale_factor=1.25), rt=0.5,
-              sfx="sel3", gain=0)
+        burst = Circle(radius=0.3, stroke_color=AMBER, stroke_width=5).move_to(den)
+        nu.to(W("by n plus one"), "cheer", Create(uline), Indicate(den, color=AMBER, scale_factor=1.35),
+              FadeOut(burst, scale=3.5), rt=0.6, sfx="ok1", gain=-2)
 
         # Textbooks treat that denominator like a memorized rule, hiding the fact that you're actually slicing
         # higher-dimensional cubes into equal pieces.
-        bk = book([-2.85, 0.15, 0], scale=1.15, title="textbook")
-        self.go(self.w("Textbooks"), FadeIn(bk, shift=UP * 0.15), rt=0.4, sfx="riffle1", gain=0)
-        stamp = VGroup(RoundedRectangle(width=2.3, height=0.55, corner_radius=0.06, stroke_color=PINK, stroke_width=3),
-                       tracked("MEMORIZE IT", 13, PINK))
+        bk = book([-2.75, 0.2, 0], scale=1.1, title="textbook")
+        bk.shift(UP * 5.5)
+        nu.to(W("Textbooks"), "shock", bk.animate(rate_func=rate_functions.ease_out_bounce).shift(DOWN * 5.5), rt=0.6,
+              sfx="thud1", gain=-3)
+        stamp = VGroup(RoundedRectangle(width=2.3, height=0.55, corner_radius=0.06, stroke_color=PINK, stroke_width=4),
+                       tracked("MEMORIZE IT", 14, PINK))
         stamp[1].move_to(stamp[0])
         stamp.rotate(0.14).move_to(bk.get_center() + DOWN * 0.05)
-        nu.to(self.w("memorized rule"), "shrug", FadeIn(stamp, scale=1.4), rt=0.4, sfx="thud1", gain=-4)
-        self.go(self.w("hiding the fact"), FadeOut(bk), FadeOut(stamp), rt=0.4)
-        nu.to(self.w("slicing"), "point", R.ex.animate.set_value(1.0), rt=0.7, sfx="whoosh1", gain=-2)
-        lab = tracked("4 EQUAL PIECES", 13, CHALK).move_to([3.15, -3.45, 0])
-        self.go(self.w("equal pieces"), R.ex.animate.set_value(0.0), FadeIn(lab), rt=0.5, sfx="drop3", gain=-2)
+        nu.to(W("memorized rule"), "shrug", FadeIn(stamp, scale=2.4), rt=0.25, sfx="thud1", gain=-2)
+        self.go(self.now, Wiggle(VGroup(bk, stamp), scale_value=1.06, rotation_angle=0.05 * TAU, n_wiggles=4), rt=0.45)
+        cover = VGroup(bk, stamp)
+        self.go(W("hiding the fact"), cover.animate.scale(0.62).move_to(den.get_center() + DOWN * 0.05).rotate(-0.08),
+                rt=0.45, sfx="swish1", gain=-3)
+        nu.to(self.now, "think", rt=0.3)
+
+        # slicing: a blade crosses the tesseract, the book is knocked away, the pieces split apart
+        cen = R.at4(np.full(4, 0.5))
+        blade = Line(cen + UL * 2.3, cen + UL * 2.3 + RIGHT * 0.01, stroke_color=WHITE, stroke_width=6)
+        self.add(blade)
+        self.go(W("slicing"), blade.animate.put_start_and_end_on(cen + UL * 2.3, cen + DR * 2.3),
+                cover.animate.shift(LEFT * 9 + UP * 2.5).rotate(1.6), rt=0.4, sfx="swish2", gain=-1)
+        PX2 = [-1.9, 0.5, 2.9, 5.3]
+        PY2 = -1.05
+        A2 = [ValueTracker(1.0) for _ in range(4)]
+        self.add(*A2)
+        trav2 = [R.travel(k, A2[k], [PX2[i], PY2, 0], 0.5, spin) for i, k in enumerate(order)]
+        self.remove(asm)
+        self.add(*trav2)
+        nu.to(W("higher-dimensional"), "point", FadeOut(blade),
+              *[A2[k].animate(rate_func=rate_functions.ease_out_cubic).set_value(0.0) for k in order], rt=0.8,
+              sfx="whoosh1", gain=-3)
+        eqs2 = VGroup(*[Text("=", font=ANTON, font_size=80, color=YEL).move_to([(PX2[i] + PX2[i + 1]) / 2, PY2, 0])
+                        for i in range(3)])
+        lab = tracked("4 EQUAL PIECES", 14, CHALK).move_to([1.7, -2.75, 0])
+        self.go(W("equal pieces"), LaggedStart(*[FadeIn(e, scale=1.8) for e in eqs2], lag_ratio=0.2), FadeIn(lab),
+                rt=0.5, sfx="sel4", gain=-2)
+        nu.to(self.now, "cheer", rt=0.3)
 
         # If every power fits this pattern, what happens when the shape collapses at one over x?
-        row = VGroup(*[M(s, 44, c) for s, c in ((r"x\to 2", GREEN), (r"x^2\to 3", VIOLET), (r"x^3\to 4", AMBER))])
-        row.arrange(RIGHT, buff=0.5).move_to([-2.85, 0.55, 0])
-        self.go(self.w("every power"), LaggedStart(*[FadeIn(r, shift=UP * 0.1) for r in row], lag_ratio=0.35), rt=0.8,
-                sfx="tick1", gain=-2)
-        nu.to(self.w("collapses"), "shock", R.k.animate(rate_func=rate_functions.ease_in_quad).set_value(0.02),
-              FadeOut(lab), rt=0.62, sfx="glitch3", gain=0)
-        q = VGroup(M(r"\frac{1}{x}", 64, PINK), Text("?", font=ANTON, font_size=90, color=PINK)).arrange(RIGHT, buff=0.2)
-        q.move_to([3.15, 0.3, 0])
-        nu.to(self.w("at one over x"), "think", FadeIn(q, scale=1.4), rt=0.35, sfx="q1", gain=0)
-        self.remove(wire, amber, *others)
+        self.go(W("If every"), FadeOut(eqs2), FadeOut(lab), *[A2[k].animate.set_value(1.0) for k in order], rt=0.35,
+                rate_func=rate_functions.ease_in_cubic, sfx="whoosh1", gain=-4)
+        self.remove(*trav2)
+        self.add(asm)
+        self.sfx(self.now, "drop3", -3)
+        row = VGroup(*[M(t_, 46, c) for t_, c in ((r"x\to 2", GREEN), (r"x^2\to 3", VIOLET), (r"x^3\to 4", AMBER))])
+        row.arrange(RIGHT, buff=0.5).move_to([-2.75, 0.5, 0])
+        for r_, w_ in zip(row, ("power", "fits", "pattern")):
+            self.go(W(w_), FadeIn(r_, scale=1.6), rt=0.3, sfx="tick1", gain=-2)
+        nu.to(self.now, "present", rt=0.3)
+        nu.to(W("what happens"), "lean_in", Wiggle(asm, scale_value=1.0, rotation_angle=0.01 * TAU, n_wiggles=6),
+              rt=0.9)
+        shock = Circle(radius=0.25, stroke_color=PINK, stroke_width=6).move_to(R.at4(np.full(4, 0.5)))
+        nu.to(W("collapses"), "shock", R.k.animate(rate_func=rate_functions.ease_in_quad).set_value(0.02), rt=0.5,
+              sfx="glitch3", gain=0)
+        self.go(self.now, FadeOut(shock, scale=7), den.animate.set_color(PINK), rt=0.25)
+        q = VGroup(M(r"\frac{1}{x}", 72, PINK), Text("?", font=ANTON, font_size=100, color=PINK)).arrange(RIGHT, buff=0.2)
+        q.move_to([3.3, 0.25, 0])
+        self.go(W("one over x"), FadeIn(q, scale=2.0), rt=0.3, sfx="q1", gain=0)
+        self.go(self.now, Wiggle(q, scale_value=1.12, n_wiggles=5), rt=0.5)
+        self.remove(asm)
         self.clear_out(self.END - 0.24, keep=[floor], rt=0.22)
         self.finish()
 
@@ -247,7 +351,8 @@ class S02Square(Pw):
                      M("0", 28, DIM).next_to(P(0, 0), DL, buff=0.08))
 
         # Start in two dimensions with the integral of x.
-        self.go(self.w("Start in two"), Create(ax), FadeIn(axl), rt=0.6, sfx="sel5", gain=0)
+        self.go(self.w("Start in two"), Create(ax), FadeIn(axl), rt=0.55, sfx="sel5", gain=0)
+        nu.to(self.w("dimensions"), "point", Indicate(ch[0][0], color=AMBER, scale_factor=1.6), rt=0.45)
         diag = Line(P(0, 0), P(1.08, 1.08), stroke_color=CHALK, stroke_width=3.5)
         dl = M("y=x", 34, CHALK).next_to(P(1.08, 1.08), RIGHT, buff=0.12)
         goal = M(r"\int_0^t x\,dx", 44, CHALK).move_to([5.0, 2.35, 0])
@@ -334,13 +439,13 @@ class S03Cube(Pw):
         self.go(self.w("area x squared"), FadeIn(lab), rt=0.35)
         self.go(self.now + 0.1, s0.animate.set_value(0.85), rt=0.8, rate_func=there_and_back)
         n = 12
-        stack = VGroup(*[slice3(R.view3(), (i + 1) / n, AMBER, fill=0.22, w=1.4) for i in range(n)])
+        slices = VGroup(*[slice3(R.view3(), (i + 1) / n, AMBER, fill=0.22, w=1.4) for i in range(n)])
         self.go(self.w("stacking them"), FadeOut(one), FadeOut(lab),
-                LaggedStart(*[FadeIn(s, shift=UP * 0.05) for s in stack], lag_ratio=0.2), rt=1.4)
+                LaggedStart(*[FadeIn(s, shift=UP * 0.05) for s in slices], lag_ratio=0.2), rt=1.4)
         for i in range(0, n, 3):
             self.sfx(self.w("stacking them") + 1.4 * i / n, "tick1", -6)
-        pyr = always_redraw(lambda: pyramid3(R.view3(), 2, AMBER, fill=0.26, w=3.2))
-        self.go(self.w("slanted pyramid"), FadeOut(stack), FadeIn(pyr), rt=0.5, sfx="ok1", gain=-2)
+        pyr = always_redraw(lambda: solid_pyr3(R.view3(), 2, AMBER, op=0.95, w=2.4))
+        self.go(self.w("slanted pyramid"), FadeOut(slices), FadeIn(pyr), rt=0.5, sfx="ok1", gain=-2)
         top = always_redraw(lambda: Polygon(*[R.at3(p) for p in ([0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1])],
                                             stroke_color=YEL, stroke_width=5, fill_opacity=0))
         self.go(self.w("square base"), FadeIn(top), rt=0.3)
@@ -352,19 +457,29 @@ class S03Cube(Pw):
         th = ValueTracker(0.0)
         AX = np.ones(3)
 
-        def copy_b(k, color):
-            def b():
+        def trio_b():
+            v = R.view3()
+            bodies = [solid_pyr3(v, 2, AMBER, op=0.95, w=2.4)]
+            for k, color in ((1, GREEN), (2, VIOLET)):
                 ang = th.get_value() * k * TAU / 3
-                return pyramid3(R.view3(), 2, color, fill=0.22, w=3.0,
-                                xf=lambda p: rot_axis(p, AX, ang) + np.array([0, 0, 0.17]) * (1 - th.get_value()) * k)
-            return always_redraw(b)
-        c1, c2 = copy_b(1, GREEN), copy_b(2, VIOLET)
-        nu.to(self.w("Bring in"), "present", FadeIn(c1), FadeIn(c2), rt=0.5, sfx="sel3", gain=0)
+                lift = np.array([0.55 * k, -0.2 * k, 0.55]) * (1 - th.get_value()) * cin.get_value()
+                bodies.append(solid_pyr3(v, 2, color, op=0.95 * cin.get_value(), w=2.4,
+                                         xf=lambda q, a=ang, l=lift: rot_axis(q, AX, a) + l))
+            return stack(*bodies)
+        cin = ValueTracker(0.0)
+        self.add(cin)
+        trio = always_redraw(trio_b)
+        self.remove(pyr)
+        self.add(trio)
+        nu.to(self.w("Bring in"), "present", cin.animate.set_value(1.0), rt=0.5, sfx="sel3", gain=0)
         self.go(self.w("tilt them"), th.animate.set_value(1.0), FadeOut(ht), rt=1.6,
                 rate_func=rate_functions.ease_in_out_cubic, sfx="swish2", gain=-2)
-        self.go(self.w("lock together"), R.k.animate.set_value(1.04), rt=0.3, rate_func=there_and_back, sfx="drop2", gain=0)
+        self.go(self.w("lock together"), R.k.animate(rate_func=there_and_back).set_value(1.05), rt=0.3, sfx="drop2",
+                gain=0)
         self.sfx(self.now, "ok2", -2)
-        self.go(self.w("seamlessly"), R.ex.animate.set_value(0), rt=0.6)
+        # swing round to the far corner: all three bases in view
+        self.go(self.w("seamlessly"), R.yw.animate.set_value(-1.45), R.pt_.animate.set_value(0.55), rt=1.2,
+                rate_func=rate_functions.ease_in_out_sine, sfx="swish1", gain=-5)
 
         # Three identical pieces means one pyramid equals one-third of the cube: t cubed over three.
         b3 = badge("3 PIECES").move_to([5.0, 1.2, 0])
@@ -411,9 +526,9 @@ class S04Ladder(Pw):
         self.go(self.w("gave two"), Create(far2), FadeIn(Dot(fc2, radius=0.07, color=YEL)), FadeIn(l2), rt=0.45)
 
         # and three faces gave three pyramids
-        v = View([X[1], Y, 0], 1.55, yaw=-0.62, pitch=0.40)
+        v = View([X[1], Y, 0], 1.45, yaw=-2.15, pitch=0.55)
         v.c = v.c - (v(np.full(3, 0.5)) - v.c)
-        cub = VGroup(cube3(v, CYAN, 2.2), *[pyramid3(v, k, PIECE3[k], fill=0.2, w=2.2) for k in range(3)])
+        cub = VGroup(stack(*[solid_pyr3(v, k, PIECE3[k], op=0.95, w=2.0) for k in range(3)]), cube3(v, CYAN, 1.6, glow=False))
         farf = VGroup(*[Polygon(*[v(p) for p in q], stroke_color=YEL, stroke_width=4, fill_opacity=0)
                         for q in (facet_squares(3, 0)[0], facet_squares(3, 1)[0], facet_squares(3, 2)[0])])
         l3 = VGroup(tracked("3 PYRAMIDS", 12, CHALK), M(r"\div\,3", 40, AMBER)).arrange(DOWN, buff=0.15)
@@ -424,7 +539,7 @@ class S04Ladder(Pw):
         self.go(self.now + 0.15, FadeOut(farf), rt=0.4)
 
         # so how do four hyper-pyramids pack inside a four-dimensional cube?
-        R = Rig(self, [X[2], Y + 0.05], 0.62, sway=0.08, period=9)
+        R = Rig(self, [X[2], Y + 0.05], 0.62, yaw=YAW4, pitch=PITCH4, sway=0.3, period=7)
         tw = R.wire4(CYAN, 2.2)
         q = Text("?", font=ANTON, font_size=72, color=AMBER).move_to([X[2], Y + 0.05, 0])
         l4 = VGroup(tracked("4 HYPER-PYRAMIDS", 12, CHALK), M(r"\div\,4\,?", 40, AMBER)).arrange(DOWN, buff=0.15)
@@ -436,7 +551,7 @@ class S04Ladder(Pw):
 
 
 # =====================================================================================
-TC = [1.05, 0.15]               # where the big tesseract sits in chapters 5-6
+TC = [1.05, 0.5]                # where the big tesseract sits in chapters 5-6
 TS = 1.0
 
 
@@ -446,14 +561,14 @@ class S05Tesseract(Pw):
         self.add(floor)
         nu = Actor(self, "stand", [NUX, FY, 0], facing=1, add=False)
         ch = chips(2)
-        R = Rig(self, TC, TS, sway=0.06)
+        R = Rig(self, TC, TS, yaw=YAW4, pitch=PITCH4, sway=0.12)
         self.open(cone, motes, nu, extra=[FadeIn(ch)])
 
         # To integrate x cubed, every slice is a three-dimensional cube of volume x cubed.
         goal = M(r"\int_0^t x^3\,dx", 44, CHALK).move_to([5.0, 2.35, 0])
         s = ValueTracker(0.62)
         trail = ValueTracker(0.0)
-        slab = always_redraw(lambda: R.t4().slab(s.get_value(), AMBER, fill=0.35, w=2.6))
+        slab = always_redraw(lambda: R.t4().solid_slab(s.get_value(), AMBER, op=0.95, w=2.4))
         sl = always_redraw(lambda: M(r"x\times x\times x", 32, AMBER).next_to(
             R.at4([s.get_value()] * 4), UR, buff=0.12))
         self.go(self.w("To integrate"), FadeIn(goal), rt=0.4)
@@ -480,13 +595,13 @@ class S05Tesseract(Pw):
             for i in range(1, 11):
                 si = i / 10
                 if si <= trail.get_value() + 1e-6:
-                    g.add(t.slab(si, AMBER, fill=0.06, w=1.2))
-            return g.set_opacity(0.55)
+                    g.add(VGroup(*[m for m in t.slab(si, AMBER, fill=0.0, w=1.2) if isinstance(m, VGroup)]))
+            return g.set_stroke(opacity=0.45)
         tr = always_redraw(trail_b)
         self.add(tr)
         self.go(self.w("fourth perpendicular"), s.animate.set_value(1.0), trail.animate.set_value(1.0), rt=1.95,
                 rate_func=linear, sfx="rise1", gain=-2)
-        pyr = R.piece4(3, AMBER, fill=0.2, w=3.2)
+        pyr = R.piece4(3, AMBER, op=0.95, w=2.4)
         self.go(self.w("creates a"), FadeOut(tr), FadeOut(slab), FadeIn(pyr), rt=0.6, sfx="ok1", gain=-2)
         nu.to(self.w("hyper-pyramid inside"), "present", rt=0.35)
         wire = R.wire4(CYAN, 2.4, op=0.9)
@@ -506,12 +621,14 @@ class S05Tesseract(Pw):
         self.go(self.w("Just like"), FadeIn(ic), FadeOut(vol), rt=0.4)
         self.go(self.w("three faces"), LaggedStart(*[FadeIn(f) for f in ff], lag_ratio=0.3), FadeIn(fd), rt=0.7,
                 sfx="tick1", gain=-2)
-        cells = [R.cell4(k, PIECE[k], fill=0.2, w=3.2) for k in range(4)]
+        cells = [R.cell4(k, PIECE[k], op=0.95, w=0) for k in range(4)]
         fc = always_redraw(lambda: VGroup(Dot(R.at4(np.ones(4)), radius=0.16, color=YEL).set_opacity(0.3),
                                           Dot(R.at4(np.ones(4)), radius=0.08, color=YEL)))
         self.go(self.w("a 4D tesseract"), FadeOut(pyr), FadeIn(fc), rt=0.4)
         nu.to(self.w("four bounding"), "point", rt=0.2)
         for i, k in enumerate((3, 0, 1, 2)):
+            self.add(cells[k])
+            self.add(wire)
             self.go(self.w("four bounding") + 0.22 + 0.25 * i, FadeIn(cells[k]), rt=0.22, sfx="tick1", gain=-2)
         self.add(fc)
         fl = tracked("4 CUBES MEET HERE", 12, YEL).move_to([4.75, 1.15, 0])
@@ -529,8 +646,10 @@ class S06Carve(Pw):
         self.add(floor)
         nu = Actor(self, "stand", [NUX, FY, 0], facing=1, add=False)
         ch = chips(2)
-        R = Rig(self, TC, TS, sway=0.06)
-        wire = R.wire4(CYAN, 2.4, op=0.9)          # same as S05's, which stays on across the cut
+        R = Rig(self, TC, TS, yaw=YAW4, pitch=PITCH4, sway=0.12)
+        wop = ValueTracker(0.9)
+        self.add(wop)
+        wire = always_redraw(lambda: R.t4().wire(CYAN, 2.4, wop.get_value()))   # = S05's wire, kept across the cut
         self.add(wire, ch)
         self.open(cone, motes, nu)
         tipd = always_redraw(lambda: VGroup(Dot(R.at4(np.zeros(4)), radius=0.17, color=YEL).set_opacity(0.3),
@@ -539,21 +658,16 @@ class S06Carve(Pw):
         # Connect the starting corner to each of those four bounding cubes, and you carve the entire tesseract into
         # four congruent 4D hyper-pyramids.
         self.go(self.w("Connect the"), FadeIn(tipd, scale=1.6), rt=0.4, sfx="sel4", gain=0)
-        ops = [ValueTracker(1.0) for _ in range(4)]
+        ops = [ValueTracker(0.0) for _ in range(4)]
         self.add(*ops)
-
-        def mk(k):
-            def b():
-                t = R.t4()
-                o = ops[k].get_value()
-                return t.piece(k, PIECE[k], 0.14 * o, 2.8, op=o, off=R.explode_dir(t, k) * R.ex.get_value())
-            return always_redraw(b)
-        pieces = [mk(k) for k in range(4)]
+        asm = R.asm4(ops=ops, wire_op=0.0)
+        self.add(asm, wire, tipd)
         nu.to(self.w("to each"), "point", rt=0.18)
         for i, k in enumerate((3, 0, 1, 2)):
-            self.go(self.w("to each") + 0.2 + 0.38 * i, FadeIn(pieces[k]), rt=0.35, sfx="drop1", gain=-4)
-        self.go(self.w("you carve"), R.ex.animate.set_value(1.0), rt=0.6, sfx="whoosh1", gain=-2)
-        self.go(self.w("congruent"), R.ex.animate.set_value(0.0), rt=0.6, sfx="drop2", gain=0)
+            self.go(self.w("to each") + 0.2 + 0.38 * i, ops[k].animate.set_value(1.0), rt=0.35, sfx="drop1", gain=-4)
+        self.go(self.w("you carve"), R.ex.animate.set_value(1.0), wop.animate.set_value(0.2), rt=0.6, sfx="whoosh1",
+                gain=-2)
+        self.go(self.w("congruent"), R.ex.animate.set_value(0.0), wop.animate.set_value(0.9), rt=0.6, sfx="drop2", gain=0)
         cl = tracked("4 CONGRUENT HYPER-PYRAMIDS", 11, CHALK).move_to([TC[0], -2.75, 0])
         self.go(self.now, FadeIn(cl), rt=0.35)
 
@@ -590,7 +704,7 @@ class S06Carve(Pw):
         def hl_b():
             k = int(np.argmax(cur()))
             t = R.t4()
-            return t.piece(k, PIECE[k], fill=0.3, w=4.0, rays=False)
+            return t.solid_piece(k, PIECE[k], op=0.95, w=2.6)
         hl = always_redraw(hl_b)
         self.go(self.w("Every point"), FadeOut(cl), FadeIn(ptd), FadeIn(bars), rt=0.45, sfx="sel3", gain=0)
         nu.to(self.w("belongs to"), "present", FadeIn(hl), *[o.animate.set_value(0.3) for o in ops], rt=0.4)
@@ -633,11 +747,11 @@ class S07General(Pw):
         # then push it past zero?
         Y = 1.25
         sq, _, _ = mini_square([-2.4, Y, 0], 1.1)
-        v = View([-0.4, Y, 0], 1.05)
+        v = View([-0.4, Y, 0], 1.0, yaw=-2.15, pitch=0.55)
         v.c = v.c - (v(np.full(3, 0.5)) - v.c)
-        cb = VGroup(cube3(v, CYAN, 1.8), *[pyramid3(v, k, PIECE3[k], fill=0.2, w=1.8) for k in range(3)])
-        R = Rig(self, [1.75, Y], 0.42, sway=0.08, period=10)
-        tw = VGroup(R.wire4(CYAN, 1.6), *[R.piece4(k, PIECE[k], fill=0.12, w=1.6) for k in range(4)])
+        cb = VGroup(stack(*[solid_pyr3(v, k, PIECE3[k], op=0.95, w=1.6) for k in range(3)]), cube3(v, CYAN, 1.4, glow=False))
+        R = Rig(self, [1.75, Y], 0.42, yaw=YAW4, pitch=PITCH4, sway=0.25, period=8)
+        tw = R.asm4(w=1.6)
         dots = M(r"\cdots", 60, DIM).move_to([3.35, Y, 0])
         nb = VGroup(RoundedRectangle(width=1.3, height=1.3, corner_radius=0.12, stroke_color=AMBER, stroke_width=3),
                     M(r"(n{+}1)\text{D}", 30, AMBER)).move_to([4.75, Y, 0])
@@ -720,7 +834,7 @@ class S08OneOverX(Pw):
         nu.to(self.w("Plug negative"), "point", FadeIn(sub, shift=DOWN * 0.1), rt=0.45, sfx="sel3", gain=0)
         DX = 4.2
         DYc = 0.05
-        R = Rig(self, [DX, DYc], 0.68, sway=0.0)
+        R = Rig(self, [DX, DYc], 0.68, yaw=YAW4, pitch=PITCH4, sway=0.0)
         v3 = View([DX, DYc, 0], 1.45)
         v3.c = v3.c - (v3(np.full(3, 0.5)) - v3.c)
         shapes = [
@@ -805,10 +919,11 @@ class S09Peel(Pw):
         floor, cone, motes = stage(cone_x=MX)
         self.add(floor)
         nu = Actor(self, "stand", [NUX, FY, 0], facing=1, add=False)
-        R = Rig(self, [MX - 1.3, 0.55], 0.72, sway=0.07)
-        wire = R.wire4(CYAN, 2.2)
-        pieces = [R.piece4(k, PIECE[k], fill=0.14, w=2.4) for k in range(4)]
-        self.open(cone, motes, nu, extra=[FadeIn(wire)] + [FadeIn(p) for p in pieces])
+        R = Rig(self, [MX - 1.3, 0.55], 0.72, yaw=YAW4, pitch=PITCH4, sway=0.15)
+        wire = R.wire4(CYAN, 2.2, op=0.9)
+        asm = R.asm4()
+        pieces = [asm]
+        self.open(cone, motes, nu, extra=[FadeIn(asm)])
 
         # We just sliced a 4D tesseract from the inside out to integrate x cubed.
         inn = tracked("INSIDE OUT", 13, AMBER).move_to([4.5, 1.25, 0])
@@ -822,6 +937,7 @@ class S09Peel(Pw):
         skin = always_redraw(lambda: R.t4().wire(YEL, 2.0, op=0.85).scale(br.get_value(),
                                                                           about_point=R.at4(np.full(4, 0.5))))
         nu.to(self.w("peel that"), "point", *[FadeOut(p) for p in pieces], FadeOut(res), FadeOut(inn), FadeIn(skin),
+              FadeIn(wire),
               rt=0.5, sfx="rise1", gain=-2)
         rows = skin_icons()
         out = tracked("OUTSIDE IN", 13, YEL).move_to([MX - 1.3, -1.75, 0])
