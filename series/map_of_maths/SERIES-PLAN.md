@@ -6,7 +6,7 @@ approve; nothing is made or published yet.**
 
 ## 1. The plan in one paragraph
 
-A 7:45 hub film on Friday 18 December 2026 that rides the "all of maths" trend and the search phrase "all of math
+A hub film of about 7:21 on Friday 18 December 2026 that rides the "all of maths" trend and the search phrase "all of math
 explained" (its full outlier plan is `OUTLIER-PLAN.md`), then seven films of 3:15–4:00, one a week to Friday 5 February 2027, plus two Shorts a week.
 Each of the seven takes one region of maths (Rules, Numbers, Turns, Shape, Growth, Chance) and finds π where it has no
 business being, with Pip running the experiment. Each film stands alone on one bizarre but true result (our best click form).
@@ -43,7 +43,7 @@ on π, then "there's no circle here, so where is π hiding?", then a promise and
 
 | # | Region | Working title (all `title_lint` PASS) | Thumbnail (≤ 4 words, one object) | Cold open: the experiment and its counter | The bizarre result | Length |
 |---|---|---|---|---|---|---|
-| 0 | Hub | All of Math Explained in 8 Minutes With One Number (backup: The 6 Branches of Mathematics Are Secretly One Thing) | three for Test & Compare (`OUTLIER-PLAN.md` section 4): six tiles with the same π; the map with Pip, "IT'S ALL π"; six counters, five on 3.14159 and the city's on 4.00000 | six experiments in a grid (the city walk, the fraction machine, the clock hops, the rollers, the tower, the two hats); five counters land on 3.14159, the city's on 4 | six branches that look unrelated, and the same number in every one: a 55-second stop in each, each pointing to its film | 7:45 |
+| 0 | Hub | All of Math Explained in 8 Minutes With One Number (backup: The 6 Branches of Mathematics Are Secretly One Thing) | three for Test & Compare (`OUTLIER-PLAN.md` section 4): six tiles with the same π; the map with Pip, "IT'S ALL π"; six counters, five on 3.14159 and the city's on 4.00000 | six experiments in a grid (the city walk, the fraction machine, the clock hops, the rollers, the tower, the two hats); five counters land on 3.14159, the city's on 4 | six branches that look unrelated, and the same number in every one: a stop of about 50 seconds in each, each pointing to its film | 7:21 |
 | 1 | Rules | Walk a Circle in This City and π Comes Out as 4 | a diamond "circle" on a street grid, "π = 4" | Pip walks every street five blocks from a fountain; "around ÷ across" settles on 4.000 | change the rule for distance and π changes: in a grid city it is exactly 4 | 3:30 |
 | 2 | Numbers | This Fraction Fakes π to 6 Decimal Places | "355/113" beside "π", the 7 matching digits lit | a fraction machine (Pip cranks it): 3, 22/7, 333/106, 355/113; a "digits matching" counter 1, 3, 5, 7, then it jams | 355/113 matches π to 6 decimals, yet no fraction ever ends it: π is irrational | 3:30 |
 | 3 | Turns | On a 5-Hour Clock, 2 Is the Square Root of −1 | the five-pad ring, "2 × 2 = −1" | Pip hops "times 2" on the lily-pad clock: 1, 2, 4, 3, 1; a turn counter shows two hops make −1 | 2 acts like i there; i is a quarter turn; π is half a turn (e^{iπ} = −1) | 3:30 |
@@ -105,7 +105,8 @@ prompt 3 (section 8 below), so Studio writes the final words.
 Each brief: payoff by about 2:30 (70–80 %), a small payoff every 60–90 s, a picture change every 20–30 s, Pip doing the
 maths with his body, the bridge in the last 15 s.
 
-**Film 0, Hub (7:45).** The beat sheet is `OUTLIER-PLAN.md` section 5: six stops of 55 s (geometry, number theory,
+**Film 0, Hub (7:21).** The script is `projects/all_of_math/script_source.py`; the beat sheet is `OUTLIER-PLAN.md`
+section 5: six stops of about 50 s (geometry, number theory,
 algebra, shapes, calculus, probability), each the cold open of its film cut down plus the result, the map turning a
 sixth between stops; 6:40 why the same number (π is half a turn; six sixths make a full turn); 7:20 the comment
 question and the end screen. Chapters use the standard branch names for search.

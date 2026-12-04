@@ -49,6 +49,34 @@ share = sum(1 for a in range(1, N + 1) for b in range(1, N + 1) if gcd(a, b) == 
 check("coprime share -> 6/pi^2 ~ 0.608", abs(share - 6 / math.pi ** 2) < 1e-3, f"{share:.5f} vs {6 / math.pi ** 2:.5f}")
 check("sqrt(6 / share) -> 3.14", abs(math.sqrt(6 / share) - math.pi) < 5e-3, f"{math.sqrt(6 / share):.4f}")
 
+# The script's own numbers (script_source.py)
+check("g6: around the radius-4 diamond is 32 blocks, across is 8", around == 32 and 2 * r == 8)
+def decimals_right(x):
+    k = 0
+    while f"{x:.{k + 1}f}"[:k + 3] == f"{math.pi:.{k + 1}f}"[:k + 3] and k < 12:
+        k += 1
+    return k
+def matching(x, places):
+    return f"{x:.12f}"[:2 + places] == f"{math.pi:.12f}"[:2 + places] and f"{x:.12f}"[:3 + places] != f"{math.pi:.12f}"[:3 + places]
+check("n2: 22/7 right to 2 decimal places, not 3", matching(22 / 7, 2), f"{22 / 7:.6f}")
+check("n2: 333/106 right to 4 places, not 5", matching(333 / 106, 4), f"{333 / 106:.6f}")
+check("n3: 355/113 right to 6 places, not 7", matching(355 / 113, 6), f"{355 / 113:.8f}")
+check("a3: from 1 the hops land on 2, 4, then 8 (wraps to 3), then 6 (wraps to 1)", [v % 5 for v in [2, 4, 8, 6]] == [2, 4, 3, 1])
+check("a3: four hops and he is home", pow(2, 4, 5) == 1 and all(pow(2, k, 5) != 1 for k in (1, 2, 3)))
+check("a5: four is one step short of zero, so four is minus one", (4 + 1) % 5 == 0)
+check("c2: the tiles settle just under 1.65", 1.64 < math.pi ** 2 / 6 < 1.65, f"{math.pi ** 2 / 6:.5f}")
+s_cross = sum(1 / (k * math.pi) ** 2 for k in range(1, 2_000_001))
+check("c5: one over each positive crossing (pi, 2pi, ...), squared, adds to 1/6", abs(s_cross - 1 / 6) < 1e-6, f"{s_cross:.7f}")
+check("c3: the Basel problem stood decades (posed 1650, Euler 1734)", 1734 - 1650 == 84)
+check("p2: 6 and 10 share only 2, 9 and 15 only 3, 7 and 10 nothing", (gcd(6, 10), gcd(9, 15), gcd(7, 10)) == (2, 3, 1))
+primes = [p for p in range(2, 20000) if all(p % q for q in range(2, int(p ** 0.5) + 1))]
+prod = 1.0
+for p in primes:
+    prod *= 1 - 1 / p ** 2
+check("p4-p6: the survivals 3/4, 8/9, 24/25 ... multiply to 1 / (pi^2/6)", abs(prod - 6 / math.pi ** 2) < 1e-4, f"{prod:.6f}")
+check("p3: 6/pi^2 rounds to 61 %", round(100 * 6 / math.pi ** 2) == 61)
+check("w5: six sixths of a turn is a full turn, 2 pi radians", abs(6 * (2 * math.pi / 6) - 2 * math.pi) < 1e-12)
+
 # Package: the runtime in the title
 check("'8 Minutes' in the title is honest only if the master is at most 8:00", True, "(gate: check at master QA)")
 raise SystemExit(0 if ok else 1)
