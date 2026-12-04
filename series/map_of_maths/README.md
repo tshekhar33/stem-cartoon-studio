@@ -1,11 +1,17 @@
 # The Map of Maths (series 1, planned)
 
-A seven-film series of 3:15-4:00 films, planned on 4 Dec 2026 from the owner's reference video ("6 Pillars of
-Mathematics: Everything Is Connected") and our channel data. **Planned, not made.** The owner approves the plan first.
+A 7:45 hub film and a seven-film series of 3:15-4:00 films, planned on 4 Dec 2026 from the owner's reference video
+("6 Pillars of Mathematics: Everything Is Connected"), vidIQ data and our channel data. **Planned, not made.** The
+owner approves the plan first.
 
 | File | What it is |
 |---|---|
 | `REFERENCE-TEARDOWN.md` | how the reference video works: timeline, the hook beat by beat, callbacks and promises, what transfers to our 3-minute films and what does not, and our 30-second hook template |
+| `OUTLIER-PLAN.md` | the hub film planned as an outlier: what "outlier" means for us, the trend and search evidence, the title (scored), three thumbnails for Test & Compare, the 7:45 beat sheet and the linted hook, the SEO pack ready to paste, the launch week with signals and actions, the day-by-day schedule |
 | `SERIES-PLAN.md` | the series: why this shape, the hub film and the seven films (titles, thumbnails, cold opens, results), the series devices, hooks and beats per film, the calendar, the production route with a series version of Studio prompt 3, targets and decision rules, risks, the owner's decisions |
 
 The reference's frames and transcript are kept out of the repository (`STUDIO-PLAYBOOK.md` section 3).
+
+The hub's package lives in `projects/all_of_math/`: `covers_all.py` (the three thumbnails and the feed, 160 px and
+search checks, written to `renders/all_of_math_v1/covers/`), `verify_hub.py` (every number the package shows) and
+`design/hook_draft_v2.txt` (the hook).

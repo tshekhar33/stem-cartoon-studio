@@ -6,8 +6,8 @@ approve; nothing is made or published yet.**
 
 ## 1. The plan in one paragraph
 
-A 6–7 minute hub film on Friday 18 December 2026 that rides the "all of maths" trend and the search phrase "branches
-of mathematics", then seven films of 3:15–4:00, one a week to Friday 5 February 2027, plus two Shorts a week.
+A 7:45 hub film on Friday 18 December 2026 that rides the "all of maths" trend and the search phrase "all of math
+explained" (its full outlier plan is `OUTLIER-PLAN.md`), then seven films of 3:15–4:00, one a week to Friday 5 February 2027, plus two Shorts a week.
 Each of the seven takes one region of maths (Rules, Numbers, Turns, Shape, Growth, Chance) and finds π where it has no
 business being, with Pip running the experiment. Each film stands alone on one bizarre but true result (our best click form).
 Together they pay off one series loop: why π turns up in every region, closed by Euler's identity in the finale.
@@ -43,7 +43,7 @@ on π, then "there's no circle here, so where is π hiding?", then a promise and
 
 | # | Region | Working title (all `title_lint` PASS) | Thumbnail (≤ 4 words, one object) | Cold open: the experiment and its counter | The bizarre result | Length |
 |---|---|---|---|---|---|---|
-| 0 | Hub | The 6 Branches of Mathematics Are Secretly One Thing | the six-region map with π glowing at the centre, "IT'S ALL π" | six experiments in a quick grid (the city walk, the fraction machine, the clock hops, the rollers, the tower, the two hats), each counter landing on π at the same moment | six regions that look unrelated, and the same number turns up in every one: a one-minute tour of each, each pointing to its film | 6:30 |
+| 0 | Hub | All of Math Explained in 8 Minutes With One Number (backup: The 6 Branches of Mathematics Are Secretly One Thing) | three for Test & Compare (`OUTLIER-PLAN.md` section 4): six tiles with the same π; the map with Pip, "IT'S ALL π"; six counters, five on 3.14159 and the city's on 4.00000 | six experiments in a grid (the city walk, the fraction machine, the clock hops, the rollers, the tower, the two hats); five counters land on 3.14159, the city's on 4 | six branches that look unrelated, and the same number in every one: a 55-second stop in each, each pointing to its film | 7:45 |
 | 1 | Rules | Walk a Circle in This City and π Comes Out as 4 | a diamond "circle" on a street grid, "π = 4" | Pip walks every street five blocks from a fountain; "around ÷ across" settles on 4.000 | change the rule for distance and π changes: in a grid city it is exactly 4 | 3:30 |
 | 2 | Numbers | This Fraction Fakes π to 6 Decimal Places | "355/113" beside "π", the 7 matching digits lit | a fraction machine (Pip cranks it): 3, 22/7, 333/106, 355/113; a "digits matching" counter 1, 3, 5, 7, then it jams | 355/113 matches π to 6 decimals, yet no fraction ever ends it: π is irrational | 3:30 |
 | 3 | Turns | On a 5-Hour Clock, 2 Is the Square Root of −1 | the five-pad ring, "2 × 2 = −1" | Pip hops "times 2" on the lily-pad clock: 1, 2, 4, 3, 1; a turn counter shows two hops make −1 | 2 acts like i there; i is a quarter turn; π is half a turn (e^{iπ} = −1) | 3:30 |
@@ -79,10 +79,9 @@ Template (`REFERENCE-TEARDOWN.md` section 5): action with a counter (0–8 s) �
 everyday sightings (12–20 s) → map and title (20–25 s) → promise and seed (25–30 s). These are briefs for Studio's
 prompt 3 (section 8 below), so Studio writes the final words.
 
-0. **Hub.** Six small screens, six experiments, six counters; all six land on 3.14159 together. "Six parts of maths
-   that school keeps in separate years. Not one circle among them. And the same number in every one." Reframe: maths is
-   one map, not a list of subjects. Promise: by the end you'll know where π hides in each, and which one surprised
-   mathematicians most. Seed: the map turns a sixth at every stop.
+0. **Hub.** Written and linted: `OUTLIER-PLAN.md` section 5 (69 words, `hook_lint` PASS). Six experiments, six
+   counters: five land on 3.14159, the grid city's lands on 4. "So why is the same number hiding in every branch?"
+   Promise: where π hides in each, and why this city's π really is four. Seed: the map turns at every stop.
 1. **Rules.** Pip walks the city's streets that are exactly five blocks from the fountain, then straight across. The
    counter: around ÷ across = 4.000. "Same definition of π. Answer: four. There's no trick and no mistake. So which π is
    wrong?" Reframe: we memorise π as a fact; it is the result of a rule we never chose. Promise: by the end, the rule.
@@ -106,12 +105,10 @@ prompt 3 (section 8 below), so Studio writes the final words.
 Each brief: payoff by about 2:30 (70–80 %), a small payoff every 60–90 s, a picture change every 20–30 s, Pip doing the
 maths with his body, the bridge in the last 15 s.
 
-**Film 0, Hub (6:30).** 0:30 the map: six regions, each with its everyday stake in one line. 1:00–5:30 six stops of
-45 s, one per region, each the cold open of its film cut down plus the result in one sentence ("in a grid city π is
-exactly 4"), the map turning a sixth between stops, a card pointing to the film. 5:30 why the same number: every
-region measures something about turning or distance, and a full turn is 2π (one picture). 6:00 the comment question
-(which region would you never have guessed?) and the end screen to film 1. Search: the title and the first line of
-the description carry "branches of mathematics"; chapters name the six regions.
+**Film 0, Hub (7:45).** The beat sheet is `OUTLIER-PLAN.md` section 5: six stops of 55 s (geometry, number theory,
+algebra, shapes, calculus, probability), each the cold open of its film cut down plus the result, the map turning a
+sixth between stops; 6:40 why the same number (π is half a turn; six sixths make a full turn); 7:20 the comment
+question and the end screen. Chapters use the standard branch names for search.
 
 **Film 1, Rules (3:30).** 0:30 what a circle is: every point at one distance from a centre (a rule, Tier 1 stated,
 not taught). 0:55 in a grid city, distance is blocks: Pip walks; the "circle" comes out a diamond. 1:30 callback to the
@@ -165,9 +162,9 @@ school maths, which least?) and the next series' question.
 
 | Week | Owner (Mon–Tue) | Claude (Tue–Thu) | Publish (Fri) | Shorts (Tue, Thu) | Review |
 |---|---|---|---|---|---|
-| 7–11 Dec | Publish the finished 1/2 = 3 film if it is not out yet (its question leads into film 3). Studio prompts 3–4 for the hub with the brief; record | Script check, maths, storyboard, package, build, proof, master of the hub | 11 Dec: 1/2 = 3 | — | — |
-| 14–18 Dec | Studio for film 1; record | Build film 1 | **18 Dec: film 0 (Hub)** | 15 Dec: "six experiments, one number" (the hub's cold open) · 17 Dec: determinants Short if published | day 3 of 1/2 = 3 |
-| 21–25 Dec | Studio for film 2; record | Build film 2 | **25 Dec: film 1 (Rules)** | 22 Dec: "π = 4 in this city" · 24 Dec: Short B of the hub | day 7 of the hub (prompt 6) |
+| 5–11 Dec | Studio prompts 3–4 for the hub (5 Dec); record (7 Dec); publish the finished 1/2 = 3 film if it is not out yet | Hub script, lints, maths (6 Dec); storyboard and build (8–14 Dec); day-by-day in `OUTLIER-PLAN.md` section 8 | 11 Dec: 1/2 = 3 | — | — |
+| 14–18 Dec | Review the hub proof; Studio for film 1; record | Hub master and QA; build film 1 | **18 Dec: film 0 (Hub)** | 15 Dec: "In this city π = 4" · 17 Dec: "Two random numbers, and π falls out" (both stops from the hub) | day 3 of 1/2 = 3 |
+| 21–25 Dec | Studio for film 2; record | Build film 2 | **25 Dec: film 1 (Rules)** | 22 Dec: the hub's number theory stop · 24 Dec: the hub's algebra stop | day 7 of the hub (prompt 6) |
 | 28 Dec–1 Jan | Studio for film 3; record | Build film 3 | **1 Jan: film 2 (Numbers)** | 29 Dec: "the fraction machine" · 31 Dec: Short B of film 1 | day 7 of film 1 |
 | 4–8 Jan | Studio for film 4; record | Build film 4 | **8 Jan: film 3 (Turns)** | 5 Jan: "2 × 2 = −1 on a clock" · 7 Jan: Short B of film 2 | day 7 of film 2 |
 | 11–15 Jan | Studio for film 5; record | Build film 5 | **15 Jan: film 4 (Shape)** | 12 Jan: "the plank on three-cornered rollers" · 14 Jan: Short B of film 3 | day 7 of film 3 |
@@ -237,7 +234,7 @@ CTR × AVD, plan series 2 the same way; if not, keep the hook mechanics and drop
 - **Search is thin for the deep films** (vidIQ, 4 Dec): "taxicab geometry", "basel problem", "euler's identity" and
   "map of mathematics" each have under 750 searches a month. They must win on Browse and Suggested, so the package
   (title and thumbnail) carries them. Use the phrases with demand in descriptions and chapters: "branches of
-  mathematics" (16.9k, competition 26) for the hub, "why is pi 3.14" (3.4k, 28) and "digits of pi" (41k) for films 1
+  mathematics" (16.9k, competition 26) and "all of math explained" (21.1k, 29) for the hub, "why is pi 3.14" (3.4k, 28) and "digits of pi" (41k) for films 1
   and 2, "complex numbers" (427k) for film 3, "infinite series" (38k) and "riemann zeta function" (6.6k) for film 5.
 
 ## 11. Decisions for the owner
