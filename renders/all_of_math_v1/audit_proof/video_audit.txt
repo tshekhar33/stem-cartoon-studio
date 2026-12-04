@@ -1,0 +1,45 @@
+video: {'codec_name': 'h264', 'width': 960, 'height': 540, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '462.000000', 'nb_frames': '13860'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 13860; motion density mean 0.643 median 0.433 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.108): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 38 of 107
+  branches    0.42s  pre 0.36  post 0.25
+  map        22.21s  pre 3.58  post 0.42
+  question   34.90s  pre 0.44  post 0.29
+  blocks     60.22s  pre 0.45  post 0.32
+  defined    78.95s  pre 0.42  post 0.45
+  across8    85.65s  pre 0.37  post 0.39
+  staircase   91.43s  pre 0.41  post 0.36
+  rule       96.76s  pre 0.41  post 0.36
+  straight  101.52s  pre 0.37  post 0.35
+  back314   106.62s  pre 0.39  post 0.29
+  finding   115.00s  pre 0.44  post 0.41
+  machine   121.76s  pre 2.83  post 0.41
+  f22       125.69s  pre 0.57  post 0.39
+  china     138.86s  pre 0.43  post 0.33
+  move      171.42s  pre 0.44  post 0.43
+  times2    182.49s  pre 0.42  post 0.41
+  times4    193.76s  pre 0.49  post 0.39
+  i         214.35s  pre 0.35  post 0.35
+  plank     230.05s  pre 2.72  post 0.44
+  piw       252.33s  pre 0.42  post 0.40
+  arcs      256.35s  pre 0.34  post 0.36
+  forever   276.32s  pre 0.37  post 0.37
+  tiles     280.61s  pre 1.03  post 0.39
+  quarter4  282.51s  pre 0.67  post 0.44
+  settle    289.39s  pre 0.37  post 0.35
+  wave      298.02s  pre 0.44  post 0.45
+  sixth     307.93s  pre 0.47  post 0.40
+  pi2over6  312.84s  pre 0.49  post 0.42
+  waves     322.24s  pre 0.35  post 0.37
+  evens     350.98s  pre 0.59  post 0.35
+  nine      358.27s  pre 0.60  post 0.36
+  prime     362.80s  pre 0.54  post 0.42
+  from      390.03s  pre 0.39  post 0.43
+  around    392.62s  pre 0.40  post 0.43
+  halfturn  394.46s  pre 0.50  post 0.48
+  rollturn  396.40s  pre 0.41  post 0.41
+  inherit   402.00s  pre 0.46  post 0.43
+  chase     405.80s  pre 0.43  post 0.47

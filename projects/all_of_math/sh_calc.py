@@ -38,12 +38,17 @@ pip.key(TILE_T[4] - 0.2, POSES["cheer"], hold=0.6)
 pip.key(T_SETTLE - 0.3, POSES["point"], hold=1.2)
 pip.key(T_NAME - 0.3, POSES["think"], hold=1.4)
 pip.look_w(-1.0, F0, (TX, TB - 300))
-pip.look_w(F0, T_END, (1300.0, 400.0))
+pip.look_w(F0, T_C7 - 0.5, (1300.0, 400.0))
+pip.look_w(T_C7 - 0.5, T_END, (1200.0, 380.0))
+pip.key(T_LANDS - 0.2, POSES["cheer"], hold=0.8)
+pip.key(T_C8 - 0.1, POSES["point"], hold=2.0)
 pip.expr(-1.0, "determined")
 pip.expr(F0, "surprised")
 pip.expr(T_SETTLE, "happy")
 pip.expr(T_NAME, "think")
-pip.bake(t_end=T_WAVE + 1.0)
+pip.expr(T_LANDS, "grin")
+pip.mark(T_LANDS + 0.1, "spark", 1.1)
+pip.bake(t_end=T_END + 1.0)
 
 # ---- Pip on the wave's axis, hopping crossing to crossing
 WX0, WY, WU = 200.0, 600.0, 330.0          # the wave: x of 0, axis y, px per pi
@@ -183,12 +188,14 @@ def finale(ctx, t, a):
         return
     v = math.sqrt(6 * lerp(1.6, ZETA2, smoother(clamp((t - (T_C7 - 0.2)) / (T_LANDS - T_C7 + 0.2)))))
     s = "3.14159" if t >= T_LANDS else f"{v:.5f}"
-    A.counter(ctx, 960, 360, 520, s, YEL, a, label="√(6 × the total)", h=120, size=72)
+    tower(ctx, t, a)                               # the tower and Pip stay on stage
+    A.draw_pip(ctx, pip, t, a)
+    A.counter(ctx, 1240, 380, 560, s, YEL, a, label="√(6 × the total)", h=120, size=72)
     if t > T_LANDS:
-        kit.ring(ctx, 960, 360, t, T_LANDS, YEL, 40, 380, 0.9)
+        kit.ring(ctx, 1240, 380, t, T_LANDS, YEL, 40, 380, 0.9)
     if t > T_C8 - 0.2:
         ca = a * appear(t, T_C8 - 0.2, 0.4)
-        A.counter(ctx, 960, 560, 420, "1.64493", RCOL[4], ca, label="the total: remember it", h=100, size=58,
+        A.counter(ctx, 1240, 620, 440, "1.64493", RCOL[4], ca, label="the total: remember it", h=100, size=58,
                   frame=RCOL[4])
 
 
