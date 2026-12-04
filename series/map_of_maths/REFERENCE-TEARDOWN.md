@@ -1,10 +1,32 @@
 # Teardown: "6 Pillars of Mathematics: Everything Is Connected"
 
-Studied 4 Dec 2026 from the owner's download (640×360, 24:13). Method: an offline transcript (pocketsphinx, rough;
-it lives in the scratchpad only, with the frames, per `STUDIO-PLAYBOOK.md` section 3), contact sheets of the first
-minute every 0.5 s and of the whole film every 15 s, scene-change detection, word timing. Public numbers (views,
-likes, retention) could not be pulled: the vidIQ account had 4 credits left and every lookup costs 5. Nothing here is
-copied into our films; this file records how the video works so we can use the mechanics with our own content.
+Studied 4 Dec 2026 from the owner's download (640×360, 24:13). Method: the YouTube transcript (vidIQ) and an
+offline one (both kept in the scratchpad only, with the frames, per `STUDIO-PLAYBOOK.md` section 3), contact sheets of
+the first minute every 0.5 s and of the whole film every 15 s, scene-change detection, word timing, and vidIQ's public
+numbers. Nothing here is copied into our films; this file records how the video works so we can use the mechanics
+with our own content.
+
+## 0. The numbers (vidIQ, 4 Dec 2026)
+
+- **Video:** "6 Pillars of Mathematics | Everything Is Connected", channel Aion (US, 9,610 subscribers), published
+  24 Nov 2026. 188,962 views in 10 days; 2,910 likes (1.5 % of views); 114 comments; 22.8× the channel's usual video.
+- **Growth:** 6.5k views after day 1, 39k after day 3, 111k after day 7, 182k after day 10. Views per hour peaked at
+  about 1,090 on days 6–7 and were down to about 310 on day 10: a slow Browse and Suggested build, not a search spike.
+- **What it did for the channel:** 5,960 → 9,610 subscribers in those 10 days (about 20 per 1,000 views; our long-video
+  average is 12.8), and the channel's other videos gained about 150k views in the same days.
+- **The channel:** 43 videos, 30 of them since October 2026, one every two days. Its other breakouts: "Why e Is
+  Everywhere" (5:20, 120k, 88×), "What the Determinant Actually Means" (8:04, 102k, 13×), "10 Equations Everyone Should
+  Know" (14:53, 97k), "The Math Trick That Turns Calculus Into Algebra | Laplace Transform" (6:56, 51k, 32×). Short
+  films can break out on this channel too, and a "constant is everywhere" title already worked for e.
+- **The format is a trend right now.** Similar videos breaking out: "ALL OF MATH explained without the boring stuff"
+  (Catenius, India, 3.1k subscribers, 10:23, 740k views, 182×), "Every Branch of Mathematics Explained" (35:45,
+  242k), "everything is connected" (28:42, 19.8k, 14×).
+- **Copies are failing.** Within a week of the video, near-copies appeared: a re-voiced version of the same script
+  (5 views), "How the 6 Branches of Mathematics Are Connected" (8 views), "6 Pillars of Physics" (255), "6 Pillars of
+  Statistics" (1.6k). The idea travels; a copy of it does not.
+- **Search:** "branches of mathematics" has about 16.9k searches a month with low competition (26); "why is pi 3.14"
+  about 3.4k (28); "digits of pi" about 41k; "map of mathematics", "euler's identity", "taxicab geometry" and "basel
+  problem" each under 750. So the overview can be found by search; the deep films live on Browse and Suggested.
 
 ## 1. What it is
 

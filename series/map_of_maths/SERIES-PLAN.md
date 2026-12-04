@@ -6,9 +6,10 @@ approve; nothing is made or published yet.**
 
 ## 1. The plan in one paragraph
 
-Seven films of 3:15–4:00, one a week from Friday 18 December 2026 to Friday 29 January 2027, plus two Shorts a week.
-Each film takes one region of maths (Rules, Numbers, Turns, Shape, Growth, Chance) and finds π where it has no business
-being, with Pip running the experiment. Each film stands alone on one bizarre but true result (our best click form).
+A 6–7 minute hub film on Friday 18 December 2026 that rides the "all of maths" trend and the search phrase "branches
+of mathematics", then seven films of 3:15–4:00, one a week to Friday 5 February 2027, plus two Shorts a week.
+Each of the seven takes one region of maths (Rules, Numbers, Turns, Shape, Growth, Chance) and finds π where it has no
+business being, with Pip running the experiment. Each film stands alone on one bizarre but true result (our best click form).
 Together they pay off one series loop: why π turns up in every region, closed by Euler's identity in the finale.
 Every film opens with the reference's hook mechanics, compressed to 30 seconds: an action with a live counter settling
 on π, then "there's no circle here, so where is π hiding?", then a promise and one thing to watch for.
@@ -33,11 +34,16 @@ on π, then "there's no circle here, so where is π hiding?", then a promise and
   viewed high, since viewers stay 80–110 s whatever the length.
 - **It sits next to him in Suggested.** A viewer who watched his 24 minutes is a good viewer for ours; a distinct
   package earns the click instead of looking like a copy.
+- **The numbers back it** (`REFERENCE-TEARDOWN.md` section 0): the "all of maths" overview is breaking out right now
+  (740k, 242k and 189k views on channels of 3k–26k subscribers); the same channel's "Why e Is Everywhere" (5:20) did
+  120k, so "a constant is everywhere" works at our length; and near-copies of his video got 5 to 1,600 views. Hence a
+  hub film for the trend and the search phrase, and our own films for the depth.
 
 ## 3. The slate
 
 | # | Region | Working title (all `title_lint` PASS) | Thumbnail (≤ 4 words, one object) | Cold open: the experiment and its counter | The bizarre result | Length |
 |---|---|---|---|---|---|---|
+| 0 | Hub | The 6 Branches of Mathematics Are Secretly One Thing | the six-region map with π glowing at the centre, "IT'S ALL π" | six experiments in a quick grid (the city walk, the fraction machine, the clock hops, the rollers, the tower, the two hats), each counter landing on π at the same moment | six regions that look unrelated, and the same number turns up in every one: a one-minute tour of each, each pointing to its film | 6:30 |
 | 1 | Rules | Walk a Circle in This City and π Comes Out as 4 | a diamond "circle" on a street grid, "π = 4" | Pip walks every street five blocks from a fountain; "around ÷ across" settles on 4.000 | change the rule for distance and π changes: in a grid city it is exactly 4 | 3:30 |
 | 2 | Numbers | This Fraction Fakes π to 6 Decimal Places | "355/113" beside "π", the 7 matching digits lit | a fraction machine (Pip cranks it): 3, 22/7, 333/106, 355/113; a "digits matching" counter 1, 3, 5, 7, then it jams | 355/113 matches π to 6 decimals, yet no fraction ever ends it: π is irrational | 3:30 |
 | 3 | Turns | On a 5-Hour Clock, 2 Is the Square Root of −1 | the five-pad ring, "2 × 2 = −1" | Pip hops "times 2" on the lily-pad clock: 1, 2, 4, 3, 1; a turn counter shows two hops make −1 | 2 acts like i there; i is a quarter turn; π is half a turn (e^{iπ} = −1) | 3:30 |
@@ -46,7 +52,8 @@ on π, then "there's no circle here, so where is π hiding?", then a promise and
 | 6 | Chance | Pick Two Random Numbers and π Hides in the Odds | two dice-like number balls, "61%" | Pip draws two numbers from two hats; tally "share no factor" settles near 61 %; √(6 ÷ share) → 3.14 | the chance is 6/π², the same number as film 5 turned upside down | 3:30 |
 | 7 | All | Euler's Identity Is Way Weirder Than You Think | the six-region map with e^{iπ} + 1 = 0 at the centre | the series map turns one sixth each film; a counter of turns reaches 6 and the map is home | six sixths of a turn is e^{2πi} = 1; e^{iπ} + 1 = 0 uses every region | 4:00 |
 
-**Order logic.** Rules first (maths starts with a definition, and "π = 4" is our most clickable claim); Numbers
+**Order logic.** The hub goes first, while the overview trend is hot and for its search phrase; its end screen sends
+viewers to film 1. Then Rules (maths starts with a definition, and "π = 4" is our most clickable claim); Numbers
 follows from "can you even write π down?"; Turns answers the open question of the finished 1/2 = 3 film; Shape, Growth
 and Chance climb in difficulty; Growth and Chance are a pair (π²/6 and 6/π²); the finale pays every loop.
 
@@ -72,6 +79,10 @@ Template (`REFERENCE-TEARDOWN.md` section 5): action with a counter (0–8 s) �
 everyday sightings (12–20 s) → map and title (20–25 s) → promise and seed (25–30 s). These are briefs for Studio's
 prompt 3 (section 8 below), so Studio writes the final words.
 
+0. **Hub.** Six small screens, six experiments, six counters; all six land on 3.14159 together. "Six parts of maths
+   that school keeps in separate years. Not one circle among them. And the same number in every one." Reframe: maths is
+   one map, not a list of subjects. Promise: by the end you'll know where π hides in each, and which one surprised
+   mathematicians most. Seed: the map turns a sixth at every stop.
 1. **Rules.** Pip walks the city's streets that are exactly five blocks from the fountain, then straight across. The
    counter: around ÷ across = 4.000. "Same definition of π. Answer: four. There's no trick and no mistake. So which π is
    wrong?" Reframe: we memorise π as a fact; it is the result of a rule we never chose. Promise: by the end, the rule.
@@ -94,6 +105,13 @@ prompt 3 (section 8 below), so Studio writes the final words.
 
 Each brief: payoff by about 2:30 (70–80 %), a small payoff every 60–90 s, a picture change every 20–30 s, Pip doing the
 maths with his body, the bridge in the last 15 s.
+
+**Film 0, Hub (6:30).** 0:30 the map: six regions, each with its everyday stake in one line. 1:00–5:30 six stops of
+45 s, one per region, each the cold open of its film cut down plus the result in one sentence ("in a grid city π is
+exactly 4"), the map turning a sixth between stops, a card pointing to the film. 5:30 why the same number: every
+region measures something about turning or distance, and a full turn is 2π (one picture). 6:00 the comment question
+(which region would you never have guessed?) and the end screen to film 1. Search: the title and the first line of
+the description carry "branches of mathematics"; chapters name the six regions.
 
 **Film 1, Rules (3:30).** 0:30 what a circle is: every point at one distance from a centre (a rule, Tier 1 stated,
 not taught). 0:55 in a grid city, distance is blocks: Pip walks; the "circle" comes out a diamond. 1:30 callback to the
@@ -147,16 +165,19 @@ school maths, which least?) and the next series' question.
 
 | Week | Owner (Mon–Tue) | Claude (Tue–Thu) | Publish (Fri) | Shorts (Tue, Thu) | Review |
 |---|---|---|---|---|---|
-| 7–11 Dec | Publish the finished 1/2 = 3 film if it is not out yet (its question leads into film 3). Studio prompts 3–4 for film 1 with the brief; record | Script check, maths, storyboard, package, build, proof, master | 11 Dec: 1/2 = 3 | — | — |
-| 14–18 Dec | Studio for film 2; record | Build film 2 | **18 Dec: film 1 (Rules)** | 15 Dec: "π = 4 in this city" (cold open as a Short) · 17 Dec: determinants Short if published | day 3 of 1/2 = 3 |
-| 21–25 Dec | Studio for film 3; record | Build film 3 | **25 Dec: film 2 (Numbers)** | 22 Dec: "the fraction machine" · 24 Dec: Short B of film 1 | day 7 of film 1 (prompt 6) |
-| 28 Dec–1 Jan | Studio for film 4; record | Build film 4 | **1 Jan: film 3 (Turns)** | 29 Dec: "2 × 2 = −1 on a clock" · 31 Dec: Short B of film 2 | day 7 of film 2 |
-| 4–8 Jan | Studio for film 5; record | Build film 5 | **8 Jan: film 4 (Shape)** | 5 Jan: "the plank on three-cornered rollers" · 7 Jan: Short B of film 3 | day 7 of film 3 |
-| 11–15 Jan | Studio for film 6; record | Build film 6 | **15 Jan: film 5 (Growth)** | 12 Jan: "the tower of squares" · 14 Jan: Short B of film 4 | day 7 of film 4 |
-| 18–22 Jan | Studio for film 7; record | Build film 7 | **22 Jan: film 6 (Chance)** | 19 Jan: "two hats, 61 %" · 21 Jan: Short B of film 5 | day 7 of film 5 |
-| 25–29 Jan | Plan series 2 from the data | Series QA, playlist page | **29 Jan: film 7 (finale)** | 26 Jan: "the map turns home" · 28 Jan: Short B of film 6 | day 7 of film 6 |
+| 7–11 Dec | Publish the finished 1/2 = 3 film if it is not out yet (its question leads into film 3). Studio prompts 3–4 for the hub with the brief; record | Script check, maths, storyboard, package, build, proof, master of the hub | 11 Dec: 1/2 = 3 | — | — |
+| 14–18 Dec | Studio for film 1; record | Build film 1 | **18 Dec: film 0 (Hub)** | 15 Dec: "six experiments, one number" (the hub's cold open) · 17 Dec: determinants Short if published | day 3 of 1/2 = 3 |
+| 21–25 Dec | Studio for film 2; record | Build film 2 | **25 Dec: film 1 (Rules)** | 22 Dec: "π = 4 in this city" · 24 Dec: Short B of the hub | day 7 of the hub (prompt 6) |
+| 28 Dec–1 Jan | Studio for film 3; record | Build film 3 | **1 Jan: film 2 (Numbers)** | 29 Dec: "the fraction machine" · 31 Dec: Short B of film 1 | day 7 of film 1 |
+| 4–8 Jan | Studio for film 4; record | Build film 4 | **8 Jan: film 3 (Turns)** | 5 Jan: "2 × 2 = −1 on a clock" · 7 Jan: Short B of film 2 | day 7 of film 2 |
+| 11–15 Jan | Studio for film 5; record | Build film 5 | **15 Jan: film 4 (Shape)** | 12 Jan: "the plank on three-cornered rollers" · 14 Jan: Short B of film 3 | day 7 of film 3 |
+| 18–22 Jan | Studio for film 6; record | Build film 6 | **22 Jan: film 5 (Growth)** | 19 Jan: "the tower of squares" · 21 Jan: Short B of film 4 | day 7 of film 4 |
+| 25–29 Jan | Studio for film 7; record | Build film 7 | **29 Jan: film 6 (Chance)** | 26 Jan: "two hats, 61 %" · 28 Jan: Short B of film 5 | day 7 of film 5 |
+| 1–5 Feb | Plan series 2 from the data | Series QA, playlist page | **5 Feb: film 7 (finale)** | 2 Feb: "the map turns home" · 4 Feb: Short B of film 6 | day 7 of film 6 |
 
-25 December and 1 January are Fridays. Our audience is 26 % India and 13 % US; if Studio's data shows a holiday dip,
+If speed matters more than the 1/2 = 3 film, swap: the hub on 11 December while the trend is hottest (the
+reference's views per hour peaked on 30 November and are falling), 1/2 = 3 a week later. 25 December and 1 January
+are Fridays. Our audience is 26 % India and 13 % US; if Studio's data shows a holiday dip,
 move those two films to Thursday 24 and 31 December. Build a week ahead (a film in the bank) so one bad week never
 breaks the cadence.
 
@@ -213,13 +234,16 @@ CTR × AVD, plan series 2 the same way; if not, keep the hook mechanics and drop
   355/113; Zu Chongzhi's dates (429–500) and 355/113 ("milü"); Lambert 1761 (published 1768); 2² = 4 = −1 on five pads;
   Barbier 1860; the 20p and 50p are Reuleaux heptagons; Euler 1734 for the Basel sum; 6/π² as a limiting share; JPL's
   "15 decimals" statement.
-- **No search data yet.** vidIQ had 4 credits (each lookup costs 5). When credits are back, check: "pi", "why pi is
-  irrational", "taxicab geometry", "reuleaux triangle", "basel problem", "probability coprime", "euler's identity",
-  "square root of -1". Or screenshot Studio's Research tab for each.
+- **Search is thin for the deep films** (vidIQ, 4 Dec): "taxicab geometry", "basel problem", "euler's identity" and
+  "map of mathematics" each have under 750 searches a month. They must win on Browse and Suggested, so the package
+  (title and thumbnail) carries them. Use the phrases with demand in descriptions and chapters: "branches of
+  mathematics" (16.9k, competition 26) for the hub, "why is pi 3.14" (3.4k, 28) and "digits of pi" (41k) for films 1
+  and 2, "complex numbers" (427k) for film 3, "infinite series" (38k) and "riemann zeta function" (6.6k) for film 5.
 
 ## 11. Decisions for the owner
 
 1. Approve the spine (π hiding in six regions) or ask for a closer adaptation (one object, six lenses, as his film).
-2. Approve the slate and order, or swap films (for example, Chance before Growth).
+   The data says a close copy is the weakest choice: the near-copies got 5 to 1,600 views.
+2. Approve the slate and order, including the hub first, or swap films (for example, Chance before Growth).
 3. Confirm the weekly Friday slot and the two holiday Fridays.
 4. Is the 1/2 = 3 film published? If not, it goes out first; film 3 answers its question.
