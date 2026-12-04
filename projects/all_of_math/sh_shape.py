@@ -138,7 +138,7 @@ def plank_scene(ctx, t, a):
             y = GROUND - bot
             pth.moveTo(x, y) if i == 0 else pth.lineTo(x, y)
         c.drawPath(pth, kit.paint(A.SKY, ta, 3))
-        A.text(ctx, "the roller's centre bobs", roller_x(1, t) - 40, GROUND - 160, 32, A.SKY, ta, "r", "disp_sb")
+        A.text(ctx, "the rollers' centres bob", roller_x(1, t), GROUND + 56, 34, A.SKY, ta, "c", "disp_sb")
         y = GROUND - WR - 24
         p = kit.paint(YEL, ta, 3); p.setPathEffect(skia.DashPathEffect.Make([16, 10], 0))
         c.drawLine(PL0, y - 24, plank_x(t) + PLEN, y - 24, p)
