@@ -41,7 +41,7 @@ K.FONTS["rmb"] = K.LM + "lmroman10-bold.otf"
 K.FONTS["pib"] = "/usr/share/fonts/opentype/stix/STIXGeneral-Bold.otf"   # Latin Modern has no Greek
 OUT = ROOT / "renders" / "all_of_math_v1" / "covers"
 TITLE = "All of Math Explained in 8 Minutes With One Number"
-DURATION = "7:21"
+DURATION = "7:42"
 W, H = 1280, 720
 
 NAVY0, NAVY1, TILE = (0x0B, 0x13, 0x2B), (0x16, 0x24, 0x48), (0x14, 0x20, 0x40)

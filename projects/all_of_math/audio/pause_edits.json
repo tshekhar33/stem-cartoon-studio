@@ -1,0 +1,155 @@
+{
+ "edits": [
+  {
+   "at": 0.0,
+   "insert": 0.4,
+   "why": "lead-in"
+  },
+  {
+   "at": 31.37,
+   "insert": 1.713,
+   "why": "h7->m1 chapter: measured 0.23 s, now 1.94 s (cut at -101 dBFS)"
+  },
+  {
+   "at": 55.04,
+   "insert": 1.729,
+   "why": "m4->g1 chapter: measured 0.21 s, now 1.94 s (cut at -100 dBFS)"
+  },
+  {
+   "at": 85.337,
+   "insert": 0.987,
+   "why": "g7->g8 payoff: measured 0.25 s, now 1.24 s (cut at -99 dBFS)"
+  },
+  {
+   "at": 94.892,
+   "insert": 1.026,
+   "why": "g9->g10 payoff: measured 0.20 s, now 1.23 s (cut at -100 dBFS)"
+  },
+  {
+   "at": 109.852,
+   "insert": 0.987,
+   "why": "g11->g12 payoff: measured 0.25 s, now 1.24 s (cut at -97 dBFS)"
+  },
+  {
+   "at": 112.246,
+   "insert": 1.759,
+   "why": "g12->n1 chapter: measured 0.17 s, now 1.93 s (cut at -98 dBFS)"
+  },
+  {
+   "at": 132.686,
+   "insert": 1.058,
+   "why": "n3->n4 payoff: measured 0.16 s, now 1.22 s (cut at -99 dBFS)"
+  },
+  {
+   "at": 145.651,
+   "insert": 1.034,
+   "why": "n5->n6 payoff: measured 0.19 s, now 1.22 s (cut at -98 dBFS)"
+  },
+  {
+   "at": 161.611,
+   "insert": 1.602,
+   "why": "n8->a1 chapter: measured 0.37 s, now 1.97 s (cut at -101 dBFS)"
+  },
+  {
+   "at": 194.281,
+   "insert": 0.987,
+   "why": "a6->a7 payoff: measured 0.25 s, now 1.24 s (cut at -107 dBFS)"
+  },
+  {
+   "at": 208.212,
+   "insert": 1.043,
+   "why": "a8->a9 payoff: measured 0.18 s, now 1.22 s (cut at -100 dBFS)"
+  },
+  {
+   "at": 212.986,
+   "insert": 1.878,
+   "why": "a9->s1 chapter: measured 0.02 s, now 1.90 s (cut at -77 dBFS)"
+  },
+  {
+   "at": 224.997,
+   "insert": 1.05,
+   "why": "s3->s4 payoff: measured 0.17 s, now 1.22 s (cut at -99 dBFS)"
+  },
+  {
+   "at": 236.807,
+   "insert": 1.05,
+   "why": "s5->s6 payoff: measured 0.17 s, now 1.22 s (cut at -104 dBFS)"
+  },
+  {
+   "at": 258.652,
+   "insert": 1.879,
+   "why": "s8->c1 chapter: measured 0.02 s, now 1.90 s (cut at -81 dBFS)"
+  },
+  {
+   "at": 288.572,
+   "insert": 1.034,
+   "why": "c5->c6 payoff: measured 0.19 s, now 1.22 s (cut at -103 dBFS)"
+  },
+  {
+   "at": 293.521,
+   "insert": 1.089,
+   "why": "c6->c7 payoff: measured 0.12 s, now 1.21 s (cut at -100 dBFS)"
+  },
+  {
+   "at": 295.806,
+   "insert": 1.018,
+   "why": "c7->c8 payoff: measured 0.21 s, now 1.23 s (cut at -99 dBFS)"
+  },
+  {
+   "at": 299.971,
+   "insert": 1.879,
+   "why": "c8->p1 chapter: measured 0.02 s, now 1.90 s (cut at -98 dBFS)"
+  },
+  {
+   "at": 346.203,
+   "insert": 0.411,
+   "why": "p6->p7 payoff: measured 0.98 s, now 1.39 s (cut at -116 dBFS)"
+  },
+  {
+   "at": 353.047,
+   "insert": 0.308,
+   "why": "p7->p8 payoff: measured 1.11 s, now 1.42 s (cut at -114 dBFS)"
+  },
+  {
+   "at": 360.832,
+   "insert": 1.539,
+   "why": "p9->w1 chapter: measured 0.45 s, now 1.99 s (cut at -110 dBFS)"
+  },
+  {
+   "at": 384.284,
+   "insert": 0.455,
+   "why": "w3->w4 payoff: measured 0.92 s, now 1.38 s (cut at -115 dBFS)"
+  },
+  {
+   "at": 389.642,
+   "insert": 0.553,
+   "why": "w4->w5 payoff: measured 0.80 s, now 1.35 s (cut at -116 dBFS)"
+  },
+  {
+   "at": 396.807,
+   "insert": 0.781,
+   "why": "w5->w6 payoff: measured 0.51 s, now 1.29 s (cut at -106 dBFS)"
+  },
+  {
+   "at": 401.087,
+   "insert": 1.594,
+   "why": "w6->x1 chapter: measured 0.38 s, now 1.97 s (cut at -100 dBFS)"
+  }
+ ],
+ "skipped": [
+  "h3 after 'on' (before four): quietest -42.8 dBFS",
+  "m4 after 'all,': quietest -48.4 dBFS",
+  "g4 after 'Here,': quietest -29.7 dBFS",
+  "g7 after 'is' (before is4): quietest -35.9 dBFS",
+  "n1 after 'machine,': quietest -42.8 dBFS",
+  "n5 after 'sixty-one,': quietest -48.2 dBFS",
+  "a1 after 'four,': quietest -38.7 dBFS",
+  "a3 after 'four,': quietest -39.8 dBFS",
+  "a5 after 'is' (before minus1): quietest -34.7 dBFS",
+  "s6 after 'sixty,': quietest -37.4 dBFS",
+  "c4 after 'pi,': quietest -47.3 dBFS",
+  "c5 after 'crossing,': quietest -38.7 dBFS",
+  "c5 after 'one' (before sixth): quietest -31.9 dBFS",
+  "x2 after 'pi,': quietest -42.0 dBFS"
+ ]
+}

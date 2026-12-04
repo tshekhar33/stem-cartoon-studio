@@ -1,0 +1,502 @@
+1
+00:00:00,420 --> 00:00:03,940
+Geometry, algebra, calculus, probability:
+
+2
+00:00:03,990 --> 00:00:09,270
+six experiments from six branches of
+maths, and none of them is about circles.
+
+3
+00:00:11,270 --> 00:00:13,580
+Five counters stop on pi.
+
+4
+00:00:13,930 --> 00:00:16,110
+The sixth stops on four.
+
+5
+00:00:16,560 --> 00:00:19,980
+So why is the same number
+hiding in every branch?
+
+6
+00:00:20,030 --> 00:00:22,920
+School splits them up. They're one map.
+
+7
+00:00:22,980 --> 00:00:28,510
+By the end you'll see where pi hides in
+each, and why this city's pi really is four.
+
+8
+00:00:28,560 --> 00:00:31,800
+Keep an eye on the map:
+it turns at every stop.
+
+9
+00:00:33,493 --> 00:00:35,703
+Each region asks one question.
+
+10
+00:00:35,753 --> 00:00:40,553
+Geometry: how far? Number theory:
+what can whole numbers do?
+
+11
+00:00:40,653 --> 00:00:43,513
+Algebra: what happens
+when you repeat a move?
+
+12
+00:00:43,563 --> 00:00:46,413
+Shapes: what can roll? Calculus:
+
+13
+00:00:46,463 --> 00:00:50,743
+what if you never stop adding?
+Probability: how likely?
+
+14
+00:00:51,748 --> 00:00:57,288
+Six questions with nothing in common. Pip
+asks them all, starting with how far.
+
+15
+00:00:58,977 --> 00:01:02,277
+Here's a city of square blocks,
+with a fountain in the middle.
+
+16
+00:01:02,327 --> 00:01:06,727
+Pip can only walk along the streets,
+so distance is counted in blocks.
+
+17
+00:01:06,777 --> 00:01:10,597
+He marks every corner exactly
+four blocks from the fountain.
+
+18
+00:01:11,654 --> 00:01:15,494
+That's a circle: every point the
+same distance from a centre.
+
+19
+00:01:15,544 --> 00:01:17,594
+Here, it comes out as a diamond.
+
+20
+00:01:17,644 --> 00:01:22,394
+Measure it the way pi is defined:
+around, divided by across.
+
+21
+00:01:22,444 --> 00:01:26,334
+Around is 32 blocks. Across is eight.
+
+22
+00:01:26,384 --> 00:01:29,334
+32 ÷ 8 = 4.
+
+23
+00:01:30,321 --> 00:01:32,351
+This isn't the famous staircase trick,
+
+24
+00:01:32,401 --> 00:01:36,061
+where pi equals four by
+mistake. Nothing is wrong here.
+
+25
+00:01:36,111 --> 00:01:39,851
+We changed the rule for distance,
+and pi changed with it.
+
+26
+00:01:40,827 --> 00:01:45,006
+Switch back to straight-line distance:
+the diamond rounds into a circle,
+
+27
+00:01:45,056 --> 00:01:49,236
+and the counter slides back to 3.14159.
+
+28
+00:01:49,286 --> 00:01:51,486
+Pi comes from a rule for distance,
+
+29
+00:01:51,536 --> 00:01:55,877
+and the ordinary rule gives the pi
+the other five regions keep finding.
+
+30
+00:01:56,864 --> 00:01:59,273
+But can you even write that pi down?
+
+31
+00:02:00,953 --> 00:02:04,832
+Here's a fraction machine, hunting
+for the fraction closest to pi.
+
+32
+00:02:04,882 --> 00:02:08,912
+Three. 22/7: two decimal places right.
+
+33
+00:02:08,962 --> 00:02:12,562
+333/106: four.
+
+34
+00:02:12,612 --> 00:02:17,112
+Then 355/113: six places,
+
+35
+00:02:17,162 --> 00:02:21,502
+found by Zu Chongzhi in
+China about 1,500 years ago.
+
+36
+00:02:22,470 --> 00:02:26,510
+So keep cranking. Surely
+one fraction is exactly pi?
+
+37
+00:02:26,560 --> 00:02:32,360
+Number theory says no. In 1761,
+Lambert proved pi is irrational:
+
+38
+00:02:32,410 --> 00:02:35,470
+no fraction of whole
+numbers will ever equal it.
+
+39
+00:02:36,444 --> 00:02:41,074
+Its digits never fall into a repeating
+pattern. You can only get closer.
+
+40
+00:02:41,124 --> 00:02:42,754
+And close is plenty:
+
+41
+00:02:42,804 --> 00:02:47,724
+NASA steers spacecraft across the
+solar system with 15 decimal places.
+
+42
+00:02:47,774 --> 00:02:52,214
+So if pi can't be cut into pieces,
+maybe it's better as a move.
+
+43
+00:02:53,936 --> 00:02:57,066
+This is the pond from my
+last video: five lily pads,
+
+44
+00:02:57,116 --> 00:02:59,496
+numbered zero to four, like a clock.
+
+45
+00:02:59,556 --> 00:03:03,622
+Algebra is about moves.
+The move here: times two.
+
+46
+00:03:03,672 --> 00:03:08,362
+From one, Pip hops to two, four,
+then eight, which wraps to three,
+
+47
+00:03:08,412 --> 00:03:12,322
+then six, which wraps to one.
+Four hops, and he's home.
+
+48
+00:03:12,372 --> 00:03:14,841
+Two hops in a row is times four.
+
+49
+00:03:14,891 --> 00:03:20,241
+And on five pads, four is one step
+short of zero: four is minus one.
+
+50
+00:03:20,291 --> 00:03:26,591
+So two times two equals minus one. Here,
+two is the square root of minus one.
+
+51
+00:03:27,578 --> 00:03:30,828
+On the number line, times
+minus one is a half turn,
+
+52
+00:03:30,878 --> 00:03:34,999
+and the move that does half of that
+is a quarter turn: the number i.
+
+53
+00:03:35,049 --> 00:03:39,788
+So where's pi? Measure a half turn the
+way mathematicians measure angles,
+
+54
+00:03:39,838 --> 00:03:41,669
+and it's exactly pi.
+
+55
+00:03:42,641 --> 00:03:45,901
+If pi measures turning, does
+it hide in things that roll,
+
+56
+00:03:45,951 --> 00:03:47,541
+even when they aren't round?
+
+57
+00:03:49,190 --> 00:03:53,819
+Pip slides a plank across round
+logs. It stays level as they roll.
+
+58
+00:03:53,869 --> 00:03:58,360
+Now he swaps them for these: three
+corners, three curved sides.
+
+59
+00:03:58,410 --> 00:04:01,290
+The plank still rides perfectly flat.
+
+60
+00:04:02,260 --> 00:04:05,000
+This shape is the same
+width in every direction,
+
+61
+00:04:05,050 --> 00:04:07,660
+like a circle. It's a Reuleaux triangle.
+
+62
+00:04:07,710 --> 00:04:12,280
+And every full turn carries it as far
+as a round log of the same width:
+
+63
+00:04:12,330 --> 00:04:14,230
+pi times the width.
+
+64
+00:04:15,200 --> 00:04:18,189
+Yes, it's built from arcs. But in 1860,
+
+65
+00:04:18,239 --> 00:04:21,479
+Barbier proved it for every
+shape of constant width:
+
+66
+00:04:21,529 --> 00:04:24,459
+around is always pi times the width.
+
+67
+00:04:24,509 --> 00:04:26,059
+You may have one in your pocket:
+
+68
+00:04:26,109 --> 00:04:29,799
+Britain's twenty pence and fifty
+pence coins have constant width,
+
+69
+00:04:29,849 --> 00:04:32,449
+so coin machines measure
+them like round ones.
+
+70
+00:04:32,499 --> 00:04:37,190
+So pi hides in edges. Can it hide
+in whole numbers, added forever?
+
+71
+00:04:38,838 --> 00:04:42,238
+Pip builds a tower of
+square tiles: area one,
+
+72
+00:04:42,288 --> 00:04:45,689
+then a quarter, a ninth,
+a sixteenth, forever.
+
+73
+00:04:45,788 --> 00:04:51,058
+Each adds less than the last, and the total
+settles just under one point six five.
+
+74
+00:04:51,108 --> 00:04:54,348
+Mathematicians spent decades
+trying to name that number.
+
+75
+00:04:54,398 --> 00:04:57,019
+Euler cracked it in 1734.
+
+76
+00:04:57,069 --> 00:05:00,269
+He looked at the sine wave,
+which crosses zero at pi,
+
+77
+00:05:00,319 --> 00:05:03,358
+two pi, three pi: every half turn.
+
+78
+00:05:03,408 --> 00:05:08,829
+Take one over each crossing, squared,
+and add them up: exactly one sixth.
+
+79
+00:05:09,803 --> 00:05:14,872
+Multiply through by pi squared,
+and the tiles total π²/6.
+
+80
+00:05:15,831 --> 00:05:18,171
+That's why the counter lands on pi.
+
+81
+00:05:19,149 --> 00:05:23,529
+Remember that total. It's about to turn
+up somewhere with no waves at all.
+
+82
+00:05:25,178 --> 00:05:27,408
+Two hats full of whole numbers.
+
+83
+00:05:27,458 --> 00:05:31,328
+Pip draws one from each and
+asks: do they share a factor?
+
+84
+00:05:32,798 --> 00:05:39,387
+Six and ten share two. Nine and fifteen
+share three. Seven and ten share nothing.
+
+85
+00:05:41,469 --> 00:05:43,129
+After thousands of draws,
+
+86
+00:05:43,179 --> 00:05:47,329
+the pairs with nothing in
+common settle near 61%.
+
+87
+00:05:48,699 --> 00:05:52,199
+Here's why. Both numbers are
+even a quarter of the time,
+
+88
+00:05:52,249 --> 00:05:54,879
+so three quarters survive the twos.
+
+89
+00:05:55,820 --> 00:05:58,800
+Both are multiples of
+three one time in nine,
+
+90
+00:05:58,850 --> 00:06:03,640
+so eight ninths survive the threes,
+and so on through every prime.
+
+91
+00:06:04,680 --> 00:06:08,770
+Multiply the survivals, and you
+get one over the calculus total:
+
+92
+00:06:08,820 --> 00:06:10,890
+the tower, upside down.
+
+93
+00:06:12,030 --> 00:06:18,050
+So the chance is 6/π². Pure
+luck, and pi falls right out.
+
+94
+00:06:19,218 --> 00:06:22,048
+Of all six, this is my favourite.
+
+95
+00:06:22,668 --> 00:06:26,778
+Six regions, the same
+number every time. Why?
+
+96
+00:06:28,517 --> 00:06:30,727
+Look back at where pi came from.
+
+97
+00:06:31,309 --> 00:06:34,359
+In the city, from going
+around. On the pond,
+
+98
+00:06:34,409 --> 00:06:38,119
+a half turn. The rollers
+turn as they roll.
+
+99
+00:06:38,169 --> 00:06:43,669
+Euler's wave crosses zero every half
+turn, and the dice inherited his answer.
+
+100
+00:06:44,369 --> 00:06:46,539
+Even the fractions could only chase it:
+
+101
+00:06:46,589 --> 00:06:51,279
+pi isn't a size you can cut up.
+It's how big a half turn is.
+
+102
+00:06:52,407 --> 00:06:57,247
+Wherever something turns,
+waves or rolls, pi turns up.
+
+103
+00:06:58,350 --> 00:07:05,320
+And the map turned a sixth at every
+stop. Six sixths: one full turn. Two pi.
+
+104
+00:07:06,361 --> 00:07:10,461
+Pi was never really about
+circles. It's about turning.
+
+105
+00:07:12,185 --> 00:07:16,455
+Which one surprised you most: the
+city, the fraction, the pond,
+
+106
+00:07:16,505 --> 00:07:21,285
+the rollers, the tower or the
+dice? One word is enough.
+
+107
+00:07:22,011 --> 00:07:25,961
+Next week, the city where pi
+is four gets its own film.
+
+108
+00:07:26,011 --> 00:07:30,400
+If a city can change pi, which
+pi did your school teach you?

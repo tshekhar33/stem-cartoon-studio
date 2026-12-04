@@ -12,8 +12,8 @@ have between 174k and 819k views, and four of those six are on channels of 3k to
 click, not the channel, so a 14.9k channel can win with it. The top results list the branches; Aion's follows one
 object, the circle. Ours follows one number where there is no circle at all: **π turns up in every branch, and in one
 city it really equals 4.**
-Package: "All of Math Explained in 8 Minutes With One Number", three thumbnails in Test & Compare, a film of about
-7:20 built from six self-contained stops of about 50 seconds. Publish Friday 18 December. The seven deep films then catch the viewers it
+Package: "All of Math Explained in 8 Minutes With One Number", three thumbnails in Test & Compare, a 7:42 film built
+from six self-contained stops of about 50 seconds. Publish Friday 18 December. The seven deep films then catch the viewers it
 brings.
 
 ## 2. What "outlier" means for us
@@ -105,7 +105,7 @@ Why the primary wins:
 The backup opens with the second search phrase and the "secretly" bizarre-result form.
 
 **Honesty gates:**
-- The master must run 8:00 or less (the script's planned timing is 7:21).
+- The master must run 8:00 or less (the built film runs 7:42).
 - The hook names the branches, and the description says "six big branches".
 - "All of math" is the genre's own phrase. The film earns it by showing where the rest of the map grows from these six.
 
@@ -136,7 +136,7 @@ All three are in `renders/all_of_math_v1/covers/` (1280×720 and 4K).
 
 ## 5. The film (built for watch time)
 
-**Length about 7:21** (the script's planned timing; the first plan said 7:45).
+**Length 7:42** (built from the recording; the first plan said 7:45).
 - The format's winners run 7:37 to 10:23, and the title promises 8 minutes.
 - Our data says viewers stay 1:10–2:10 on long videos, whatever the length. So the film is six self-contained 55-second
   stops: each opens with its own experiment and counter, and pays off within the minute.
@@ -199,7 +199,8 @@ about circles. It's about turning."
 
 ## 6. SEO, ready to paste (finalise the chapter times from the cut)
 
-**Description** (the first line is 124 characters and carries the primary phrase):
+**Description** (the first line is 124 characters and carries the primary phrase; the chapters are measured on
+the built film, 7:42):
 
 ```
 All of math explained with one number: π hides in geometry, algebra, calculus and probability, even where there's no circle.
@@ -207,15 +208,15 @@ All of math explained with one number: π hides in geometry, algebra, calculus a
 Six big branches of mathematics, six experiments, and the same number in every one. In a city of square blocks, π is exactly 4. A fraction found 1,500 years ago matches π to six decimals, yet no fraction ever equals it. On a five-hour clock, 2 × 2 = −1, and π turns out to be half a turn. Shapes that roll like wheels without being round, an infinite tower of squares and two random numbers all lead back to 3.14159.
 
 0:00 Six experiments, one number
-0:29 The map of math in 30 seconds
-0:52 Geometry: the city where π = 4
-1:57 Number theory: the fraction that fakes π
+0:32 The map of math in 30 seconds
+0:57 Geometry: the city where π = 4
+1:59 Number theory: the fraction that fakes π
 2:52 Algebra: the clock where 2 × 2 = −1
-3:48 Shapes: wheels that aren't round
-4:38 Calculus: the infinite tower of squares
-5:25 Probability: π in pure luck
-6:17 Why the same number keeps coming back
-6:54 Which one surprised you?
+3:47 Shapes: wheels that aren't round
+4:37 Calculus: the infinite tower of squares
+5:23 Probability: π in pure luck
+6:28 Why the same number keeps coming back
+7:11 Which one surprised you?
 
 The whole series, one branch per film: [playlist link]
 1/2 = 3 (And It's Not A Trick): [link]
@@ -249,9 +250,9 @@ Subscribe for one visual idea a week that makes a piece of maths obvious.
   the tower, or the dice? One word is enough."
 - **Cards:**
   - 2:52 (algebra, the same five-pad pond): 1/2 = 3;
-  - 4:38 (calculus): "This Visualization Makes Calculus Click";
-  - 6:54: the series playlist.
-- **End screen (the last 20 s, from about 7:05):**
+  - 4:37 (calculus): "This Visualization Makes Calculus Click";
+  - 7:11: the series playlist.
+- **End screen (the last 20 s, from 7:22; the film keeps both slots clear from 7:22):**
   - on 18 December: "This Visualization Makes Calculus Click" plus the playlist and Subscribe;
   - from 25 December: film 1 ("Walk a Circle in This City and π Comes Out as 4"), the hub's own last line.
 - **Playlist:** "Branches of Mathematics: π in Every One". Description: "All of math explained through one number. One
@@ -292,7 +293,7 @@ room spends the first hour's audience on a countdown.
 **Hub targets (day 7):**
 - CTR ≥ 5 % (Browse viewers who chose a "whole map" video click more than our usual 3.6 %);
 - 70 % still watching at 0:30;
-- average view duration ≥ 3:00 (41 % of 7:21);
+- average view duration ≥ 3:00 (39 % of 7:42);
 - ≥ 15 subscribers per 1,000 views (Aion's breakout gained about 20).
 
 ## 8. Production schedule
@@ -310,7 +311,7 @@ room spends the first hour's audience on a countdown.
 | Thu 17 Dec | publish Short 2; upload the hub as Scheduled with the three thumbnails in Test & Compare | the SEO pack with final times |
 | Fri 18 Dec | publish, pin, reply | |
 
-**Risk:** 7:21 is about twice the length of our usual film. If the recording slips past 8 December, publish on
+**Risk:** 7:42 is about twice the length of our usual film. If the recording slips past 8 December, publish on
 Friday 25 December instead; do not cut stops to make the date. The six stops later become the cold opens of the deep
 films, so the build is reused.
 
@@ -319,6 +320,6 @@ films, so the build is reused.
 1. **Title:** "All of Math Explained in 8 Minutes With One Number" (recommended), with "The 6 Branches of Mathematics
    Are Secretly One Thing" as the backup.
 2. **Thumbnails:** run A, B and C in Test & Compare, with A as the default? Or drop one?
-3. **Length:** about 7:21 (the script's planned timing), up from the 6:30 in the first plan, because the title promises 8
+3. **Length:** 7:42 (built), up from the 6:30 in the first plan, because the title promises 8
    minutes and the winners run 8 to 10.
 4. **Date:** Friday 18 December, with 25 December as the fallback.

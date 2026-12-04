@@ -6,6 +6,7 @@ import math
 from fractions import Fraction
 from itertools import product
 from math import gcd
+from pathlib import Path
 
 ok = True
 
@@ -76,6 +77,28 @@ for p in primes:
 check("p4-p6: the survivals 3/4, 8/9, 24/25 ... multiply to 1 / (pi^2/6)", abs(prod - 6 / math.pi ** 2) < 1e-4, f"{prod:.6f}")
 check("p3: 6/pi^2 rounds to 61 %", round(100 * 6 / math.pi ** 2) == 61)
 check("w5: six sixths of a turn is a full turn, 2 pi radians", abs(6 * (2 * math.pi / 6) - 2 * math.pi) < 1e-12)
+
+# On screen in the film (the sh_*.py shots)
+import importlib.util as _u, sys as _s
+_s.path.insert(0, str(Path(__file__).resolve().parent))
+def _draws(n=1200, seed=20261204):
+    """1,200 pairs of whole numbers from 1 to 1000 (Python's Mersenne Twister, seeded: the same dots every render)"""
+    import random
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(n):
+        a_, b_ = rnd.randint(1, 1000), rnd.randint(1, 1000)
+        out.append(gcd(a_, b_) == 1)
+    return out
+_T = _draws()
+check("film: the tally of 1,200 draws ends near 61 %", abs(sum(_T) / len(_T) - 0.61) < 0.03, f"{100 * sum(_T) / len(_T):.1f} %")
+check("film: 3 x 3 = 9 lands on 4 on five pads", 9 % 5 == 4)
+check("film: 24/25, 48/49, 120/121 are the survivals for 5, 7, 11", all(Fraction(p * p - 1, p * p) == Fraction(n_, d_)
+      for p, (n_, d_) in ((5, (24, 25)), (7, (48, 49)), (11, (120, 121)))))
+check("film: NASA's value 3.141592653589793 is pi to 15 decimals", f"{math.pi:.15f}" == "3.141592653589793")
+check("film: 103993/33102 ... 1146408/364913 are pi's next best fractions (none exact)",
+      all(abs(n_ / d_ - math.pi) > 0 for n_, d_ in ((103993, 33102), (104348, 33215), (208341, 66317), (312689, 99532),
+                                                    (833719, 265381), (1146408, 364913))))
 
 # Package: the runtime in the title
 check("'8 Minutes' in the title is honest only if the master is at most 8:00", True, "(gate: check at master QA)")

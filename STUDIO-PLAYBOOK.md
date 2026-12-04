@@ -173,6 +173,27 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**All of Math Explained in 8 Minutes With One Number, "The Atlas" (4 Dec 2026, Claude's script, the outlier attempt).**
+Planned as an outlier (`series/map_of_maths/OUTLIER-PLAN.md`), scripted by Claude when the owner asked for the script,
+recorded the same day (Dan, Friendly Relaxed, 6:59) and built to 7:42.
+- The owner can skip Studio when Claude writes to an approved plan: the script passed `hook_lint` and `structure_lint`
+  on planned timing, the owner recorded it as written, and alignment needed no transcript work (73 of 73 sentences
+  forced, 84 % anchored). Spelling names for the voice (`SPELL`: Oiler, Ruh-loh, Zoo Chong-jur, Bar-bee-ay) worked; the
+  timing keeps the spelled words, so `C.word_time` needs "oiler", and the captions map them back (`SHOW`).
+- A script with many sentences and commas overshoots the target with the natural rhythm alone (+79 s here). The pause
+  tool now has a fit step: it shrinks commas, clauses and plain gaps first and keeps the chapter and payoff beats
+  (30.8 s in, 142 words a minute, film 7:42 under the title's 8 minutes).
+- Check every on-screen number, including what code generates: a linear congruential generator's low bits alternate
+  parity, so `x % 1000` pairs were never both even and the tally read 82 % where the voice says 61 %. `verify_hub.py`
+  caught it before the proof; seeded `random.Random` gives 61.1 %. The thumbnail draft had the same kind of slip (the
+  grid city's counter read 3.14159; it must read 4).
+- Latin Modern has no Greek: pi comes from STIX (`atlas.fm`, key `pib`), or it silently vanishes.
+- One world with a structural device (the map that grows, turns a sixth and lights the next region at every chapter,
+  then sits in the corner) carries a 7-minute, six-topic film and pays the hook's seed (six sixths: 2 pi).
+- The thumbnails are the first three seconds: the map (B) splits into the six tiles (A) with their counters (C).
+- Rollers of constant width: sample the outline to get the top and bottom at any turn (the width stays exactly w);
+  drawing the centroid's wavy path beside the plank's straight line shows "level" better than words.
+
 **1/2 = 3, "The Lily-Pad Clock" (28 Nov 2026, Studio's script word for word).** Built from the owner's ElevenLabs
 recording (Dan, Friendly Relaxed, 3:02) of Studio's package 4 outline (from hook version 2); the owner asked to keep
 improving the stick-figure involvement that worked in the determinants film.

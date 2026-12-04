@@ -19,7 +19,8 @@ kind). [[tag]] marks the spoken word that triggers a visual. Tags never equal a 
 import re
 
 TAIL_END_SCREEN = 12.0       # end screen after the last line
-FILM_TARGET = 445.0          # about 7:21 planned; the title promises 8 minutes, so the master must stay at or under 480 s
+FILM_TARGET = 462.0          # 7:42: the 6:59 recording plus beats after payoffs (about 141 wpm); the title promises
+                             # 8 minutes, so the master must stay at or under 480 s
 
 SPELL = [("Reuleaux", "Ruh-loh"), ("Zu Chongzhi", "Zoo Chong-jur"), ("Euler's", "Oiler's"), ("Euler", "Oiler"),
          ("Barbier", "Bar-bee-ay")]
