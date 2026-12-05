@@ -1,0 +1,14 @@
+video: {'codec_name': 'h264', 'width': 540, 'height': 960, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '30.200000', 'nb_frames': '906'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 906; motion density mean 0.371 median 0.244 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.061): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 7 of 107
+  branches    0.42s  pre 0.23  post 0.11
+  experiments    4.40s  pre 0.27  post 0.18
+  four       15.24s  pre 0.33  post 0.25
+  apart      21.09s  pre 0.32  post 0.18
+  map        22.21s  pre 0.17  post 0.19
+  each       25.03s  pre 0.28  post 0.11
+  really4    27.74s  pre 0.17  post 0.18

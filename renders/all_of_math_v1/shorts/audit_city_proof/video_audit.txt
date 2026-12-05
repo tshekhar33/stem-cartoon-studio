@@ -1,0 +1,11 @@
+video: {'codec_name': 'h264', 'width': 540, 'height': 960, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '41.266667', 'nb_frames': '1238'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 1238; motion density mean 0.382 median 0.261 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.065): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 4 of 107
+  branches    0.42s  pre 0.21  post 0.20
+  pi5        12.71s  pre 0.54  post 0.25
+  turns      29.99s  pre 0.29  post 0.24
+  question   34.90s  pre 0.19  post 0.16
