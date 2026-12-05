@@ -173,6 +173,42 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**Series follow-ups: film 1's script and thumbnails, two Shorts cut from the hub (5 Dec 2026).** When the owner asked
+for the next steps, Claude did three things:
+- wrote the script for film 1 (`projects/pi_city/`) for the owner to record;
+- drew film 1's thumbnails from code;
+- built two Shorts from the hub's existing recording.
+
+Lessons:
+- **A series film must go past the hub's chapter, not repeat it.** The hub already shows "the city where π = 4" in a
+  minute. Film 1 adds:
+  - the king's rule (π = 4 again);
+  - the slide between rules (π dips to 3.14159 at straight lines, Adler and Tanton);
+  - triangle streets (π = 3);
+  - Gołąb's 3-to-4 range;
+  - the one round rule.
+
+  `verify_city.py` checks each claim, including 2,000 random rules for Gołąb's bound, before the owner records.
+- **Search the competitors' thumbnails before drawing ours.** Every top "pi = 4" result frames it as a trick: a round
+  circle in a staircase, a question mark. Ours say the opposite: a diamond on a street grid with a green tick, true
+  under a different rule. The difference is the click.
+- **Pip in a cover:** pose him mid-stride for a title that says "walk". Draw the frame with the legs apart from the
+  walk rig, `pip_walking` in `covers_city.py`.
+- **Shorts from a long film need no new recording.** Cut the long film's timeline into segments in hub seconds, then:
+  - map Short time to hub time;
+  - call the shot's own drawing functions under a 9:16 transform;
+  - redraw only the panels as a tall column;
+  - cut the balanced pre-make-up mix at the same seconds, then make up to −14 LUFS.
+
+  Everything stays in sync with the measured words. See `projects/all_of_math/short_base.py`.
+- **Shorts staging:**
+  - Open on the payoff line, then rewind to the build.
+  - End in a natural pause, so the last second is silent on the result.
+  - Let a camera settle the hero object: big and high while the panel is empty, then down when the panel needs the
+    room.
+  - Leave the "why" that needs the long film's context to the related video.
+- **Caption chunks across a join** must end before the next chunk starts, or two overlap for a frame or two.
+
 **All of Math Explained in 8 Minutes With One Number, "The Atlas" (4 Dec 2026, Claude's script, the outlier attempt).**
 Planned as an outlier (`series/map_of_maths/OUTLIER-PLAN.md`), scripted by Claude when the owner asked for the script,
 recorded the same day (Dan, Friendly Relaxed, 6:59) and built to 7:42.

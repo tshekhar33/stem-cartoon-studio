@@ -11,7 +11,7 @@ timed; this sheet holds the title, the thumbnails and the reasons for them.
 
 | Video | Views | Its frame |
 |---|---|---|
-| Sabine Hossenfelder, "π=4" (Short, 2024) | 1.6M | "π = 4" over a round circle in a staircase |
+| Sabine Hossenfelder, "π=4" (Short, 2024) | 1.6M | "π = 4" above her face, framed by a circle inside a staircase |
 | Behind The Numbers, "This drawing proves pi equals 4… so where's the trick?" (Short, 24 Nov) | 250K | "π = 4 ?" in red over a round circle |
 | Red The Math, "I Proved Pi = 4" (Short, 13 Nov) | 160K | "or is it?" |
 | bprp, "The famous pi=4 'proof'" (2025) | 46K | a staircase round a circle, "π=4", a puzzled face, "?" |
