@@ -265,8 +265,8 @@ out at 12:51 UTC (18:21 in India, 07:51 in New York); keep that unless the card 
 room spends the first hour's audience on a countdown.
 
 **Before launch:**
-- Tue 15 Dec, Short: "In this city π = 4" (the geometry stop, vertical, ≤ 60 s).
-- Thu 17 Dec, Short: "Two random numbers, and π falls out" (the probability stop).
+- Tue 15 Dec, Short: "In This City, π Is Exactly 4" (the geometry stop, 41 s; built, `projects/all_of_math/SHORTS.md`).
+- Thu 17 Dec, Short: "Two random numbers, and π falls out" (the probability stop, 30 s; built).
 - On 18 December, set both Shorts' related video to the hub.
 
 **Launch day:**
