@@ -122,14 +122,17 @@ CORNERS4 = sorted([(i, j) for i in range(-4, 5) for j in range(-4, 5) if abs(i) 
                   key=lambda q: math.atan2(q[1], q[0]))
 
 
-def diamond_route(r=4, start=(0, -4)):
-    """the 32-block street route round the diamond, through every flagged corner, clockwise from the top corner"""
-    pts = [start]
-    for (si, sj) in [(1, 1), (-1, 1), (-1, -1), (1, -1)]:     # east-south, south-west, west-north, north-east
-        i, j = pts[-1]
+def diamond_route(r=4):
+    """the 32-block street route round the diamond, through every flagged corner, clockwise from the top corner;
+    each pair of steps goes inside first (to a corner 3 blocks out), then out to the next flag"""
+    pts = [(0, -r)]
+    for (di, dj, first) in [(1, 1, "j"), (-1, 1, "i"), (-1, -1, "j"), (1, -1, "i")]:
         for _ in range(r):
-            i += si; pts.append((i, j))
-            j += sj; pts.append((i, j))
+            i, j = pts[-1]
+            if first == "j":
+                pts += [(i, j + dj), (i + di, j + dj)]
+            else:
+                pts += [(i + di, j), (i + di, j + dj)]
     return pts
 
 
@@ -248,7 +251,12 @@ def _pi_q(q, n=4000):
         return 4.0
     p = 1.0 / q
     pts = [lp_point(math.pi / 2 * k / n, q) for k in range(n + 1)]
-    per = sum((abs(b[0] - a[0]) ** p + abs(b[1] - a[1]) ** p) ** q for a, b in zip(pts[:-1], pts[1:]))
+    per = 0.0
+    for a, b in zip(pts[:-1], pts[1:]):
+        dx, dy = abs(b[0] - a[0]), abs(b[1] - a[1])
+        m = max(dx, dy)
+        if m > 0:                                # scaled, or tiny steps to a large power underflow to 0
+            per += m * ((dx / m) ** p + (dy / m) ** p) ** q
     return 4 * per / 2
 
 

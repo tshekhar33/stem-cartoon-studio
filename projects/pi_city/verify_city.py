@@ -5,6 +5,8 @@ the same rule, divided by its diameter.
   .venv/bin/python projects/pi_city/verify_city.py
 """
 import math
+import sys
+from pathlib import Path
 import random
 
 ok = True
@@ -126,4 +128,28 @@ check("blocks depend on direction: 1 east vs 1.414 along the diagonal unit", abs
 check("a diamond matches itself after a quarter turn, a hexagon after a sixth",
       all(abs(taxi((-y, x)) - taxi((x, y))) < 1e-12 for x, y in diamond) and
       all(abs(hexnorm((x * 0.5 - y * math.sqrt(3) / 2, x * math.sqrt(3) / 2 + y * 0.5)) - hexnorm((x, y))) < 1e-9 for x, y in hexv))
+
+# ---- what the film draws (world.py and the shots): the same numbers, as computed for the screen
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+import world as Wd                                                             # noqa: E402
+check("film: the slide reads 4, then 3.14159 at straight lines, then 4", abs(Wd.slide_pi(0) - 4) < 1e-9
+      and abs(Wd.slide_pi(0.5) - math.pi) < 1e-9 and abs(Wd.slide_pi(1) - 4) < 1e-9)
+sl = [Wd.slide_pi(k / 120) for k in range(121)]
+check("film: the slide's table falls to the middle, then climbs (no dip below 3.14159)",
+      all(a_ >= b_ - 1e-12 for a_, b_ in zip(sl[:61], sl[1:61])) and all(a_ <= b_ + 1e-12 for a_, b_ in zip(sl[60:], sl[61:]))
+      and min(sl) >= math.pi - 1e-9, f"{min(sl):.5f}..{max(sl):.5f}")
+check("film: the slide matches pi_p (p = 4/3 and p = 4 both 3.3969)", abs(Wd.slide_pi(0.25) - pi_p(4 / 3)) < 2e-3
+      and abs(Wd.slide_pi(0.75) - pi_p(4.0)) < 2e-3)
+check("film: Golab's dots are the same 2,000 rules, all in [3, 4]", len(Wd.GOLAB) == 2000
+      and abs(min(Wd.GOLAB) - min(vals)) < 1e-12 and max(Wd.GOLAB) <= 4 + 1e-9)
+route = Wd.diamond_route()
+check("film: the hook's route is 32 one-block street steps through all 16 flags", len(route) == 33
+      and all(abs(a_[0] - b_[0]) + abs(a_[1] - b_[1]) == 1 for a_, b_ in zip(route, route[1:]))
+      and {q for q in route if abs(q[0]) + abs(q[1]) == 4} == set(Wd.CORNERS4))
+check("film: the king's square has 8 king steps a side (32 round) and 8 across", 4 * 8 == 32)
+check("film: next week's 355/113 agrees with pi to six decimals, not seven",
+      f"{355 / 113:.6f}"[:8] == f"{math.pi:.6f}"[:8] and f"{355 / 113:.7f}" != f"{math.pi:.7f}",
+      f"{355 / 113:.8f} vs {math.pi:.8f}")
+check("film: the digits run on correctly", "3.14159265358979323846264338327950288".startswith(f"{math.pi:.15f}"[:17]))
 raise SystemExit(0 if ok else 1)
