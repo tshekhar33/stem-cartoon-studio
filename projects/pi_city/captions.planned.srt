@@ -1,0 +1,123 @@
+1
+00:00:00,300 --> 00:00:04,310
+Pip walks a perfect circle around a fountain, and pi comes out wrong.
+
+2
+00:00:04,960 --> 00:00:08,050
+Not three point one four. It comes out as exactly four.
+
+3
+00:00:08,500 --> 00:00:11,305
+Same definition. No trick, and no mistake.
+
+4
+00:00:11,955 --> 00:00:12,730
+So why four?
+
+5
+00:00:13,180 --> 00:00:16,015
+Because pi comes from a rule you never chose.
+
+6
+00:00:16,465 --> 00:00:23,375
+By the end, a theorem from nineteen thirty-two will tell you every value pi can take, and why ours is the only round one.
+
+7
+00:00:23,725 --> 00:00:27,660
+And keep an eye on the map: it turns a little every episode.
+
+8
+00:00:29,910 --> 00:00:34,030
+A circle is a rule: every point the same distance from a centre.
+
+9
+00:00:34,980 --> 00:00:38,770
+But distance is a rule too, and you chose yours without noticing.
+
+10
+00:00:39,720 --> 00:00:43,985
+In this city you can only walk the streets, so distance is counted in blocks.
+
+11
+00:00:44,935 --> 00:00:51,600
+Four blocks east. Or three east and one north. Or two and two. Every route of four blocks ends on the same slanted line.
+
+12
+00:00:52,550 --> 00:00:57,995
+Mark every corner exactly four blocks from the fountain, and the circle comes out as a diamond.
+
+13
+00:00:58,945 --> 00:01:04,000
+Around it, thirty-two blocks. Across, eight. Thirty-two divided by eight is four.
+
+14
+00:01:05,450 --> 00:01:09,865
+The famous staircase trick claims your ordinary pi is four, and that's a mistake.
+
+15
+00:01:11,315 --> 00:01:15,360
+Here nothing is wrong: we changed the rule, and pi changed with it.
+
+16
+00:01:17,610 --> 00:01:23,170
+So change the rule again. A king on a chessboard steps one square any way, diagonals too.
+
+17
+00:01:24,120 --> 00:01:27,580
+Everywhere a king can reach in four moves makes a square.
+
+18
+00:01:28,530 --> 00:01:33,540
+Measured the king's way, around is thirty-two, across is eight. Pi is four again.
+
+19
+00:01:34,990 --> 00:01:42,480
+Now slide smoothly from blocks to straight lines to a king's moves, and pi falls from four to three point one four one five nine, then climbs back to four.
+
+20
+00:01:43,930 --> 00:01:49,120
+Then build a city whose streets run three ways, like a triangle grid. Its circles are hexagons.
+
+21
+00:01:50,070 --> 00:01:54,535
+Around a hexagon, six steps. Across, two. Pi is exactly three.
+
+22
+00:01:55,985 --> 00:02:04,190
+In nineteen thirty-two, Gołąb proved that every rule like these gives a pi between three and four: never below three, never above four.
+
+23
+00:02:05,640 --> 00:02:12,190
+Blocks give the most. Triangle streets give the least. And ours, three point one four one five nine, sits just above the bottom.
+
+24
+00:02:14,440 --> 00:02:16,870
+So what makes ours special? Turn the city.
+
+25
+00:02:17,820 --> 00:02:23,090
+A diamond only matches itself after a quarter turn. A hexagon, after a sixth.
+
+26
+00:02:24,040 --> 00:02:27,280
+The round circle matches itself however far you turn it.
+
+27
+00:02:28,730 --> 00:02:32,820
+Space has no favourite direction, so neither does ordinary distance.
+
+28
+00:02:33,770 --> 00:02:41,745
+Ordinary distance is the only rule that doesn't care which way you face, and that's the pi that keeps turning up in waves, in wheels and in chance.
+
+29
+00:02:43,195 --> 00:02:49,445
+The block rule is real too: robots on warehouse grids, and the wiring inside a chip, are measured in blocks.
+
+30
+00:02:51,695 --> 00:02:56,070
+But even the round pi has a catch: can you ever write it down exactly?
+
+31
+00:02:57,020 --> 00:03:03,745
+Next week, the fraction that fakes it to six decimal places. And tell me: what would pi be in your city?
