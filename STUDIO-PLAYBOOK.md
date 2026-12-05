@@ -81,7 +81,9 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
 1. `tools/make_audio.py`: voice chain (high-pass 70 Hz, 3:1 compressor, gain, limiter 0.71), synthesised pad per
    act, cue-keyed SFX that match the world, ducking under the voice. Gate: −15 to −13 LUFS, true peak ≤ −1 dBTP.
 2. `tools/captions_from_timing.py` → `captions.srt`.
-3. **Proof first** (540p, ~30 min on 4 cores), then `audit_video.py`: gates 0 black, 0 freezes (≥ 1.4 s at −55 dB),
+3. **Dry run, then proof.** `PYTHONPATH=src .venv/bin/python -m mograph.dry_run --film projects/x/film.py` draws
+   every frame at 0.15 scale in under a minute and must report 0 errors. Then the **proof** (540p, ~30 min on 4
+   cores), then `audit_video.py`: gates 0 black, 0 freezes (≥ 1.4 s at −55 dB),
    0 low-motion runs ≥ 1 s. Read the contact sheet as well: empty frames and weak beats show up there.
 4. Fix, re-render the affected segment, re-check, then the **1080p master** (CRF 18, ~2 h for 8.5 min). Audit it.
 5. Review copies: 1080p CRF 24 and 720p (committed, each < 100 MB). The master is git-ignored; record its SHA-256.
@@ -172,6 +174,39 @@ to this blueprint, runs `hook_lint.py` and `structure_lint.py` on the planned ti
 after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
+
+**Walk a Circle in This City and π Comes Out as 4, film 1 of the map-of-maths series (5 Dec 2026, Claude's
+script).** The owner recorded the script the same day (Dan, 2:53), and it was built to 3:30 in one world: the hub's
+city, a chessboard, triangle streets and a number line.
+
+Lessons:
+- **Dry-run every frame before a long render.** The first proof crashed at 1:50.
+  - The cause: an L^p point with p in the hundreds.
+  - Stills at chosen times missed it, because p = ∞ had its own branch.
+  - Drawing all frames at 0.15 scale, without bloom or post, in four workers takes about 20 s and finds such errors.
+  - Lesson: run the dry run before every proof: `PYTHONPATH=src .venv/bin/python -m mograph.dry_run --film projects/x/film.py`.
+- **Scale before a large power.** `cos^p + sin^p` and `|dx|^p + |dy|^p` underflow to 0 for large p. Divide by the
+  larger term first. The same bug hit twice:
+  - the π table read near 0 at the king's end and drew a stray line;
+  - the outline crashed.
+- **A route-walking Pip.** `world.Walker` walks Pip along any polyline, with the legs matched to the distance covered.
+  - It uses two baked walks, one each way, and draws Pip at the route point.
+  - It makes "Pip walks a circle" literal: the 32-block street route, an ordinary circle on a rope, the hexagon.
+- **Keep Pip continuous across dissolves.** Put him in the same spot at the end of one shot and the start of the
+  next, or move him under the chapter card. Otherwise two Pips show for the length of the dissolve.
+- **Plan the words; let the edit set the length.** The recording came out 10 s short of the plan:
+  - Dan's sentences took 11 % longer than the syllable model;
+  - but his gaps were much shorter than the planned beats;
+  - the pause edit's fill to `FILM_TARGET` added 24.9 s and landed on 3:30 exactly.
+- **Put the thumbnails in the hook.** Each thumbnail is on screen in the first 27 s:
+  - A, the walk round the diamond, at 0:00;
+  - C, the counter, at 0:09;
+  - B, the three circles, as the promise at 0:19.
+- **Show the data as it is.** 557 of the 2,000 random rules are parallelograms, with π exactly 4.
+  - A strip plot shows them as a solid column at 4.
+  - That is true, and it backs "blocks give the most".
+- **Scan the script against the aligner's dictionary before aligning.** "hexagons" was missing and stopped the first
+  run. A word missing from the pronunciation list fails the whole alignment.
 
 **Series follow-ups: film 1's script and thumbnails, two Shorts cut from the hub (5 Dec 2026).** When the owner asked
 for the next steps, Claude did three things:
