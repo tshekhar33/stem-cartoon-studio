@@ -24,4 +24,4 @@ not by this file.
 
 **If YouTube's Content ID ever claims the music:** it cannot match a registered recording, because none was used; a
 claim would be a false positive. Dispute it as original work and cite this file and `tools/make_audio.py` (the
-generator), which rebuild the exact audio: `.venv/bin/python projects/half_is_three/tools/make_audio.py`.
+generator), which rebuild the exact audio: `.venv/bin/python projects/all_of_math/tools/make_audio.py`.

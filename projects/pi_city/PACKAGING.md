@@ -1,7 +1,7 @@
-# Packaging: Walk a Circle in This City and π Comes Out as 4 (film 1, draft)
+# Packaging: Walk a Circle in This City and π Comes Out as 4 (film 1)
 
-Drafted on 5 Dec 2026, before the recording. The description, chapters and cards are written once the film is cut and
-timed; this sheet holds the title, the thumbnails and the reasons for them.
+The upload sheet for the built film (3:30). The title and thumbnails were drafted on 5 Dec 2026 before the recording;
+the description, chapters and cards below use the measured times of the cut.
 
 ## Title
 
@@ -33,8 +33,43 @@ mark.
 - Series mark: the small map top right, geometry lit, a sixth of a turn on from the hub's.
 - Rebuild: `.venv/bin/python projects/pi_city/covers_city.py`.
 
-**Rule for the build.** Each thumbnail's picture must be on screen in the first seconds of the film:
-- the city, the diamond and Pip walking (A), and the counter at 4.00000 (C), in the cold open;
-- the three circles side by side (B) when Gołąb's range lands (r6–r7).
+**Each thumbnail is in the first seconds of the film** (as built):
+- A, the city with the diamond and Pip walking it: 0:00–0:05.
+- C, the counter at 4.00000: from 0:09.
+- B, the three circles with their counters: 0:19–0:27, the promise.
 
-Duration on the mock-ups is the planned 3:30. Update `DURATION` in `covers_city.py` once the film is cut.
+## Description (paste as is)
+
+```
+In a city where you can only walk the streets, a circle comes out as a diamond and π comes out as exactly 4. It's not the staircase trick: we changed the rule for distance, and π changed with it.
+
+Change the rule again and π changes again. A king on a chessboard gets 4. A city with streets in three directions gets exactly 3. Slide smoothly between the rules and π falls to 3.14159 at straight lines, then climbs back to 4. In 1932 Stanisław Gołąb proved that every rule like these gives a π between 3 and 4, and ours is the only one that's the same in every direction.
+
+0:00 Pip walks a circle and π comes out as 4
+0:31 A circle is a rule (and so is distance)
+1:21 Every rule, its own π: a king, the slide, triangle streets, Gołąb
+2:25 The only round one
+3:04 Can you write π down?
+
+The whole series, one branch of maths per film: [playlist link]
+All of Math Explained in 8 Minutes With One Number: [link]
+
+What would π be in your city? Tell me in the comments.
+
+#mathematics #pi #geometry
+```
+
+## The rest of the upload
+
+- **Tags:** pi equals 4, pi = 4, taxicab geometry, what is pi, why is pi 3.14, pi is 4, chessboard distance, metric
+  geometry, unit circle, golab theorem, map of maths, visual math, neutron and numbers.
+- **Captions:** upload `projects/pi_city/captions.srt` (45 cues from the measured word times; Gołąb, 1932, 3.14159
+  and 32 ÷ 8 = 4 shown correctly).
+- **Pinned comment:** "What would π be in your city? Blocks, a king, triangle streets, or something stranger?"
+- **Cards:**
+  - 0:31 (the circle as a rule): the hub film, All of Math Explained in 8 Minutes With One Number;
+  - 3:04: the series playlist.
+- **End screen (3:18–3:30):** left slot the next film (film 2, the fraction that fakes π; until it is out, the hub),
+  right slot the series playlist; plus Subscribe. The film keeps both slots clear and labels them.
+- **Settings:** Education; English; embedding and Shorts remixing allowed; publish to subscriptions. Altered or
+  synthetic content: answer it honestly against YouTube's examples.
