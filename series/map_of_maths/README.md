@@ -1,8 +1,17 @@
-# The Map of Maths (series 1, planned)
+# The Map of Maths (series 1)
 
-A hub film of about 7:21 and a seven-film series of 3:15-4:00 films, planned on 4 Dec 2026 from the owner's reference video
-("6 Pillars of Mathematics: Everything Is Connected"), vidIQ data and our channel data. **Planned, not made.** The
-owner approves the plan first.
+A hub film and a seven-film series of 3:15-4:00 films, planned on 4 Dec 2026 from the owner's reference video
+("6 Pillars of Mathematics: Everything Is Connected"), vidIQ data and our channel data.
+
+**Status (5 Dec 2026).** Nothing is published; everything waits for the owner's review.
+
+| Film | State | Where |
+|---|---|---|
+| Hub: All of Math Explained in 8 Minutes With One Number | built, 7:42 | `projects/all_of_math/` (QA: `FINAL-QA-REPORT.md`) |
+| Short 1: In This City, π Is Exactly 4 | built, 41 s | `projects/all_of_math/SHORTS.md` |
+| Short 2: Two random numbers, and π falls out | built, 30 s | `projects/all_of_math/SHORTS.md` |
+| Film 1: Walk a Circle in This City and π Comes Out as 4 | built, 3:30 | `projects/pi_city/` (QA: `FINAL-QA-REPORT.md`) |
+| Films 2-7 | planned | `SERIES-PLAN.md` |
 
 | File | What it is |
 |---|---|
