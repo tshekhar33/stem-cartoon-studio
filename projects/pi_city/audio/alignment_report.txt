@@ -1,0 +1,33 @@
+recognised words 471, script tokens 478, anchors 377 (79%)
+h1   forced          0.02-   4.61  anchors 8/13
+h2   forced          5.18-   9.28  anchors 9/11
+h3   forced          9.52-  12.59  anchors 7/7
+h4   forced         13.03-  14.24  anchors 1/3
+h5   forced         14.78-  17.60  anchors 4/9
+h6   forced         17.88-  25.12  anchors 20/25
+h7   forced         25.44-  28.47  anchors 7/13
+c1   forced         29.10-  33.08  anchors 12/13
+c2   forced         33.41-  37.18  anchors 8/12
+c3   forced         37.56-  42.05  anchors 15/15
+c4   forced         42.39-  50.70  anchors 18/24
+c4b  forced         51.13-  56.35  anchors 17/17
+c5   forced         56.72-  62.89  anchors 11/14
+c6   forced         63.87-  68.69  anchors 12/14
+c7   forced         69.00-  73.16  anchors 10/13
+r1   forced         73.50-  79.48  anchors 14/17
+r2   forced         79.85-  82.96  anchors 7/11
+r3   forced         83.29-  88.94  anchors 11/15
+r3b  forced         89.30-  99.68  anchors 29/30
+r4   forced         99.99- 105.95  anchors 13/17
+r5   forced        106.30- 111.48  anchors 7/11
+r6   forced        111.84- 120.10  anchors 18/25
+r7   forced        120.39- 128.12  anchors 21/23
+o1   forced        128.41- 131.43  anchors 8/8
+o2   forced        131.73- 136.71  anchors 10/14
+o3   forced        137.03- 140.15  anchors 8/10
+o3b  forced        140.47- 144.50  anchors 10/10
+o4   forced        144.75- 153.34  anchors 22/28
+o5   forced        154.99- 161.24  anchors 13/20
+x1   forced        161.67- 166.03  anchors 10/15
+x2   forced        166.69- 173.12  anchors 17/21
+non-monotonic word steps: 0; narration end 173.12; film 185.12

@@ -1,0 +1,210 @@
+1
+00:00:00,420 --> 00:00:05,375
+Pip walks a perfect circle around a
+fountain, and pi comes out wrong.
+
+2
+00:00:05,695 --> 00:00:10,045
+Not 3.14. It comes out as exactly four.
+
+3
+00:00:10,237 --> 00:00:13,691
+Same definition. No trick, and no mistake.
+
+4
+00:00:13,881 --> 00:00:15,341
+So why four?
+
+5
+00:00:16,073 --> 00:00:19,143
+Because pi comes from a
+rule you never chose.
+
+6
+00:00:19,336 --> 00:00:22,058
+By the end, a theorem from 1932
+
+7
+00:00:22,108 --> 00:00:24,476
+will tell you every value pi can take,
+
+8
+00:00:24,526 --> 00:00:27,056
+and why ours is the only round one.
+
+9
+00:00:27,251 --> 00:00:30,781
+And keep an eye on the map: it
+turns a little every episode.
+
+10
+00:00:32,931 --> 00:00:37,286
+A circle is a rule: every point
+the same distance from a centre.
+
+11
+00:00:37,625 --> 00:00:41,818
+But distance is a rule too, and
+you chose yours without noticing.
+
+12
+00:00:42,159 --> 00:00:47,033
+In this city you can only walk the
+streets, so distance is counted in blocks.
+
+13
+00:00:47,373 --> 00:00:52,263
+Four blocks east. Or three east
+and one north. Or two and two.
+
+14
+00:00:52,333 --> 00:00:55,933
+Every route of four blocks
+ends on the same slanted line.
+
+15
+00:00:56,276 --> 00:00:59,552
+Mark every corner exactly four
+blocks from the fountain,
+
+16
+00:00:59,602 --> 00:01:01,832
+and the circle comes out as a diamond.
+
+17
+00:01:02,173 --> 00:01:09,035
+Around it, 32 blocks.
+Across, 8. 32 ÷ 8 = 4.
+
+18
+00:01:10,285 --> 00:01:15,460
+The famous staircase trick claims your
+ordinary pi is four, and that's a mistake.
+
+19
+00:01:15,798 --> 00:01:20,592
+Here nothing is wrong: we changed
+the rule, and pi changed with it.
+
+20
+00:01:22,742 --> 00:01:24,472
+So change the rule again.
+
+21
+00:01:24,542 --> 00:01:29,087
+A king on a chessboard steps one
+square any way, diagonals too.
+
+22
+00:01:29,428 --> 00:01:32,788
+Everywhere a king can reach
+in four moves makes a square.
+
+23
+00:01:33,127 --> 00:01:39,238
+Measured the king's way, around is
+32, across is 8. Pi is four again.
+
+24
+00:01:40,488 --> 00:01:45,095
+Now slide smoothly from blocks to
+straight lines to a king's moves,
+
+25
+00:01:45,145 --> 00:01:49,363
+and pi falls from four to 3.14159,
+
+26
+00:01:49,413 --> 00:01:51,243
+then climbs back to four.
+
+27
+00:01:52,493 --> 00:01:55,624
+Then build a city whose
+streets run three ways,
+
+28
+00:01:55,674 --> 00:01:58,924
+like a triangle grid. Its
+circles are hexagons.
+
+29
+00:01:59,264 --> 00:02:05,174
+Around a hexagon, six steps.
+Across, two. Pi is exactly three.
+
+30
+00:02:06,424 --> 00:02:07,584
+In 1932,
+
+31
+00:02:07,634 --> 00:02:12,354
+Gołąb proved that every rule like these
+gives a pi between three and four:
+
+32
+00:02:12,518 --> 00:02:15,242
+never below three, never above four.
+
+33
+00:02:16,492 --> 00:02:20,402
+Blocks give the most. Triangle
+streets give the least. And ours,
+
+34
+00:02:20,452 --> 00:02:24,827
+3.14159, sits just above the bottom.
+
+35
+00:02:26,977 --> 00:02:30,247
+So what makes ours special? Turn the city.
+
+36
+00:02:30,585 --> 00:02:36,084
+A diamond only matches itself after a
+quarter turn. A hexagon, after a sixth.
+
+37
+00:02:36,423 --> 00:02:39,793
+The round circle matches itself
+however far you turn it.
+
+38
+00:02:41,043 --> 00:02:45,477
+Space has no favourite direction,
+so neither does ordinary distance.
+
+39
+00:02:45,813 --> 00:02:50,041
+Ordinary distance is the only rule
+that doesn't care which way you face,
+
+40
+00:02:50,091 --> 00:02:54,980
+and that's the pi that keeps turning
+up in waves, in wheels and in chance.
+
+41
+00:02:56,383 --> 00:02:59,996
+The block rule is real too:
+robots on warehouse grids,
+
+42
+00:03:00,046 --> 00:03:03,584
+and the wiring inside a chip,
+are measured in blocks.
+
+43
+00:03:05,734 --> 00:03:10,469
+But even the round pi has a catch:
+can you ever write it down exactly?
+
+44
+00:03:11,205 --> 00:03:15,117
+Next week, the fraction that
+fakes it to six decimal places.
+
+45
+00:03:15,167 --> 00:03:18,389
+And tell me: what would
+pi be in your city?
