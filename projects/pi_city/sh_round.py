@@ -32,7 +32,7 @@ SY0, SR = 470.0, 165.0
 RULE_COL = [ODD, YEL, HEXC]
 MOVE0, MOVE1 = T_O3B - 0.4, T_O3B + 0.6      # the circle to the centre, the others away
 
-pip_a = A.host(210.0, 190.0, 930.0, 1.0, seed=8.8)
+pip_a = A.host(210.0, 1760.0, 960.0, -1.0, seed=8.8)
 pip_a.key(-1.0, POSES["stand"])
 pip_a.key(T_O1 + 0.4, POSES["think"], hold=1.0)
 pip_a.key(T_TURN - 0.2, POSES["point"], hold=2.0)
@@ -219,4 +219,4 @@ def draw_ROUND(ctx, t):
     round_centre(ctx, t, a)
     footnote(ctx, t, a)
     A.draw_pip(ctx, pip_a, t, a * (1 - appear(t, MOVE0, 0.5)))
-    A.draw_pip(ctx, pip_b, t, a * appear(t, MOVE1 - 0.3, 0.5))
+    A.draw_pip(ctx, pip_b, t, a * appear(t, MOVE1 - 0.3, 0.5) * (1 - appear(t, C.end("o5"), 0.4)))

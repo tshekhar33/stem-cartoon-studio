@@ -238,11 +238,12 @@ def lp_point(theta, q):
     """the point at angle theta on the unit circle of the L^p rule, with q = 1/p (q = 1 blocks, 1/2 straight lines,
     0 a king's moves)"""
     c, s_ = math.cos(theta), math.sin(theta)
+    m = max(abs(c), abs(s_))
     if q <= 1e-4:
-        r = 1.0 / max(abs(c), abs(s_))
-    else:
+        r = 1.0 / m
+    else:                                        # scaled, or cos^p + sin^p underflows to 0 for large p
         p = 1.0 / q
-        r = (abs(c) ** p + abs(s_) ** p) ** (-q)
+        r = 1.0 / (m * ((abs(c) / m) ** p + (abs(s_) / m) ** p) ** q)
     return r * c, r * s_
 
 

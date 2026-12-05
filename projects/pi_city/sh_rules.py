@@ -42,8 +42,11 @@ P_TRI = (T_R4 - 0.3, T_R6 - 0.3)
 P_GOLAB = (T_R6 - 0.6, T_END)
 
 # ---- Pip: the king at the centre cell, then to the hexagon's east corner, round the hexagon, then aside for Gołąb
-king = A.host(150.0, KX, KY, 1.0, seed=8.8)
+walk_in = Wd.Walker([Pt(4, 0), Pt(KC[0], 0), (KX, KY)], T0 + 0.3, T0 + 2.0, height=150.0, seed=8.8, pace="brisk",
+                    expr="happy")
+king = A.host(150.0, KX, KY, -1.0, seed=8.8)
 king.key(-1.0, POSES["stand"])
+king.turn(T_KING - 0.5, 1.0)
 king.key(T_KING - 0.2, POSES["hands_hips"], hold=1.2)
 king.key(T_STEPS - 0.1, POSES["point"], hold=1.0)
 king.turn(T_DIAG - 0.3, -1.0)
@@ -353,7 +356,9 @@ def draw_RULES(ctx, t):
     golab(ctx, t, a * vis(t, *P_GOLAB, 0.6, 0.5))
     A.name_card(ctx, "Stanisław Gołąb", "1932", 330, 200, t, T_GOLAB - 0.2, T_MOST - 0.6, CREAM, a)
     # Pip: the king (crowned), then to the hexagon, round it, then beside the number line
-    if t < T_R4 + 0.1:
+    if t < walk_in.t1 + 0.45:
+        walk_in.draw(ctx, t, a)
+    elif t < T_R4 + 0.1:
         A.draw_pip(ctx, king, t, a)
         crown_on(ctx, king, t, a * appear(t, T_KING - 0.15, 0.25) * (1 - appear(t, T_R4 - 0.4, 0.3)))
     elif t < T_R5 + 0.3:

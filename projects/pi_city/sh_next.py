@@ -22,7 +22,7 @@ T_END = C.duration + 1.0
 SLOTS = A.end_slots()
 DIGITS = "3.14159265358979323846264338327950288…"
 
-pip = A.host(240.0, 230.0, 960.0, 1.0, seed=8.8)
+pip = A.host(220.0, 960.0, 980.0, 1.0, seed=8.8)
 pip.key(-1.0, POSES["stand"])
 pip.key(T_X1 + 0.2, POSES["point"], hold=1.6)
 pip.key(T_WRITE - 0.2, POSES["think"], hold=2.0)
@@ -103,6 +103,4 @@ def draw_NEXT(ctx, t):
         A.text(ctx, "Next: the fraction that fakes π", (l0 + r0) / 2, b0 + 70, 44, WHITE, sa, "c", "disp_sb")
         A.draw_map(ctx, (l1 + r1) / 2, (t1 + b1) / 2, 170, -60.0, t, sa * 0.85, {0: 1.0}, {})
         A.text(ctx, "The whole series", (l1 + r1) / 2, b1 + 70, 44, WHITE, sa, "c", "disp_sb")
-    px = lerp(0.0, 730.0, smoother(clamp((t - T_SLOTS) / 1.0)))
-    with kit.cam(ctx, 0, 0, px, 0, 1.0):
-        A.draw_pip(ctx, pip, t, a)
+    A.draw_pip(ctx, pip, t, a * appear(t, T0 + 0.9, 0.5))       # in under the chapter card, after the last Pip left
