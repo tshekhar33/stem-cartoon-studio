@@ -79,3 +79,18 @@ PYTHONPATH=src .venv/bin/python -m mograph.render --film projects/all_of_math/sh
 PYTHONPATH=src .venv/bin/python -m mograph.render --film projects/all_of_math/short_chance.py --scale 1.0 --crf 18 \
     --audio projects/all_of_math/audio/short_chance_mix.wav --out renders/all_of_math_v1/shorts/short_chance_master_v1.mp4
 ```
+
+## QA (masters, 5 Dec 2026)
+
+| Gate | Short 1 (`short_city_master_v1.mp4`) | Short 2 (`short_chance_master_v1.mp4`) |
+|---|---|---|
+| Spec | 1080×1920, 30 fps, H.264 CRF 18, AAC; 41.27 s; 14.4 MB | 1080×1920, 30 fps, H.264 CRF 18, AAC; 30.20 s; 10.5 MB |
+| Loudness | −14.0 LUFS, 2.4 LU range, −4.0 dBTP | −14.0 LUFS, 3.1 LU range, −3.5 dBTP |
+| Black frames / freezes / low-motion runs of 1 s or more | 0 / 0 / 0 | 0 / 0 / 0 |
+| SHA-256 | `22ee0dd9bfde721677dd2d66b4495b4c9223bab431523deb955bda4bfa3fb6e2` | `faedd3c2d095ec6f5ed1abd514e76f979e6369f38c607a2f6f50c574d77386ae` |
+
+- The audit's cue-latency line reads the hub's cue times, so it does not apply to a Short. It is left out here.
+- Byte-identical rebuilds are not expected: x264 runs threaded, and the grain is seeded per frame.
+- Both masters are in git, as the earlier Short's was (`renders/logarithms_42_folds_v1/short/`). The 540×960 proofs
+  are git-ignored.
+- **Not published.** Both wait for the owner's review.
