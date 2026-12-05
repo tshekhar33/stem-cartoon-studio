@@ -1,0 +1,45 @@
+video: {'codec_name': 'h264', 'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'r_frame_rate': '30/1', 'duration': '462.000000', 'nb_frames': '13860'}
+black segments: 0
+freeze events (>=1.4 s identical at -55 dB): 0
+frames decoded 13860; motion density mean 0.620 median 0.410 (0-255 scale, 240x135)
+low-motion runs >= 1.0 s (diff < 0.102): 0
+low-motion runs >= 5 s: 0
+cues with no visible activity rise within 0.23 s: 38 of 107
+  branches    0.42s  pre 0.38  post 0.31
+  map        22.21s  pre 3.45  post 0.38
+  question   34.90s  pre 0.41  post 0.30
+  blocks     60.22s  pre 0.41  post 0.28
+  fourblocks   68.62s  pre 0.33  post 0.37
+  defined    78.95s  pre 0.39  post 0.44
+  across8    85.65s  pre 0.36  post 0.38
+  staircase   91.43s  pre 0.41  post 0.33
+  rule       96.76s  pre 0.41  post 0.35
+  straight  101.52s  pre 0.34  post 0.35
+  back314   106.62s  pre 0.38  post 0.28
+  finding   115.00s  pre 0.42  post 0.44
+  machine   121.76s  pre 2.79  post 0.41
+  f22       125.69s  pre 0.55  post 0.39
+  china     138.86s  pre 0.42  post 0.35
+  move      171.42s  pre 0.40  post 0.41
+  times2    182.49s  pre 0.38  post 0.37
+  times4    193.76s  pre 0.45  post 0.38
+  i         214.35s  pre 0.31  post 0.31
+  plank     230.05s  pre 2.68  post 0.40
+  these     235.05s  pre 0.44  post 0.44
+  piw       252.33s  pre 0.39  post 0.38
+  arcs      256.35s  pre 0.31  post 0.35
+  forever   276.32s  pre 0.34  post 0.35
+  tiles     280.61s  pre 1.01  post 0.36
+  quarter4  282.51s  pre 0.64  post 0.41
+  settle    289.39s  pre 0.39  post 0.36
+  wave      298.02s  pre 0.38  post 0.40
+  sixth     307.93s  pre 0.44  post 0.39
+  pi2over6  312.84s  pre 0.45  post 0.39
+  evens     350.98s  pre 0.56  post 0.34
+  nine      358.27s  pre 0.56  post 0.34
+  prime     362.80s  pre 0.50  post 0.41
+  from      390.03s  pre 0.36  post 0.39
+  around    392.62s  pre 0.38  post 0.38
+  halfturn  394.46s  pre 0.46  post 0.46
+  rollturn  396.40s  pre 0.38  post 0.39
+  inherit   402.00s  pre 0.43  post 0.41
