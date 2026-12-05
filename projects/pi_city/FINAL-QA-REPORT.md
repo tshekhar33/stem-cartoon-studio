@@ -8,15 +8,17 @@ Claude's script (`script_source.py`), written to the series brief (`series/map_o
 
 | File | Spec | In git |
 |---|---|---|
-| `renders/pi_city_v1/pi_city_upload_master_v1.mp4` | 1920×1080, 30 fps, H.264 CRF 18, AAC 48 kHz stereo, 210.0 s (3:30) | No (git-ignored; rebuild with `README.md`) |
-| `renders/pi_city_v1/pi_city_review_1080p_crf27_v1.mp4` | 1080p review copy from the master, CRF 27 | Yes |
-| `renders/pi_city_v1/pi_city_review_720p_v1.mp4` | 720p review copy from the master, CRF 25 | Yes |
-| `renders/pi_city_v1/pi_city_proof_540p_v1.mp4` | 540p proof | No (local only) |
+| `renders/pi_city_v1/pi_city_upload_master_v1.mp4` | 1920×1080, 30 fps, H.264 CRF 18, AAC 48 kHz stereo, 210.0 s (3:30), 116 MB | No (git-ignored; rebuild with `README.md`) |
+| `renders/pi_city_v1/pi_city_review_1080p_crf27_v1.mp4` | 1080p review copy from the master, CRF 27, 27 MB | Yes |
+| `renders/pi_city_v1/pi_city_review_720p_v1.mp4` | 720p review copy from the master, CRF 25, 16 MB | Yes |
+| `renders/pi_city_v1/pi_city_proof_540p_v1.mp4` | 540p proof, 40 MB | No (local only) |
 | `projects/pi_city/captions.srt` | 45 cues from the measured word times; Gołąb, 1932, 3.14159, 32 ÷ 8 = 4 shown correctly | Yes |
 | `renders/pi_city_v1/covers/` | thumbnails A, B, C (4K and 1280×720), feed mock-ups, 160 px strip, search mock-up | Yes |
 | `projects/pi_city/PACKAGING.md` | the upload sheet: title, thumbnails, description with measured chapters, tags, cards, end screen | Yes |
 
-MASTER_CHECKSUM
+**Master checksum.**
+- SHA-256: `3acf5522279b00e047a3b5e1f8fcf21caf5e8822478bffa7001a479bfa74995f`
+- Byte-identical rebuilds are not expected: x264 runs threaded, and the film grain is seeded per frame.
 
 ## Gates
 
@@ -33,7 +35,9 @@ MASTER_CHECKSUM
 | Dry run (`mograph.dry_run`) | 6,300 frames, every motion-blur sample: 0 errors |
 | Loudness (`final_mix.wav`) | −14.0 LUFS integrated, −2.8 dBTP (gate: −15 to −13 LUFS, true peak at or below −1 dBTP) |
 | Proof: black frames / freezes / low motion | 0 / 0 / 0 |
-| MASTER_GATES |
+| Master: loudness | −14.1 LUFS integrated, 4.3 LU range, −2.8 dBTP |
+| Master: black frames / freezes / low motion | 0 / 0 / 0 (`renders/pi_city_v1/audit_master/`) |
+| Length | 3:30, as the series plan asks |
 | Music | generated from code only (`audio/MUSIC-PROVENANCE.md`): no sample, loop, stock track or AI music service |
 
 ## Pip (measured on the proof, hue mask, 2 samples a second)
@@ -79,5 +83,5 @@ Pip's jobs:
 
 ## Commands and render times (4 cores)
 
-- Dry run: 48 s. Proof (540p): 10 min. Master (1080p, CRF 18): MASTER_TIME.
+- Dry run: 48 s. Proof (540p): 10 min. Master (1080p, CRF 18): 38.6 min. Review copies: about 3 min.
 - The full rebuild sequence is in `README.md`.
