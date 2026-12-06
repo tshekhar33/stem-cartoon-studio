@@ -23,7 +23,7 @@ SPELL gives how the voice says names (the captions keep the spelling). Fields: (
 import re
 
 TAIL_END_SCREEN = 12.0
-FILM_TARGET = 210.0          # 3:30 (series plan); the edit's beats fill to it
+FILM_TARGET = None           # natural rhythm: 3:20 (the recording ran short; stretching to 3:30 would pad dead air)
 
 SPELL = [("Zu Chongzhi", "Zoo Chong-jur")]
 SAY = dict(SPELL)

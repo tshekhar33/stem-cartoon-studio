@@ -6,7 +6,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 from pocketsphinx import Decoder
 HERE = Path(__file__).resolve().parents[1]
-SPOKEN = {"y": ["why"], "x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"], "ph": ["p", "h"], "oughtred": ["ought", "red"], "millimetre": ["millimeter"], "e": ["e"], "r": ["r"], "engineers'": ["engineers"], "seismograph": ["seismic", "graph"], "alpge": ["alpoge"], "zu": ["zoo"], "chongzhi": ["chong", "jur"], "go-womp": ["go", "womp"], "gołąb": ["go", "womp"]}
+SPOKEN = {"y": ["why"], "x": ["ex"], "dx": ["dee", "ex"], "n": ["en"], "a": ["a"], "ph": ["p", "h"], "oughtred": ["ought", "red"], "millimetre": ["millimeter"], "e": ["e"], "r": ["r"], "engineers'": ["engineers"], "seismograph": ["seismic", "graph"], "alpge": ["alpoge"], "zu": ["zoo"], "chongzhi": ["chong", "jur"]}
 
 sys.path.insert(0, str(HERE))
 import script_source as _S                                                     # noqa: E402

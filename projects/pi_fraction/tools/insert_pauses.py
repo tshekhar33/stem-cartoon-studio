@@ -21,7 +21,7 @@ shows how many seconds were added in each 30 s of the film, so the added time is
 
 in:  audio/narration_v1.mp3, audio/timing.forced.json
 out: audio/narration_edit.wav (48 kHz mono), audio/timing.json, audio/pause_edits.json
-Run: .venv/bin/python projects/pi_city/tools/insert_pauses.py
+Run: .venv/bin/python projects/pi_fraction/tools/insert_pauses.py
 """
 import importlib.util
 import json
@@ -44,11 +44,11 @@ QUESTION = 1.0               # after a question: a beat to think
 BASE, BASE_HOOK = 0.6, 0.45  # the least gap between sentences; the hook stays tight
 COMMA, CLAUSE = 0.28, 0.42   # breaths inside a sentence
 BEAT = 0.32                  # the held beat before a key number
-BEATS = ("four", "is4", "four2", "three")       # cue tags whose word gets the held beat
+BEATS = ("n292", "sixteen", "twice")          # cue tags whose word gets the held beat
 QUIET = -50.0                # dBFS: a cut is made only where the quietest 20 ms is below this
 TAIL = S.TAIL_END_SCREEN + getattr(S, "QUESTION_HOLD", 0.0)   # after the last word: a hold, then the end screen
 TARGET_END = (S.FILM_TARGET - TAIL) if S.FILM_TARGET else None   # natural rhythm when no length is asked
-FREEZE = 28.8                # recording seconds: the hook (0-28.5 s) never grows
+FREEZE = 30.1                # recording seconds: the hook (0-30.0 s) never grows
 WEIGHT = {"chapter": 3.0, "payoff": 2.0, "question": 1.5, "other": 1.0, "clause": 0.6, "comma": 0.4, "beat": 0.5}
 CAP = {"chapter": 5.0, "payoff": 3.6, "question": 2.6, "other": 2.2, "clause": 1.0, "comma": 0.7, "beat": 0.8}
 FADE = int(0.003 * SR)

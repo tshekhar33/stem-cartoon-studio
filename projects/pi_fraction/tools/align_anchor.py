@@ -31,7 +31,7 @@ CUSTOM = {"cosine": "K OW S AY N", "radian": "R EY D IY AH N", "reciprocals": "R
           "inverts": "IH N V ER T S", "maths": "M AE TH S", "oiler's": "OY L ER Z",
           "survivals": "S ER V AY V AH L Z", "chong": "CH AO NG", "jur": "JH ER", "womp": "W AA M P",
           "favourite": "F EY V ER IH T",
-          "hexagons": "HH EH K S AH G AA N Z"}
+          "hexagons": "HH EH K S AH G AA N Z", "pi's": "P AY Z", "pip's": "P IH P S", "square's": "S K W EH R Z"}
 # words missing from the bundled en-us dictionary
 
 def mkdec(**kw):

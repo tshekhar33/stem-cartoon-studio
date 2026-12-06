@@ -38,12 +38,13 @@ def f(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 SHOW = {"\u2014 ": " \u2014 ",                           # an em dash written between words reads as a pause
         # the name is spelled for the voice (script_source.SPELL); the captions spell it correctly
-        "Go-womp": "Gołąb",
+        "Zoo Chong-jur": "Zu Chongzhi",
         # numbers read as words by the voice, shown as figures
-        "three point one four one five nine": "3.14159", "three point one four": "3.14",
-        "nineteen thirty-two": "1932", "Thirty-two divided by eight is four": "32 ÷ 8 = 4",
-        "thirty-two blocks": "32 blocks", "around is thirty-two, across is eight": "around is 32, across is 8",
-        "Across, eight.": "Across, 8."}
+        "seven, fifteen, one, two hundred ninety-two, one, one, one, two": "7, 15, 1, 292, 1, 1, 1, 2",
+        "two hundred and ninety-two": "292", "twenty-two over seven": "22/7",
+        "three fifty-five over one thirteen": "355/113", "three, seven, sixteen": "3, 7, 16",
+        "two, two, two": "2, 2, 2", "seventeen sixty-one": "1761", "sixteen thousand": "16,000",
+        "three and a half metres": "3.5 metres", "fifteen hundred years": "1,500 years"}
 for c_ in cues:
     for k_, v_ in SHOW.items():
         c_[2] = c_[2].replace(k_, v_)
