@@ -265,6 +265,10 @@ class Film(Chapter):
         for k in keep:
             if k is not None:
                 keep_fam.update(k.get_family())
+        # An animation over kept submobjects (LaggedStart(Indicate(row) ...)) makes Scene.add wrap them in a new
+        # top-level Group and drop the kept parent from self.mobjects; re-adding the kept objects first pulls their
+        # parts back out of such groups, so the fade below never takes the dock with it.
+        self.add(*[k for k in keep if k is not None])
         mobs = [m for m in self.mobjects if m not in keep_fam and not isinstance(m, ValueTracker)]
         for m in mobs:
             for sm in m.get_family():
