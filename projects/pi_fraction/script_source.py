@@ -7,6 +7,9 @@ Lambert and NASA's fifteen decimals in a minute, so this film goes deeper: the f
 good, a fraction's game always ends, the square's game never does (two, two, two: the diagonal is not a fraction of
 the side), and Lambert proved pi's never ends either.
 
+Studio's 28-day read (6 Dec 2026, CHANNEL_GROWTH_PLAYBOOK.md section 11) is applied: the comment question comes
+mid-film as a guess before the proof (p1), and the last line is the pitch for film 3, with nothing after it.
+
 The maths, checked in verify_fraction.py:
   the game on pi: 3, 7, 15, 1, 292, 1, 1, 1, 2 ...; stopping gives 3, 22/7, 333/106, 355/113 (digits right: 1, 3, 5, 7)
   355/113 is off by 0.000000267, about 1 / (113 x 113 x 292); round the Earth that is 3.40 m
@@ -71,7 +74,8 @@ ACTS = [
          "payoff"),
     ]),
     ("NEVER", "a game no fraction can win (1:50)", [
-        ("p1", "So could the game ever [[end]]end, with nothing left over?", 2.4, "question"),
+        ("p1", "So could the game ever [[end]]end, with nothing left over? Put your guess in the [[comments]]comments, "
+               "then watch.", 2.4, "question"),
         ("p2", "For a real fraction, it always does: every piece is made of whole [[steps]]steps, and whole steps "
                "can't shrink forever.", 1.1, "build"),
         ("p2b", "Try it on three fifty-five over one thirteen: three, seven, [[sixteen]]sixteen, and it stops "
@@ -88,8 +92,8 @@ ACTS = [
     ]),
     ("NEXT", "a size or a move? (3:00)", [
         ("x1", "So pi can't be written down as a [[size]]size. Maybe it's better as a [[move]]move.", 2.4, "close"),
-        ("x2", "Next week: on a five-hour [[clock]]clock, two is the square root of minus one, and pi is half a turn. "
-               "And tell me: how many [[digits]]digits of pi do you know?", 1.1, "close"),
+        ("x2", "Next week, a five-hour [[clock]]clock shows it: there, two is the square root of minus one, and pi "
+               "turns out to be half a [[turn]]turn.", 1.1, "close"),
     ]),
 ]
 

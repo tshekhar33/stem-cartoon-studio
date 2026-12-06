@@ -26,7 +26,7 @@ FLAT = r"(let's start with|now let's (move|look at|talk)|part (one|two|three|fou
 WRAP = r"(hope you enjoyed|in conclusion|that wraps|thanks for watching|see you in the next|leave (them|a comment|your)" \
        r"[^.]*comments|don't forget to subscribe)"
 SLOGAN = r"(making the complex, simple)"
-HANDOFF = r"(\?|next time|next video|in the next (video|episode)|what happens (when|if)|try (this|it)|your turn)"
+HANDOFF = r"(\?|next time|next week|next film|next video|in the next (video|episode)|what happens (when|if)|try (this|it)|your turn)"
 
 
 def lint(path):

@@ -81,7 +81,7 @@ To beat it, the machine needs a bottom number over sixteen thousand. That's the 
 ## Act 4: Never (a game no fraction can win (1:50))
 
 ```
-[curious] So could the game ever end, with nothing left over?
+[curious] So could the game ever end, with nothing left over? Put your guess in the comments, then watch.
 [pause]
 For a real fraction, it always does: every piece is made of whole steps, and whole steps can't shrink forever.
 [pause]
@@ -103,5 +103,5 @@ No fraction will ever equal pi. And unlike the square's twos, pi's numbers have 
 ```
 [curious] So pi can't be written down as a size. Maybe it's better as a move.
 [pause]
-Next week: on a five-hour clock, two is the square root of minus one, and pi is half a turn. And tell me: how many digits of pi do you know?
+Next week, a five-hour clock shows it: there, two is the square root of minus one, and pi turns out to be half a turn.
 ```

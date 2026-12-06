@@ -36,7 +36,7 @@ from covers import col, text, dot                      # noqa: E402
 
 K.FONTS["pib"] = "/usr/share/fonts/opentype/stix/STIXGeneral-Bold.otf"   # Latin Modern has no Greek
 OUT = ROOT / "renders" / "pi_city_v1" / "covers"
-TITLE = "Walk a Circle in This City and π Comes Out as 4"
+TITLE = "In This City, Pi Equals 4 (And It's Not a Trick)"     # recommended 6 Dec 2026 (vidIQ 93); was "Walk a Circle in This City and π Comes Out as 4" (88)
 DURATION = "3:30"                                      # planned; update once the film is cut
 W, H = 1280, 720
 

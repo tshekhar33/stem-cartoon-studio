@@ -29,21 +29,21 @@ The maths is written as it reads on screen; the timing counts the spoken words. 
 - **z2** `86.39–93.53` How close? Build a fence around the whole ⟦earth⟧Earth using it instead of pi, and you'd be off by less than three and a half ⟦metres⟧metres.
 - **z3** `95.13–100.33` To beat it, the machine needs a bottom number over sixteen ⟦thousand⟧thousand. That's the jam.
 
-## NEVER — a game no fraction can win (1:50)  (102.7–159.9 s)
+## NEVER — a game no fraction can win (1:50)  (102.7–162.1 s)
 
-- **p1** `102.73–105.83` So could the game ever ⟦end⟧end, with nothing left over?
-- **p2** `106.92–113.16` For a real fraction, it always does: every piece is made of whole ⟦steps⟧steps, and whole steps can't shrink forever.
-- **p2b** `114.25–119.60` Try it on three fifty-five over one thirteen: three, seven, ⟦sixteen⟧sixteen, and it stops dead.
-- **p3** `121.20–125.90` Now play it on a ⟦square⟧square: measure the diagonal with the side. It fits ⟦once2⟧once.
-- **p4** `127.00–133.77` Measure the side with what's left: it fits ⟦twice⟧twice, and the leftover makes a smaller ⟦copy⟧copy of the very same square.
-- **p5** `135.37–142.31` So the game repeats ⟦forever⟧forever: two, two, two. The diagonal of a square is never a fraction of its side.
-- **l1** `143.91–148.26` In seventeen sixty-one, ⟦lambert⟧Lambert proved that pi's game never ends either.
-- **l2** `149.37–159.88` No fraction will ever equal pi. And unlike the square's twos, pi's numbers have no known ⟦pattern⟧pattern: seven, fifteen, one, two hundred ninety-two, one, one, one, two.
+- **p1** `102.73–108.06` So could the game ever ⟦end⟧end, with nothing left over? Put your guess in the ⟦comments⟧comments, then watch.
+- **p2** `109.16–115.39` For a real fraction, it always does: every piece is made of whole ⟦steps⟧steps, and whole steps can't shrink forever.
+- **p2b** `116.49–121.83` Try it on three fifty-five over one thirteen: three, seven, ⟦sixteen⟧sixteen, and it stops dead.
+- **p3** `123.44–128.13` Now play it on a ⟦square⟧square: measure the diagonal with the side. It fits ⟦once2⟧once.
+- **p4** `129.24–136.00` Measure the side with what's left: it fits ⟦twice⟧twice, and the leftover makes a smaller ⟦copy⟧copy of the very same square.
+- **p5** `137.60–144.54` So the game repeats ⟦forever⟧forever: two, two, two. The diagonal of a square is never a fraction of its side.
+- **l1** `146.15–150.50` In seventeen sixty-one, ⟦lambert⟧Lambert proved that pi's game never ends either.
+- **l2** `151.60–162.11` No fraction will ever equal pi. And unlike the square's twos, pi's numbers have no known ⟦pattern⟧pattern: seven, fifteen, one, two hundred ninety-two, one, one, one, two.
 
-## NEXT — a size or a move? (3:00)  (162.3–176.8 s)
+## NEXT — a size or a move? (3:00)  (164.5–176.8 s)
 
-- **x1** `162.28–166.55` So pi can't be written down as a ⟦size⟧size. Maybe it's better as a ⟦move⟧move.
-- **x2** `167.65–176.84` Next week: on a five-hour ⟦clock⟧clock, two is the square root of minus one, and pi is half a turn. And tell me: how many ⟦digits⟧digits of pi do you know?
+- **x1** `164.51–168.78` So pi can't be written down as a ⟦size⟧size. Maybe it's better as a ⟦move⟧move.
+- **x2** `169.88–176.81` Next week, a five-hour ⟦clock⟧clock shows it: there, two is the square root of minus one, and pi turns out to be half a ⟦turn⟧turn.
 
 ---
-Words: 431. Narration ends at 176.8 s; end-screen hold to 188.8 s (3:08.8). Mean pace 146 wpm including pauses.
+Words: 433. Narration ends at 176.8 s; end-screen hold to 188.8 s (3:08.8). Mean pace 147 wpm including pauses.

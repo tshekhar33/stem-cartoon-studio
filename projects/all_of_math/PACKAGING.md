@@ -5,6 +5,13 @@ this file is the upload sheet for the built film (7:42).
 
 ## Title
 
+**As published (5 Dec 2026, by the owner):** "All of Math Explained In Only 8 Minutes With One Number". After one day it
+showed 25.92 % viewed (about 2:00 of 7:43). Judge the package at 5,000 impressions by the rule in
+`series/map_of_maths/OUTLIER-PLAN.md`: under 3.5 % CTR, swap the thumbnail (B, then C), then the title. See
+`CHANNEL_GROWTH_PLAYBOOK.md` section 11 for the 28-day read.
+
+**As planned:**
+
 **All of Math Explained in 8 Minutes With One Number** (50 characters, vidIQ 93, `title_lint` PASS). The film runs
 7:42, under the 8 minutes the title promises.
 

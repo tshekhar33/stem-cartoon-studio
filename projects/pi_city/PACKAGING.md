@@ -5,7 +5,22 @@ the description, chapters and cards below use the measured times of the cut.
 
 ## Title
 
-**Walk a Circle in This City and π Comes Out as 4** (47 characters, vidIQ 88, `title_lint` PASS).
+**In This City, Pi Equals 4 (And It's Not a Trick)** (48 characters, vidIQ 93). This is the recommended title, set
+on 6 Dec 2026 after the owner's 28-day Studio read (`CHANNEL_GROWTH_PLAYBOOK.md` section 11):
+- It uses the phrase the neighbouring videos use ("pi equals 4"), so YouTube can place it beside them in Suggested,
+  where our CTR is 0.92 %.
+- Its claim, "not a trick", is the one thumbnail A's green tick makes.
+- It is the channel's own "(And It's Not a Trick)" form from 1/2 = 3.
+
+| Title | vidIQ |
+|---|---|
+| In This City, Pi Equals 4 (And It's Not a Trick) | 93 (recommended) |
+| Walk a Circle in This City and π Comes Out as 4 | 88 (the A/B alternative: the film's own first line) |
+| Why Pi Equals 4 in This City (And Breaks Geometry) | 87 (Studio's suggestion) |
+| The Simple Grid That Breaks the Rules of Pi | 84 (Studio's suggestion) |
+
+The film itself says nothing that depends on the title. The hub's end screen and film 2's script still call it "the
+city where π = 4".
 
 ## The search we are entering ("pi = 4", vidIQ, 5 Dec 2026)
 
@@ -65,7 +80,7 @@ What would π be in your city? Tell me in the comments.
   geometry, unit circle, golab theorem, map of maths, visual math, neutron and numbers.
 - **Captions:** upload `projects/pi_city/captions.srt` (45 cues from the measured word times; Gołąb, 1932, 3.14159
   and 32 ÷ 8 = 4 shown correctly).
-- **Pinned comment:** "What would π be in your city? Blocks, a king, triangle streets, or something stranger?"
+- **Pinned comment:** "Before 2:00, guess: what is π in a city whose streets run three ways? Then tell me what π would be in your city." (the mid-film question as a prediction, per section 11 of the growth playbook)
 - **Cards:**
   - 0:31 (the circle as a rule): the hub film, All of Math Explained in 8 Minutes With One Number;
   - 3:04: the series playlist.

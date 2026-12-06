@@ -208,3 +208,64 @@ first 20 seconds pay it off.
 | The Trig Shortcut That Feels Like Cheating | shortcut | ? | ? | ? | about 44 % (owner, 24 Nov) |
 | The Chain Rule Is Way Weirder Than You Think | bizarre result | ? | ? | ? | ? |
 | The $1M Riemann Trap: Solved at Last? | news question | ? | ? | ? | ? |
+
+## 11. Data update, 6 Dec 2026 (28 days of long videos, from Studio's AI; read by Claude)
+
+**The numbers (owner's paste, 6 Dec):**
+- 10,193 long-form views (typical range 3,200–17,300), 111.4 hours, 39.35 % average viewed.
+- Average view duration 1:42, up 7 %.
+- Views down 35 %, with two fewer uploads; channel CTR 2.49 %. A view-counting update on 16 Nov blurs the
+  comparison.
+
+| Traffic | Share | CTR |
+|---|---|---|
+| Home / Browse | 78 % of views | 3.95 % |
+| Suggested | 44 % of impressions | 0.92 % |
+| Channel pages / playlists | small | AVD 2:38 / 2:06 (longest watchers) |
+| End-screen arrivals | small | 3:23 average watched (69.4 %): the best traffic we have |
+
+| Video (as titled) | Length | Views | CTR | Viewed |
+|---|---|---|---|---|
+| Claude "Solved" Riemann Hypothesis?—Here's the Catch | 3:09 | 2,830 | 3.94 % | 52.65 % |
+| You Truly Don't Understand What The Chain Rule Is | 3:14 | 1,315 | 3.68 % | 41.68 % |
+| The Most Controversial Power in All of Mathematics (Visualized) | ? | 1,029 | ? | ? |
+| The Hidden Geometry Behind Hyperbolic Functions | 8:33 | ? | 2.32 % | 29.69 % |
+| Why 0/0 Isn't Impossible: The Speedometer Secret | 7:09 | ? | ? | 27.92 % |
+| All of Math Explained In Only 8 Minutes With One Number (the hub, 1 day old) | 7:43 | ? | ? | 25.92 % |
+| The Fractal Paradox That Broke Classical Geometry (Visualised) | ? | ? | 0.63 % | ? |
+
+**What holds up (it agrees with section 8 and with our own films), now rules:**
+
+1. **3:00–5:30 for one idea.**
+   - The two best films ran just over 3 minutes and held 42–53 %.
+   - Viewers still watch about 1:40–2:10 whatever the length (section 8). A long film loses percentage, not minutes.
+   - The series films stay at 3:30.
+   - 7 minutes or more only for a broad, many-topic film, like the hub.
+2. **No format tags in titles** ("(Visualized)", "(Visual Proof)"). The fractal title with one drew 0.63 %. A
+   parenthetical that adds a claim is different: "In This City, Pi Equals 4 (And It's Not a Trick)" scores 93 against
+   88 for our film 1 title (vidIQ, 6 Dec).
+3. **Frame one moves; the stakes come in under 10 s.** Both films that held 76–80 % at 0:15 open on a concrete action
+   or number ("Turn this first gear once…"). Definitions and setup questions lose a third by 0:15. `hook_lint` and
+   `structure_lint` S1 already gate this; now the first frame must be moving too.
+4. **Pitch the next film before the wrap-up.** Retention falls 15–20 points in the last 15–20 s, yet end-screen
+   arrivals are our best viewers. So:
+   - the last spoken line names the next film's object;
+   - no summary and no sign-off after it;
+   - the end screen runs at most 12 s and shows the next film's object, moving.
+5. **Ask the comment question mid-film.** Put it at about 40–60 % of the runtime (1:40–2:00 in a 3:30 film), as a
+   prediction ("guess before I show you"), while most viewers are still there. The end prompt goes into the pinned
+   comment instead.
+6. **Series and playlists.** Playlist and channel viewers watch longest. Keep every series film in one playlist, link
+   the playlist in each end screen, and make each film's last line set up the next.
+
+**Read with care:**
+- **Suggested CTR of 0.92 % is low, but Suggested CTR is low everywhere** (small thumbnails among similar videos). Two
+  things move it:
+  - **Placement:** the title uses the phrase its neighbours use ("Pi Equals 4").
+  - **Contrast:** the thumbnail differs from theirs at 160 px. Film 1's "true, not a trick" tick against every
+    neighbour's "π = 4 ?" is that idea.
+- **The "turning" callback** (remind viewers at each chapter how this experiment links to the theme) is right for
+  many-topic films (the hub, the finale). One line and one visual at each transition.
+- **One day of the hub's data proves nothing.** 25.92 % viewed at 7:43 is about 2:00 average, the same minutes as our
+  short films. Judge its package by the rule in `series/map_of_maths/OUTLIER-PLAN.md`: CTR at 5,000 impressions, and
+  under 3.5 % means swap the thumbnail, then the title.

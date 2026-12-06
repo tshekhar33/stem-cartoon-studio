@@ -67,41 +67,41 @@ How close? Build a fence around the whole Earth using it instead of pi, and you'
 To beat it, the machine needs a bottom number over sixteen thousand. That's the jam.
 
 18
-00:01:42,735 --> 00:01:45,975
-So could the game ever end, with nothing left over?
+00:01:42,735 --> 00:01:48,210
+So could the game ever end, with nothing left over? Put your guess in the comments, then watch.
 
 19
-00:01:46,925 --> 00:01:53,305
+00:01:49,160 --> 00:01:55,540
 For a real fraction, it always does: every piece is made of whole steps, and whole steps can't shrink forever.
 
 20
-00:01:54,255 --> 00:01:59,750
+00:01:56,490 --> 00:02:01,985
 Try it on three fifty-five over one thirteen: three, seven, sixteen, and it stops dead.
 
 21
-00:02:01,200 --> 00:02:06,050
+00:02:03,435 --> 00:02:08,285
 Now play it on a square: measure the diagonal with the side. It fits once.
 
 22
-00:02:07,000 --> 00:02:13,920
+00:02:09,235 --> 00:02:16,155
 Measure the side with what's left: it fits twice, and the leftover makes a smaller copy of the very same square.
 
 23
-00:02:15,370 --> 00:02:22,460
+00:02:17,605 --> 00:02:24,695
 So the game repeats forever: two, two, two. The diagonal of a square is never a fraction of its side.
 
 24
-00:02:23,910 --> 00:02:28,415
+00:02:26,145 --> 00:02:30,650
 In seventeen sixty-one, Lambert proved that pi's game never ends either.
 
 25
-00:02:29,365 --> 00:02:40,025
+00:02:31,600 --> 00:02:42,260
 No fraction will ever equal pi. And unlike the square's twos, pi's numbers have no known pattern: seven, fifteen, one, two hundred ninety-two, one, one, one, two.
 
 26
-00:02:42,275 --> 00:02:46,700
+00:02:44,510 --> 00:02:48,935
 So pi can't be written down as a size. Maybe it's better as a move.
 
 27
-00:02:47,650 --> 00:02:57,235
-Next week: on a five-hour clock, two is the square root of minus one, and pi is half a turn. And tell me: how many digits of pi do you know?
+00:02:49,885 --> 00:02:57,210
+Next week, a five-hour clock shows it: there, two is the square root of minus one, and pi turns out to be half a turn.
