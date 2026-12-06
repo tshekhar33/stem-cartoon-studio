@@ -12,7 +12,7 @@ side; the series map sits top right from 0:30. Times are the measured film times
 | 0:25–0:30 | By the end you'll see the hidden number… a game that never ends. | The window shows "?"; two cards: "a hidden number ? ? ?" and squares inside squares, "a game that never ends" |
 | 0:30–0:32 | And watch the map: it has turned again. | The series map grows, turns one more sixth, lights the numbers region, settles in the corner |
 | 0:32 | (chapter 1) | "A measuring game" |
-| 0:34–0:44 | The machine plays a measuring game. Measure pi with a stick… | Inside the machine: row 1 is π; the stick laid three times, the leftover piece glows |
+| 0:34–0:44 | The machine plays a measuring game. Measure pi with a stick… | Inside the machine: row 1 is π's length, lit yellow, "π = 3.14159…", "how many sticks fit?"; the stick (length 1) is held up under it, rises into the bar and is laid three times; the leftover piece glows |
 | 0:44–0:52 | Now measure the stick with that piece… twenty-two over seven. | A magnifier carries the piece down: row 2, seven pieces, 22/7 |
 | 0:52–0:58 | …fifteen times, and the fraction gets closer. | Row 3, fifteen pieces, 333/106 |
 | 0:58–1:03 | Then just once… seven digits right. | Row 4, one piece, 355/113, "7 digits right" |
@@ -25,7 +25,7 @@ side; the series map sits top right from 0:30. Times are the measured film times
 | 1:39–1:44 | To beat it, the machine needs a bottom number over sixteen thousand. That's the jam. | Pip walks back to the crank; the machine rolls 52163/16604 and jams; the board: 0.000000267 against 0.000000266, "only a hair closer", "bottom number: 16,604" |
 | 1:45 | (chapter 3) | "A game no fraction can win" |
 | 1:47–1:54 | So could the game ever end… Put your guess in the comments, then watch. | The question card, YES / NO, and a speech bubble "your guess in the comments" |
-| 1:55–2:09 | For a real fraction, it always does… three, seven, sixteen, and it stops dead. | 355, 113 and 16 as bars of whole steps of 1/113: 3 × 113 + 16, 7 × 16 + 1, 16 × 1 + 0; "355 → 113 → 16 → 1 → 0"; a STOP stamp, "nothing left over" |
+| 1:55–2:09 | For a real fraction, it always does… three, seven, sixteen, and it stops dead. | A magnifier on the 355 bar shows its whole steps, "each 1/113"; then 355, 113 and 16 as bars of whole steps: 3 × 113 + 16, 7 × 16 + 1, 16 × 1 + 0; "355 → 113 → 16 → 1 → 0"; a STOP stamp, "nothing left over" |
 | 2:09–2:16 | Now play it on a square… It fits once. | A square draws; its diagonal; the side swings onto the diagonal, "×1"; the leftover in red |
 | 2:16–2:24 | Measure the side with what's left: it fits twice… a smaller copy of the very same square. | The leftover laid twice up the side, "×2"; a tilted yellow copy, "a smaller copy" |
 | 2:24–2:29 | So the game repeats forever: two, two, two. | On each "two" the camera dives into the next copy (zoom ×2.414, turned 45°), so every copy fills the frame as the first did, with its own smaller copy inside; "forever: 2 2 2" |

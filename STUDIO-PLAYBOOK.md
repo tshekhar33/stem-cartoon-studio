@@ -200,6 +200,15 @@ Lessons:
   (`A.fm` returns its x range), not from a guess: the first try ran 355/113 into the ≠.
 - **Check every label against Pip's spot in stills.** Two collisions only stills showed: the STOP stamp sat on Pip,
   and the end-screen formula sat on the clock. Pip stands in one place per shot; mark that box when placing labels.
+- **Read the semantic contact sheet for empty frames, not only for collisions.** The proof passed every gate (0
+  black, 0 freezes, 0 low-motion runs), yet the cue frames showed three near-empty moments:
+  - the measuring game opened on a dark, empty bar for 3.5 s ("Measure pi with a stick");
+  - the whole-steps bar was a grey smear at 540p;
+  - 0.8 s of blank screen between the STOP and the square.
+
+  The fixes: π's bar lit yellow with "π = 3.14159…", "how many sticks fit?" and the stick held up under it; a
+  magnifier on the steps, "each 1/113"; the square starts drawing on the sentence's first word. A motion gate cannot
+  see "nothing to look at" when Pip is moving: look at the cue frames.
 - **A film's own sound needs its own effects.** The machine got its own set (gears, a fraction rolling into the
   window, the jam), and the 292-piece comb a dense run of rising ticks; one whoosh per dive level ties the zoom to
   the "two, two, two".

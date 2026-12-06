@@ -173,9 +173,14 @@ def game_row(ctx, k, t, t_bar, t_fit0, t_fit1, a, show_frac=None, hot_left=0.0, 
     grow = smooth(clamp((t - t_bar) / 0.6))
     x0 = GAME_LEFT
     c.drawRoundRect(skia.Rect.MakeXYWH(x0, y - BAR_H / 2, GAME_W * grow, BAR_H), 6, 6, kit.paint(kit.hx("#1B2A4A"), ba))
-    c.drawRoundRect(skia.Rect.MakeXYWH(x0, y - BAR_H / 2, GAME_W * grow, BAR_H), 6, 6, kit.paint(DIM, ba, 2))
+    if k == 0:                                               # pi's length, lit: the thing being measured
+        c.drawRoundRect(skia.Rect.MakeXYWH(x0, y - BAR_H / 2, GAME_W * grow, BAR_H), 6, 6, kit.paint(YEL, 0.28 * ba))
+        ctx.g.drawRoundRect(skia.Rect.MakeXYWH(x0, y - BAR_H / 2, GAME_W * grow, BAR_H), 6, 6, kit.paint(YEL, 0.25 * ba))
+    c.drawRoundRect(skia.Rect.MakeXYWH(x0, y - BAR_H / 2, GAME_W * grow, BAR_H), 6, 6,
+                    kit.paint(YEL if k == 0 else DIM, (0.9 if k == 0 else 1.0) * ba, 2.5 if k == 0 else 2))
     if label:
-        A.text(ctx, ROW_LABEL[k], x0 - 24, y + 12, 34, YEL if k == 0 else DIM, ba, "r", "pib" if k == 0 else "disp_sb")
+        A.text(ctx, ROW_LABEL[k], x0 - 24, y + (20 if k == 0 else 12), 60 if k == 0 else 34, YEL if k == 0 else DIM, ba,
+               "r", "pib" if k == 0 else "disp_sb")
     # the pieces
     if t > t_fit0:
         u = clamp((t - t_fit0) / max(0.05, t_fit1 - t_fit0))

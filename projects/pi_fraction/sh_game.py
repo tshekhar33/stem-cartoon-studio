@@ -110,11 +110,31 @@ def cont(ctx, t, a):
     A.pop_chip(ctx, "a continued fraction", 960, 905, 38, t, T_CONT - 0.1, WHITE, YEL, ca)
 
 
+def stick(ctx, t, a):
+    """pi's length named under its bar, then the stick (length 1) held up under it, rising into the bar's first piece"""
+    y0 = Wd.ROW_Y[0]
+    na = a * vis(t, T_G1 + 0.6, T_STICK - 0.2, 0.4, 0.3)
+    if na > 0.003:
+        A.text(ctx, "π = 3.14159…", Wd.GAME_LEFT + Wd.GAME_W / 2, y0 + 90, 52, YEL, na, "c", "mono_sb")
+        A.text(ctx, "how many sticks fit?", Wd.GAME_LEFT + Wd.GAME_W / 2, y0 + 160, 40, CREAM,
+               na * appear(t, T_MEAS - 0.2, 0.4), "c", "disp_sb")
+    sa = a * vis(t, T_STICK - 0.4, T_THREE - 0.25, 0.35, 0.2)
+    if sa > 0.003:
+        pw = Wd.ROWS[0][1]
+        rise = smooth(clamp((t - (T_THREE - 0.6)) / 0.35))
+        y = lerp(y0 + 110, y0, rise)
+        r = skia.Rect.MakeXYWH(Wd.GAME_LEFT + 1.5, y - Wd.BAR_H / 2 + 3, pw - 3, Wd.BAR_H - 6)
+        ctx.c.drawRoundRect(r, 4, 4, kit.paint(Wd.PIECE_COL[0], sa))
+        ctx.g.drawRoundRect(r, 4, 4, kit.paint(Wd.PIECE_COL[0], 0.4 * sa))
+        A.text(ctx, "the stick: 1", Wd.GAME_LEFT + pw / 2, y + 70, 40, WHITE, sa * (1 - rise), "c", "disp_sb")
+
+
 def draw_GAME(ctx, t):
     a = vis(t, T0 - 0.5, T_END, 0.5, 0.5)
     A.text(ctx, "inside the machine: the measuring game", 960, 140, 40, Wd.ORANGE, a * appear(t, T_G1 - 0.2, 0.5),
            "c", "disp_sb")
     rows(ctx, t, a)
+    stick(ctx, t, a)
     tiny(ctx, t, a)
     cont(ctx, t, a)
     A.draw_pip(ctx, pip, t, a)

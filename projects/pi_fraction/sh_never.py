@@ -97,12 +97,12 @@ def euclid(ctx, t, a):
         ba = ea * appear(t, tb, 0.4)
         y = EU_Y[k]
         unit = W_bar / X
-        c.drawRoundRect(skia.Rect.MakeXYWH(x0, y - hb / 2, W_bar, hb), 6, 6, kit.paint(kit.hx("#1B2A4A"), ba))
+        c.drawRoundRect(skia.Rect.MakeXYWH(x0, y - hb / 2, W_bar, hb), 6, 6, kit.paint(kit.hx("#26395F"), ba))
         # the whole steps, as ticks (lit on "steps" in the first row)
         sa = ba * (0.35 + 0.65 * (vis(t, T_STEPS - 0.3, T_P2B + 0.5, 0.3, 0.6) if k == 0 else 0.3))
         for j in range(1, X):
             xx = x0 + j * unit
-            c.drawLine(xx, y - hb / 2 + 4, xx, y + hb / 2 - 4, kit.paint(CREAM, sa * (0.5 if unit < 6 else 0.8), 1.2))
+            c.drawLine(xx, y - hb / 2 + 4, xx, y + hb / 2 - 4, kit.paint(CREAM, sa * (0.7 if unit < 6 else 0.85), 1.2))
         A.text(ctx, str(X), x0 - 24, y + 14, 40, WHITE, ba, "r", "black")
         if t > f0:
             u = clamp((t - f0) / max(0.05, f1 - f0))
@@ -119,6 +119,22 @@ def euclid(ctx, t, a):
         sc, al = kit.pop(t, T_DEAD - 0.3)
         A.stamp(ctx, "STOP", 1360, EU_Y[2] + 175, 64, t, T_DEAD - 0.3, BAD, ea, -8)
         A.pop_chip(ctx, "nothing left over", x0 + W_bar / 2, EU_Y[2] + 150, 44, t, T_DEAD - 0.1, WHITE, BAD, ea)
+    # the whole steps, magnified: each one 1/113
+    ma = ea * vis(t, T_STEPS - 0.4, T_P2B + 0.5, 0.35, 0.35)
+    if ma > 0.003:
+        mx, my, mr = 560.0, 520.0, 125.0
+        unit = W_bar / EU[0][0]
+        c.drawLine(x0 + 4 * unit, EU_Y[0] + 22, mx - mr * 0.6, my - mr * 0.8, kit.paint(CREAM, 0.5 * ma, 2))
+        c.drawCircle(x0 + 4 * unit, EU_Y[0], 26, kit.paint(CREAM, ma, 3))
+        c.drawCircle(mx, my, mr, kit.paint(INK0, 0.95 * ma))
+        c.save(); c.clipPath(skia.Path().addCircle(mx, my, mr - 2), skia.ClipOp.kIntersect, True)
+        step = 46.0
+        for j in range(-4, 5):
+            r_ = skia.Rect.MakeXYWH(mx + j * step - step / 2 + 3, my - 34, step - 6, 68)
+            c.drawRoundRect(r_, 5, 5, kit.paint(CREAM, (0.9 if j % 2 == 0 else 0.65) * ma))
+        c.restore()
+        c.drawCircle(mx, my, mr, kit.paint(CREAM, ma, 4))
+        A.text(ctx, "whole steps, each 1/113", mx, my + mr + 52, 40, CREAM, ma, "c", "disp_sb")
     # whole steps can't shrink forever: 355, 113, 16, 1, 0
     if t > T_SHRINK - 0.4 and t < T_P2B + 0.4:
         sa = ea * vis(t, T_SHRINK - 0.4, T_P2B + 0.4, 0.3, 0.3)
@@ -212,7 +228,7 @@ def _square_geom(ctx, t, ga, z, lab, u):
     (Aq, Bq, Cq, Dq) = SQS[0]
     s = math.dist(Aq, Bq)
     d = math.dist(Aq, Cq)
-    draw = smooth(clamp((t - (T_SQUARE - 0.3)) / 0.8))
+    draw = smooth(clamp((t - (T_P3 - 0.25)) / max(0.8, T_SQUARE - T_P3 + 0.2)))
     pth, _ = path_upto([Aq, Bq, Cq, Dq, Aq], draw)
     Wd.stroke(ctx, pth, WHITE, ga * _anc(0, u), _w(6, 0, z))
     da = ga * appear(t, T_DIAG - 0.2, 0.4) * _anc(0, u)
