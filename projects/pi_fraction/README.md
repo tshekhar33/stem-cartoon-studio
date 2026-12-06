@@ -33,6 +33,6 @@ PYTHONPATH=src .venv/bin/python -m mograph.dry_run --film projects/pi_fraction/f
 PYTHONPATH=src .venv/bin/python -m mograph.render --film projects/pi_fraction/film.py --scale 0.5 \
     --audio projects/pi_fraction/audio/final_mix.wav --out renders/pi_fraction_v1/pi_fraction_proof_540p_v1.mp4
 PYTHONPATH=src .venv/bin/python -m mograph.render --film projects/pi_fraction/film.py --scale 1.0 --crf 18 \
-    --audio projects/pi_fraction/audio/final_mix.wav --out renders/pi_fraction_v1/pi_fraction_upload_master_v1.mp4
+    --audio projects/pi_fraction/audio/final_mix.wav --out renders/pi_fraction_v1/pi_fraction_upload_master_v2.mp4
 PYTHONPATH=src .venv/bin/python projects/pi_fraction/covers_fraction.py
 ```

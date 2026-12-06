@@ -1,0 +1,2 @@
+frames 802 at 4 fps; content share median 3.84%; floor 0.60%
+empty runs >= 0.6 s: 0

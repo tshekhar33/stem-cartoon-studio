@@ -1,6 +1,6 @@
 # Packaging: This Fraction Fakes π to 6 Decimal Places (film 2)
 
-The upload sheet for the built film (3:20). The chapters, cards and end screen use the measured times of the cut
+The upload sheet for the built film (3:20). Upload `renders/pi_fraction_v1/pi_fraction_upload_master_v2.mp4` (not v1). The chapters, cards and end screen use the measured times of the cut
 (`audio/timing.json`, after the pause edit).
 
 ## Title
