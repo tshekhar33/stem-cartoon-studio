@@ -49,7 +49,9 @@ def chunks(ph):
     while True:
         target, out, cur = length / n, [], []
         for w in ph:
-            if cur and len(" ".join(x["w"] for x in cur + [w])) > target + 6 and len(out) < n - 1:
+            too_long = len(" ".join(x["w"] for x in cur + [w])) > target + 6 and len(out) < n - 1
+            too_slow = cur and w["e"] - cur[0]["s"] > MAX_DUR      # slow counting ("one, one, one, ...")
+            if cur and (too_long or too_slow):
                 out.append(cur)
                 cur = []
             cur.append(w)
