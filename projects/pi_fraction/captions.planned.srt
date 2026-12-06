@@ -1,0 +1,107 @@
+1
+00:00:00,300 --> 00:00:05,765
+This fraction fakes pi to six decimal places, yet no fraction can ever equal pi.
+
+2
+00:00:06,415 --> 00:00:10,820
+Pip's machine builds fractions that converge on pi, each one closer than the last.
+
+3
+00:00:11,270 --> 00:00:14,415
+Then it finds this one, seven digits right, and jams.
+
+4
+00:00:15,065 --> 00:00:19,950
+So why is this one so good, and why can no fraction ever hit pi exactly?
+
+5
+00:00:20,400 --> 00:00:26,005
+By the end you'll see the hidden number that makes it so good, and a game that never ends.
+
+6
+00:00:26,355 --> 00:00:29,020
+And watch the map: it has turned again.
+
+7
+00:00:31,270 --> 00:00:33,440
+The machine plays a measuring game.
+
+8
+00:00:34,390 --> 00:00:39,255
+Measure pi with a stick: it fits three times, with a little piece left over.
+
+9
+00:00:40,205 --> 00:00:46,895
+Now measure the stick with that piece. It fits seven times, and stopping there gives twenty-two over seven.
+
+10
+00:00:47,845 --> 00:00:54,120
+Measure that piece with the next, smaller leftover: it fits fifteen times, and the fraction gets closer.
+
+11
+00:00:55,070 --> 00:00:58,865
+Then just once, and out comes our fraction, seven digits right.
+
+12
+00:01:00,315 --> 00:01:03,855
+And the next piece fits two hundred and ninety-two times.
+
+13
+00:01:04,805 --> 00:01:13,515
+A piece that fits two hundred and ninety-two times is tiny, so stopping just before it leaves almost nothing over. That's its secret.
+
+14
+00:01:14,465 --> 00:01:17,695
+Mathematicians call this game a continued fraction.
+
+15
+00:01:19,945 --> 00:01:25,445
+Zu Chongzhi found it in China fifteen hundred years ago, and called it the close ratio.
+
+16
+00:01:26,395 --> 00:01:33,680
+How close? Build a fence around the whole Earth using it instead of pi, and you'd be off by less than three and a half metres.
+
+17
+00:01:35,130 --> 00:01:40,485
+To beat it, the machine needs a bottom number over sixteen thousand. That's the jam.
+
+18
+00:01:42,735 --> 00:01:45,975
+So could the game ever end, with nothing left over?
+
+19
+00:01:46,925 --> 00:01:53,305
+For a real fraction, it always does: every piece is made of whole steps, and whole steps can't shrink forever.
+
+20
+00:01:54,255 --> 00:01:59,750
+Try it on three fifty-five over one thirteen: three, seven, sixteen, and it stops dead.
+
+21
+00:02:01,200 --> 00:02:06,050
+Now play it on a square: measure the diagonal with the side. It fits once.
+
+22
+00:02:07,000 --> 00:02:13,920
+Measure the side with what's left: it fits twice, and the leftover makes a smaller copy of the very same square.
+
+23
+00:02:15,370 --> 00:02:22,460
+So the game repeats forever: two, two, two. The diagonal of a square is never a fraction of its side.
+
+24
+00:02:23,910 --> 00:02:28,415
+In seventeen sixty-one, Lambert proved that pi's game never ends either.
+
+25
+00:02:29,365 --> 00:02:40,025
+No fraction will ever equal pi. And unlike the square's twos, pi's numbers have no known pattern: seven, fifteen, one, two hundred ninety-two, one, one, one, two.
+
+26
+00:02:42,275 --> 00:02:46,700
+So pi can't be written down as a size. Maybe it's better as a move.
+
+27
+00:02:47,650 --> 00:02:57,235
+Next week: on a five-hour clock, two is the square root of minus one, and pi is half a turn. And tell me: how many digits of pi do you know?
