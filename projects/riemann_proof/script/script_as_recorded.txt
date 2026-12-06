@@ -1,0 +1,19 @@
+Is the Riemann hypothesis solved? A machine says yes. On November 20th, Levent Alpöge, a mathematician at Anthropic, posted a four-page note. It said, "I believe I have, working with Claude, discovered a proof of the Riemann hypothesis." Attached were 17 million lines of code, and a checker called Lean passed every step. What it proves fits in one sentence. Every one of these dots sits on this one line. So why would dots on a line decide where the prime numbers fall?
+
+Prime numbers look random. Two, three, five, seven, eleven, then gaps that grow and shrink with no pattern. Count them as you go and you get a staircase. As a teenager, Gauss guessed how fast the primes thin out, and that guess draws a smooth curve. Let's test it at 1 million. His curve predicts 78,628 primes. The real count is 78,498, off by about 130 out of a million numbers.
+
+Then, Riemann sharpened the curve, and at 1 million, his version misses by only 29. How can something this random be this predictable? In 1859, Riemann found the answer. His smooth curve is only the start. Add one wave and it bends closer to the steps. Add all of the waves and the curve becomes the staircase exactly, every prime in its place. And each wave comes from one of those dots. One zero, one wave.
+
+So what is a zero? Picture a chain of arrows, each one shorter than the last, flipping direction each time. Pick a height on our line and let every arrow spin at its own speed. At a height of about 14.13, the tip lands exactly back where it started. That is a zero. Climb higher and it happens again, at 21 and at 25. By 2021, computers had checked more than 12 trillion of these landings, and every single one was on the line.
+
+But 12 trillion is not all of them. And if one zero sat somewhere else, what would break? Each zero's position sets how loud its wave gets. On the line, at exactly one half, a wave grows only like the square root of the numbers you're counting, slow enough for the smooth curve to stay in control. Zeros come in mirror pairs. Pull a pair off the line, and one of them gets louder than all the rest. Far enough out, it drowns the pattern.
+
+Keep every zero on the line, and from a few thousand on, Gauss's curve can never miss by more than this ceiling. At 1 million, that ceiling is about 550, and the real miss of 130 sits well inside. Now that the hypothesis is proved, the ceiling holds for every number there is.
+
+And it isn't the only one. The same proof covers a bigger version too. Sort primes by their last digit. Below a million, 19,617 end in 1, 19,665 in 3, 19,621 in 7 and 19,593 in 9. Four lanes, almost dead even, and now there is a proved ceiling on how far any lane can drift.
+
+So, how do you check a proof this big? The proof is not an essay. It is a program in a language called Lean. Lean accepts a step only if it follows, mechanically, from the steps before it. Apart from a few basic rules of logic, nothing is taken on trust. A day later, the teams behind Lean and its maths library said they had full confidence the proof is correct. Alpöge says Claude often outpaced him and left him in awe. On November 25th, a rewrite cut it to about 76,000 lines. Every step checks.
+
+So does anyone understand it? Here's what I find strange. Almost every mathematician already believed the hypothesis. What changed on November 20th isn't what we believe about primes. It's the order of things. Proof used to arrive with understanding. This time, the certificate came first. No human-written account has been peer-reviewed yet. As The Atlantic put it, "No human, not even Alpöge, understands the proof today."
+
+The Clay Institute offers a million dollars for this problem, but only after publication, two years, and general acceptance. So can a proof nobody understands win a million dollars? I took that question apart in my earlier video. Watch that one next. It's right here.
