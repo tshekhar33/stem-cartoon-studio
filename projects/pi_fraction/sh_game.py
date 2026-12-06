@@ -28,7 +28,7 @@ T_END = C.end("g8") + 0.9
 
 # (bar appears, first piece, last piece, the fraction appears, the magnifier from the row above)
 ROW_T = [
-    (T_G1 + 0.4, T_THREE - 0.3, T_THREE + 0.5, T_THREE + 0.9, None),
+    (T_G1 - 0.5, T_THREE - 0.3, T_THREE + 0.5, T_THREE + 0.9, None),       # pi's bar as the chapter card leaves
     (T_G3 + 0.6, T_SEVEN - 0.4, T_SEVEN + 0.6, T_STOP7 - 0.1, T_G3 + 0.3),
     (T_G4 + 0.4, T_FIFTEEN - 0.3, T_FIFTEEN + 0.8, T_CLOSER - 0.6, T_G4 + 0.1),
     (T_G5 + 0.3, T_ONCE - 0.1, T_ONCE + 0.1, T_OURS - 0.1, T_G5 + 0.05),
@@ -113,7 +113,7 @@ def cont(ctx, t, a):
 def stick(ctx, t, a):
     """pi's length named under its bar, then the stick (length 1) held up under it, rising into the bar's first piece"""
     y0 = Wd.ROW_Y[0]
-    na = a * vis(t, T_G1 + 0.6, T_STICK - 0.2, 0.4, 0.3)
+    na = a * vis(t, T_G1 - 0.2, T_STICK - 0.2, 0.4, 0.3)
     if na > 0.003:
         A.text(ctx, "π = 3.14159…", Wd.GAME_LEFT + Wd.GAME_W / 2, y0 + 90, 52, YEL, na, "c", "mono_sb")
         A.text(ctx, "how many sticks fit?", Wd.GAME_LEFT + Wd.GAME_W / 2, y0 + 160, 40, CREAM,

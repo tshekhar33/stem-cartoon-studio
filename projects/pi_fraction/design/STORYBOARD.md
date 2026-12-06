@@ -12,7 +12,7 @@ side; the series map sits top right from 0:30. Times are the measured film times
 | 0:25–0:30 | By the end you'll see the hidden number… a game that never ends. | The window shows "?"; two cards: "a hidden number ? ? ?" and squares inside squares, "a game that never ends" |
 | 0:30–0:32 | And watch the map: it has turned again. | The series map grows, turns one more sixth, lights the numbers region, settles in the corner |
 | 0:32 | (chapter 1) | "A measuring game" |
-| 0:34–0:44 | The machine plays a measuring game. Measure pi with a stick… | Inside the machine: row 1 is π's length, lit yellow, "π = 3.14159…", "how many sticks fit?"; the stick (length 1) is held up under it, rises into the bar and is laid three times; the leftover piece glows |
+| 0:34–0:44 | The machine plays a measuring game. Measure pi with a stick… | Inside the machine (π's bar grows as the chapter card leaves): row 1 is π's length, lit yellow, "π = 3.14159…", "how many sticks fit?"; the stick (length 1) is held up under it, rises into the bar and is laid three times; the leftover piece glows |
 | 0:44–0:52 | Now measure the stick with that piece… twenty-two over seven. | A magnifier carries the piece down: row 2, seven pieces, 22/7 |
 | 0:52–0:58 | …fifteen times, and the fraction gets closer. | Row 3, fifteen pieces, 333/106 |
 | 0:58–1:03 | Then just once… seven digits right. | Row 4, one piece, 355/113, "7 digits right" |
@@ -34,5 +34,5 @@ side; the series map sits top right from 0:30. Times are the measured film times
 | 2:43–2:52 | No fraction will ever equal pi… no known pattern: seven, fifteen, one… | "no fraction = π"; under it √2 = 1; 2, 2, 2, … "a pattern"; π's numbers light one by one as they are read; "no known pattern" |
 | 2:52 | (chapter 4) | "A size, or a move?" |
 | 2:54–3:00 | So pi can't be written down as a size. Maybe it's better as a move. | A ruler with π's digits running off its end, crossed out; an arrow sweeps half a turn, "a move?" |
-| 3:00–3:08 | Next week, a five-hour clock shows it… half a turn. | The five-hour clock: 2 × 2 = 4 = −1; a half-turn arc, "π = half a turn" |
+| 3:00–3:08 | Next week, a five-hour clock shows it… half a turn. | The five-hour clock fades in on "Next week" as the ruler and arrow leave: 2 × 2 = 4 = −1; a half-turn arc, "π = half a turn" |
 | 3:09–3:20 | (end screen) | Two labelled slots: next film (the clock turning, "2 × 2 = −1") and the series map; "Next week: π is half a turn"; Pip waves and points |

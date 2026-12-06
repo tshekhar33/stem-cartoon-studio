@@ -85,6 +85,9 @@ Related standards still apply: `AGENTS.md`, `LONGFORM_RULES.md` (hook test), `RI
    every frame at 0.15 scale in under a minute and must report 0 errors. Then the **proof** (540p, ~30 min on 4
    cores), then `audit_video.py`: gates 0 black, 0 freezes (≥ 1.4 s at −55 dB),
    0 low-motion runs ≥ 1 s. Read the contact sheet as well: empty frames and weak beats show up there.
+   Then the **empty-screen gate**, `tools/empty_gate.py proof.mp4` (from `projects/pi_fraction/`): 0 runs of 0.6 s
+   or more where, leaving out Pip and the map's corner, under 0.6 % of the frame is brighter than the background. The
+   motion gates pass whenever Pip moves, so only this gate sees a bare stage behind a moving host.
 4. Fix, re-render the affected segment, re-check, then the **1080p master** (CRF 18, ~2 h for 8.5 min). Audit it.
 5. Review copies: 1080p CRF 24 and 720p (committed, each < 100 MB). The master is git-ignored; record its SHA-256.
 
@@ -209,6 +212,12 @@ Lessons:
   The fixes: π's bar lit yellow with "π = 3.14159…", "how many sticks fit?" and the stick held up under it; a
   magnifier on the steps, "each 1/113"; the square starts drawing on the sentence's first word. A motion gate cannot
   see "nothing to look at" when Pip is moving: look at the cue frames.
+- **Then make it a gate.** The first master still had two bare stretches the eye had missed: 1.0 s as the first
+  chapter card left, and 1.75 s on "Next week…", the pitch itself (the ruler had faded before the clock came in).
+  `tools/empty_gate.py` counts what is on screen besides Pip and the map, at 4 frames a second. Run on the old
+  proof it finds all three gaps found by eye, plus these two; on film 1 it finds the two quiet beats its QA report
+  lists, and three more. Fixed by overlapping each scene's exit with the next one's entrance; the master was rendered
+  again (v2). Run the gate on the proof, before the master.
 - **A film's own sound needs its own effects.** The machine got its own set (gears, a fraction rolling into the
   window, the jam), and the 292-piece comb a dense run of rising ticks; one whoosh per dive level ties the zoom to
   the "two, two, two".

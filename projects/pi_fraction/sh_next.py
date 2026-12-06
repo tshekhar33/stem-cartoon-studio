@@ -42,7 +42,7 @@ pip.bake(t_end=T_END + 1.0)
 
 
 def size_or_move(ctx, t, a):
-    sa = a * vis(t, T0 + 0.2, T_X2 - 0.1, 0.4, 0.4)
+    sa = a * vis(t, T0 + 0.2, T_X2 + 0.3, 0.4, 0.5)
     if sa <= 0.003:
         return
     c = ctx.c
@@ -72,7 +72,7 @@ def size_or_move(ctx, t, a):
 
 
 def clock_scene(ctx, t, a, cx=960.0, cy=470.0, s=520.0):
-    ca = a * appear(t, T_CLOCK - 0.5, 0.5)
+    ca = a * appear(t, T_X2 - 0.15, 0.6)                    # on "Next week": the pitch never plays to an empty frame
     if ca <= 0.003:
         return
     hot = None
