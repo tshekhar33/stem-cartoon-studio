@@ -46,3 +46,13 @@ python3 tools/make_captions.py analysis/word_timings_v1_edit.json captions.srt
 ```
 Scenes live in src/part1.py (S01–S03), src/part2.py (S04–S07), src/part3.py (S08–S13); src/scenes.py re-homes them
 so manim can render one chapter per call. Shared pieces: src/film.py (dock, host), src/stairs.py (stairs, props).
+
+## Proof v1 and master v1
+- 480p proof v1 (2026-12-05): /mnt/project-files/stair_calculus/renders/stair_preview_v1_480p.mp4. Owner: "thats good..
+  build hq".
+- 1080p master v1 (2026-12-06): `RES=1920,1080 JOBS=4 tools/render_chapters.sh /tmp/p1080`, assembled as above.
+  QA: 9425 frames = film clock, 0 freezes, 0 still stretches, all 12 cuts clean, -14.9 LUFS, -1.1 dBTP, 270 SFX.
+  The 1080p QA caught the docked sums fading at the end of S08 (a LaggedStart over the dock rows had wrapped them in
+  a new top-level Group); film.py `clear_out` now re-adds kept objects first. CRF 16 ran to 635 MB (the moving grain),
+  so the master was re-encoded at CRF 18 capped at 9 Mbps; assemble_preview.py now does that for any 1080p run.
+- Captions: `python3 tools/make_captions.py analysis/word_timings_v1_edit.json stair_captions_en.srt` (98 cues).

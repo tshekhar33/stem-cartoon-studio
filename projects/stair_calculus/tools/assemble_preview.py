@@ -35,10 +35,12 @@ def main(media, voice, out, use_sfx=True):
         sigma = 6 * h / 480        # same bloom radius relative to the frame at any resolution
         look = (f"format=gbrp,split[a][b];[b]gblur=sigma={sigma:.1f}[g];[a][g]blend=all_mode=screen:all_opacity=0.5,"
                 "vignette=angle=PI/4.6,noise=alls=3:allf=t,format=yuv420p")
-        crf = "18" if h <= 480 else "16"
+        # the moving grain (noise allf=t) makes CRF 16 at 1080p run ~16 Mbps (635 MB for 5:14, over the 500 MB
+        # shared-folder limit); cap the master at about YouTube's 1080p30 upload bitrate
+        rate = [] if h <= 480 else ["-maxrate", "9M", "-bufsize", "18M"]
         video = tmp / "v.mp4"
         run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", look,
-             "-c:v", "libx264", "-crf", crf, "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30", "-an",
+             "-c:v", "libx264", "-crf", "18", *rate, "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30", "-an",
              str(video)])
         fx = tmp / "fx.wav"
         if use_sfx:
