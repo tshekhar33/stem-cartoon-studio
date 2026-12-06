@@ -175,6 +175,35 @@ after both pass.
 
 ## 11. Lessons ledger (newest first; add one block per film)
 
+**This Fraction Fakes π to 6 Decimal Places, film 2 of the map-of-maths series (6 Dec 2026, Claude's script).** The
+owner recorded the script (Dan, 2:41, shorter than planned) and it was built at its natural length, 3:20, in one
+world: the hub's fraction machine and the measuring game inside it.
+
+Lessons:
+- **A short recording: keep the natural length, do not pad.** The plan was 3:30. Dan read 433 words in 2:41.
+  - The pause edit with `FILM_TARGET = None` (natural rhythm: chapter cards 2.4 s, payoffs 1.5 s, commas 0.28 s)
+    added 28.1 s and landed on 3:20 at 138 words a minute, inside the 130–140 band.
+  - Padding to 3:30 would have pushed the pace to 124 and stretched the payoffs. The Studio read puts the sweet spot
+    at 3:00–5:30, so 3:20 costs nothing.
+- **Fix a B1 failure in the script, not in the edit.** The first hook read three fractions aloud and failed B1 (31 s
+  of spoken numbers in the first minute). The voice now names the idea ("fractions that converge on pi", "this one")
+  and the screen carries the numbers: B1 6 s.
+- **Show "forever" as a dive, not as a row of shrinking copies.** The square's game repeats: each leftover square is
+  a copy of the last, 0.414 of its size and turned 135°.
+  - The camera zooms 2.414× and turns −45° on each "two", so every copy fills the frame square-on, just as the first
+    did, with its own smaller copy inside. Larger copies fade as the camera passes them.
+  - The target spirals in on the copies' fixed point (the fixed point of the similarity that maps a square to its
+    copy), so the path is smooth between levels.
+  - Stroke widths are divided by the zoom and clamped, so lines stay as thick on screen at every level.
+- **Draw thumbnails with the film's own kit.** `covers_fraction.py` draws on the film's `Ctx` at 2× with the same
+  bloom, so each thumbnail is a frame of the film (A is frame one). Lay out a big formula from its measured width
+  (`A.fm` returns its x range), not from a guess: the first try ran 355/113 into the ≠.
+- **Check every label against Pip's spot in stills.** Two collisions only stills showed: the STOP stamp sat on Pip,
+  and the end-screen formula sat on the clock. Pip stands in one place per shot; mark that box when placing labels.
+- **A film's own sound needs its own effects.** The machine got its own set (gears, a fraction rolling into the
+  window, the jam), and the 292-piece comb a dense run of rising ticks; one whoosh per dive level ties the zoom to
+  the "two, two, two".
+
 **Walk a Circle in This City and π Comes Out as 4, film 1 of the map-of-maths series (5 Dec 2026, Claude's
 script).** The owner recorded the script the same day (Dan, 2:53), and it was built to 3:30 in one world: the hub's
 city, a chessboard, triangle streets and a number line.
