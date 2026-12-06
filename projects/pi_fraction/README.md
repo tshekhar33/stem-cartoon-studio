@@ -15,7 +15,7 @@ and built at its natural length, 3:20. Shots as built: `design/STORYBOARD.md`. Q
 | `sh_hook.py`, `sh_game.py`, `sh_close.py`, `sh_never.py`, `sh_next.py`, `film.py` | the five shots and the film |
 | `tools/` | alignment (`align_anchor.py`, `force_align.py`), `insert_pauses.py`, `make_audio.py`, `captions_from_timing.py`, `audit_video.py`, `pip_presence.py`, `build_script.py`, `export_elevenlabs.py`, `check_elevenlabs.py` |
 | `captions.srt` | captions from the measured times |
-| `verify_fraction.py` | every claim of the script and every number the film draws (17 checks) |
+| `verify_fraction.py` | every claim of the script and every number the film draws (16 checks) |
 | `covers_fraction.py` | the three thumbnails and the feed checks (`renders/pi_fraction_v1/covers/`) |
 | `analysis/RETENTION-PLAN.md`, `research/FACT-CHECK.md` | the 30-second test, and every factual claim with its source |
 | `atlas.py`, `kit.py`, `pip2.py`, `pond.py`, `labels_base.py`, `hk.py`, `film_base.py` | the kit, copied from `projects/pi_city/` |
