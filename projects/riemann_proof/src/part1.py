@@ -7,6 +7,7 @@ from kit import BG, CHALK, DIM, GOLD, GREEN, PINK, Nu, tracked, serif, lower_thi
 from film import Film, H, StrokePulse, pulse, FX_KEY, FX_NOTE, FX_TICK, FX_MOVE, FX_BREAK
 from stairs import CYAN, CORAL, VIOLET, fmt, ease, chip, stamp, tick, cross, strike
 from actors import Actor
+from timeline import o
 from rh import (TEAL, ZEROS, PRIMES, DATA, Plot, glow_dot, crit_line, on_line, zero_dots, code_wall, card,
                 note_page, MONO)
 
@@ -25,20 +26,42 @@ def roll(T, t0, t1, v0, v1, size, color, at, prefix="", suffix="", f=rate_functi
                                    + suffix, size, color).move_to(at))
 
 
-def drift_dots(T, n=26, seed=5, box=(-7.2, 7.2, -4.2, 4.2), color=CYAN, speed=0.12, op=0.35):
-    """Faint glowing dots that drift upward forever (the hook's moving ground layer)."""
+def drift_dots(T, n=26, seed=5, box=(-7.2, 7.2, -4.2, 4.2), color=CYAN, speed=0.12, op=0.35, t_in=None):
+    """Faint glowing dots that drift upward forever (the hook's moving ground layer). Positions are a function of
+    film time only, so the same set added in the next chapter continues exactly; t_in fades the set in over 0.8 s."""
     rng = np.random.default_rng(seed)
     xs, ys, rs = rng.uniform(*box[:2], n), rng.uniform(*box[2:], n), rng.uniform(0.02, 0.05, n)
     span = box[3] - box[2]
 
     def build():
         t = T.get_value()
+        k = 1.0 if t_in is None else min(1.0, max(0.0, (t - t_in) / 0.8))
         g = VGroup()
         for x, y, r in zip(xs, ys, rs):
             yy = box[2] + (y - box[2] + speed * t * (r / 0.035)) % span
-            g.add(Dot([x, yy, 0], radius=r, color=color).set_opacity(op))
+            g.add(Dot([x, yy, 0], radius=r, color=color).set_opacity(op * k))
         return g.set_z_index(-5)
     return always_redraw(build)
+
+
+# ambient dot set per chapter (n, opacity); every other chapter uses AMB_DEFAULT
+AMB = {"S01Hook": (26, 0.35), "S10Prize": (18, 0.22)}
+AMB_DEFAULT = (14, 0.18)
+
+
+def ambient(scene, T):
+    """Add the chapter's drifting dots. 1080p QA (2026-12-07): a fresh set added at frame 0 popped in at every cut.
+    Now a set identical to the previous chapter's is carried across the cut (kept by end_chapter), and a new set
+    fades in."""
+    from chapter import NAMES
+    i = NAMES.index(type(scene).__name__)
+    key = AMB.get(NAMES[i], AMB_DEFAULT)
+    prev = AMB.get(NAMES[i - 1], AMB_DEFAULT) if i > 0 else None
+    nxt = AMB.get(NAMES[i + 1], AMB_DEFAULT) if i + 1 < len(NAMES) else None
+    m = drift_dots(T, n=key[0], op=key[1], t_in=None if prev in (None, key) else scene.START)
+    scene.carry = m if nxt == key else None
+    scene.add(m)
+    return m
 
 
 # ===================================================================== S01 the news, then the one sentence
@@ -46,8 +69,7 @@ class S01Hook(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        bg = drift_dots(T)
-        self.add(bg)
+        bg = ambient(self, T)
 
         def column(x, speed, seed):
             def build():
@@ -126,14 +148,15 @@ class S01Hook(Film):
         # "I" occurs twice: the second one is after "believe"
         times[2] = w("I", after=w("believe"))
         times[8] = w("a", after=w("discovered"))
-        times[11] = w("the", after=w("proof", after=13.0))
+        times[11] = w("the", after=w("proof", after=o(13.0)))
         hl = Rectangle(width=flat[6].width + 0.1, height=flat[6].height + 0.12, stroke_width=0, fill_color=GOLD,
                        fill_opacity=0.28).move_to(flat[6])
         hl2 = Rectangle(width=VGroup(*flat[9:]).width + 0.1, height=flat[9].height + 0.14, stroke_width=0,
                         fill_color=CYAN, fill_opacity=0.22).move_to(VGroup(*flat[9:]))
         for k, (m, t) in enumerate(zip(flat, times)):
             extra = [FadeIn(hl, scale=0.7)] if k == 6 else ([FadeIn(hl2, scale=0.8)] if k == 13 else [])
-            self.go(t, FadeIn(m, shift=UP * 0.12), *extra, rt=0.12,
+            nxt = times[k + 1] if k + 1 < len(times) else t + 1.0
+            self.go(t, FadeIn(m, shift=UP * 0.12), *extra, rt=max(1 / 30, min(0.12, nxt - t - 0.01)),
                     sfx="sparkle" if k == 6 else ("n5" if k == 13 else None), gain=-6)
 
         # "Attached were 17 million lines of code, and a checker called Lean passed every step."
@@ -180,20 +203,20 @@ class S01Hook(Film):
         sent = VGroup(H("Every zero of", 44, CHALK), H("ζ", 50, CYAN), H("sits on the line", 44, CHALK),
                       H("Re(s) = ½", 44, CYAN)).arrange(RIGHT, buff=0.18).move_to([0, 2.15, 0])
         self.go(w("proves"), LaggedStart(*[FadeIn(m, shift=UP * 0.2) for m in sent], lag_ratio=0.3), rt=0.75)
-        self.go(w("one", after=23.0), Circumscribe(sent, color=GOLD, stroke_width=3), rt=0.7, sfx="shimmer", gain=-6)
+        self.go(w("one", after=o(23.0)), Circumscribe(sent, color=GOLD, stroke_width=3), rt=0.7, sfx="shimmer", gain=-6)
 
         # "Every one of these dots sits on this one line."
         cl = crit_line([-1.2, -3.6, 0], 5.0, tmax=60, strip=True, label=True)
-        self.go(w("Every", after=24.0), FadeOut(title, shift=UP * 0.4), FadeIn(cl[0]), Create(cl[1]), FadeIn(cl[2]), rt=0.4)
+        self.go(w("Every", after=o(24.0)), FadeOut(title, shift=UP * 0.4), FadeIn(cl[0]), Create(cl[1]), FadeIn(cl[2]), rt=0.4)
         zs = ZEROS[:13]
         dots = VGroup(*[glow_dot(on_line(cl, z), CYAN, 0.075) for z in zs])
-        t1, t2 = w("these"), w("line.", after=26.0)
+        t1, t2 = w("these"), w("line.", after=o(26.0))
         for k, d in enumerate(dots):
             self.sfx(t1 + 0.2 + (t2 - t1 - 0.2) * k / len(dots), f"t{k % 5 + 1}", -7)
         self.go(t1, LaggedStart(*[FadeIn(d, shift=DOWN * 1.6 + LEFT * (1.2 if k % 2 else -1.2),
                                          rate_func=rate_functions.ease_out_back) for k, d in enumerate(dots)],
                                 lag_ratio=0.35), rt=t2 - t1 + 0.1)
-        self.go(w("line.", after=26.0) + 0.15, StrokePulse(cl[1], CYAN, 3.0), rt=0.6)
+        self.go(w("line.", after=o(26.0)) + 0.15, StrokePulse(cl[1], CYAN, 3.0), rt=0.6)
 
         # "So why would dots on a line decide where the prime numbers fall?"
         P = Plot(0, 60, 0, 18, 1.0, -3.3, 5.6, 4.4)
@@ -232,7 +255,7 @@ class S02Primes(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         # "Prime numbers look random."  grid 1..60
         cells = VGroup()
         for n in range(1, 61):
@@ -316,14 +339,14 @@ class S02Primes(Film):
         # "His curve predicts 78,628 primes."  "The real count is 78,498,"
         lab1 = H("Gauss's curve", 34, TEAL).move_to([-0.8, 1.2, 0])
         n1 = roll(T, w("predicts"), w("78,628", end=True), 0, 78628, 64, TEAL, [3.0, 1.2, 0])
-        self.go(w("curve", after=50.0), FadeIn(lab1, shift=RIGHT * 0.3), rt=0.3)
+        self.go(w("curve", after=o(50.0)), FadeIn(lab1, shift=RIGHT * 0.3), rt=0.3)
         self.add(n1)
         self.sfx(w("predicts"), "count", -6)
         lab2 = H("real count", 34, GOLD).move_to([-0.8, 0.0, 0])
-        n2 = roll(T, w("is", after=55.0), w("78,498,", end=True), 0, 78498, 64, GOLD, [3.0, 0.0, 0])
+        n2 = roll(T, w("is", after=o(55.0)), w("78,498,", end=True), 0, 78498, 64, GOLD, [3.0, 0.0, 0])
         self.go(w("real"), FadeIn(lab2, shift=RIGHT * 0.3), rt=0.3)
         self.add(n2)
-        self.sfx(w("is", after=55.0), "count", -6)
+        self.sfx(w("is", after=o(55.0)), "count", -6)
         # "off by about 130 out of a million numbers."
         diff = VGroup(H("off by", 34, CORAL), H("130", 64, CORAL)).arrange(RIGHT, buff=0.25).move_to([2.2, -1.1, 0])
         brace = Line([5.1, 1.2, 0], [5.1, 0.0, 0], stroke_color=CORAL, stroke_width=4)
@@ -333,8 +356,8 @@ class S02Primes(Film):
         sliver = Rectangle(width=0.05, height=0.32, stroke_width=0, fill_color=CORAL, fill_opacity=1).align_to(bar, RIGHT).set_y(bar.get_y())
         blab = tracked("one million numbers", 13, DIM).next_to(bar, DOWN, buff=0.15)
         lens = Circle(radius=0.38, stroke_color=CORAL, stroke_width=3).move_to(sliver)
-        self.go(w("out", after=60.0), FadeIn(bar), FadeIn(blab), rt=0.3)
-        self.go(w("million", after=60.3), FadeIn(sliver), Create(lens), rt=0.35, sfx="tick", gain=-4)
+        self.go(w("out", after=o(60.0)), FadeIn(bar), FadeIn(blab), rt=0.3)
+        self.go(w("million", after=o(60.3)), FadeIn(sliver), Create(lens), rt=0.35, sfx="tick", gain=-4)
         n1.clear_updaters(); n2.clear_updaters()
         self.end_chapter(keep_anchor=False, rt=0.3)
 
@@ -352,7 +375,7 @@ class S03Waves(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         # "Then, Riemann sharpened the curve, and at 1 million, his version misses by only 29."
         rows = VGroup(
             VGroup(H("Gauss's curve", 34, TEAL), H("78,628", 52, TEAL), H("off by 130", 34, CORAL)),
@@ -362,12 +385,11 @@ class S03Waves(Film):
             r[0].move_to([-3.6, 1.6 - 1.25 * i, 0])
             r[1].move_to([0.6, 1.6 - 1.25 * i, 0])
             r[2].move_to([4.2, 1.6 - 1.25 * i, 0])
-        self.add(rows[0], rows[2][:2])
-        self.go(self.START + 0.02, FadeIn(VGroup(rows[0], rows[2][:2])), rt=0.2)
+        self.go(self.START, FadeIn(VGroup(rows[0], rows[2][:2]), shift=UP * 0.15), rt=0.4)
         self.go(w("Riemann"), FadeIn(rows[1][0], shift=RIGHT * 0.4), rt=0.35, sfx="swish", gain=-7)
-        n = roll(T, w("sharpened"), w("curve,", after=62.0, end=True), 0, 78527, 52, VIOLET, rows[1][1].get_center())
+        n = roll(T, w("sharpened"), w("curve,", after=o(62.0), end=True), 0, 78527, 52, VIOLET, rows[1][1].get_center())
         self.add(n)
-        self.go(w("misses", after=65.0), FadeIn(rows[1][2], shift=LEFT * 0.3), rt=0.3)
+        self.go(w("misses", after=o(65.0)), FadeIn(rows[1][2], shift=LEFT * 0.3), rt=0.3)
         self.go(w("29."), pulse(rows[1][2], 1.35), Indicate(rows[0][2], color=DIM, scale_factor=0.9), rt=0.5,
                 sfx="chime", gain=-6)
 
@@ -380,7 +402,7 @@ class S03Waves(Film):
         speck.add_updater(lambda m, dt: [d.shift(0.6 * dt * np.array([np.sin(9 * T.get_value() + i), np.cos(7 * T.get_value() + 2 * i), 0]))
                                          for i, d in enumerate(m)])
         rnd = heavy("RANDOM", 54, GOLD).move_to([-3.7, 2.6, 0])
-        self.go(w("random", after=68.0) - 0.3, FadeIn(speck, lag_ratio=0.05), FadeIn(rnd, scale=1.3),
+        self.go(w("random", after=o(68.0)) - 0.3, FadeIn(speck, lag_ratio=0.05), FadeIn(rnd, scale=1.3),
                 FadeIn(nu.fig, shift=DOWN * 0.2), rt=0.4, sfx="glitch", gain=-6)
         pq = heavy("PREDICTABLE", 54, TEAL).move_to([3.0, 2.6, 0])
         smooth_line = FunctionGraph(lambda x: 0.6 * np.log(x + 2.5) - 0.6, x_range=[0.2, 6.0], color=TEAL, stroke_width=5)
@@ -389,7 +411,7 @@ class S03Waves(Film):
 
         # "In 1859, Riemann found the answer."
         speck.clear_updaters()
-        self.go(w("In", after=70.0) - 0.3, FadeOut(VGroup(speck, rnd, pq, smooth_line)), rt=0.3)
+        self.go(w("In", after=o(70.0)) - 0.3, FadeOut(VGroup(speck, rnd, pq, smooth_line)), rt=0.3)
         hist = card(4.6, 2.4, "#5B6670", "#14120E").move_to([-2.0, 0.6, 0])
         ht = VGroup(serif("B. RIEMANN · 1859", 34, CHALK),
                     Text("Ueber die Anzahl der Primzahlen", font="Cormorant Garamond", slant=ITALIC, font_size=24, color="#B7B0A2"),
@@ -406,7 +428,7 @@ class S03Waves(Film):
         st = P.stairs(60, GOLD, 5)
         K = ValueTracker(0)
         cur = always_redraw(lambda: curve_k(P, K.get_value()))
-        self.go(w("His", after=73.5), FadeOut(VGroup(hist, ht, pg), shift=UP * 0.4), FadeIn(ax), FadeIn(st), rt=0.4)
+        self.go(w("His", after=o(73.5)), FadeOut(VGroup(hist, ht, pg), shift=UP * 0.4), FadeIn(ax), FadeIn(st), rt=0.4)
         c0 = curve_k(P, 0)
         self.go(self.now, Create(c0), rt=0.7)
         nu.to(self.now, "point", rt=0.3)
@@ -427,13 +449,13 @@ class S03Waves(Film):
         # "every prime in its place."
         pr = [q for q in PRIMES if q <= 60]
         jumps = VGroup(*[glow_dot(P.p(q, i + 0.5), GOLD, 0.06) for i, q in enumerate(pr)])
-        self.go(w("every", after=83.0), LaggedStart(*[FadeIn(j, scale=0.3) for j in jumps], lag_ratio=0.12),
-                rt=w("place.", end=True) - w("every", after=83.0), sfx="sparkle", gain=-6)
+        self.go(w("every", after=o(83.0)), LaggedStart(*[FadeIn(j, scale=0.3) for j in jumps], lag_ratio=0.12),
+                rt=w("place.", end=True) - w("every", after=o(83.0)), sfx="sparkle", gain=-6)
         # "And each wave comes from one of those dots. One zero, one wave."
         cur.clear_updaters()
         kl.clear_updaters()
         plot = VGroup(ax, st, cur, jumps, kl)
-        self.go(w("And", after=85.0), plot.animate.scale(0.62).move_to([2.4, -1.4, 0]), rt=0.45)
+        self.go(w("And", after=o(85.0)), plot.animate.scale(0.62).move_to([2.4, -1.4, 0]), rt=0.45)
         cl = crit_line([-5.0, -3.4, 0], 6.0, tmax=36, strip=True)
         dts = zero_dots(cl, 4)
         labs = VGroup(*[H(f"{z:.2f}", 22, DIM).next_to(on_line(cl, z), LEFT, buff=0.25) for z in ZEROS[:3]])
@@ -444,6 +466,6 @@ class S03Waves(Film):
         wv = VGroup(*[Pw.curve(XS, -WAVES[k] * 1.4, CYAN, 3).shift(UP * (0.0 + 0.0 * k)) for k in range(1)])
         link = DashedLine(on_line(cl, ZEROS[0]), Pw.p(1.6, 0), stroke_color=CYAN, stroke_width=2)
         self.go(max(self.now, w("those")), Create(link), FadeIn(labs[0]), rt=0.4)
-        self.go(w("One", after=87.5), pulse(dts[0], 1.8), Indicate(labs[0], color=CYAN), rt=0.5, sfx="n1", gain=FX_NOTE)
-        self.go(w("one", after=88.6), Create(wv[0]), rt=0.6, sfx="n4", gain=FX_NOTE)
+        self.go(w("One", after=o(87.5)), pulse(dts[0], 1.8), Indicate(labs[0], color=CYAN), rt=0.5, sfx="n1", gain=FX_NOTE)
+        self.go(w("one", after=o(88.6)), Create(wv[0]), rt=0.6, sfx="n4", gain=FX_NOTE)
         self.end_chapter(keep_anchor=False, rt=0.3)

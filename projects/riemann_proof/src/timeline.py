@@ -1,11 +1,12 @@
-"""Word-level narration clock for the owner's Riemann-proof recording (Dan) (analysis/word_timings_v1_edit.json: pocketsphinx
-forced alignment of analysis/script_as_recorded.txt, shifted by tools/edit_voice.py)."""
+"""Word-level narration clock for the owner's Riemann-proof recording (Dan) (analysis/word_timings_v2_paced.json: pocketsphinx
+forced alignment of script/script_as_recorded.txt, shifted by the pauses of tools/pace_voice.py)."""
 import json
 import pathlib
 import re
 
 HERE = pathlib.Path(__file__).resolve().parent
-DATA = json.loads((HERE.parent / "analysis" / "word_timings_v1_edit.json").read_text())
+DATA = json.loads((HERE.parent / "analysis" / "word_timings_v2_paced.json").read_text())
+_V1E = json.loads((HERE.parent / "analysis" / "word_timings_v1_edit.json").read_text())["pads"]
 WORDS = DATA["words"]
 AUDIO_DURATION = DATA["duration"]
 
@@ -33,6 +34,20 @@ def _split_dashes(words):
 
 WORDS = _split_dashes(WORDS)
 _NW = [_norm(w["w"]) for w in WORDS]
+
+
+def o(te):
+    """Map a film time of proof v1 (voice with 5 pads, tools/edit_voice.py) to the paced v2 clock, so the scenes'
+    `after=` search starts keep pointing at the same words."""
+    to, acc = te, 0.0
+    for p, dur in sorted(_V1E):
+        start = p + acc
+        if te >= start + dur:
+            to -= dur
+        elif te >= start:
+            to = p
+        acc += dur
+    return to + sum(dur for p, dur in DATA["pads"] if to >= p)
 
 
 def w(phrase, after=0.0, end=False):

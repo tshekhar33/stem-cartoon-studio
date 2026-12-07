@@ -275,11 +275,13 @@ class Film(Chapter):
             for sm in m.get_family():
                 sm.clear_updaters()
         if mobs:
-            self.go(t, *[FadeOut(m) for m in mobs], rt=rt)
+            self.go(t, *[FadeOut(m) for m in mobs], rt=rt, hard=True)
         self.nu = None
 
     def end_chapter(self, keep_anchor=True, rt=0.3, keep=()):
-        self.clear_out(self.END - rt - 0.04, keep=([self.anchor] if keep_anchor else []) + list(keep), rt=rt)
+        rt = max(rt, 0.6)      # paced v2: softer chapter changes (the voice now leaves ~1.4 s between paragraphs)
+        carry = [self.carry] if getattr(self, "carry", None) is not None else []
+        self.clear_out(self.END - rt - 0.04, keep=([self.anchor] if keep_anchor else []) + list(keep) + carry, rt=rt)
         self.finish()
 
 

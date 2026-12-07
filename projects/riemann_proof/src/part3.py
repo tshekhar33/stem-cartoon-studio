@@ -6,8 +6,9 @@ from kit import BG, CHALK, DIM, GOLD, GREEN, PINK, Nu, tracked, serif, quote
 from film import Film, H, StrokePulse, pulse, FX_KEY, FX_NOTE, FX_TICK, FX_MOVE, FX_BREAK
 from stairs import CYAN, CORAL, VIOLET, AMBER, fmt, ease, chip, stamp, tick, cross, strike
 from actors import Actor
+from timeline import o
 from rh import TEAL, DATA, PRIMES, Plot, glow_dot, card, note_page, code_wall, MONO
-from part1 import drift_dots, heavy, roll
+from part1 import drift_dots, ambient, heavy, roll
 
 LANE_COL = {1: "#7FD8EA", 3: "#F6C96B", 7: "#C3A6FF", 9: "#FF8A9E"}
 RX = np.array(DATA["rx"])
@@ -19,7 +20,7 @@ class S07Lanes(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         # "And it isn't the only one. The same proof covers a bigger version too."
         small = VGroup(card(5.2, 1.2, GREEN, "#0F1714"), H("Riemann hypothesis", 38, CHALK))
         small[1].move_to(small[0]).shift(LEFT * 0.35)
@@ -42,7 +43,7 @@ class S07Lanes(Film):
         rails = VGroup(*[Line([-4.2, lanes_y[d] - 0.45, 0], [5.4, lanes_y[d] - 0.45, 0], stroke_color="#2A323B",
                               stroke_width=2) for d in (1, 3, 7, 9)])
         self.go(w("Sort"), FadeOut(VGroup(small, big, bl), shift=UP * 0.5), FadeIn(heads, lag_ratio=0.15),
-                FadeIn(rails), rt=0.5, sfx="swish", gain=-7)
+                FadeIn(rails), rt=0.33, sfx="swish", gain=-7, hard=True)
         # primes drop into their lanes
         flyers = VGroup()
         stream = [p for p in PRIMES if 7 < p < 100]
@@ -55,10 +56,10 @@ class S07Lanes(Film):
             f.move_to([-3.6 + 0.62 * lane_pos[d], lanes_y[d], 0])
             lane_pos[d] += 1
         out = VGroup(H("2", 26, DIM), H("5", 26, DIM)).arrange(RIGHT, buff=0.3).move_to([-5.2, -2.6, 0])
-        self.go(w("primes", after=170.3), LaggedStart(*[FadeIn(f, shift=DOWN * 1.2) for f in flyers], lag_ratio=0.12),
-                FadeIn(out, shift=DOWN * 0.3), rt=w("Below") - w("primes", after=170.3) - 0.05)
+        self.go(w("primes", after=o(170.3)), LaggedStart(*[FadeIn(f, shift=DOWN * 1.2) for f in flyers], lag_ratio=0.12),
+                FadeIn(out, shift=DOWN * 0.3), rt=w("Below") - w("primes", after=o(170.3)) - 0.05)
         for k in range(8):
-            self.sfx(w("primes", after=170.3) + 0.2 * k, f"t{k % 5 + 1}", -9)
+            self.sfx(w("primes", after=o(170.3)) + 0.2 * k, f"t{k % 5 + 1}", -9)
 
         # "Below a million, 19,617 end in 1, 19,665 in 3, 19,621 in 7 and 19,593 in 9."
         X = ValueTracker(0)
@@ -97,15 +98,17 @@ class S07Lanes(Film):
         dev = {d: RACE[d] - tot for d in (1, 3, 7, 9)}
         xs = RX[1:]
         band = 0.008 * np.sqrt(xs) * np.log(xs)
-        self.go(w("and", after=188.4), FadeOut(even), VGroup(bar, xlab, heads, rails, *nums.values()).animate
-                .scale(0.62).move_to([0.2, 1.5, 0]), rt=0.4)
+        # start the shrink as "even" ends so it can glide (0.55 s) instead of snapping into the next phrase
+        self.go(w("even,", after=w("almost"), end=True) - 0.05, FadeOut(even),
+                VGroup(bar, xlab, heads, rails, *nums.values()).animate.scale(0.62).move_to([0.2, 1.5, 0]),
+                rt=0.55, hard=True)
         zero = DashedLine(P.p(0, 0), P.p(1_000_000, 0), stroke_color=DIM, stroke_width=1.5, dash_length=0.08)
         lines = VGroup(*[P.curve(xs, dev[d][1:], LANE_COL[d], 2.5) for d in (1, 3, 7, 9)])
         self.go(self.now, FadeIn(zero), Create(lines, lag_ratio=0.1), rt=0.8)
         top = P.curve(xs, band, GREEN, 5)
         bot = P.curve(xs, -band, GREEN, 5)
         clab = H("proved ceiling", 30, GREEN).next_to(P.p(1_000_000, band[-1]), UP, buff=0.1).shift(LEFT * 1.0)
-        self.go(w("ceiling", after=189.5), Create(top), Create(bot), FadeIn(clab, shift=DOWN * 0.2), rt=0.6, sfx="ok",
+        self.go(w("ceiling", after=o(189.5)), Create(top), Create(bot), FadeIn(clab, shift=DOWN * 0.2), rt=0.6, sfx="ok",
                 gain=-6)
         self.go(w("drift."), StrokePulse(VGroup(top, bot), GREEN, 2.0), rt=0.3)
         self.end_chapter(keep_anchor=False, rt=0.3)
@@ -116,7 +119,7 @@ class S08Lean(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         # "So, how do you check a proof this big?"  -> a tower of pages growing up out of frame
         nu = Actor(self, "think", [-4.6, -3.65, 0], facing=1, scale=0.55, add=False)
         rng = np.random.default_rng(4)
@@ -125,8 +128,8 @@ class S08Lean(Film):
                                                                                   -3.6 + 0.18 * k, 0]) for k in range(46)])
         self.go(w("So,"), FadeIn(nu.fig, shift=DOWN * 0.2), rt=0.2)
         self.go(self.now, LaggedStart(*[FadeIn(p, shift=DOWN * 0.6) for p in pages], lag_ratio=0.08),
-                rt=w("big?", end=True) - self.now, sfx="riffle", gain=-4)
-        nu.to(self.now - 0.3, "shock", rt=0.25)
+                rt=w("big?", end=True) - 0.3 - self.now, sfx="riffle", gain=-4)
+        nu.to(self.now, "shock", rt=0.25)
         # "The proof is not an essay."
         essay = note_page([3.4, 0.4, 0], 2.6, 3.4, lines=12, title="An essay")
         self.go(w("The"), FadeIn(essay, shift=LEFT * 0.4), rt=0.3)
@@ -155,7 +158,7 @@ class S08Lean(Film):
         arrows = VGroup(*[Arrow([xs[k] + 1.0, 0.6, 0], [xs[k + 1] - 1.0, 0.6, 0], buff=0.05, color=DIM, stroke_width=3,
                                 tip_length=0.15) for k in range(3)])
         checks = VGroup(*[tick(b.get_top() + UP * 0.3, 1.0) for b in blocks])
-        self.go(w("step", after=200.8), FadeIn(blocks[0], shift=UP * 0.3), rt=0.25)
+        self.go(w("step", after=o(200.8)), FadeIn(blocks[0], shift=UP * 0.3), rt=0.25)
         self.go(self.now, FadeIn(checks[0], scale=0.5), rt=0.2, sfx="t1", gain=-6)
         gear = VGroup(*[Line(ORIGIN, UP * 0.3).rotate(k * TAU / 8, about_point=ORIGIN) for k in range(8)],
                       Circle(radius=0.2)).set_stroke(GOLD, 4).move_to([0, -0.9, 0])
@@ -186,7 +189,7 @@ class S08Lean(Film):
         # "A day later, the teams behind Lean and its maths library said they had full confidence the proof is correct."
         gear.clear_updaters()
         day = chip("21 NOV", GOLD, 32).move_to([-4.6, 2.5, 0])
-        self.go(w("A", after=209.0), FadeOut(VGroup(blocks[:3], checks[:3], arrows[:2], base, gear, lean), shift=UP * 0.4),
+        self.go(w("A", after=o(209.0)), FadeOut(VGroup(blocks[:3], checks[:3], arrows[:2], base, gear, lean), shift=UP * 0.4),
                 FadeIn(day, shift=DOWN * 0.3), rt=0.4, sfx="pop", gain=-6)
         qt = quote(["“We have full confidence that", "Alpöge's proof of the Riemann", "Hypothesis is correct.”"],
                    "Lean FRO + Mathlib Initiative, 21 Nov", at=[1.0, 0.4, 0], size=40)
@@ -194,9 +197,15 @@ class S08Lean(Film):
         hl = Line(qt[1][0][0].get_corner(DL) + DOWN * 0.08, qt[1][0][0].get_corner(DR) + DOWN * 0.08,
                   stroke_color=GREEN, stroke_width=5)
         self.go(w("full"), Create(hl), rt=0.35, sfx="ok", gain=-6)
+        # "...the proof is correct."  -> the last line is underlined and stamped (a beat for the pause after it)
+        last = qt[1][0][2]
+        hl2 = Line(last.get_corner(DL) + DOWN * 0.08, last.get_corner(DR) + DOWN * 0.08, stroke_color=GREEN, stroke_width=5)
+        okmark = tick(last.get_right() + RIGHT * 0.45, 1.6)
+        self.go(w("correct."), Create(hl2), Create(okmark), rt=0.45, sfx="k3", gain=FX_TICK, hard=True)
+        self.go(w("correct.", end=True) + 0.05, pulse(okmark, 1.35), rt=0.42, hard=True)
 
         # "Alpöge says Claude often outpaced him and left him in awe."
-        self.go(w("Alpöge", after=215.0) - 0.1, FadeOut(VGroup(qt, hl, day), shift=UP * 0.4), rt=0.3)
+        self.go(w("Alpöge", after=o(215.0)) - 0.1, FadeOut(VGroup(qt, hl, hl2, okmark, day), shift=UP * 0.4), rt=0.3)
         track = Line([-6.4, -1.2, 0], [6.4, -1.2, 0], stroke_color="#2A323B", stroke_width=3)
         self.go(self.now, FadeIn(track), nu.fig.animate.move_to([-4.4, -1.2 + nu.fig.height / 2, 0]), rt=0.25)
         nu.kw["at"] = np.array([-4.4, -1.2, 0])
@@ -216,7 +225,7 @@ class S08Lean(Film):
         spark.clear_updaters()
         slab.clear_updaters()
         d25 = chip("25 NOV", GOLD, 32).move_to([-4.6, 2.5, 0])
-        self.go(w("On", after=219.5), FadeOut(VGroup(spark, slab, track, aw)), FadeIn(d25, shift=DOWN * 0.3), rt=0.35)
+        self.go(w("On", after=o(219.5)), FadeOut(VGroup(spark, slab, track, aw)), FadeIn(d25, shift=DOWN * 0.3), rt=0.35)
         nu.to(self.now, "point", rt=0.2, at=[-4.6, -3.65, 0])
         tall = Rectangle(width=1.6, height=6.2, stroke_width=0, fill_color=CYAN, fill_opacity=0.75).move_to([2.2, -0.5, 0])
         tall.align_to([0, -3.6, 0], DOWN)
@@ -233,7 +242,7 @@ class S08Lean(Film):
         # "Every step checks."
         cnt.clear_updaters()
         ok = VGroup(tick(ORIGIN, 3.0, GREEN, 10), heavy("EVERY STEP CHECKS", 40, GREEN)).arrange(RIGHT, buff=0.4).move_to([0.6, 2.6, 0])
-        self.go(w("Every", after=224.0), FadeOut(d25), FadeIn(ok, scale=1.4), rt=0.3, sfx="ok", gain=-3)
+        self.go(w("Every", after=o(224.0)), FadeOut(d25), FadeIn(ok, scale=1.4), rt=0.3, sfx="ok", gain=-3)
         nu.to(self.now, "cheer", rt=0.25)
         self.end_chapter(keep_anchor=False, rt=0.3)
 
@@ -243,7 +252,7 @@ class S09Order(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         # "So does anyone understand it?"
         wall = code_wall([0, 0.3, 0], rows=16, width=8.4, size=17, seed=5, color="#4E6670")
         qm = H("?", 200, GOLD).move_to([0, 0.3, 0])
@@ -270,10 +279,10 @@ class S09Order(Film):
         # "What changed on November 20th isn't what we believe about primes."
         same = VGroup(H("belief before", 30, DIM), H("=", 34, CHALK), H("belief after", 30, DIM)).arrange(RIGHT, buff=0.3)
         same.move_to([0, 3.2, 0])
-        self.go(w("What", after=234.0), ReplacementTransform(blab, same), rt=0.4)
+        self.go(w("What", after=o(234.0)), ReplacementTransform(blab, same), rt=0.4)
         self.go(w("isn't"), Indicate(same[1], color=GOLD, scale_factor=1.5), rt=0.5, sfx="n2", gain=FX_NOTE)
         # "It's the order of things."
-        self.go(w("It's", after=238.0), FadeOut(VGroup(crowd, bubbles, same), shift=DOWN * 0.4), rt=0.35)
+        self.go(w("It's", after=o(238.0)), FadeOut(VGroup(crowd, bubbles, same), shift=DOWN * 0.4), rt=0.35)
         heading = heavy("THE ORDER OF THINGS", 44, CHALK).move_to([0, 3.2, 0])
         self.go(w("order"), FadeIn(heading, shift=DOWN * 0.2), rt=0.3, sfx="whoosh", gain=-7)
         nu.to(self.now, "present", rt=0.2)
@@ -287,7 +296,7 @@ class S09Order(Film):
         u1 = slot("understanding", TEAL).move_to([-2.0, 1.4, 0])
         p1 = slot("proof", CHALK, 2.4).move_to([1.6, 1.4, 0])
         plus = H("+", 44, DIM).move_to([-0.05, 1.4, 0])
-        self.go(w("Proof", after=239.5), FadeIn(row1_lab), FadeIn(p1, shift=LEFT * 1.0), rt=0.35)
+        self.go(w("Proof", after=o(239.5)), FadeIn(row1_lab), FadeIn(p1, shift=LEFT * 1.0), rt=0.35)
         self.go(w("with"), FadeIn(u1, shift=RIGHT * 1.0), FadeIn(plus), rt=0.35, sfx="n3", gain=FX_NOTE)
         # "This time, the certificate came first."
         row2_lab = tracked("this time", 14, GOLD).move_to([-5.6, -0.9, 0])
@@ -306,13 +315,13 @@ class S09Order(Film):
         self.go(w("peer-reviewed"), FadeIn(pend, scale=1.8), rt=0.25, sfx="thud", gain=-7)
         nu.to(self.now, "shrug", rt=0.25)
         # As The Atlantic put it, "No human, not even Alpöge, understands the proof today."
-        self.go(w("As", after=248.5), FadeOut(VGroup(heading, row1_lab, u1, p1, plus, row2_lab, cert, later, arr, pend),
+        self.go(w("As", after=o(248.5)), FadeOut(VGroup(heading, row1_lab, u1, p1, plus, row2_lab, cert, later, arr, pend),
                                                 shift=UP * 0.4), rt=0.35)
         qt = quote(["“No human, not even Alpöge,", "understands the proof today.”"], "The Atlantic", at=[-0.4, 0.4, 0],
                    size=48)
         self.go(self.now, FadeIn(qt[0]), FadeIn(qt[1][1]), rt=0.3, sfx="riffle", gain=-6)
-        self.go(w('"No', after=249.5), FadeIn(qt[1][0][0], shift=UP * 0.15), rt=0.3)
-        self.go(w("understands", after=251.5), FadeIn(qt[1][0][1], shift=UP * 0.15), rt=0.3)
+        self.go(w('"No', after=o(249.5)), FadeIn(qt[1][0][0], shift=UP * 0.15), rt=0.3)
+        self.go(w("understands", after=o(251.5)), FadeIn(qt[1][0][1], shift=UP * 0.15), rt=0.3)
         self.end_chapter(keep_anchor=False, rt=0.3)
 
 
@@ -321,7 +330,7 @@ class S10Prize(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=18, op=0.22))
+        ambient(self, T)
         # "The Clay Institute offers a million dollars for this problem,"
         clay = tracked("Clay Mathematics Institute", 16, DIM).move_to([-2.4, 3.2, 0])
         money = heavy("$1,000,000", 84, GOLD).move_to([-2.4, 2.0, 0])
@@ -341,7 +350,7 @@ class S10Prize(Film):
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([-2.0, -1.4, 0])
         self.go(w("but"), FadeOut(coins), rt=0.2)
         for k, word in enumerate(("publication,", "two", "general")):
-            self.go(max(self.now, w(word, after=257.5)), FadeIn(rows[k], shift=RIGHT * 0.4), rt=0.3,
+            self.go(max(self.now, w(word, after=o(257.5))), FadeIn(rows[k], shift=RIGHT * 0.4), rt=0.3,
                     sfx=f"k{k + 2}", gain=FX_TICK)
         clock = VGroup(Circle(radius=0.3, stroke_color=GOLD, stroke_width=3))
         hand = Line(ORIGIN, UP * 0.24, stroke_color=GOLD, stroke_width=3)
@@ -351,7 +360,7 @@ class S10Prize(Film):
         self.add(clock, hand)
         # "So can a proof nobody understands win a million dollars?"
         nu = Actor(self, "shrug", [5.0, -3.65, 0], facing=-1, scale=0.6, add=False)
-        self.go(w("So", after=261.0), FadeIn(nu.fig, shift=DOWN * 0.2), rt=0.25)
+        self.go(w("So", after=o(261.0)), FadeIn(nu.fig, shift=DOWN * 0.2), rt=0.25)
         qm = H("?", 140, GOLD).next_to(money, RIGHT, buff=0.3)
         self.go(w("win"), FadeIn(qm, scale=0.3), rt=0.3, sfx="q", gain=-4)
         self.go(self.now, Wiggle(qm), rt=0.5)

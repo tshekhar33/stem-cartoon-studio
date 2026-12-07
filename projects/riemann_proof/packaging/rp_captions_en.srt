@@ -1,0 +1,383 @@
+1
+00:00:00,000 --> 00:00:02,260
+Is the Riemann hypothesis solved?
+
+2
+00:00:02,760 --> 00:00:04,570
+A machine says yes.
+
+3
+00:00:05,070 --> 00:00:08,300
+On November 20th, Levent
+Alpöge, a mathematician
+
+4
+00:00:08,300 --> 00:00:11,130
+at Anthropic, posted a four-page note.
+
+5
+00:00:11,330 --> 00:00:14,300
+It said, "I believe I
+have, working with Claude,
+
+6
+00:00:14,300 --> 00:00:17,290
+discovered a proof of
+the Riemann hypothesis."
+
+7
+00:00:17,890 --> 00:00:21,010
+Attached were 17 million
+lines of code, and a
+
+8
+00:00:21,010 --> 00:00:23,650
+checker called Lean passed every step.
+
+9
+00:00:23,850 --> 00:00:26,280
+What it proves fits in one sentence.
+
+10
+00:00:26,780 --> 00:00:29,970
+Every one of these dots
+sits on this one line.
+
+11
+00:00:30,670 --> 00:00:34,710
+So why would dots on a line decide
+where the prime numbers fall?
+
+12
+00:00:36,010 --> 00:00:37,820
+Prime numbers look random.
+
+13
+00:00:38,140 --> 00:00:44,140
+Two, three, five, seven, eleven, then
+gaps that grow and shrink with no pattern.
+
+14
+00:00:44,540 --> 00:00:47,060
+Count them as you go
+and you get a staircase.
+
+15
+00:00:47,380 --> 00:00:50,430
+As a teenager, Gauss guessed
+how fast the primes thin
+
+16
+00:00:50,430 --> 00:00:53,130
+out, and that guess draws a smooth curve.
+
+17
+00:00:53,450 --> 00:00:55,220
+Let's test it at 1 million.
+
+18
+00:00:55,540 --> 00:00:59,650
+His curve predicts 78,628 primes.
+
+19
+00:00:59,970 --> 00:01:04,210
+The real count is 78,498, off by about
+
+20
+00:01:04,210 --> 00:01:07,380
+130 out of a million numbers.
+
+21
+00:01:08,580 --> 00:01:14,300
+Then, Riemann sharpened the curve, and at
+1 million, his version misses by only 29.
+
+22
+00:01:15,000 --> 00:01:18,190
+How can something this
+random be this predictable?
+
+23
+00:01:18,890 --> 00:01:21,930
+In 1859, Riemann found the answer.
+
+24
+00:01:22,250 --> 00:01:24,400
+His smooth curve is only the start.
+
+25
+00:01:24,720 --> 00:01:27,870
+Add one wave and it bends
+closer to the steps.
+
+26
+00:01:28,190 --> 00:01:30,510
+Add all of the waves and
+the curve becomes the
+
+27
+00:01:30,510 --> 00:01:34,380
+staircase exactly, every
+prime in its place.
+
+28
+00:01:34,980 --> 00:01:37,870
+And each wave comes
+from one of those dots.
+
+29
+00:01:38,190 --> 00:01:40,100
+One zero, one wave.
+
+30
+00:01:41,600 --> 00:01:43,570
+So what is a zero?
+
+31
+00:01:44,070 --> 00:01:46,790
+Picture a chain of arrows,
+each one shorter than
+
+32
+00:01:46,790 --> 00:01:49,320
+the last, flipping direction each time.
+
+33
+00:01:49,640 --> 00:01:53,730
+Pick a height on our line and let
+every arrow spin at its own speed.
+
+34
+00:01:54,050 --> 00:01:59,240
+At a height of about 14.13, the tip
+lands exactly back where it started.
+
+35
+00:01:59,740 --> 00:02:01,260
+That is a zero.
+
+36
+00:02:02,160 --> 00:02:06,470
+Climb higher and it happens
+again, at 21 and at 25.
+
+37
+00:02:06,790 --> 00:02:10,520
+By 2021, computers had checked
+more than 12 trillion of
+
+38
+00:02:10,520 --> 00:02:13,870
+these landings, and every
+single one was on the line.
+
+39
+00:02:15,070 --> 00:02:17,530
+But 12 trillion is not all of them.
+
+40
+00:02:17,850 --> 00:02:21,190
+And if one zero sat somewhere
+else, what would break?
+
+41
+00:02:21,890 --> 00:02:25,220
+Each zero's position sets
+how loud its wave gets.
+
+42
+00:02:25,540 --> 00:02:30,090
+On the line, at exactly one half, a wave
+grows only like the square root of the
+
+43
+00:02:30,090 --> 00:02:34,330
+numbers you're counting, slow enough
+for the smooth curve to stay in control.
+
+44
+00:02:35,030 --> 00:02:37,140
+Zeros come in mirror pairs.
+
+45
+00:02:37,460 --> 00:02:41,700
+Pull a pair off the line, and one of
+them gets louder than all the rest.
+
+46
+00:02:42,020 --> 00:02:44,600
+Far enough out, it drowns the pattern.
+
+47
+00:02:45,900 --> 00:02:49,210
+Keep every zero on the line,
+and from a few thousand on,
+
+48
+00:02:49,210 --> 00:02:52,600
+Gauss's curve can never miss
+by more than this ceiling.
+
+49
+00:02:52,920 --> 00:02:56,450
+At 1 million, that
+ceiling is about 550, and
+
+50
+00:02:56,450 --> 00:02:59,920
+the real miss of 130 sits well inside.
+
+51
+00:03:00,620 --> 00:03:05,550
+Now that the hypothesis is proved, the
+ceiling holds for every number there is.
+
+52
+00:03:06,750 --> 00:03:08,730
+And it isn't the only one.
+
+53
+00:03:09,050 --> 00:03:11,810
+The same proof covers
+a bigger version too.
+
+54
+00:03:12,130 --> 00:03:14,480
+Sort primes by their last digit.
+
+55
+00:03:14,800 --> 00:03:18,370
+Below a million, 19,617 end in
+
+56
+00:03:18,370 --> 00:03:24,330
+1, 19,665 in 3, 19,621 in
+
+57
+00:03:24,330 --> 00:03:28,530
+7 and 19,593 in 9.
+
+58
+00:03:28,850 --> 00:03:32,280
+Four lanes, almost dead
+even, and now there is a
+
+59
+00:03:32,280 --> 00:03:35,700
+proved ceiling on how
+far any lane can drift.
+
+60
+00:03:36,900 --> 00:03:39,530
+So, how do you check a proof this big?
+
+61
+00:03:40,030 --> 00:03:41,910
+The proof is not an essay.
+
+62
+00:03:42,230 --> 00:03:45,220
+It is a program in a language called Lean.
+
+63
+00:03:45,540 --> 00:03:50,370
+Lean accepts a step only if it follows,
+mechanically, from the steps before it.
+
+64
+00:03:50,690 --> 00:03:54,900
+Apart from a few basic rules of
+logic, nothing is taken on trust.
+
+65
+00:03:55,500 --> 00:03:58,690
+A day later, the teams behind
+Lean and its maths library
+
+66
+00:03:58,690 --> 00:04:01,800
+said they had full confidence
+the proof is correct.
+
+67
+00:04:02,120 --> 00:04:06,350
+Alpöge says Claude often
+outpaced him and left him in awe.
+
+68
+00:04:06,850 --> 00:04:11,650
+On November 25th, a rewrite
+cut it to about 76,000 lines.
+
+69
+00:04:11,970 --> 00:04:13,570
+Every step checks.
+
+70
+00:04:14,870 --> 00:04:17,010
+So does anyone understand it?
+
+71
+00:04:17,510 --> 00:04:19,260
+Here's what I find strange.
+
+72
+00:04:19,580 --> 00:04:23,500
+Almost every mathematician
+already believed the hypothesis.
+
+73
+00:04:23,820 --> 00:04:27,780
+What changed on November 20th
+isn't what we believe about primes.
+
+74
+00:04:28,100 --> 00:04:29,790
+It's the order of things.
+
+75
+00:04:30,390 --> 00:04:33,100
+Proof used to arrive with understanding.
+
+76
+00:04:33,420 --> 00:04:36,050
+This time, the certificate came first.
+
+77
+00:04:37,050 --> 00:04:40,000
+No human-written account
+has been peer-reviewed yet.
+
+78
+00:04:40,320 --> 00:04:45,380
+As The Atlantic put it, "No human, not
+even Alpöge, understands the proof today."
+
+79
+00:04:46,580 --> 00:04:50,100
+The Clay Institute offers a million
+dollars for this problem, but
+
+80
+00:04:50,100 --> 00:04:54,200
+only after publication, two
+years, and general acceptance.
+
+81
+00:04:54,520 --> 00:04:58,390
+So can a proof nobody understands
+win a million dollars?
+
+82
+00:04:59,090 --> 00:05:01,720
+I took that question
+apart in my earlier video.
+
+83
+00:05:02,040 --> 00:05:03,380
+Watch that one next.
+
+84
+00:05:03,700 --> 00:05:04,700
+It's right here.
+

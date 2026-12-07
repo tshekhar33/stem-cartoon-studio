@@ -15,15 +15,16 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 sys.path.insert(0, str(HERE))
-from chapter import NAMES, FILM_END  # noqa: E402
+from chapter import NAMES, FILM_END, LAST_WORD  # noqa: E402
 import sfx as SFX  # noqa: E402
+import music as MUSIC  # noqa: E402
 
 
 def run(cmd):
     subprocess.run(cmd, check=True)
 
 
-def main(media, voice, out, use_sfx=True):
+def main(media, voice, out, use_sfx=True, use_music=True):
     media, out = pathlib.Path(media), pathlib.Path(out)
     clips = [sorted(media.glob(f"{s}/videos/*/*/{s}.mp4"))[0] for s in NAMES]
     with tempfile.TemporaryDirectory() as tmp:
@@ -49,11 +50,19 @@ def main(media, voice, out, use_sfx=True):
         else:
             run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
                  "-t", f"{FILM_END:.3f}", str(fx)])
+        bed = tmp / "music.wav"
+        if use_music:
+            MUSIC.build(str(voice), str(bed), FILM_END, LAST_WORD)
+            print("music bed: original synthesised pads, ducked under the voice")
+        else:
+            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                 "-t", f"{FILM_END:.3f}", str(bed)])
         mix = (f"[0:a]aresample=48000,aformat=channel_layouts=mono,pan=stereo|c0=c0|c1=c0,"
-               f"apad=whole_dur={FILM_END:.4f}[v];[1:a]atrim=0:{FILM_END:.4f}[s];"
-               f"[v][s]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.6:LRA=9,aresample=48000,alimiter=limit=0.85:level=false")
+               f"apad=whole_dur={FILM_END:.4f}[v];[1:a]atrim=0:{FILM_END:.4f}[s];[2:a]atrim=0:{FILM_END:.4f}[m];"
+               f"[v][s][m]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.6:LRA=11,aresample=48000,"
+               f"alimiter=limit=0.85:level=false")
         audio = tmp / "a.m4a"
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-i", str(fx), "-filter_complex", mix,
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-i", str(fx), "-i", str(bed), "-filter_complex", mix,
              "-c:a", "aac", "-b:a", "192k", str(audio)])
         out.parent.mkdir(parents=True, exist_ok=True)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a",
@@ -63,4 +72,4 @@ def main(media, voice, out, use_sfx=True):
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
-    main(*a[:3], use_sfx="--no-sfx" not in sys.argv)
+    main(*a[:3], use_sfx="--no-sfx" not in sys.argv, use_music="--no-music" not in sys.argv)

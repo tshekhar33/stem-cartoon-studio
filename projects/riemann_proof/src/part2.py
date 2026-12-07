@@ -6,8 +6,9 @@ from kit import BG, CHALK, DIM, GOLD, GREEN, PINK, tracked, serif
 from film import Film, H, StrokePulse, pulse, FX_KEY, FX_NOTE, FX_TICK, FX_MOVE, FX_BREAK
 from stairs import CYAN, CORAL, VIOLET, fmt, ease, chip, stamp, tick, cross
 from actors import Actor
+from timeline import o
 from rh import (TEAL, ZEROS, PRIMES, DATA, Plot, glow_dot, crit_line, on_line, chain_points, chain_mob, card)
-from part1 import drift_dots, heavy, roll, curve_k, XS, BASE, WAVES
+from part1 import drift_dots, ambient, heavy, roll, curve_k, XS, BASE, WAVES
 
 TGRID = np.linspace(0, 26, 2600)
 TIPS = np.array([chain_points(t)[-1] for t in TGRID])
@@ -18,11 +19,14 @@ class S04Zero(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         q = H("what is a zero?", 60, CHALK).move_to([0, 2.9, 0])
         self.go(w("So") + 0.05, FadeIn(q, shift=UP * 0.3), rt=0.35, sfx="q", gain=-6)
         nu = Actor(self, "think", [6.0, -3.65, 0], facing=-1, scale=0.55, add=False)
         self.go(self.now, FadeIn(nu.fig, shift=DOWN * 0.2), rt=0.25)
+        # the question hangs in the pause after it: the word "zero" lights up and Nu tilts
+        self.go(w("zero?"), Indicate(q, color=GOLD, scale_factor=1.06), rt=0.7)
+        nu.to(self.now + 0.1, "shrug", rt=0.3)
 
         # "Picture a chain of arrows, each one shorter than the last, flipping direction each time."
         n_row = 9
@@ -56,10 +60,10 @@ class S04Zero(Film):
         O = np.array([-0.2, -0.3, 0])
         S = 1.55
         chain0 = chain_mob(0.0, O, S)
-        self.go(w("line", after=98.5), ReplacementTransform(row, chain0), rt=0.6, sfx="whoosh", gain=-8)
         origin = VGroup(Circle(radius=0.16, stroke_color=GREEN, stroke_width=3).move_to(O),
                         H("start", 24, GREEN).next_to(O, DOWN + LEFT, buff=0.12))
-        self.go(self.now, FadeIn(origin, scale=0.6), rt=0.25)
+        self.go(w("line", after=o(98.5)), ReplacementTransform(row, chain0), FadeIn(origin, scale=0.6), rt=0.55,
+                sfx="whoosh", gain=-8, hard=True)
 
         # "let every arrow spin at its own speed." -> climb to 14.13, the tip lands back on the start
         chain = always_redraw(lambda: chain_mob(Hh.get_value(), O, S))
@@ -119,7 +123,7 @@ class S04Zero(Film):
         self.add(mask)
         # "and every single one was on the line."
         ok = VGroup(tick(ORIGIN, 1.6), H("all on the line", 40, GREEN)).arrange(RIGHT, buff=0.25).move_to([3.6, -0.9, 0])
-        self.go(w("every", after=118.0), FadeIn(ok, shift=UP * 0.3), StrokePulse(big[1], GREEN, 3.0), rt=0.6,
+        self.go(w("every", after=o(118.0)), FadeIn(ok, shift=UP * 0.3), StrokePulse(big[1], GREEN, 3.0), rt=0.6,
                 sfx="ok", gain=-4)
         nu.to(self.now, "cheer", rt=0.3)
         cnt.clear_updaters()
@@ -152,7 +156,7 @@ class S05OffLine(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         st = Strip()
         strip = st.mob()
         dots = VGroup(*[glow_dot(st.p(0.5, z), CYAN, 0.07) for z in ZEROS[:6]])
@@ -175,7 +179,7 @@ class S05OffLine(Film):
         rogue_t = 34.0
         rogue = always_redraw(lambda: glow_dot(st.p(Sg.get_value(), rogue_t), PINK if abs(Sg.get_value() - 0.5) > 0.02
                                                else CYAN, 0.09))
-        self.go(w("one", after=123.2), FadeOut(qm), FadeIn(rogue, scale=2), rt=0.25, sfx="pop", gain=-6)
+        self.go(w("one", after=o(123.2)), FadeOut(qm), FadeIn(rogue, scale=2), rt=0.25, sfx="pop", gain=-6)
         self.go(w("sat"), Sg.animate.set_value(0.8), rt=0.7, sfx="glitch", gain=-8)
         nu.to(w("break?") - 0.1, "shock", rt=0.25, sfx="err", gain=-6)
 
@@ -197,7 +201,7 @@ class S05OffLine(Film):
         self.sfx(self.now, "swish", -8)
         # sweep the dot: back to the line, out to 0.9 and home again, the wave swelling and shrinking with it
         self.go(w("position"), Sg.animate.set_value(0.85), rt=0.8, rate_func=rate_functions.ease_in_out_sine)
-        self.go(w("loud"), Sg.animate.set_value(0.5), rt=w("On", after=129.0) - w("loud") + 0.3,
+        self.go(w("loud"), Sg.animate.set_value(0.5), rt=w("On", after=o(129.0)) - w("loud") + 0.3,
                 rate_func=rate_functions.ease_in_out_sine, sfx="min6", gain=-6)
         nu.to(self.now, "point", rt=0.25)
         # "On the line, at exactly one half, a wave grows only like the square root of the numbers you're counting,"
@@ -250,7 +254,7 @@ class S06Ceiling(Film):
     def construct(self):
         T = self.clock()
         w = self.w
-        self.add(drift_dots(T, n=14, op=0.18))
+        ambient(self, T)
         st = Strip(left=-6.6, bottom=-3.0, width=2.0, height=5.6, tmax=40)
         strip = st.mob()
         A = ValueTracker(0.3)
@@ -261,13 +265,13 @@ class S06Ceiling(Film):
         self.go(self.START, FadeIn(strip), FadeIn(others), FadeIn(pair), rt=0.12)
         # "Keep every zero on the line,"
         self.go(w("Keep"), A.animate.set_value(0.0), rt=0.6, rate_func=rate_functions.ease_out_back, sfx="min6", gain=-6)
-        self.go(w("line,", after=148.0), StrokePulse(strip[1], CYAN, 2.5), rt=0.4)
+        self.go(w("line,", after=o(148.0)), StrokePulse(strip[1], CYAN, 2.5), rt=0.4)
         # "and from a few thousand on, Gauss's curve can never miss by more than this ceiling."
         P = Plot(0, 1_000_000, 0, 640, -3.5, -2.9, 9.4, 5.6)
         ax = P.axes(DIM, xt=[(250_000, "250k"), (500_000, "500k"), (750_000, "750k"), (1_000_000, "1M")],
                     yt=[(200, "200"), (400, "400"), (600, "600")])
         ylab = H("how far Gauss's curve misses", 26, CORAL).next_to(P.p(0, 640), UR, buff=0.1)
-        self.go(w("and", after=148.6), FadeIn(ax), FadeIn(ylab), rt=0.35)
+        self.go(w("and", after=o(148.6)), FadeIn(ax), FadeIn(ylab), rt=0.35)
         ex, err, cl = np.array(DATA["ex"]), np.array(DATA["err"]), np.array(DATA["ceil"])
         order = np.argsort(ex)
         ex, err, cl = ex[order], err[order], cl[order]
@@ -275,7 +279,7 @@ class S06Ceiling(Film):
         start = VGroup(Line(P.p(2657, 0), P.p(2657, 60), stroke_color=GREEN, stroke_width=2),
                        H("2,657", 22, GREEN).next_to(P.p(2657, 60), UP, buff=0.08))
         self.go(w("few"), FadeIn(start), rt=0.3, sfx="tick", gain=-6)
-        self.go(w("curve", after=150.5), Create(miss), rt=1.0, rate_func=linear)
+        self.go(w("curve", after=o(150.5)), Create(miss), rt=1.0, rate_func=linear)
         ceil_ = P.curve(ex, cl, GREEN, 6)
         glow = P.curve(ex, cl, GREEN, 16).set_stroke(opacity=0.18)
         self.go(w("ceiling."), Create(ceil_), Create(glow), rt=0.8, sfx="rise", gain=-6)
@@ -302,6 +306,6 @@ class S06Ceiling(Film):
         inf = H("forever", 34, GREEN).next_to(arrow.get_end(), UP, buff=0.1).shift(LEFT * 0.3)
         self.go(w("holds"), FadeOut(l550), GrowArrow(arrow), FadeIn(inf, shift=RIGHT * 0.2), rt=0.45, sfx="shimmer",
                 gain=-6)
-        nu.to(w("every", after=163.5), "cheer", rt=0.3)
+        nu.to(w("every", after=o(163.5)), "cheer", rt=0.3)
         pair.clear_updaters()
         self.end_chapter(keep_anchor=False, rt=0.3)

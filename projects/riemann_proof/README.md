@@ -31,14 +31,28 @@ a million) · S03Waves (Riemann's 29, 1859, add waves -> staircase, one zero one
 logic rules, 21 Nov statement, "outpaced", 17M -> 76k) · S09Order (belief unchanged, certificate before understanding,
 peer review pending, Atlantic quote) · S10Prize ($1M, three conditions, end-screen slot, 12 s tail).
 
+## Pacing v2 (owner, 2026-12-07: "pacing too fast for long form, animations too abrupt; soft music bed, natural pauses, HQ")
+- `tools/pace_voice.py`: lossless silence at the quietest 10 ms of each gap so that sentence gaps are 0.62 s (0.50 s in
+  the first 32 s), question gaps 0.80 s, paragraph gaps 1.40 s and 14 hand-picked "aha" gaps 1.2-1.8 s
+  (266.45 s -> 304.56 s, 67 pauses). Writes the paced WAV and analysis/word_timings_v2_paced.json (with "pads").
+- `src/timeline.py o(t)` maps a proof-v1 film time to the paced clock, so every `after=o(...)` cue stays on its word.
+- `Chapter.soft`: a move of 1 s or less without its own rate_func runs up to 1.6x longer when the voice leaves room
+  (ends 0.35 s before the next word and never past the next cue seen on the last render: analysis/cues/*.json, written
+  by `finish()`; render twice after changing cue times). Chapter changes fade over at least 0.6 s.
+- `tools/music.py`: original synthesised bed (detuned pads Dmaj9 / Bm7add11 / Gmaj7 / Asus2, 9.6 s per chord, low-passed,
+  3 s hall), -15 dB, ducked a further 9 dB under the voice with a look-ahead envelope; it rises in pauses of about 1 s
+  or more and swells on the end screen. Royalty free by construction (no samples). `--no-music` turns it off.
+
 ## Build
 ```
 cd projects/riemann_proof
 ~/.venv-manim/bin/python tools/precompute.py           # analysis/rdata.json (2.5 min)
 ~/.venv-manim/bin/python tools/align_voiceover.py public/audio/voiceover_owner_v1.mp3 script/script_as_recorded.txt analysis/word_timings_v1.json
-~/.venv-manim/bin/python tools/edit_voice.py           # +3.2 s of pauses at 5 beats -> *_edit_v1.wav
+~/.venv-manim/bin/python tools/edit_voice.py           # proof v1 pauses (only used for the o() map now)
+~/.venv-manim/bin/python tools/pace_voice.py           # v2 natural pauses -> *_paced_v2.wav + word_timings_v2_paced.json
 RES=854,480 JOBS=4 tools/render_chapters.sh /tmp/p480
-~/.venv-manim/bin/python tools/assemble_preview.py /tmp/p480 public/audio/voiceover_owner_v1_edit_v1.wav OUT.mp4
+~/.venv-manim/bin/python tools/assemble_preview.py /tmp/p480 public/audio/voiceover_owner_v1_paced_v2.wav OUT.mp4
 ~/.venv-manim/bin/python tools/qa_preview.py OUT.mp4 SHEET.jpg
-python3 tools/make_captions.py analysis/word_timings_v1_edit.json captions.srt
+RES=1920,1080 JOBS=4 tools/render_chapters.sh /tmp/p1080   # master, then the same assemble + QA
+python3 tools/make_captions.py analysis/word_timings_v2_paced.json packaging/rp_captions_en.srt
 ```

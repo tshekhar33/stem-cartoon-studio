@@ -1,14 +1,20 @@
 """Narration-locked chapter base (from projects/stair_calculus): every cue is an absolute
 voiceover time, frames are integers on the 30 fps clock, so each chapter renders exactly
 round(END*30) - round(START*30) frames."""
+import json
 import sys
+from pathlib import Path
 
 from manim import *
 
 from timeline import w as _w, WORDS, AUDIO_DURATION
 
 FPS = 30
+SOFT = 1.6
+SOFT_MARGIN = 0.35
 BG = "#08080B"
+DEBUG = bool(__import__("os").environ.get("RP_DEBUG"))
+CUE_DIR = Path(__file__).resolve().parent.parent / "analysis" / "cues"
 
 
 def gap(phrase, after=0.0):
@@ -45,6 +51,10 @@ class Chapter(Scene):
         self.f = round(self.START * FPS)
         self.f_end = round(self.END * FPS)
         self._clock_started = False
+        self._cues = []
+        f = CUE_DIR / f"{type(self).__name__}.json"
+        # cue times seen on the last render: soft() never stretches a move past the next one
+        self._known = sorted(json.loads(f.read_text())) if f.exists() else []
 
     def update_to_time(self, t):
         if t == 0 and self._clock_started:
@@ -61,6 +71,7 @@ class Chapter(Scene):
 
     def at(self, t):
         target = round(t * FPS)
+        self._cues.append(target / FPS)
         n = target - self.f
         if n < -1:
             print(f"CUE-OVERRUN {type(self).__name__} cue={t:.2f} late_by={-n / FPS:.2f}s", file=sys.stderr)
@@ -71,11 +82,28 @@ class Chapter(Scene):
     def sfx(self, t, kind, gain=0.0):
         print(f"SFX-CUE {round(t * FPS) / FPS:.4f} {kind} {gain:.1f}", file=sys.stderr)
 
-    def go(self, t, *anims, rt=0.5, sfx=None, gain=0.0, **kw):
+    def soft(self, rt, kw):
+        """Paced v2 (owner 2026-12-07: animations felt abrupt): stretch a short move by up to SOFT when the voice
+        leaves room, ending at least SOFT_MARGIN before the next spoken word after its original end. Moves that set
+        their own rate_func (trackers timed to a word span, Nu's rig tweens) keep their length."""
+        if "rate_func" in kw or rt > 1.0:
+            return rt
+        t0 = self.now
+        nxt = next((x["s"] for x in WORDS if x["s"] > t0 + rt - 1e-3), self.END)
+        cue = next((c for c in self._known if c > t0 + 1e-3), self.END)
+        cap = min(nxt - SOFT_MARGIN - t0, cue - t0, self.END - 0.75 - t0)
+        return max(rt, min(rt * SOFT, cap))
+
+    def go(self, t, *anims, rt=0.5, sfx=None, gain=0.0, hard=False, **kw):
         self.at(t)
         if sfx:
             self.sfx(self.now, sfx, gain)
+        if not hard:
+            rt = self.soft(rt, kw)
         n = max(1, round(rt * FPS))
+        if DEBUG:
+            print(f"GO {type(self).__name__} t={t:.2f} now={self.now:.2f} rt={rt:.2f} end={self.now + n / FPS:.2f}",
+                  file=sys.stderr)
         self.play(*anims, run_time=n / FPS - 1e-4, **kw)
         self.f += n
         for a in _flatten(anims):
@@ -95,5 +123,7 @@ class Chapter(Scene):
         if self.f > self.f_end:
             print(f"CHAPTER-OVERRUN {type(self).__name__} by {(self.f - self.f_end) / FPS:.2f}s", file=sys.stderr)
         self.at(self.END)
+        CUE_DIR.mkdir(exist_ok=True)
+        (CUE_DIR / f"{type(self).__name__}.json").write_text(json.dumps(sorted(set(self._cues))))
         print(f"CHAPTER-FRAMES {type(self).__name__} {self.f - round(self.START * FPS)} "
               f"expected {self.f_end - round(self.START * FPS)}", file=sys.stderr)
