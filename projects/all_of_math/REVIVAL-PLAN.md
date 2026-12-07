@@ -35,18 +35,19 @@ plan aimed for.
 ## The plan (in order)
 
 **Day 0 (today): change the thumbnail, not the title.**
-1. Draw two new thumbnails in the breakout style. Run YouTube's Test & Compare with three:
-   - **T1, the glowing π:** one large, luminous glass π on black. Six thin coloured beams run from it to six small
-     shapes at the edges: a diamond, a fraction, a clock, a Reuleaux wheel, a needle and two dice. One object, and
-     the idea "one number behind everything" at a glance.
-   - **T2, dice and π:** two glowing dice on black, with a π burning between them. It poses the question "why is π
-     in dice?", and the film answers it (6/π²).
-   - **T3, the map with Pip:** our existing variant B, "IT'S ALL π".
-
-   Retire C (the live one).
-2. Keep the title. It scores 93, and changing title and thumbnail together hides which one worked. Backup titles,
-   scored, for a later test: "This Visualization Shows Pi Hiding in All of Math" (88), "The One Number Hiding in
-   Every Branch of Math" (91).
+1. Run YouTube's Test & Compare with **O1 (MATHEMATICS wall), O3 (Levels) and T1 (glass π)**. Retire C, the live
+   thumbnail.
+   - O1 and O3 use the two strongest methods of the "ALL OF MATH explained" family, the family this title belongs
+     to. Its outliers run at 254× and 183× their channels' size.
+   - T1 keeps our own breakout look.
+   - The study behind these picks, and the side-by-side comparisons, are in `THUMBNAIL-TEARDOWN.md` (updated after
+     the owner's note not to lean on vidIQ's scores).
+   - Files: `renders/all_of_math_v1/covers_outlier/` (O1, O2, O3) and `renders/all_of_math_v1/covers_revival/` (T1,
+     T2).
+2. Keep the title for now; changing title and thumbnail together hides which one worked. Two titles for the title
+   test, both modelled on the families' outliers:
+   - "ALL OF MATH explained in 8 minutes (with one number)": the family's capitals and time box;
+   - "Why Does π Show Up in ALL of Math?": the π family's "Why", paired with O2.
 
 **Day 0–2: add traffic that does not depend on the thumbnail.**
 3. Publish the two hub Shorts now instead of 15 and 17 Dec. They are built and committed:
