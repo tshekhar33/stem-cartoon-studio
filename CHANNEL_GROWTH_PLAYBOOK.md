@@ -269,3 +269,26 @@ first 20 seconds pay it off.
 - **One day of the hub's data proves nothing.** 25.92 % viewed at 7:43 is about 2:00 average, the same minutes as our
   short films. Judge its package by the rule in `series/map_of_maths/OUTLIER-PLAN.md`: CTR at 5,000 impressions, and
   under 3.5 % means swap the thumbnail, then the title.
+
+## 12. Thumbnails: draw the family's genre (added 7 Dec 2026)
+
+The hub film's live thumbnail (six equal tiles, each reading 3.14159) stalled at 2.85 % CTR. The study in
+`projects/all_of_math/THUMBNAIL-TEARDOWN.md` judged the niche's outliers on views against channel size, not on tool
+scores, and found this:
+
+1. **Every title belongs to a family, and each family has a visual genre that viewers recognise in the feed.**
+   - The "ALL OF MATH explained" family uses three: a giant word over a wall of glowing formulas, a ladder of levels
+     with faces that crack, or a labelled grid.
+   - The "why π…" family uses a black ground, serif maths, π as the answer, and a "Why?" or "HOW?" with an arrow.
+
+   Draw ours in the genre of the family the title is in, then add one twist of our own.
+2. **One hero fills the frame:** a word across the full width, or a symbol two thirds of the frame tall.
+3. **High contrast and few colours:** black, one neon and white; saturated columns; or saturated icons on white.
+   Never mid-tone on mid-tone, as our navy tiles were.
+4. **A face with an emotion beats no face.** Pip can carry this: amazed, or cracking level by level.
+5. **School objects everyone has met** (πr², a² + b² = c², a sine wave, a bell curve) say "maths class, done better"
+   before a word is read.
+6. **Very few words, and not the title's.** The picture names the topic; the title sells the angle.
+7. **A grid is not a genre on its own.** It works with labels, a header and variety; without them it reads as a
+   data table.
+8. **Our own breakout look** (one luminous object on black, no text) stays in every test as the control.
