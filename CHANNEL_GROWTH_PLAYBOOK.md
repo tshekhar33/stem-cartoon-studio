@@ -292,3 +292,12 @@ scores, and found this:
 7. **A grid is not a genre on its own.** It works with labels, a header and variety; without them it reads as a
    data table.
 8. **Our own breakout look** (one luminous object on black, no text) stays in every test as the control.
+9. **The owner's own hand comes first** (learned 9 Dec 2026 from the dark-style films; details in
+   `projects/riemann_proof_packaging/STYLE-NOTES.md`).
+   - An Anton headline: white, with the key line in yellow, two to four words, as an equation or a question.
+   - One neon hero.
+   - A dashed yellow circle and a curved arrow.
+   - Labelled devices.
+   - Nu (with his orbit) reacting at the edge.
+
+   Borrow a family's method inside this hand; never replace the hand with another channel's.

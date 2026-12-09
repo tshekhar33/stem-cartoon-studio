@@ -1,5 +1,9 @@
 # Packaging: the Riemann proof film (`rp_master_v1_1080p.mp4`, 5:17), 9 Dec 2026
 
+**Update (9 Dec): v2 thumbnails** are drawn in the owner's own thumbnail hand (Anton headlines, the kit's Nu, dashed
+yellow circle). See `STYLE-NOTES.md`. Use the v2 files: `cover_P1_solved_v2`, `cover_P2_17_million_lines_v2`,
+`cover_P3_why_this_line_v2`. P2's headline is now **17,000,000 LINES = 1 SENTENCE** and P3's is **WHY THIS LINE?**.
+
 The owner's film was built on branch `claude/project-thread-ms1gg5` in `projects/riemann_proof/`. This folder only reads
 from it and changes nothing there. Thumbnails: `renders/riemann_proof_packaging/`; drawn by `covers_rp.py` in the
 film's own dark style.
